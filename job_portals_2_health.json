@@ -1,41 +1,41 @@
 {
-  "run_id": "46162429515",
-  "updated_at": "2026-11-28T21:48:55.997917",
+  "run_id": "46193589652",
+  "updated_at": "2026-11-28T23:52:45.464632",
   "portals": {
     "apna": {
-      "scraped_total": 7434,
-      "new_stored_total": 480,
-      "requests_total": 635,
+      "scraped_total": 2977,
+      "new_stored_total": 187,
+      "requests_total": 231,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "no_job_cards",
+        "requests": 3,
+        "scraped": 34,
+        "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/operations-manager-jobs-in-delhi"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 282,
+      "requests_total": 96,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/operations-manager-jobs-in-delhi/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 282,
+      "requests_total": 96,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/operations-manager-jobs-in-delhi"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
