@@ -1,6 +1,6 @@
 import { groupPracticeCompanies, practiceCompanyKey } from '../../all-career-app/src/utils/practiceCompanies.ts';
 
-export interface Env { DB: D1Database; JOBS_DB: D1Database }
+export interface Env { DB: D1Database }
 const headers = { 'Content-Type':'application/json', 'Access-Control-Allow-Origin':'*' };
 const json = (value: unknown, status=200) => new Response(JSON.stringify(value), { status, headers });
 
@@ -75,11 +75,6 @@ export default {
         if (!topic) return json({error:'Missing topic parameter'},400);
         response=json((await env.DB.prepare(`SELECT DISTINCT p.* FROM problems p JOIN problem_topics pt ON p.id=pt.problem_id
           WHERE pt.topic=? ORDER BY p.id LIMIT 5000`).bind(topic).all()).results);
-      } else if (url.pathname === '/api/all_jobs' || url.pathname === '/api/big_company_jobs') {
-        const big=url.pathname === '/api/big_company_jobs';
-        const sql=big ? 'SELECT role as title, company_name as company, location, job_posted_date as fetched_at, apply_link as url, apply_link as linkedin_url FROM big_company_jobs ORDER BY job_posted_date DESC LIMIT 200'
-          : 'SELECT role as title, company_name as company, location, job_posted_date as fetched_at, apply_link as url, apply_link as linkedin_url, platform as source, search_keyword FROM all_jobs ORDER BY job_posted_date DESC LIMIT 200';
-        return json((await env.JOBS_DB.prepare(sql).all()).results);
       } else return json({error:'Not found'},404);
       if (publicPractice) await remember(cache,key,response,ctx);
       return response;

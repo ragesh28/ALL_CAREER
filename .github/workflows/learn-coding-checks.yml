@@ -1,9 +1,9 @@
 name: Learn Coding Checks and API Publish
 on:
   push:
-    paths: ['all-career-app/src/components/practice/**','all-career-app/src/utils/practice*','all-career-app/src/services/practiceData.ts','all-career-app/src/data/top*','all-career-app/scripts/test-practice.mjs','leetcode-api/src/**','leetcode-api/test/**','leetcode-api/package*.json','scripts/verify_practice_publisher.py','.github/workflows/learn-coding-checks.yml']
+    paths: ['all-career-app/src/components/practice/**','all-career-app/src/utils/practice*','all-career-app/src/services/practiceData.ts','all-career-app/src/data/top*','all-career-app/scripts/test-practice.mjs','leetcode-api/src/**','leetcode-api/test/**','leetcode-api/package*.json','leetcode-api/wrangler.jsonc','scripts/verify_practice_publisher.py','.github/workflows/learn-coding-checks.yml']
   pull_request:
-    paths: ['all-career-app/src/components/practice/**','all-career-app/src/utils/practice*','all-career-app/src/services/practiceData.ts','all-career-app/src/data/top*','all-career-app/scripts/test-practice.mjs','leetcode-api/src/**','leetcode-api/test/**','leetcode-api/package*.json','scripts/verify_practice_publisher.py','.github/workflows/learn-coding-checks.yml']
+    paths: ['all-career-app/src/components/practice/**','all-career-app/src/utils/practice*','all-career-app/src/services/practiceData.ts','all-career-app/src/data/top*','all-career-app/scripts/test-practice.mjs','leetcode-api/src/**','leetcode-api/test/**','leetcode-api/package*.json','leetcode-api/wrangler.jsonc','scripts/verify_practice_publisher.py','.github/workflows/learn-coding-checks.yml']
   workflow_dispatch:
 permissions:
   contents: read
