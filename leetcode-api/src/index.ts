@@ -1,151 +1,90 @@
-/**
- * Welcome to Cloudflare Workers! This is your first worker.
- *
- * - Run `npm run dev` in your terminal to start a development server
- * - Open a browser tab at http://localhost:8787/ to see your worker in action
- * - Run `npm run deploy` to publish your worker
- *
- * Bind resources to your worker in `wrangler.toml`. After adding bindings, a type definition for the
- * `Env` object can be regenerated with `npm run cf-typegen`.
- *
- * Learn more at https://developers.cloudflare.com/workers/
- */
+import { groupPracticeCompanies, practiceCompanyKey } from '../../all-career-app/src/utils/practiceCompanies.ts';
 
-export interface Env {
-	DB: D1Database;
-	JOBS_DB: D1Database;
+export interface Env { DB: D1Database; JOBS_DB: D1Database }
+const headers = { 'Content-Type':'application/json', 'Access-Control-Allow-Origin':'*' };
+const json = (value: unknown, status=200) => new Response(JSON.stringify(value), { status, headers });
+
+function cacheKey(url: URL): Request {
+  const key = new URL(url.origin+url.pathname);
+  if (url.pathname === '/api/company') key.searchParams.set('name',practiceCompanyKey(url.searchParams.get('name')||''));
+  if (url.pathname === '/api/topics') key.searchParams.set('topic',url.searchParams.get('topic')||'');
+  return new Request(key.toString());
+}
+const CACHE_SECONDS = 1800;
+async function remember(cache: Cache | undefined, request: Request, response: Response, ctx: ExecutionContext) {
+  if (!cache || response.status !== 200) return;
+  const saved = new Response(response.clone().body, response);
+  saved.headers.set('Cache-Control',`public, max-age=${CACHE_SECONDS}`);
+  ctx.waitUntil(cache.put(request,saved));
+}
+async function companies(env: Env, url: URL, cache: Cache | undefined, ctx: ExecutionContext) {
+  const request = cacheKey(new URL('/api/companies',url.origin));
+  const saved = cache ? await cache.match(request) : undefined;
+  if (saved) return saved.json() as Promise<any[]>;
+  // Return unique problem counts after combining punctuation/case aliases.
+  // Joining problems excludes orphan mappings that cannot be opened.
+  const {results} = await env.DB.prepare(`SELECT cp.company_name AS name,
+    GROUP_CONCAT(DISTINCT cp.problem_id) AS problem_ids
+    FROM company_problems cp JOIN problems p ON p.id=cp.problem_id
+    GROUP BY cp.company_name ORDER BY cp.company_name`).all();
+  const grouped = groupPracticeCompanies(results).map(company => ({...company,canonical:true}));
+  await remember(cache,request,json(grouped),ctx);
+  return grouped;
 }
 
 export default {
-	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-		const url = new URL(request.url);
-		
-		// Handle CORS Preflight
-		if (request.method === "OPTIONS") {
-			return new Response(null, {
-				headers: {
-					"Access-Control-Allow-Origin": "*",
-					"Access-Control-Allow-Methods": "GET, OPTIONS",
-					"Access-Control-Allow-Headers": "Content-Type",
-				}
-			});
-		}
-
-		try {
-			if (url.pathname === "/api/problems") {
-				const { results } = await env.DB.prepare(`
-					SELECT p.*
-					FROM problems p 
-					LIMIT 5000
-				`).all();
-				return new Response(JSON.stringify(results), { headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } });
-			}
-
-			if (url.pathname === "/api/all_problems") {
-				const { results } = await env.DB.prepare(`
-					SELECT 
-					    p.id, p.title, p.url, p.difficulty, p.acceptance,
-					    MAX(cp.frequency) as frequency,
-					    GROUP_CONCAT(DISTINCT pt.topic) as topics_str
-					FROM problems p
-					LEFT JOIN company_problems cp ON p.id = cp.problem_id
-					LEFT JOIN problem_topics pt ON p.id = pt.problem_id
-					GROUP BY p.id
-					LIMIT 5000
-				`).all();
-				
-				return new Response(JSON.stringify(results), {
-					headers: { 
-						"Content-Type": "application/json",
-						"Access-Control-Allow-Origin": "*" 
-					}
-				});
-			}
-
-			if (url.pathname === "/api/companies") {
-				const { results } = await env.DB.prepare(
-					"SELECT company_name as name, COUNT(problem_id) as count FROM company_problems GROUP BY company_name ORDER BY company_name ASC"
-				).all();
-				
-				return new Response(JSON.stringify(results), {
-					headers: { 
-						"Content-Type": "application/json",
-						"Access-Control-Allow-Origin": "*" 
-					}
-				});
-			}
-
-
-			if (url.pathname === "/api/company") {
-				const company = url.searchParams.get("name");
-				if (!company) {
-					return new Response(JSON.stringify({error: "Missing company name parameter"}), { status: 400 });
-				}
-				
-				const { results } = await env.DB.prepare(`
-					SELECT p.*, cp.frequency 
-					FROM problems p 
-					JOIN company_problems cp ON p.id = cp.problem_id 
-					WHERE LOWER(cp.company_name) = ?
-					ORDER BY cp.frequency DESC
-					LIMIT 1000
-				`).bind(company.toLowerCase()).all();
-				
-				return new Response(JSON.stringify(results), {
-					headers: { 
-						"Content-Type": "application/json",
-						"Access-Control-Allow-Origin": "*" 
-					}
-				});
-			}
-
-            if (url.pathname === "/api/topics") {
-				const topic = url.searchParams.get("topic");
-				if (!topic) {
-					return new Response(JSON.stringify({error: "Missing topic parameter"}), { status: 400 });
-				}
-				
-				const { results } = await env.DB.prepare(`
-					SELECT p.*
-					FROM problems p 
-					JOIN problem_topics pt ON p.id = pt.problem_id 
-					WHERE pt.topic = ?
-					LIMIT 200
-				`).bind(topic).all();
-				
-				return new Response(JSON.stringify(results), {
-					headers: { 
-						"Content-Type": "application/json",
-						"Access-Control-Allow-Origin": "*" 
-					}
-				});
-			}
-
-			if (url.pathname === "/api/all_jobs") {
-				const { results } = await env.JOBS_DB.prepare(
-					"SELECT role as title, company_name as company, location, job_posted_date as fetched_at, apply_link as url, apply_link as linkedin_url, platform as source, search_keyword FROM all_jobs ORDER BY job_posted_date DESC LIMIT 200"
-				).all();
-				return new Response(JSON.stringify(results), { 
-					headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } 
-				});
-			}
-
-			if (url.pathname === "/api/big_company_jobs") {
-				const { results } = await env.JOBS_DB.prepare(
-					"SELECT role as title, company_name as company, location, job_posted_date as fetched_at, apply_link as url, apply_link as linkedin_url FROM big_company_jobs ORDER BY job_posted_date DESC LIMIT 200"
-				).all();
-				return new Response(JSON.stringify(results), { 
-					headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" } 
-				});
-			}
-
-			return new Response("Not Found", { status: 404 });
-			
-		} catch (e: any) {
-			return new Response(JSON.stringify({ error: e.message }), { 
-				status: 500,
-				headers: { "Access-Control-Allow-Origin": "*" }
-			});
-		}
-	},
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const url = new URL(request.url);
+    if (request.method === 'OPTIONS') return new Response(null,{headers:{...headers,
+      'Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}});
+    if (request.method !== 'GET') return json({error:'Method not allowed'},405);
+    const publicPractice = ['/api/problems','/api/all_problems','/api/companies','/api/company','/api/topics'].includes(url.pathname);
+    const cache = typeof caches === 'undefined' ? undefined : (caches as CacheStorage & { default: Cache }).default;
+    const key = cacheKey(url);
+    if (publicPractice && cache) {
+      const saved = await cache.match(key);
+      if (saved) return saved;
+    }
+    try {
+      let response: Response;
+      if (url.pathname === '/api/companies') return json(await companies(env,url,cache,ctx));
+      if (url.pathname === '/api/all_problems') {
+        const {results} = await env.DB.prepare(`SELECT p.id,p.title,p.url,p.difficulty,p.acceptance,
+          MAX(cp.frequency) AS frequency, GROUP_CONCAT(DISTINCT pt.topic) AS topics_str
+          FROM problems p LEFT JOIN company_problems cp ON p.id=cp.problem_id
+          LEFT JOIN problem_topics pt ON p.id=pt.problem_id GROUP BY p.id ORDER BY p.id LIMIT 5000`).all();
+        response=json(results);
+      } else if (url.pathname === '/api/company') {
+        const name = url.searchParams.get('name');
+        if (!name?.trim()) return json({error:'Missing company name parameter'},400);
+        const group = (await companies(env,url,cache,ctx)).find(company => practiceCompanyKey(company.name)===practiceCompanyKey(name));
+        if (!group) return json([]);
+        const aliases: string[] = group.aliases;
+        if (!aliases.length || aliases.length>80) return json({error:'Company aliases could not be resolved safely'},400);
+        const {results} = await env.DB.prepare(`SELECT p.*, MAX(cp.frequency) AS frequency,
+          GROUP_CONCAT(DISTINCT pt.topic) AS topics_str
+          FROM problems p JOIN company_problems cp ON p.id=cp.problem_id
+          LEFT JOIN problem_topics pt ON p.id=pt.problem_id
+          WHERE cp.company_name IN (${aliases.map(()=>'?').join(',')})
+          GROUP BY p.id ORDER BY frequency DESC,p.id LIMIT 5000`).bind(...aliases).all();
+        response=json(results);
+      } else if (url.pathname === '/api/problems') {
+        response=json((await env.DB.prepare('SELECT p.* FROM problems p ORDER BY p.id LIMIT 5000').all()).results);
+      } else if (url.pathname === '/api/topics') {
+        const topic=url.searchParams.get('topic');
+        if (!topic) return json({error:'Missing topic parameter'},400);
+        response=json((await env.DB.prepare(`SELECT DISTINCT p.* FROM problems p JOIN problem_topics pt ON p.id=pt.problem_id
+          WHERE pt.topic=? ORDER BY p.id LIMIT 5000`).bind(topic).all()).results);
+      } else if (url.pathname === '/api/all_jobs' || url.pathname === '/api/big_company_jobs') {
+        const big=url.pathname === '/api/big_company_jobs';
+        const sql=big ? 'SELECT role as title, company_name as company, location, job_posted_date as fetched_at, apply_link as url, apply_link as linkedin_url FROM big_company_jobs ORDER BY job_posted_date DESC LIMIT 200'
+          : 'SELECT role as title, company_name as company, location, job_posted_date as fetched_at, apply_link as url, apply_link as linkedin_url, platform as source, search_keyword FROM all_jobs ORDER BY job_posted_date DESC LIMIT 200';
+        return json((await env.JOBS_DB.prepare(sql).all()).results);
+      } else return json({error:'Not found'},404);
+      if (publicPractice) await remember(cache,key,response,ctx);
+      return response;
+    } catch {
+      return json({error:'Practice data is temporarily unavailable. Please retry.'},503);
+    }
+  },
 };

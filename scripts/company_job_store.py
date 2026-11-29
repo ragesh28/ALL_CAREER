@@ -8,8 +8,9 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from scripts.company_ai import atomic_json, load_json
+from scripts.company_identity import accepted_company_job, canonical_company
 
-PUBLIC_FIELDS = {'title', 'company', 'location', 'apply_url', 'job_id', 'source', 'experience', 'salary',
+PUBLIC_FIELDS = {'title', 'company', 'source_company', 'location', 'apply_url', 'job_id', 'source', 'experience', 'salary',
                  'date_posted', 'posted', 'fetched_at', 'first_seen', 'last_seen', 'company_logo',
                  'company_website', 'job_type', 'work_mode', 'employment_type', 'is_walkin',
                  'walkin_date', 'walkin_dates', 'walkin_time', 'walkin_venue', 'contact_phone', 'contact_email', 'metadata_checked_at'}
@@ -39,7 +40,7 @@ def canonical_url(value):
 def identity(job):
     url = canonical_url(job.get('apply_url') or job.get('url') or '')
     jid = native_id(job)
-    source_id = job.get('company','').casefold() + '|' + jid if jid else url
+    source_id = canonical_company(job.get('company','')).casefold() + '|' + jid if jid else url
     return hashlib.sha256(source_id.encode()).hexdigest() if url else ''
 
 
@@ -80,11 +81,20 @@ class CompanyJobStore:
         self.file = self.root / 'workday_scraper/big_company_jobs.json'
         self.jobs = {}
         self.histories = {}
+        self.history_paths = {}
+        self.obsolete_history_paths = set()
+        for path in self.directory.glob('*.json'):
+            canonical = canonical_company(path.stem)
+            slug = re.sub(r'[^a-z0-9]+', '-', canonical.casefold()).strip('-') or 'unknown'
+            self.history_paths.setdefault(slug, []).append(path)
         self.new_count = self.updated_count = self.old_count = 0
         self.legacy_seen = load_json(self.root / 'seen_job_ids.json', {})
         for job in load_json(self.file, []):
             if not isinstance(job, dict):
                 continue
+            if not accepted_company_job(job):
+                continue
+            job = {**job,'company':canonical_company(job.get('company',''))}
             key = identity(job)
             if not key:
                 continue
@@ -106,15 +116,36 @@ class CompanyJobStore:
                 self.jobs.setdefault(key, clean)
 
     def history(self, company):
+        company = canonical_company(company)
         slug = re.sub(r'[^a-z0-9]+', '-', company.casefold()).strip('-') or 'unknown'
         if slug not in self.histories:
-            self.histories[slug] = load_json(self.directory / (slug + '.json'), {'company': company, 'entries': {}})
+            target = self.directory / (slug + '.json')
+            combined = {'company':company,'entries':{}}
+            for path in self.history_paths.get(slug, [target]):
+                history = load_json(path, {'entries':{}})
+                for original_key, item in history.get('entries',{}).items():
+                    key = identity({'company':company,'job_id':item.get('job_id'),'apply_url':item.get('url')}) or original_key
+                    previous = combined['entries'].get(key)
+                    entry = dict(item)
+                    if previous:
+                        for field in ('first_seen','date_posted'):
+                            values = [row.get(field) for row in (previous,entry) if row.get(field)]
+                            if values:entry[field] = min(values)
+                        entry['last_seen'] = max(previous.get('last_seen',''),entry.get('last_seen',''))
+                        entry['expired'] = bool(previous.get('expired') or entry.get('expired'))
+                        entry['missing_scans'] = min(previous.get('missing_scans',0),entry.get('missing_scans',0))
+                    combined['entries'][key] = entry
+                if path != target:self.obsolete_history_paths.add(path)
+            self.histories[slug] = combined
         return self.histories[slug]
 
     def is_known(self, job):
         return identity(job) in self.jobs or identity(job) in self.history(job.get('company', 'Unknown'))['entries']
 
     def upsert(self, job):
+        if not accepted_company_job(job):
+            return 'invalid'
+        job = {**job,'company':canonical_company(job.get('company',''))}
         key = identity(job)
         if not key or not job.get('title') or not job.get('company'):
             return 'invalid'
@@ -202,6 +233,11 @@ class CompanyJobStore:
             atomic_json(self.directory / (slug + '.json'), history)
         atomic_json(self.file, jobs)
         atomic_json(self.root / 'data/big_company_jobs.json', jobs)
+        # Remove only alias histories whose complete contents have been written
+        # into their canonical history, after both catalog mirrors are durable.
+        for path in self.obsolete_history_paths:
+            if path.parent.resolve() == self.directory.resolve() and path.exists():
+                path.unlink()
         return len(jobs)
 
 
@@ -213,7 +249,7 @@ def save_legacy_batch(jobs, existing=None, company=None, root=None):
     store = CompanyJobStore(root)
     for raw in jobs:
         job = {**raw, **details_from_record(raw)}
-        job['company'] = company or job.get('company')
+        job['company'] = canonical_company(company or job.get('company'))
         job['apply_url'] = job.get('apply_url') or job.get('url')
         if not job.get('date_posted'):
             job['date_posted'] = raw.get('posted') or raw.get('date') or ''

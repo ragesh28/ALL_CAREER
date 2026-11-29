@@ -12,6 +12,7 @@ from collections import Counter
 
 from scripts.company_ai import atomic_json
 from scripts.company_job_store import canonical_url, identity, posted_day, without_descriptions, india_today
+from scripts.company_identity import accepted_company_job, canonical_company
 from datetime import datetime, timezone
 
 ALLOWED = ('data/company_job_history/', 'data/company_scraper2/', 'data/job_archives/', 'jobs_by_role/')
@@ -138,7 +139,9 @@ def publish(repo='.', runner_temp=None, api_client=None):
                     published=posted_day(row.get('date_posted') or row.get('posted'),today)
                     first=posted_day(row.get('first_seen') or row.get('fetched_at'),today)
                     return (today-min(published or today,first or today)).days < 30
-                merged[p]=sorted([j for j in rows if recent(j)],key=lambda j:j.get('first_seen') or j.get('fetched_at') or '',reverse=True)
+                merged[p]=sorted([{**j,'company':canonical_company(j.get('company',''))} for j in rows
+                                  if recent(j) and accepted_company_job(j)],
+                                 key=lambda j:j.get('first_seen') or j.get('fetched_at') or '',reverse=True)
         catalog='workday_scraper/big_company_jobs.json'
         if isinstance(ours.get(catalog),list):
             def index(snapshot):

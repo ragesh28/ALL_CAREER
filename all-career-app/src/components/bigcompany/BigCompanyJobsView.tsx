@@ -687,6 +687,10 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
 
         {/* ══ MAIN CONTENT ══ */}
         <main className="main-content" style={{ flex: 1, padding: '24px 32px', minWidth: 0 }}>
+          <aside className="company-listing-notice" aria-label="About these listings">
+            <CalendarDays size={18} aria-hidden="true" />
+            <p><strong>Focused on recent openings.</strong> We use posting dates or the date first found to keep listings for up to 30 days. Company career pages may show additional older openings.</p>
+          </aside>
           {activeCount > 0 && (
             <div className="bigcompany-active-filters">
               <ul className="bigcompany-filter-list" id="activeChips" aria-label="Active filters">

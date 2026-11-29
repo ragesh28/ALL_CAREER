@@ -621,8 +621,8 @@ def jobspy_fallback_result(company_name):
         clean_company = re.sub(r'\s*\(.*\)', '', company_name)
         clean_company = re.sub(r'^\d+\.\s+', '', clean_company).strip()
         
-        # Get first word of company name to check matching (e.g. "Google" -> "google")
-        company_first_word = clean_company.lower().split()[0]
+        # Compare the complete employer name and reviewed brand aliases.
+        from scripts.company_identity import employer_matches, canonical_company
         
         print(f"  [JobSpy Fallback] Scraping LinkedIn for '{clean_company}' in India...")
         df = scrape_jobs(
@@ -642,12 +642,14 @@ def jobspy_fallback_result(company_name):
             
             # Verify company matches clean_company
             job_company = str(row.get("company", "")).strip().lower()
-            if company_first_word not in job_company:
+            if not employer_matches(job_company, clean_company):
                 continue
                 
             seen.add(url)
             jobs.append({
                 **details_from_record(row.to_dict()),
+                "company": canonical_company(clean_company),
+                "source_company": str(row.get("company", "")),
                 "title": clean(str(row.get("title", ""))),
                 "location": clean(str(row.get("location", "India"))),
                 "apply_url": url

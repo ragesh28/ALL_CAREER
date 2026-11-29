@@ -6,7 +6,7 @@ describe('LeetCode worker', () => {
   it('returns 404 for unknown routes', async () => {
     const response = await worker.fetch(new Request('http://example.com/unknown'), env, createExecutionContext());
     expect(response.status).toBe(404);
-    expect(await response.text()).toBe('Not Found');
+    expect(await response.json()).toEqual({ error: 'Not found' });
   });
 
   it('requires a company name', async () => {

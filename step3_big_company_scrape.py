@@ -212,9 +212,8 @@ def _scrape_company(company_name, locations, results_wanted=50, proxy_list=None)
                 continue
 
             # Filter to matching company name
-            mask = jobs_df["company"].str.lower().str.contains(
-                company_name.lower().split()[0], na=False
-            )
+            from scripts.company_identity import employer_matches, canonical_company
+            mask = jobs_df["company"].map(lambda name: employer_matches(name, company_name))
             matched = jobs_df[mask]
 
             count = 0
@@ -232,7 +231,8 @@ def _scrape_company(company_name, locations, results_wanted=50, proxy_list=None)
                     continue
 
                 all_jobs.append({
-                    "company":    str(row.get("company", company_name)),
+                    "company":    canonical_company(company_name),
+                    "source_company": str(row.get("company", "")),
                     "title":      str(row.get("title", "Unknown")),
                     "url":        apply_url,         # Original company apply link (or Indeed fallback)
                     "indeed_url": indeed_url,         # Keep Indeed URL as reference
