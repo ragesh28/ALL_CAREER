@@ -1,41 +1,41 @@
 {
-  "run_id": "46219166297",
-  "updated_at": "2026-11-29T09:03:18.205337",
+  "run_id": "46245538249",
+  "updated_at": "2026-11-29T14:57:16.115839",
   "portals": {
     "apna": {
-      "scraped_total": 3822,
-      "new_stored_total": 29,
-      "requests_total": 512,
+      "scraped_total": 5382,
+      "new_stored_total": 120,
+      "requests_total": 518,
       "last_probe": {
-        "requests": 2,
-        "scraped": 25,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/ui-ux-designer-jobs-in-kolkata"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/cybersecurity-engineer-jobs-in-hyderabad"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 278,
+      "requests_total": 280,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/ui-ux-designer-jobs-in-kolkata/"
+        "url": "https://www.workindia.in/cybersecurity-engineer-jobs-in-hyderabad/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 278,
+      "requests_total": 280,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/ui-ux-designer-jobs-in-kolkata"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/cybersecurity-engineer-jobs-in-hyderabad"
       }
     }
   }
