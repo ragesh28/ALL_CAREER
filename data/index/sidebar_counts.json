@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1306942,
+  "total_jobs": 1306988,
   "sources": {
-    "naukri": 399136,
+    "naukri": 399182,
     "linkedin": 342965,
     "timesjobs": 161867,
     "indeed": 127746,
@@ -294,19 +294,19 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 274646,
-    "mumbai": 170634,
-    "delhi": 140177,
-    "chennai": 140270,
-    "hyderabad": 128420,
-    "pune": 106828,
-    "noida": 63413,
-    "ahmedabad": 49565,
-    "kolkata": 45709,
+    "bangalore": 274656,
+    "mumbai": 170637,
+    "delhi": 140180,
+    "chennai": 140281,
+    "hyderabad": 128422,
+    "pune": 106829,
+    "noida": 63414,
+    "ahmedabad": 49566,
+    "kolkata": 45710,
     "all_india": 23144,
-    "coimbatore": 26529,
+    "coimbatore": 26530,
     "kochi": 20297,
-    "remote": 12055,
+    "remote": 12063,
     "jaipur": 10532,
     "maharashtra": 12260,
     "indore": 6519,
@@ -362,7 +362,7 @@
     "rennes": 81,
     "message_remote": 112,
     "sanand": 99,
-    "madurai": 215,
+    "madurai": 216,
     "trivandrum": 305,
     "ambala": 176,
     "message_chennai": 107,
@@ -642,7 +642,7 @@
     "madikeri": 2,
     "khliehriat": 1,
     "raipurpandri_8": 1,
-    "bahrain": 2,
+    "bahrain": 3,
     "srikakulam": 2,
     "yamunanagar": 1,
     "hybrid_kolhapurgargoti": 1,
@@ -1493,7 +1493,9 @@
     "chhatrapati_sambhajinagarchikalthana": 1,
     "new_jersey": 1,
     "auckland": 1,
-    "berlin": 1
+    "berlin": 1,
+    "gunupur": 1,
+    "russia": 1
   },
-  "generated_at": "2026-11-29T13:50:56.658229"
+  "generated_at": "2026-11-29T14:32:48.046764"
 }
