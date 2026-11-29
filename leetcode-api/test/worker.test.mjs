@@ -16,7 +16,7 @@ function database() {
   db.exec("INSERT INTO problem_topics VALUES(1,'Array'),(1,'Hash Table'),(2,'Linked List'),(3,'String');");
   const calls=[];
   const DB={prepare(sql){calls.push(sql);return{bind(...args){return{all:async()=>({results:db.prepare(sql).all(...args)})};},all:async()=>({results:db.prepare(sql).all()})};}};
-  return {db,calls,env:{DB,JOBS_DB:DB},ctx:{waitUntil:()=>{}}};
+  return {db,calls,env:{DB},ctx:{waitUntil:()=>{}}};
 }
 async function get(f,path){return worker.fetch(new Request('https://test.example'+path),f.env,f.ctx);}
 test('canonical company list reports unique questions across raw aliases',async()=>{
@@ -47,4 +47,11 @@ test('unavailable data returns a retryable error with CORS and no database inter
   const response=await worker.fetch(new Request('https://test.example/api/all_problems'),{DB:{prepare(){throw new Error('private database detail');}}},{waitUntil(){}});
   assert.equal(response.status,503);assert.equal(response.headers.get('Access-Control-Allow-Origin'),'*');
   assert.ok(!(await response.text()).includes('private database detail'));
+});
+test('retired job endpoints stay unavailable without an unrelated database binding',async()=>{
+  const f=database();
+  for (const path of ['/api/all_jobs','/api/big_company_jobs']) {
+    assert.equal((await get(f,path)).status,404);
+  }
+  assert.equal(f.calls.length,0);f.db.close();
 });
