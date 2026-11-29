@@ -1,41 +1,41 @@
 {
-  "run_id": "46193589652",
-  "updated_at": "2026-11-28T23:52:45.464632",
+  "run_id": "46219166297",
+  "updated_at": "2026-11-29T09:03:18.205337",
   "portals": {
     "apna": {
-      "scraped_total": 2977,
-      "new_stored_total": 187,
-      "requests_total": 231,
+      "scraped_total": 3822,
+      "new_stored_total": 29,
+      "requests_total": 512,
       "last_probe": {
-        "requests": 3,
-        "scraped": 34,
+        "requests": 2,
+        "scraped": 25,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://apna.co/jobs/ui-ux-designer-jobs-in-kolkata"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 96,
+      "requests_total": 278,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/ui-ux-designer-jobs-in-kolkata/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 96,
+      "requests_total": 278,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/ui-ux-designer-jobs-in-kolkata"
       }
     }
   }
