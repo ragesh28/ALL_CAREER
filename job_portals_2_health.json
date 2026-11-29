@@ -1,41 +1,41 @@
 {
-  "run_id": "46245538249",
-  "updated_at": "2026-11-29T14:57:16.115839",
+  "run_id": "46275708738",
+  "updated_at": "2026-11-29T20:52:32.232449",
   "portals": {
     "apna": {
-      "scraped_total": 5382,
-      "new_stored_total": 120,
-      "requests_total": 518,
+      "scraped_total": 6997,
+      "new_stored_total": 121,
+      "requests_total": 574,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/cybersecurity-engineer-jobs-in-hyderabad"
+        "requests": 2,
+        "scraped": 4,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/content-writer-jobs-in-hyderabad"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 280,
+      "requests_total": 255,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/cybersecurity-engineer-jobs-in-hyderabad/"
+        "url": "https://www.workindia.in/content-writer-jobs-in-hyderabad/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 280,
+      "requests_total": 255,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/cybersecurity-engineer-jobs-in-hyderabad"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/content-writer-jobs-in-hyderabad"
       }
     }
   }
