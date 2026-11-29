@@ -12,12 +12,12 @@ export interface PracticeProblem {
   companies?: string[];
 }
 export type TopicLevel = 'All' | 'Beginner' | 'Intermediate' | 'Advanced';
-const aliases: Record<string, string> = { arrays: 'Array', strings: 'String', trees: 'Tree', graphs: 'Graph', 'hash tables': 'Hash Table', 'two pointer': 'Two Pointers' };
+const aliases: Record<string, string> = { arrays: 'Array', strings: 'String', trees: 'Tree', graphs: 'Graph', 'hash tables': 'Hash Table', 'two pointer': 'Two Pointers', 'union find': 'Union-Find', sort: 'Sorting', 'sweep line': 'Line Sweep' };
 export function normalizePracticeTopics(value: unknown): string[] {
   const result = new Map<string, string>();
   for (const item of Array.isArray(value) ? value : [value]) {
     if (typeof item !== 'string') continue;
-    for (const text of item.split(/[,;]+/)) {
+    for (const text of item.replace(/stack\s*\/\s*queue/gi,'Stack;Queue').split(/[,;]+/)) {
       const topic = text.trim().replace(/\s+/g, ' ');
       if (topic) { const name = aliases[topic.toLowerCase()] || topic; result.set(name.toLowerCase(), name); }
     }
