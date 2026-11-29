@@ -6,9 +6,19 @@ const json = (value: unknown, status=200) => new Response(JSON.stringify(value),
 
 function cacheKey(url: URL): Request {
   const key = new URL(url.origin+url.pathname);
+  key.searchParams.set('schema','practice-companies-2');
   if (url.pathname === '/api/company') key.searchParams.set('name',practiceCompanyKey(url.searchParams.get('name')||''));
   if (url.pathname === '/api/topics') key.searchParams.set('topic',url.searchParams.get('topic')||'');
   return new Request(key.toString());
+}
+function catalogCompanyName(name: string): string {
+  let value=name.trim();
+  // Strip only whole, trailing legal suffixes, retaining the original label
+  // in aliases so every database mapping remains reachable.
+  const suffix=/[\s,_-]+(?:pvt\.?|private|inc\.?|incorporated|llc|llp|ltd\.?|limited|corp\.?|corporation|plc|pte\.?)\s*$/i;
+  while (suffix.test(value)) value=value.replace(suffix,'').trim();
+  if (value.replace(/[-_]+/g,' ').toLowerCase()==='aqr capital management') return 'AQR Capital Management';
+  return value;
 }
 const CACHE_SECONDS = 1800;
 async function remember(cache: Cache | undefined, request: Request, response: Response, ctx: ExecutionContext) {
@@ -27,7 +37,8 @@ async function companies(env: Env, url: URL, cache: Cache | undefined, ctx: Exec
     GROUP_CONCAT(DISTINCT cp.problem_id) AS problem_ids
     FROM company_problems cp JOIN problems p ON p.id=cp.problem_id
     GROUP BY cp.company_name ORDER BY cp.company_name`).all();
-  const grouped = groupPracticeCompanies(results).map(company => ({...company,canonical:true}));
+  const grouped = groupPracticeCompanies(results.map((row: any) => typeof row.name==='string'
+    ? {...row,name:catalogCompanyName(row.name),aliases:[row.name]} : row)).map(company => ({...company,canonical:true}));
   await remember(cache,request,json(grouped),ctx);
   return grouped;
 }
@@ -57,7 +68,8 @@ export default {
       } else if (url.pathname === '/api/company') {
         const name = url.searchParams.get('name');
         if (!name?.trim()) return json({error:'Missing company name parameter'},400);
-        const group = (await companies(env,url,cache,ctx)).find(company => practiceCompanyKey(company.name)===practiceCompanyKey(name));
+        const group = (await companies(env,url,cache,ctx)).find(company => practiceCompanyKey(company.name)===practiceCompanyKey(name)
+          || company.aliases.some((alias: string) => practiceCompanyKey(alias)===practiceCompanyKey(name)));
         if (!group) return json([]);
         const aliases: string[] = group.aliases;
         if (!aliases.length || aliases.length>80) return json({error:'Company aliases could not be resolved safely'},400);

@@ -55,3 +55,17 @@ test('retired job endpoints stay unavailable without an unrelated database bindi
   }
   assert.equal(f.calls.length,0);f.db.close();
 });
+test('legal company suffixes combine unique IDs while every original label still opens the complete set',async()=>{
+  const f=database();
+  const statement=f.db.prepare('INSERT INTO company_problems VALUES(?,?,?)');
+  statement.run('AQR Capital Management',1,50);statement.run('aqr-capital-management-llc',2,75);
+  statement.run('Aqr Capital Management LLC',2,70);
+  const companies=await(await get(f,'/api/companies')).json();
+  const matches=companies.filter(company=>company.name==='AQR Capital Management');
+  assert.equal(matches.length,1);assert.equal(matches[0].count,2);
+  for (const name of ['AQR Capital Management','aqr-capital-management-llc','Aqr Capital Management LLC']) {
+    const rows=await(await get(f,'/api/company?name='+encodeURIComponent(name))).json();
+    assert.deepEqual(new Set(rows.map(row=>row.id)),new Set([1,2]));
+  }
+  f.db.close();
+});
