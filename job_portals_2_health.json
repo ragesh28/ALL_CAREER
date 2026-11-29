@@ -1,41 +1,41 @@
 {
-  "run_id": "46275708738",
-  "updated_at": "2026-11-29T20:52:32.232449",
+  "run_id": "46309045684",
+  "updated_at": "2026-11-29T23:50:43.696806",
   "portals": {
     "apna": {
-      "scraped_total": 6997,
-      "new_stored_total": 121,
-      "requests_total": 574,
+      "scraped_total": 3266,
+      "new_stored_total": 31,
+      "requests_total": 300,
       "last_probe": {
-        "requests": 2,
-        "scraped": 4,
+        "requests": 3,
+        "scraped": 32,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/content-writer-jobs-in-hyderabad"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 255,
+      "requests_total": 132,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/content-writer-jobs-in-hyderabad/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 255,
+      "requests_total": 132,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/content-writer-jobs-in-hyderabad"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
