@@ -18,7 +18,8 @@ const reviewedNames: Record<string, string> = {
 
 export function practiceCompanyKey(value: string): string {
   const key = String(value || '').normalize('NFKC').toLowerCase().replace(/&/g, 'and').replace(/[^\p{L}\p{N}]/gu, '');
-  return key === 'arista' ? 'aristanetworks' : key === 'facebook' ? 'meta' : key;
+  const canonical = reviewedNames[key];
+  return canonical ? canonical.normalize('NFKC').toLowerCase().replace(/&/g, 'and').replace(/[^\p{L}\p{N}]/gu, '') : key;
 }
 
 export function practiceCompanyName(value: string): string {

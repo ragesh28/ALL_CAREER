@@ -29,6 +29,13 @@ test('unknown overlap has no invented count until unique questions are available
   const [company]=groupPracticeCompanies([{name:'Blue Origin',count:2},{name:'Blue-Origin',count:2}]);
   assert.equal(company.count,null);
 });
+test('reviewed spellings use the canonical key before combining company records',()=>{
+  for (const names of [['AT&T','at-t','att'],['S&P Global','spglobal']]) {
+    const grouped=groupPracticeCompanies(names.map((name,index)=>({name,problem_ids:[index+1]})));
+    assert.equal(grouped.length,1);assert.equal(grouped[0].count,names.length);
+    assert.ok(names.every(name=>practiceCompanyKey(name)===practiceCompanyKey(grouped[0].name)));
+  }
+});
 test('company questions inherit topics and acceptance by ID without duplication',()=>{
   const rows=mergePracticeProblems([{id:1,title:'Two Sum',frequency:60},{id:1,title:'Two Sum',frequency:90}],
     [{...questions[0],acceptance:57.96}]);
