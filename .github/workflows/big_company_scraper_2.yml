@@ -5,6 +5,10 @@ on:
     - cron: '30 21 * * *' # 03:00 Asia/Kolkata; GitHub can delay scheduled runs.
   workflow_dispatch:
     inputs:
+      normalize_only:
+        description: Normalize existing employer names and remove unrelated aggregator results without scraping
+        type: boolean
+        default: false
       audit_only:
         description: Test public boards without saving jobs
         type: boolean
@@ -53,22 +57,28 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install public-board readers
+        if: inputs.normalize_only != true
         run: |
           pip install requests beautifulsoup4 curl_cffi playwright
           playwright install --with-deps chromium
       - name: Audit one page and a description per board
-        if: inputs.audit_only == true
+        if: inputs.audit_only == true && inputs.normalize_only != true
         env:
           COMPANIES: ${{ inputs.companies }}
         run: python -m scripts.company_scraper2 --audit --browser --companies "$COMPANIES" --output company_scraper2_audit.json
       - name: Scrape and checkpoint before the six-hour limit
-        if: inputs.audit_only != true && github.ref_name == 'main'
+        if: inputs.audit_only != true && inputs.normalize_only != true && github.ref_name == 'main'
         id: scrape
         env:
           COMPANIES: ${{ inputs.companies }}
         # 5h45m process budget leaves time for checkpoint publication and dispatch.
         run: python -m scripts.company_scraper2 --browser --companies "$COMPANIES" --max-seconds 20700
         timeout-minutes: 350
+      - name: Normalize existing employer identities without scraping
+        if: inputs.normalize_only == true && inputs.audit_only != true && github.ref_name == 'main'
+        run: |
+          pip install requests
+          python -m scripts.normalize_company_catalog
       - name: Publish results and checkpoint
         timeout-minutes: 10
         if: always() && inputs.audit_only != true && github.ref_name == 'main'

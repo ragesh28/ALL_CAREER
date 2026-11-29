@@ -963,8 +963,8 @@ def scrape_jobspy_multi_city(company_keyword, limit=2):
         f"{company_keyword} developer",
     ]
     
-    # Get first word of company name to check matching (e.g. "HCL Tech" -> "hcl")
-    company_first_word = company_keyword.lower().split()[0]
+    # Compare the complete employer name and reviewed brand aliases.
+    from scripts.company_identity import employer_matches, canonical_company
     
     for city in cities:
         if len(jobs) >= limit:
@@ -992,7 +992,7 @@ def scrape_jobspy_multi_city(company_keyword, limit=2):
                     
                     # Verify company matches company_keyword
                     job_company = str(row.get("company", "")).strip().lower()
-                    if company_first_word not in job_company:
+                    if not employer_matches(job_company, company_keyword):
                         continue
                         
                     seen_urls.add(job_url)
@@ -1001,6 +1001,8 @@ def scrape_jobspy_multi_city(company_keyword, limit=2):
                         loc = f"{city}, India"
                     jobs.append({
                         **details_from_record(row.to_dict()),
+                        "company": canonical_company(company_keyword),
+                        "source_company": str(row.get("company", "")),
                         "title": str(row.get("title", "")),
                         "location": loc,
                         "posted": str(row.get("date_posted", "")),

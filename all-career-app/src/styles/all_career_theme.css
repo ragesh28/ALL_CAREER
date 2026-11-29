@@ -40,6 +40,10 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
+.company-listing-notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; margin: 0 0 18px; border: 1px solid #2d4861; border-radius: 10px; background: #112337; color: #afc6dc; font-size: .78rem; line-height: 1.65; }
+.company-listing-notice svg { flex: 0 0 auto; color: #84d8e8; margin-top: 2px; }
+.company-listing-notice strong { color: #e0f3fa; font-weight: 700; margin-right: 4px; }
+
 * {
   box-sizing: border-box;
   margin: 0;

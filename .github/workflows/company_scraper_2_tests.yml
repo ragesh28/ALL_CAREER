@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests beautifulsoup4 curl_cffi playwright pandas python-jobspy
-      - run: python -m unittest tests.test_company_publication tests.test_company_scraper2 tests.test_company_job_details tests.test_company_recovery tests.test_company_investigation_report -v
+      - run: python -m unittest tests.test_company_publication tests.test_company_scraper2 tests.test_company_job_details tests.test_company_recovery tests.test_company_investigation_report tests.test_company_identity -v
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 10

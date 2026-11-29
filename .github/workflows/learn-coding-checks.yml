@@ -1,0 +1,80 @@
+name: Learn Coding Checks and API Publish
+on:
+  push:
+    paths: ['all-career-app/src/components/practice/**','all-career-app/src/utils/practice*','all-career-app/src/services/practiceData.ts','all-career-app/src/data/top*','all-career-app/scripts/test-practice.mjs','leetcode-api/src/**','leetcode-api/test/**','leetcode-api/package*.json','scripts/verify_practice_publisher.py','.github/workflows/learn-coding-checks.yml']
+  pull_request:
+    paths: ['all-career-app/src/components/practice/**','all-career-app/src/utils/practice*','all-career-app/src/services/practiceData.ts','all-career-app/src/data/top*','all-career-app/scripts/test-practice.mjs','leetcode-api/src/**','leetcode-api/test/**','leetcode-api/package*.json','scripts/verify_practice_publisher.py','.github/workflows/learn-coding-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /all-career-app/
+            /leetcode-api/src/
+            /leetcode-api/test/
+            /leetcode-api/package.json
+            /leetcode-api/package-lock.json
+            /leetcode-api/wrangler.jsonc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        working-directory: all-career-app
+      - run: node --experimental-strip-types --test scripts/test-practice.mjs
+        working-directory: all-career-app
+      - run: npm run build
+        working-directory: all-career-app
+      - run: npm ci --no-audit --no-fund
+        working-directory: leetcode-api
+      - run: npm test
+        working-directory: leetcode-api
+      - run: npx wrangler deploy --dry-run
+        working-directory: leetcode-api
+  publisher:
+    if: github.event_name != 'pull_request'
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_D1_URL: ${{ secrets.CLOUDFLARE_D1_URL }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/verify_practice_publisher.py
+            /leetcode-api/src/
+            /leetcode-api/package.json
+            /leetcode-api/package-lock.json
+            /leetcode-api/wrangler.jsonc
+            /all-career-app/src/utils/practiceCompanies.ts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Verify existing publication credentials without exposing them
+        id: access
+        run: python -m scripts.verify_practice_publisher
+      - uses: actions/setup-node@v4
+        if: github.ref == 'refs/heads/main' && steps.access.outputs.ready == 'true'
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        if: github.ref == 'refs/heads/main' && steps.access.outputs.ready == 'true'
+        working-directory: leetcode-api
+      - name: Publish verified practice API
+        if: github.ref == 'refs/heads/main' && steps.access.outputs.ready == 'true'
+        run: npx wrangler deploy
+        working-directory: leetcode-api
+      - name: Report missing publisher access
+        if: steps.access.outputs.ready != 'true'
+        run: echo 'API checks passed; publication needs a Cloudflare token with access to the existing leetcode-api Worker.' >> "$GITHUB_STEP_SUMMARY"
