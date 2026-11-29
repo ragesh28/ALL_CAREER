@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1305945,
+  "total_jobs": 1306162,
   "sources": {
     "naukri": 398989,
     "linkedin": 342965,
@@ -7,13 +7,13 @@
     "indeed": 127746,
     "internshala": 101040,
     "shine": 47528,
-    "foundit": 46361,
+    "foundit": 46576,
     "apna": 32625,
     "hirist": 18014,
     "glassdoor": 4842,
     "freshersworld": 9974,
     "telegram": 3577,
-    "other": 6281,
+    "other": 6283,
     "bebee": 60,
     "jobrapidocom": 69,
     "simplyhired": 64,
@@ -294,11 +294,11 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 274423,
-    "mumbai": 170509,
+    "bangalore": 274478,
+    "mumbai": 170561,
     "delhi": 140111,
-    "chennai": 140104,
-    "hyderabad": 128294,
+    "chennai": 140158,
+    "hyderabad": 128350,
     "pune": 106768,
     "noida": 63371,
     "ahmedabad": 49534,
@@ -1490,5 +1490,5 @@
     "taj_ganj": 1,
     "new_grasim_vihar_colony": 1
   },
-  "generated_at": "2026-11-28T23:53:19.063917"
+  "generated_at": "2026-11-29T02:37:14.742390"
 }
