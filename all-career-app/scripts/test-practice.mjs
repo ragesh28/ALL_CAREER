@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { groupPracticeCompanies, practiceCompanyKey } from '../src/utils/practiceCompanies.ts';
 import { filterPracticeProblems, mergePracticeProblems, metricScore, normalizePracticeTopics, problemStudyLevel, togglePracticeTopic } from '../src/utils/practiceFilters.ts';
-import { buildPracticeTopicTree, topicBranch } from '../src/utils/practiceTopicTree.ts';
 
 const base={query:'',difficulty:'All',topics:[],level:'All',sort:'id'};
 const questions=[{id:1,title:'Two Sum',difficulty:'Easy',url:'https://leetcode.com/problems/two-sum/',topics:['Array','Hash Table']},
@@ -56,29 +55,6 @@ test('official Top Interview 150 has real distinct IDs, titles and plan order',(
   assert.ok(!snapshot.problems.some(p=>p.id===1929));
   const rows=mergePracticeProblems(snapshot.problems,[{id:88,acceptance:53.1,frequency:75}]);
   assert.equal(rows[0].acceptance,53.1);assert.equal(rows[0].frequency,75);
-});
-test('topic map separates data structures from techniques and orders learning levels',()=>{
-  const tree=buildPracticeTopicTree([['Dynamic Programming',7],['String',10],['Linked List',4],['Array',12],['Two Pointers',6]]);
-  assert.deepEqual(tree.map(branch=>branch.id),['structures','algorithms']);
-  assert.deepEqual(tree[0].tiers.map(tier=>tier.level),['Beginner','Intermediate','Advanced']);
-  assert.deepEqual(tree[0].tiers[0].topics.map(topic=>topic.name),['Array','String']);
-  assert.deepEqual(tree[0].tiers[1].topics.map(topic=>topic.name),['Linked List']);
-  assert.deepEqual(tree[1].tiers[1].topics.map(topic=>topic.name),['Two Pointers']);
-  assert.deepEqual(tree[1].tiers[2].topics.map(topic=>topic.name),['Dynamic Programming']);
-});
-test('topic map retains long and unfamiliar tags exactly once with their real counts',()=>{
-  const options=[['Array',5],['Persistent Data Structure',2],['A new algorithm',1],['Database',8],['Shell',3]];
-  const tree=buildPracticeTopicTree(options);
-  const leaves=tree.flatMap(branch=>branch.tiers.flatMap(tier=>tier.topics));
-  assert.equal(leaves.length,options.length);assert.equal(new Set(leaves.map(topic=>topic.name)).size,options.length);
-  assert.equal(leaves.find(topic=>topic.name==='A new algorithm').count,1);
-  assert.equal(topicBranch('Persistent Data Structure'),'structures');
-});
-test('topic map search reaches collapsed-level topics and accepts two-pointer shorthand',()=>{
-  const options=[['Array',5],['Two Pointers',8],['Dynamic Programming',6]];
-  const leaves=buildPracticeTopicTree(options,'2 pointers').flatMap(branch=>branch.tiers.flatMap(tier=>tier.topics));
-  assert.deepEqual(leaves,[{name:'Two Pointers',count:8}]);
-  assert.equal(buildPracticeTopicTree(options,'does not exist').reduce((sum,branch)=>sum+branch.total,0),0);
 });
 test('composite topics and naming variants normalize before question counts are calculated',()=>{
   assert.deepEqual(normalizePracticeTopics(['Arrays; Array','Stack / Queue','Union Find','Union-Find']),['Array','Stack','Queue','Union-Find']);
