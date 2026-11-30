@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpDown, BriefcaseBusiness, Code2, Eye, EyeOff, Layers3, RotateCcw, Search, Star, X } from 'lucide-react';
 import { CustomDropdown } from '../common/CustomDropdown';
 import { CompanyLogo } from '../common/CompanyLogo';
-import { PracticeTopicTree } from './PracticeTopicTree';
 import { getPracticeCompanyBrand } from '../../data/practiceCompanyBranding';
 import { top150Data, top150Source } from '../../data/top150Data';
 import { matchesPracticeLanguage, practiceLanguageGroups } from '../../data/practiceLanguages';
@@ -24,6 +23,12 @@ const PAGE_SIZE = 100;
 const languageGroups = practiceLanguageGroups.map(({ label, tone, options }) => ({
   label, tone, options: options.map(([value, label]) => ({ value, label })),
 }));
+const levelNotes: Record<TopicLevel, string> = {
+  All: 'Select several topics to match any of them. Click a selected topic again to remove it.',
+  Beginner: 'Arrays, strings, hashing and core fundamentals.',
+  Intermediate: 'Linked lists, trees, searching and common problem-solving patterns.',
+  Advanced: 'Dynamic programming, graphs and more advanced algorithms.',
+};
 function topicTone(topic: string) {
   const name = topic.toLowerCase();
   return name.includes('dynamic') || name.includes('backtracking') ? 'tone-rose' : name.includes('graph') || name.includes('tree') ? 'tone-violet'
@@ -62,12 +67,13 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
   const [sort, setSort] = useState('recommended');
   const [language, setLanguage] = useState('all');
   const [topicSearch, setTopicSearch] = useState('');
+  const [topicsExpanded, setTopicsExpanded] = useState(false);
   const [topicsHidden, setTopicsHidden] = useState(() => {
     try { return localStorage.getItem('allcareer:practice:hideTopics') === 'true'; } catch { return false; }
   });
   const [page, setPage] = useState(1);
   const content = useRef<HTMLElement>(null);
-  const results = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
   const countCallback = useRef(onCompanyCountUpdate);
   countCallback.current = onCompanyCountUpdate;
   const aliasesKey = companyAliases.join('\n');
@@ -106,6 +112,8 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
     }
     return [...counts.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
   }, [topicBase, level]);
+  const topicQuery = topicSearch.trim().toLowerCase().replace(/\b2\s*pointers?\b/g, 'two pointers').replace(/[-–_]+/g, ' ');
+  const visibleTopics = topicOptions.filter(([topic]) => topic.toLowerCase().replace(/[-–_]+/g, ' ').includes(topicQuery));
   useEffect(() => { setPage(1); }, [selectedMode, selectedCompany, query, difficulty, topics, level, sort, language]);
   const pageCount = Math.max(1, Math.ceil(filtered.length/PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -115,7 +123,7 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
   const error = selectedMode === 'company' ? companyError : selectedMode === 'top150' ? '' : masterError;
   const title = selectedMode === 'company' ? selectedCompany : selectedMode === 'top150' ? 'Top Interview 150' : 'All questions';
   const reset = () => { setQuery(''); setDifficulty('All'); setTopics([]); setLevel('All'); setSort('recommended');
-    setLanguage('all'); setTopicSearch(''); setPage(1); onReset(); };
+    setLanguage('all'); setTopicSearch(''); setTopicsExpanded(false); setPage(1); onReset(); };
   const chips: { key: string; label: string; remove: () => void }[] = [];
   if (selectedMode !== 'all_questions') chips.push({ key: 'scope', label: title, remove: onClearScope });
   if (query) chips.push({ key: 'query', label: `Search: ${query}`, remove: () => setQuery('') });
@@ -128,11 +136,6 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
   const pages = [...new Set([1, currentPage-1, currentPage, currentPage+1, pageCount])].filter(value => value > 0 && value <= pageCount).sort((a,b) => a-b);
   const scrollBehavior = (): ScrollBehavior => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   const changePage = (value: number) => { setPage(value); content.current?.scrollTo({ top: 0, behavior: scrollBehavior() }); };
-  const viewProblems = () => {
-    const main=content.current, target=results.current;
-    target?.focus({preventScroll:true});
-    if (main && target) main.scrollTo({top:main.scrollTop+target.getBoundingClientRect().top-main.getBoundingClientRect().top-12,behavior:scrollBehavior()});
-  };
   const selectLevel = (value: TopicLevel) => {
     const next = level === value ? 'All' : value;
     setLevel(next);
@@ -157,10 +160,27 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
       <button type="button" className="practice-reset" onClick={reset}><RotateCcw size={15} aria-hidden="true" /> Reset filters <span>{chips.length}</span></button>
       {chips.map(chip => <button type="button" key={chip.key} className="practice-filter-chip" aria-label={`Remove ${chip.label} filter`} onClick={chip.remove}>{chip.label}<X size={13} aria-hidden="true" /></button>)}
     </section>}
-    <PracticeTopicTree options={topicOptions} selected={topics} search={topicSearch} level={level}
-      problemCount={topicBase.length} loading={loading} onSearch={setTopicSearch}
-      onToggle={topic=>setTopics(previous=>togglePracticeTopic(previous,topic))} onClear={()=>setTopics([])}
-      onViewProblems={viewProblems}/>
+    <section className="topic-wrapper practice-topics" aria-labelledby="practice-topic-label" aria-busy={loading}>
+      <div className="topic-header-row">
+        <span className="topic-label" id="practice-topic-label"><Layers3 size={16} aria-hidden="true"/> Topics <span className="practice-section-count">{topicOptions.length}</span></span>
+        <button className="toggle-btn" type="button" aria-expanded={topicsExpanded} aria-controls="practice-topic-list"
+          aria-label={topicsExpanded ? 'Collapse topics' : 'Expand topics'} onClick={()=>setTopicsExpanded(value=>!value)}>{topicsExpanded ? 'Collapse' : 'Expand'}</button>
+      </div>
+      <p className="practice-topic-help">{levelNotes[level]}</p>
+      <div className="practice-search-input-wrapper topic-search-control"><Search size={15} aria-hidden="true"/>
+        <input className="practice-search-input" aria-label="Search topics" placeholder="Search topics…" value={topicSearch}
+          onChange={event=>{setTopicSearch(event.target.value);grid.current?.scrollTo({top:0});}}/>
+        {topicSearch && <button className="practice-search-clear" type="button" aria-label="Clear topic search" onClick={()=>setTopicSearch('')}><X size={13} aria-hidden="true"/></button>}
+      </div>
+      <div className={`topic-grid ${topicsExpanded ? 'expanded' : ''}`} id="practice-topic-list" ref={grid} tabIndex={0} role="region" aria-label="Available topics">
+        <button type="button" className={`topic-btn ${topics.length ? '' : 'active'}`} aria-pressed={!topics.length} onClick={()=>setTopics([])}><span>All Topics</span></button>
+        {visibleTopics.map(([topic,count])=><button type="button" className={`topic-btn ${topics.includes(topic) ? 'active' : ''}`} key={topic}
+          aria-pressed={topics.includes(topic)} onClick={()=>setTopics(previous=>togglePracticeTopic(previous,topic))}>
+          <span>{topic}</span><span className="topic-count">{count.toLocaleString()}</span></button>)}
+        {!loading && !visibleTopics.length && <p className="topic-search-empty" role="status">No matching topics.</p>}
+      </div>
+      <p className="practice-topic-scroll-hint">Scroll to see all topics.</p>
+    </section>
     <section className="practice-controls" aria-label="Question filters">
       <div className="practice-control-group practice-problem-search"><label htmlFor="practice-problem-search">Find a problem</label>
         <div className="practice-search-input-wrapper"><Search size={16} aria-hidden="true" /><input id="practice-problem-search" className="practice-search-input" aria-label="Search problems" placeholder="Search ID or name…" value={query} onChange={event => setQuery(event.target.value)} />
@@ -178,7 +198,7 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
       <div className="practice-control-group practice-language-field"><span>Language</span><CustomDropdown id="practice-language-all" value={language} onChange={setLanguage} options={[{ value: 'all', label: 'All languages' }]} groups={languageGroups}
         icon={<Code2 size={16} aria-hidden="true" />} ariaLabel="Language" className="practice-language-control" /></div>
     </section>
-    <div className={`practice-results-toolbar ${loading || error || !items.length ? 'results-no-table' : ''}`} ref={results} tabIndex={-1} role="group" aria-label="Problem results">
+    <div className={`practice-results-toolbar ${loading || error || !items.length ? 'results-no-table' : ''}`} role="group" aria-label="Problem results">
       <p className="practice-result-summary" role="status">{loading ? 'Loading questions…' : `Showing ${filtered.length ? `${start+1}–${Math.min(start+PAGE_SIZE,filtered.length)}` : '0'} of ${filtered.length.toLocaleString()} problems`}
         {topics.length > 1 && <span> · Matching any selected topic</span>}{selectedMode === 'top150' && masterLoading && <span> · Updating metrics…</span>}</p>
       <div className="result-topic-visibility"><span>Problem topics</span>{topicVisibilityToggle('result-topic-toggle')}</div>

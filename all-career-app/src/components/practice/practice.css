@@ -71,6 +71,26 @@
 .practice-reset span { display: inline-grid; place-items: center; min-width: 22px; padding: 2px 4px; border-radius: 5px; background: #38536c; }
 .practice-filter-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; max-width: 100%; padding: 7px 10px; border-radius: 7px; border: 1px solid #365f75; background: #153449; color: #cef1fa; font: inherit; font-size: .77rem; cursor: pointer; overflow-wrap: anywhere; }
 .practice-filter-chip svg { flex-shrink: 0; }
+.practice-page .practice-topics { margin-bottom: 20px; padding: 16px; background: #101b2e; border: 1px solid #2a3b56; border-radius: 12px; }
+.practice-page .practice-topics .topic-header-row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 0; align-items: center; flex-wrap: wrap; }
+.practice-page .practice-topics .topic-label { color: #c8e8f2; font-size: .88rem; letter-spacing: 0; text-transform: none; display: inline-flex; align-items: center; gap: 8px; }
+.practice-section-count { font-size: .7rem; border-radius: 5px; padding: 2px 6px; background: #263a54; color: #d1dfef; }
+.practice-page .practice-topics .toggle-btn { background: #152339; color: #b9cce4; border: 1px solid #344b68; border-radius: 7px; min-height: 32px; padding: 5px 9px; font: inherit; font-size: .7rem; cursor: pointer; }
+.practice-topic-help { margin: 12px 0; color: #a8bad3; font-size: .76rem; line-height: 1.6; }
+.practice-page .practice-topics .topic-search-control { width: min(100%, 25rem); min-height: 40px; margin: 0 0 12px; }
+.practice-page .practice-topics .topic-grid { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 7px; max-height: clamp(10rem, 27dvh, 19rem); min-height: 0; padding: 2px 8px 7px 2px; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; scrollbar-color: #557393 #111e32; scrollbar-width: thin; }
+.practice-page .practice-topics .topic-grid.expanded { max-height: min(55dvh, 35rem); }
+.practice-page .practice-topics .topic-grid::-webkit-scrollbar { width: 7px; }
+.practice-page .practice-topics .topic-grid::-webkit-scrollbar-track { background: #111e32; border-radius: 6px; }
+.practice-page .practice-topics .topic-grid::-webkit-scrollbar-thumb { background: #557393; border-radius: 6px; border: 1px solid #111e32; }
+.practice-page .practice-topics .topic-btn { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; white-space: normal; text-align: left; background: #182b43; border: 1px solid #365271; color: #d1e0f5; padding: 7px 10px; border-radius: 7px; font: inherit; font-size: .76rem; line-height: 1.4; cursor: pointer; }
+.practice-page .practice-topics .topic-btn > span:first-child { overflow-wrap: anywhere; }
+.practice-page .practice-topics .topic-btn:hover { border-color: #7a9ab6; }
+.practice-page .practice-topics .topic-btn.active { background: #b7ebf2; border-color: #b7ebf2; color: #083343; box-shadow: none; }
+.practice-page .practice-topics .topic-count { flex-shrink: 0; display: inline-block; padding: 2px 5px; background: #c8d9ec; color: #142b45; border-radius: 4px; font-size: .66rem; font-variant-numeric: tabular-nums; }
+.practice-page .practice-topics .topic-btn.active .topic-count { color: #d7f8ff; background: #17556b; }
+.practice-topic-scroll-hint { margin-top: 8px; color: #9cb4cd; font-size: .67rem; }
+.practice-topic-scroll-hint, .practice-page .practice-topics .topic-search-empty { line-height: 1.6; }
 .practice-page .practice-search-input-wrapper { display: flex; flex: 1 1 15rem; min-width: 0; width: auto; gap: 10px; align-items: center; border-radius: 9px; background: #0c1729; border: 1px solid #334963; padding: 0 12px; transform: none; }
 .practice-page .practice-search-input-wrapper > svg { flex-shrink: 0; color: #8edff0; }
 .practice-page .practice-search-input { min-width: 0; width: 100%; padding: 11px 0; height: auto; color: #f1f6ff; font-size: .82rem; background: transparent; border: 0; outline: none; }
@@ -163,6 +183,7 @@
   .practice-page .global-logo-pill span { font-size: .85rem; }
   .practice-context { gap: 12px; }
   .practice-context-title { gap: 10px; }
+  .practice-page .practice-topics { padding: 12px; }
   .practice-controls { gap: 10px; }
   .practice-control-group { width: 100%; }
   .practice-problem-search, .practice-difficulty-field { grid-column: span 12; }
