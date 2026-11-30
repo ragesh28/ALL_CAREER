@@ -1,41 +1,41 @@
 {
-  "run_id": "46348370551",
-  "updated_at": "2026-11-30T09:32:57.207099",
+  "run_id": "46391660289",
+  "updated_at": "2026-11-30T15:27:57.519211",
   "portals": {
     "apna": {
-      "scraped_total": 3763,
-      "new_stored_total": 8,
-      "requests_total": 495,
+      "scraped_total": 6377,
+      "new_stored_total": 65,
+      "requests_total": 628,
       "last_probe": {
-        "requests": 2,
-        "scraped": 4,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/react-native-developer-jobs-in-coimbatore"
+        "requests": 3,
+        "scraped": 50,
+        "status": "http_error",
+        "http_status": 504,
+        "url": "https://apna.co/jobs/scrum-master-jobs-in-chennai"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 270,
+      "requests_total": 347,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/react-native-developer-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/scrum-master-jobs-in-chennai/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 270,
+      "requests_total": 347,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/react-native-developer-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/scrum-master-jobs-in-chennai"
       }
     }
   }
