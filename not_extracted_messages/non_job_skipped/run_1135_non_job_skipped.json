@@ -1,0 +1,181 @@
+{
+  "workflow_run_number": "1135",
+  "workflow_run_id": "46452898827",
+  "timestamp": "2026-11-30T16:14:12.142243",
+  "runtime_minutes": 25.72,
+  "messages_processed": 153,
+  "new_jobs_stored": 97,
+  "skipped_jobs_count": 18,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 36,
+  "text_messages_processed": 117,
+  "stored_locations": {
+    "Unknown": 30,
+    "Bangalore, Noida, Chennai, Hosur, Pallavaram, Hyderabad, Vadodara, Padappai, Mumbai": 1,
+    "Mumbai, Gurugram, Chennai, Bengaluru, Pune": 1,
+    "Bengaluru, Gurugram, Hyderabad, Mumbai": 1,
+    "Hyderabad, Noida, Bangalore, Jaipur, Gurugram, Kolkata, Mumbai, Pune & Chennai": 1,
+    "Bangalore, Jaipur, Pune": 1,
+    "Bengaluru": 1,
+    "PAN India": 9,
+    "Chennai": 2,
+    "Bengaluru (Hybrid)": 1,
+    "Bangalore & Hyderabad": 1,
+    "Bengaluru, India": 3,
+    "Bangalore, India": 3,
+    "Hyderabad, India": 1,
+    "Remote": 3,
+    "Remote (India)": 1,
+    "Across India": 1,
+    "Kanpur, Korwa": 1,
+    "Bangalore": 5,
+    "Mumbai, Maharashtra": 1,
+    "Hyderabad": 3,
+    "India": 3,
+    "Pan India": 2,
+    "Multiple Locations, India": 1,
+    "Bengaluru, Karnataka": 2,
+    "Kanpur and Korwa": 1,
+    "Space Applications Centre": 1,
+    "Saravanampatti, Coimbatore": 1,
+    "Mount Road, Chennai": 1,
+    "Anywhere in India": 1,
+    "Pune": 5,
+    "India, Abroad": 1,
+    "Noida": 1,
+    "Mumbai": 1,
+    "Multiple": 1,
+    "Gurugram": 2,
+    "Bengaluru / Pune": 1,
+    "Bangalore / Hyderabad": 1
+  },
+  "stored_walkins": 3,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31412,
+      "text": "🚨 FREE CERTIFICATION FROM OPENAI X GeeksforGeeks!\n\n✅ Build with OpenAI Codex\n✅ Get certified by OpenAI & GeeksforGeeks\n✅ Compete for ₹6,00,000 in prizes by GeeksforGeeks\n✅ Get a chance to interact with OpenAI leaders\n\nInvite-only for 50,000 tech professionals. All for FREE!\n\n👉 Grab your spot:  https://fhlinks.in/TX1tuJ",
+      "timestamp": "2026-11-30T11:39:25+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 44695,
+      "text": "🚨 FREE CERTIFICATION FROM OPENAI X GeeksforGeeks!\n\n✅ Build with OpenAI Codex\n✅ Get certified by OpenAI & GeeksforGeeks\n✅ Compete for ₹6,00,000 in prizes by GeeksforGeeks\n✅ Get a chance to interact with OpenAI leaders\n\nInvite-only for 50,000 tech professionals. All for FREE!\n\n👉 Grab your spot: https://tinyurl.com/y3fzzyy8",
+      "timestamp": "2026-11-30T05:27:34+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "fresheroffcampus",
+      "msg_id": 18390,
+      "text": "🚨 FREE 3-Hour Gen AI Workshop – Happening TODAY! 🤖\n\n🔥 Master 25+ AI Tools LIVE, including ChatGPT, Claude, Canva AI, Suno, Grok, NotebookLM, Kimi, Stitch & more!\n\n👉 **Register Now & Upgrade Your AI Skills :- https://go.outskill.com/claude-advibe?utm_source=advibe&utm_medium=advibe4&utm_campaign=Claude&utm_term=Banner&utm_content=Claude\n\n⏰ 3 Hours | 💰 100% FREE | No Prior AI Knowledge Required!\n\n🎯 Eligibility – Only for:\n✅ Working Professionals\n✅ Experienced Individuals\n✅ Industry Professionals\n✅ Self-Employed\n\n❌ Freshers & Students are NOT Eligible.\n\n⚡ Limited Seats Available!\nFREE\nMaster\n25+AI Tools\n3-Hour\nLive!\nGen AI Workshop!\nHappening TODAY!\nAI\nLearn 25+ Al Tools including:\nCanva\nS\nΩ\nK\nChatGPT\nClaude\nCanva Al\nSuno\nGrok\nNotebookLM\nKimi\nStitch\n& more...\n3 Hours\n100% FREE\nNo Prior Al\nKnowledge Required\nEligibility - Only for:\nWorking Professionals\nNot Eligible:\nLimited\nExperienced Individuals\nIndustry Professionals\nFreshers & Students\nSeats Available!\nSelf-Employed\nRegister Now & Upgrade Your Al Skills!",
+      "timestamp": "2026-11-30T08:49:59+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "fresheroffcampus",
+      "msg_id": 18396,
+      "text": "FresherOffCampus Official Channel https://t.me/fresheroffcampus pinned a photo",
+      "timestamp": "2026-11-30T15:13:27+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "getjobss",
+      "msg_id": 8400,
+      "text": "𝗧𝗢𝗣 𝟯 𝗙𝗥𝗘𝗘 𝗖𝗘𝗥𝗧𝗜𝗙𝗜𝗖𝗔𝗧𝗜𝗢𝗡𝗦 𝗜𝗡 𝗗𝗔𝗧𝗔 𝗦𝗖𝗜𝗘𝗡𝗖𝗘 & 𝗔𝗡𝗔𝗟𝗬𝗧𝗜𝗖𝗦! 📊\n\n Kick-start your career in Data Science or Data Analytics\n\n✅ Build In-Demand Technical Skills\n✅ Strengthen Your Resume\n✅ Explore Certification Opportunities\n\n🎯 Perfect for Students, Freshers & Aspiring Data Analysts!\n\n𝗟𝗶𝗻𝗸👇:- \n\nhttps://pdlink.in/4g3OYGL\n\n📌 SAVE & SHARE with your friends! 🔥\nTop 3 FREE Certifications\nto Launch Your Career in\nData Science &\nAnalytics\nData Science\nAnalytics\nML\nData\nPython\nMachine\nAnalysis\nfor Data\nLearning\nData Science\nData Analytics\nMachine Learning",
+      "timestamp": "2026-11-30T11:37:00+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8508,
+      "text": "12 Architecture Concepts 📍 \n\nSave 👇 \nhttps://lnkd.in/p/g9E7nXFR",
+      "timestamp": "2026-11-30T05:42:18+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "dot_aware",
+      "msg_id": 15290,
+      "text": "GeeksforGeeks × OpenAI presents Build with Codex – an exclusive, invite-only program for working tech professionals!\n\n🔥 How It Works:\n\n📝 Register: Apply for an invitation to participate in the program.\n1️⃣ Learn: Set up OpenAI Codex and use it for real-world engineering tasks.\n2️⃣ Build: Ship a complete project in one 90-minute live session.\n3️⃣ Submit: Earn a co-branded certificate from GeeksforGeeks and OpenAI.\n\n🏆 Win Big – ₹6,00,000 Prize Pool!\n\nA contest organised by GeeksforGeeks, with prizes for the top 3 projects:\n\n🥇 1st Prize: ₹3,00,000\n🥈 2nd Prize: ₹2,00,000\n🥉 3rd Prize: ₹1,00,000\n\n🎯 Only 50,000 tech professionals will be invited!\n\nLink: https://gfgcdn.com/tu/12kt\n\n⚡️ Selected applicants will receive an invitation via email.",
+      "timestamp": "2026-11-30T15:37:37+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "off_campus_jobs_and_internships",
+      "msg_id": 1871,
+      "text": "AspenTech Hiring C++ Developer:\n\nGraduation Year: 2022 / 2023 / 2024\n\nSalary: 10 LPA\nLocation: Bangalore\n\nApply Link: https://aspentech.wd5.myworkdayjobs.com/aspentech/job/Bengaluru-India/C---Developers_R6599\n\nFollow on WhatsApp for more jobs: https://whatsapp.com/channel/0029Va4bojk90x2rq1LgdD1a",
+      "timestamp": "2026-11-30T13:13:58+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "off_campus_jobs_and_internships",
+      "msg_id": 1877,
+      "text": "Mastercard Hiring Software Engineer II (Software Engineer in Test):\n\nGraduation Year: 2022 / 2023 / 2024\n\nSalary: 15 LPA\nLocation: Pune\n\nApply Link: https://careers.mastercard.com/us/en/job/MASRUSR274181EXTERNALENUS/Software-Engineer-II-Software-Engineer-in-Test\n\nFollow on WhatsApp for more jobs: https://whatsapp.com/channel/0029Va4bojk90x2rq1LgdD1a",
+      "timestamp": "2026-11-30T13:15:09+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "off_campus_jobs_and_internships",
+      "msg_id": 1879,
+      "text": "Logile Hiring Java Full Stack Developer:\n\nGraduation Year: 2019 / 2020 / 2021 / 2022 / 2023\n\nSalary: 12 LPA\nLocation: Bhubaneswar\n\nApply Link: https://ats.rippling.com/logile/jobs/14f76bcb-825f-42ea-8b1b-dcdde1e2fd52\n\nFollow on WhatsApp for more jobs: https://whatsapp.com/channel/0029Va4bojk90x2rq1LgdD1a",
+      "timestamp": "2026-11-30T13:22:04+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "off_campus_jobs_and_internships",
+      "msg_id": 1881,
+      "text": "Optum Hiring Associate AI/ML Engineer:\n\nGraduation Year: 2023 / 2024 / 2025 / 2026\n\nSalary: 6 LPA\nLocation: Noida\n\nApply Link: https://careers.unitedhealthgroup.com/job/noida/associate-ai-or-ml-engineer/34088/103445991232\n\nFollow on WhatsApp for more jobs: https://whatsapp.com/channel/0029Va4bojk90x2rq1LgdD1a",
+      "timestamp": "2026-11-30T13:23:28+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "off_campus_jobs_and_internships",
+      "msg_id": 1883,
+      "text": "Bajaj Finance Hiring Software Engineer:\n\nGraduation Year: 2021 / 2022 / 2023 / 2024 / 2025\n\nExperience - 1 to 3 years\n\nSalary: 8 LPA\nLocation: Pune\n\nApply Link: https://bflcareers.peoplestrong.com/job/detail/JR00244268\n\nFollow on WhatsApp for more jobs: https://whatsapp.com/channel/0029Va4bojk90x2rq1LgdD1a",
+      "timestamp": "2026-11-30T13:25:04+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "off_campus_jobs_and_internships",
+      "msg_id": 1888,
+      "text": "M3 Hiring AI Engineering Intern:\n\nGraduation Year: 2027 / 2028 / 2029\n\nLocation: Remote\n\nApply Link: https://jobs.smartrecruiters.com/M3USA/744000148244649-ai-engineering-intern-remote-\n\nFollow on WhatsApp for more jobs: https://whatsapp.com/channel/0029Va4bojk90x2rq1LgdD1a",
+      "timestamp": "2026-11-30T13:31:17+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "PLACEMENTLELO",
+      "msg_id": 906,
+      "text": "Microsoft Hiring Applied Science Intern:\n\nGraduation Year: 2028\n\nStipend: 1.25 Lakh per month\nLocation: Bengaluru / Hyderabad\n\nApply Link: https://apply.careers.microsoft.com/careers/job/1970393556917519\n\nFollow on WhatsApp for more jobs: https://whatsapp.com/channel/0029Va4bojk90x2rq1LgdD1a",
+      "timestamp": "2026-11-30T13:29:07+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "PLACEMENTLELO",
+      "msg_id": 907,
+      "text": "Rubrik Hiring Software Engineer Intern (CPD):\n\nGraduation Year: 2027 of Circuital branches only\n\nStipend: 1.2L per month\nLocation: Bangalore\n\nApply Link: https://www.rubrik.com/company/careers/departments/job.8166537\n\nFollow on WhatsApp for more jobs: https://whatsapp.com/channel/0029Va4bojk90x2rq1LgdD1a",
+      "timestamp": "2026-11-30T13:30:34+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "goyalarsh",
+      "msg_id": 6458,
+      "text": "Company Name: Rubrik\nRole: SDE Internship - Winter\nCGPA 8 and above\n2027 graduates of Circuital branches only\nAvailable from January 2027 to May 2027 in Bangalore for the onsite internship\nLink: https://www.rubrik.com/company/careers/departments/job.8166537\nJoin https://whatsapp.com/channel/0029Va9sXNw3AzNa6mBs060w for some more cool opportunities.",
+      "timestamp": "2026-11-30T11:11:57+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "goyalarsh",
+      "msg_id": 6459,
+      "text": "Company Name: Google\nRole: Student Researcher\nBatch: 2028/29 passouts - BTech/MTech/PhD\n\nLink: https://www.google.com/about/careers/applications/jobs/results/125423735539671750-student-researcher/\n\nJoin https://whatsapp.com/channel/0029Va9sXNw3AzNa6mBs060w for some more cool opportunities.",
+      "timestamp": "2026-11-30T11:12:06+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "goyalarsh",
+      "msg_id": 6460,
+      "text": "Microsoft now has an Office for AI Agents 😟\n\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7533123300193964032/",
+      "timestamp": "2026-11-30T11:12:33+00:00"
+    }
+  ]
+}
