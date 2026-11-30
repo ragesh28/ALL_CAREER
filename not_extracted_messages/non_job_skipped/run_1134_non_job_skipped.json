@@ -1,0 +1,33 @@
+{
+  "workflow_run_number": "1134",
+  "workflow_run_id": "46347467739",
+  "timestamp": "2026-11-30T03:43:36.185283",
+  "runtime_minutes": 3.85,
+  "messages_processed": 14,
+  "new_jobs_stored": 10,
+  "skipped_jobs_count": 1,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 7,
+  "text_messages_processed": 7,
+  "stored_locations": {
+    "Unknown": 2,
+    "Bengaluru / Hyderabad": 1,
+    "Bangalore": 1,
+    "Chandigarh": 1,
+    "Hyderabad": 1,
+    "Coimbatore": 1,
+    "Bengaluru": 1,
+    "Bengaluru, Karnataka": 1,
+    "Remote": 1
+  },
+  "stored_walkins": 4,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19044,
+      "text": "尤\nSUCCES\nFAILURE\nEvery failure\nis just another step closer\nto a win.\nNever stop trying",
+      "timestamp": "2026-11-30T01:45:11+00:00"
+    }
+  ]
+}

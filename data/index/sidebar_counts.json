@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1311260,
+  "total_jobs": 1311269,
   "sources": {
     "naukri": 399475,
     "linkedin": 343900,
@@ -40,8 +40,8 @@
     "talentcom": 11,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 1707,
-    "telegram_post": 835,
+    "telegram_message": 1713,
+    "telegram_post": 838,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -294,23 +294,23 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 275609,
+    "bangalore": 275612,
     "mumbai": 171123,
     "delhi": 140625,
     "chennai": 140783,
-    "hyderabad": 128838,
+    "hyderabad": 128839,
     "pune": 107187,
     "noida": 63606,
     "ahmedabad": 49731,
     "kolkata": 45882,
-    "all_india": 23145,
-    "coimbatore": 26663,
+    "all_india": 23147,
+    "coimbatore": 26664,
     "kochi": 20328,
-    "remote": 12085,
+    "remote": 12086,
     "jaipur": 10588,
     "maharashtra": 12301,
     "indore": 6549,
-    "chandigarh": 6301,
+    "chandigarh": 6302,
     "kerala": 5441,
     "rajasthan": 2018,
     "dl": 4643,
@@ -1503,5 +1503,5 @@
     "lohiya_bazaar": 1,
     "dholka": 1
   },
-  "generated_at": "2026-11-30T03:03:01.310844"
+  "generated_at": "2026-11-30T03:44:16.891910"
 }
