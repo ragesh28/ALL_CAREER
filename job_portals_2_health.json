@@ -1,41 +1,41 @@
 {
-  "run_id": "46391660289",
-  "updated_at": "2026-11-30T15:27:57.519211",
+  "run_id": "46450723425",
+  "updated_at": "2026-11-30T20:13:54.823956",
   "portals": {
     "apna": {
-      "scraped_total": 6377,
-      "new_stored_total": 65,
-      "requests_total": 628,
+      "scraped_total": 9211,
+      "new_stored_total": 265,
+      "requests_total": 780,
       "last_probe": {
         "requests": 3,
-        "scraped": 50,
-        "status": "http_error",
-        "http_status": 504,
-        "url": "https://apna.co/jobs/scrum-master-jobs-in-chennai"
+        "scraped": 31,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 347,
+      "requests_total": 328,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/scrum-master-jobs-in-chennai/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 347,
+      "requests_total": 328,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/scrum-master-jobs-in-chennai"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
