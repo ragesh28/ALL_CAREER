@@ -219,6 +219,25 @@ class RecoveryTests(unittest.TestCase):
             self.assertFalse(recovery.eligible(job(),store))
             self.assertEqual(recovery.state(job(),store)['ai_attempts'],1)
 
+    def test_backfill_updates_only_missing_metadata_and_publishes_no_descriptions(self):
+        with tempfile.TemporaryDirectory() as root:
+            store=CompanyJobStore(root);store.upsert(job())
+            store.upsert(job(job_id='req-2',apply_url='https://example.test/job/2',experience='5 years'))
+            store.save()
+            first_seen=next(iter(store.jobs.values()))['first_seen']
+            ai=self.ai(root,[response(fact())])
+            recovery=ExperienceRecovery(root,ai)
+            with patch('scripts.company_experience.ExperienceRecovery',return_value=recovery),patch('scripts.company_job_details.fetch_details',return_value={'description':DESCRIPTION}) as fetch:
+                report=run_backfill(root,limit=5)
+                self.assertEqual(report['jobs_checked'],1)
+                self.assertEqual(report['experience_recovered'],1)
+                self.assertEqual(fetch.call_count,1)
+            rows=json.loads(Path(root,'data/big_company_jobs.json').read_text())
+            self.assertEqual(len(rows),2)
+            self.assertTrue(all(row['first_seen']==first_seen for row in rows))
+            self.assertEqual(next(row for row in rows if row['job_id']=='req-1')['experience'],'2 years')
+            for path in Path(root).rglob('*.json'):self.assertNotIn(DESCRIPTION,path.read_text())
+
     def test_missing_provider_defers_instead_of_inventing_unknown_failure(self):
         with tempfile.TemporaryDirectory() as root:
             ai=JobAI(Path(root)/'ai.json',{})

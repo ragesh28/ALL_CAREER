@@ -75,6 +75,10 @@ class ExperienceRecovery:
             'description_failures':0, 'ai_attempts':0, 'attempt_log':[],
         }
         record['workflow_run_id'] = os.environ.get('GITHUB_RUN_ID','local')
+        if record['ai_attempts']>=MAX_ATTEMPTS:
+            record.update(status='ai_error',reason='experience_unknown_after_three_attempts')
+            self.save(record)
+            return job
         # Hydrate prior verified facts; a sparse listing must not erase them.
         existing = store.jobs.get(key,{})
         for field in ('salary','date_posted','walkin_date','walkin_time','walkin_venue','is_walkin'):
