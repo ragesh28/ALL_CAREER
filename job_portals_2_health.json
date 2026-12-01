@@ -1,41 +1,41 @@
 {
-  "run_id": "46633301384",
-  "updated_at": "2026-12-01T17:02:25.648791",
+  "run_id": "46698603706",
+  "updated_at": "2026-12-01T22:59:16.046694",
   "portals": {
     "apna": {
-      "scraped_total": 7062,
-      "new_stored_total": 83,
-      "requests_total": 777,
+      "scraped_total": 8476,
+      "new_stored_total": 312,
+      "requests_total": 723,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-chandigarh"
+        "requests": 2,
+        "scraped": 18,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/pre-sales-consultant-jobs-in-chandigarh"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 402,
+      "requests_total": 360,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-chandigarh/"
+        "url": "https://www.workindia.in/pre-sales-consultant-jobs-in-chandigarh/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 402,
+      "requests_total": 360,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-chandigarh"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/pre-sales-consultant-jobs-in-chandigarh"
       }
     }
   }
