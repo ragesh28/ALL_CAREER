@@ -1,49 +1,51 @@
 name: Workflow Health & Telemetry Monitor
-
 on:
   schedule:
-    - cron: '0 * * * *'    # Runs every 1 hour
+    - cron: '0 * * * *'
   workflow_run:
-    workflows: ['Big Company Scraper 2', 'API Call Jobs Scraper', 'api_call_jobs2', 'Big Company Jobs Scraper', 'Check Company AI Health']
+    workflows: ['Big Company Scraper 2', 'API Call Jobs Scraper', 'api_call_jobs2', 'Big Company Jobs Scraper', 'Check Company AI Health', 'Check API Credits', 'Publish Fast Web Catalog']
     types: [completed]
     branches: [main]
-  workflow_dispatch:        # Manual trigger anytime
-
+  workflow_dispatch:
 permissions:
   contents: write
   actions: read
-
+concurrency:
+  group: company-admin-metrics
+  cancel-in-progress: false
 jobs:
   monitor-workflows:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 1
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /step3_big_company_scrape.py
+            /job_api_calls.md
+            /workday_scraper/companies_links.json
+            /workday_scraper/big_company_jobs.json
+            /data/company_scraper2/
+            /data/company_job_history/
+            /data/web/summary.json
+            /data/web/retention_report.json
+            /data/admin_metrics.json
+            /data/string_theory_metrics.json
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install requests
-
-      - name: Generate Health & Scraper Metrics
+      - run: pip install requests
+      - name: Generate measured workflow, company, retention and provider reports
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PYTHONUNBUFFERED: "1"
-        run: python scripts/generate_admin_metrics.py
-
-      - name: Commit and Push Metrics Checkpoint
+          PYTHONUNBUFFERED: '1'
+        run: python -m scripts.generate_admin_metrics
+      - name: Publish reports onto current main without overwriting concurrent jobs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPANY_PUBLISH_GITHUB_API: '1'
         run: |
-          git config --local user.name "github-actions[bot]"
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/admin_metrics.json data/string_theory_metrics.json all-career-app/public/data/admin_metrics.json all-career-app/public/data/string_theory_metrics.json || true
-          git diff --cached --quiet || git commit -m "chore(metrics): update workflow health & scraper telemetry [skip ci]"
-          git pull --rebase -X theirs --autostash origin main
-          git push origin main || echo "Metrics push skipped or already up to date"
+          git add -- data/admin_metrics.json data/string_theory_metrics.json data/company_scraper2/monitor.json
+          python -m scripts.publish_company_catalog

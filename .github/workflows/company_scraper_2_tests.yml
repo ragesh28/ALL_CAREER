@@ -19,11 +19,16 @@ jobs:
             scripts
             tests
             workday_scraper
+            all-career-app/src/data
+            all-career-app/src/utils
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install requests beautifulsoup4 curl_cffi playwright pandas python-jobspy
-      - run: python -m unittest tests.test_company_publication tests.test_company_scraper2 tests.test_company_job_details tests.test_company_recovery tests.test_company_investigation_report tests.test_company_identity -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m unittest tests.test_company_publication tests.test_company_scraper2 tests.test_company_job_details tests.test_company_recovery tests.test_company_investigation_report tests.test_company_identity tests.test_company_monitor tests.test_job_retention tests.test_web_catalog tests.test_job_save_pilot -v
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -39,4 +44,6 @@ jobs:
       - run: npm run build
         working-directory: all-career-app
       - run: node --experimental-strip-types scripts/test-company-experience.mjs
+        working-directory: all-career-app
+      - run: node --experimental-strip-types scripts/test-job-retention.mjs
         working-directory: all-career-app

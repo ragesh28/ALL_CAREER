@@ -10,8 +10,9 @@ from unittest.mock import Mock, patch
 
 from scripts.company_ai import JobAI, validate_facts, load_json
 from scripts.company_boards import BoardResult, parse_payload, next_request
-from scripts.company_job_store import CompanyJobStore, canonical_url, identity, posted_day
+from scripts.company_job_store import CompanyJobStore, canonical_url, identity, posted_day, save_legacy_batch
 from scripts.company_scraper2 import run
+from scripts.company_proxy_health import provider_status, check_configuration
 
 
 def job(**changes):
@@ -25,6 +26,64 @@ def response(status=200, payload=None, text='', headers=None):
 
 
 class ExtractionTests(unittest.TestCase):
+    def test_proxy_quota_is_a_provider_problem_and_missing_balance_is_unknown(self):
+        quota=provider_status(response(403,{},'Insufficient API credits'),'hasdata')
+        self.assertEqual(quota['status'],'quota_exhausted')
+        self.assertEqual(quota['error_scope'],'provider')
+        unknown=provider_status(response(200,{'data':{}}),'hasdata')
+        self.assertFalse(unknown['quota_measured'])
+        self.assertNotIn('remaining',unknown)
+
+    def test_proxy_key_checks_use_account_metadata_and_never_publish_keys(self):
+        session=Mock()
+        session.get.return_value=response(200,{'data':{'availableCredits':7}})
+        report=check_configuration({'HASDATA_API_KEYS':'first-secret,second-secret'},session)
+        self.assertEqual(len(report['profiles']),2)
+        self.assertEqual([row['remaining'] for row in report['profiles']],[7,7])
+        self.assertTrue(all('/user/me/usage' in call.args[0] for call in session.get.call_args_list))
+        self.assertNotIn('first-secret',json.dumps(report))
+        self.assertNotIn('second-secret',json.dumps(report))
+
+    def test_proxy_report_identifies_the_actual_origin_secret_without_its_value(self):
+        session=Mock();session.get.return_value=response(200,{'requestLimit':1000,'requestCount':1})
+        report=check_configuration({'SCRAPERAPI_KEY':'first-secret','SCRAPERAPI_KEY_2':'second-secret','SCRAPERAPI_KEYS_LIST':'third-secret,first-secret'},session)
+        self.assertEqual([row['secret_name'] for row in report['profiles']],['SCRAPERAPI_KEY','SCRAPERAPI_KEY_2','SCRAPERAPI_KEYS_LIST'])
+        self.assertEqual(len(report['profiles']),3)
+        self.assertNotIn('first-secret',json.dumps(report))
+
+    def test_cloudflare_quota_error_inside_http_200_pauses_requests(self):
+        with tempfile.TemporaryDirectory() as directory:
+            session=Mock()
+            session.post.return_value=response(200,{'success':False,'errors':[{'code':4006,'message':'Daily free allocation exhausted'}]})
+            ai=JobAI(Path(directory)/'status.json',{'CLOUDFLARE_WORKERS_AI_ACCOUNTS':json.dumps([{'account_id':'a'*32,'api_token':'fake-secret'}])},session)
+            self.assertEqual(ai.extract('Requires 2 years of experience'),{})
+            self.assertFalse(ai.available())
+            self.assertEqual(ai.extract('Another new job'),{})
+            self.assertEqual(session.post.call_count,1)
+            self.assertEqual(next(iter(ai.state['accounts'].values()))['status'],'daily_quota_exhausted')
+
+    def test_probe_calls_are_separate_from_job_usage_and_tokens_are_measured(self):
+        with tempfile.TemporaryDirectory() as directory:
+            session=Mock()
+            session.get.return_value=response(200,{'data':[]})
+            session.post.return_value=response(200,{'choices':[{'message':{'content':'{}'}}],'usage':{'prompt_tokens':12,'completion_tokens':3}})
+            ai=JobAI(Path(directory)/'status.json',{'GROQ_API_KEYS':'fake-secret'},session)
+            ai.probe()
+            stat=next(iter(ai.state['accounts'].values()))
+            self.assertEqual((stat['probe_calls'],stat['extraction_calls']),(1,0))
+            ai.extract('New job description')
+            self.assertEqual((stat['calls'],stat['probe_calls'],stat['extraction_calls']),(2,1,1))
+            self.assertEqual((stat['input_tokens'],stat['output_tokens']),(24,6))
+            self.assertNotIn('fake-secret',json.dumps(ai.state))
+
+    def test_configuration_counts_deduplicate_keys_and_report_invalid_slots_safely(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ai=JobAI(Path(directory)/'status.json',{'GROQ_API_KEYS':'first\nsecond,first','CLOUDFLARE_WORKERS_AI_ACCOUNTS':json.dumps([{'account_id':'too-short','api_token':'fake-secret'}])})
+            self.assertEqual(len(ai.accounts),2)
+            self.assertEqual(ai.state['configured_accounts'],2)
+            self.assertEqual(len(ai.state['configuration_errors']),1)
+            self.assertNotIn('fake-secret',json.dumps(ai.state))
+
     def test_no_model_request_starts_after_checkpoint_deadline(self):
         with tempfile.TemporaryDirectory() as d:
             session=Mock()
@@ -78,6 +137,43 @@ class ExtractionTests(unittest.TestCase):
 
 
 class IdentityTests(unittest.TestCase):
+    def test_legacy_history_and_url_aliases_skip_description_fetch_and_ai(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);store=CompanyJobStore(root,date(2026,11,1))
+            store.upsert(job());store.save()
+            with patch('scripts.company_job_store.india_today',return_value=date(2026,12,1)), \
+                 patch('scripts.company_job_details.enrich_jobs') as details, \
+                 patch('scripts.company_ai.extract_transient') as ai:
+                # Native ID missing in a later source; the URL still identifies the expired job.
+                save_legacy_batch([job(job_id='',description='Requires 2 years of experience')],root=root,fetch_details=True)
+                details.assert_called_once_with([])
+                ai.assert_not_called()
+            self.assertEqual(load_json(root/'data/big_company_jobs.json',[]),[])
+            self.assertEqual(len(load_json(root/'data/company_job_history/example.json',{})['entries']),1)
+
+    def test_same_batch_duplicate_job_uses_ai_once_then_becomes_known(self):
+        with tempfile.TemporaryDirectory() as temp, \
+             patch('scripts.company_ai.extract_transient') as ai, \
+             patch('scripts.company_job_details.enrich_jobs') as details:
+            save_legacy_batch([job(description='New job'),job(description='Same job')],root=temp,fetch_details=True)
+            self.assertEqual(ai.call_count,1)
+            self.assertEqual(len(details.call_args.args[0]),1)
+            self.assertEqual(len(load_json(Path(temp)/'data/big_company_jobs.json',[])),1)
+
+    def test_retention_deletion_keeps_the_identity_and_recent_jobs_live(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);store=CompanyJobStore(root,date(2026,11,1))
+            store.upsert(job());store.save()
+            later=CompanyJobStore(root,date(2026,12,1))
+            self.assertEqual(later.jobs_deleted,1)
+            self.assertTrue(later.is_known(job()))
+            self.assertFalse(later.should_enrich(job()))
+            self.assertEqual(later.upsert(job(date_posted='2026-12-01')),'old')
+            self.assertEqual(later.upsert(job(job_id='req-2',apply_url='https://example.test/job/2')),'new')
+            later.save()
+            self.assertEqual(len(load_json(root/'data/big_company_jobs.json',[])),1)
+            self.assertEqual(len(load_json(root/'data/company_job_history/example.json',{})['entries']),2)
+
     def test_publication_timestamp_is_converted_to_india_calendar_day(self):
         self.assertEqual(posted_day('2026-11-23T22:00:00Z',date(2026,11,24)),date(2026,11,24))
     def test_keeps_id_query_but_discards_tracking(self):

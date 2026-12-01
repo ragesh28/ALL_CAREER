@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             /scripts/
             /data/company_scraper2/ai_status.json
+            /data/company_scraper2/ai_daily/
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -39,7 +40,7 @@ jobs:
           COMPANY_PUBLISH_GITHUB_API: '1'
         run: |
           set -euo pipefail
-          for path in data/company_scraper2/ai_status.json; do
+          for path in data/company_scraper2/ai_status.json data/company_scraper2/ai_daily; do
             if [ -e "$path" ] || git ls-files --error-unmatch "$path" >/dev/null 2>&1; then
               git add -A -- "$path"
             fi

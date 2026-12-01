@@ -1,5 +1,5 @@
 from contextlib import chdir
-from datetime import date
+from datetime import date, timedelta
 import json
 from pathlib import Path
 import subprocess
@@ -22,6 +22,21 @@ def job(source="naukri", item="first", **fields):
 
 
 class JobSavePilotTest(unittest.TestCase):
+    def test_expired_journal_replay_is_durable_without_republishing_the_job(self):
+        old=job(date_posted=(storage.india_today()-timedelta(days=30)).isoformat())
+        with patch.dict('os.environ',{'IS_MERGING_TEMP':'1'}):
+            self.assertEqual(storage.store_jobs_batch([old]),1)
+        self.assertEqual(len(storage.read_saved_jobs(self.archive)),1)
+        self.assertEqual(list(Path(storage.JOBS_DIR).glob('*/*.json')),[])
+        refreshed={**old,'date_posted':storage.india_today().isoformat()}
+        self.assertEqual(storage.store_jobs_batch([refreshed]),0)
+        self.assertEqual(len(storage.read_saved_jobs(self.archive)),1)
+
+    def test_recent_listing_is_not_dropped_by_the_previous_twenty_five_day_rule(self):
+        recent=job(date_posted=(storage.india_today()-timedelta(days=28)).isoformat())
+        self.assertEqual(storage.store_jobs_batch([recent]),1)
+        self.assertEqual(len(storage.read_saved_jobs(self.archive)),1)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

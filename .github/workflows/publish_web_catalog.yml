@@ -2,6 +2,11 @@ name: Publish Fast Web Catalog
 
 on:
   workflow_dispatch:
+    inputs:
+      audit_only:
+        description: Build and verify the 30-day catalog without publishing changes
+        type: boolean
+        default: false
   schedule:
     - cron: '35 * * * *'
   workflow_run:
@@ -34,12 +39,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.audit_only && github.ref || 'main' }}
           fetch-depth: 1
           sparse-checkout: |
             /scripts/build_web_catalog.py
             /scripts/build_prepared_job_filters.mjs
             /scripts/job_archive_paths.py
+            /scripts/job_retention.py
             /all-career-app/package.json
             /all-career-app/src/data/preparedJobFilters.ts
             /all-career-app/src/utils/filterUtils.ts
@@ -59,6 +65,7 @@ jobs:
       - name: Build compressed browser pages and independent summaries
         run: python scripts/build_web_catalog.py
       - name: Publish catalog snapshot
+        if: inputs.audit_only != true
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
@@ -73,3 +80,10 @@ jobs:
             fi
           done
           exit 1
+      - name: Save retention evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-catalog-retention
+          path: data/web/retention_report.json
+          if-no-files-found: error

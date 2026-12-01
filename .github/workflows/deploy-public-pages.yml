@@ -58,6 +58,7 @@ jobs:
             /data/leetcode_companies.json
             /data/company_scraper2/latest.json
             /data/company_scraper2/ai_status.json
+            /data/company_scraper2/monitor.json
             /data/admin_metrics.json
             /data/string_theory_metrics.json
             /workday_scraper/big_company_jobs.json

@@ -88,7 +88,12 @@ class CompanyJobStore:
             slug = re.sub(r'[^a-z0-9]+', '-', canonical.casefold()).strip('-') or 'unknown'
             self.history_paths.setdefault(slug, []).append(path)
         self.new_count = self.updated_count = self.old_count = 0
-        self.legacy_seen = load_json(self.root / 'seen_job_ids.json', {})
+        self.retention_deleted_keys = set()
+        self.closed_deleted_keys = set()
+        self.legacy_seen = {}
+        for company, values in load_json(self.root / 'seen_job_ids.json', {}).items():
+            if isinstance(values,list):
+                self.legacy_seen.setdefault(canonical_company(company),set()).update(str(value) for value in values)
         for job in load_json(self.file, []):
             if not isinstance(job, dict):
                 continue
@@ -114,6 +119,8 @@ class CompanyJobStore:
             record['expired'] = bool(record.get('expired') or (self.today-cutoff).days >= 30)
             if not record['expired']:
                 self.jobs.setdefault(key, clean)
+            else:
+                self.retention_deleted_keys.add(key)
 
     def history(self, company):
         company = canonical_company(company)
@@ -139,8 +146,39 @@ class CompanyJobStore:
             self.histories[slug] = combined
         return self.histories[slug]
 
+    def history_key(self, job):
+        entries = self.history(job.get('company', 'Unknown'))['entries']
+        key = identity(job)
+        if key in entries:
+            return key
+        jid = native_id(job)
+        url = canonical_url(job.get('apply_url') or job.get('url') or '')
+        return next((k for k, entry in entries.items()
+                     if (jid and str(entry.get('job_id', '')) == jid)
+                     or (url and canonical_url(entry.get('url') or '') == url
+                         and not (jid and entry.get('job_id') and jid != str(entry['job_id'])))), None)
+
     def is_known(self, job):
-        return identity(job) in self.jobs or identity(job) in self.history(job.get('company', 'Unknown'))['entries']
+        if identity(job) in self.jobs or self.history_key(job) is not None:
+            return True
+        return self.legacy_known(job)
+
+    def legacy_known(self, job):
+        legacy = self.legacy_seen.get(canonical_company(job.get('company', '')), [])
+        return bool((native_id(job) and native_id(job) in legacy)
+                    or (job.get('apply_url') or job.get('url')) in legacy
+                    or any(canonical_url(value) == canonical_url(job.get('apply_url') or job.get('url')) for value in legacy if value.startswith(('http://','https://'))))
+
+    def should_enrich(self, job):
+        """Only unseen, valid, recent jobs can spend description/AI requests."""
+        if not identity(job) or not accepted_company_job(job) or self.is_known(job):
+            return False
+        original = posted_day(job.get('date_posted') or job.get('posted') or job.get('date'), self.today)
+        return original is None or (self.today - original).days < 30
+
+    @property
+    def jobs_deleted(self):
+        return len(self.retention_deleted_keys | self.closed_deleted_keys)
 
     def upsert(self, job):
         if not accepted_company_job(job):
@@ -153,7 +191,7 @@ class CompanyJobStore:
         today = self.today.isoformat()
         jid = native_id(job)
         # Native requisition IDs survive URL changes, locale changes and tracking parameters.
-        previous_key = next((k for k, e in entries.items() if (jid and e.get('job_id') == jid) or (canonical_url(e.get('url') or '') == canonical_url(job.get('apply_url') or job.get('url') or '') and not (jid and e.get('job_id') and jid != e.get('job_id')))), None)
+        previous_key = self.history_key(job)
         if previous_key and not jid and entries[previous_key].get('job_id'):
             jid = entries[previous_key]['job_id']
             key = identity({**job,'job_id':jid})
@@ -162,8 +200,7 @@ class CompanyJobStore:
             if previous_key in self.jobs:
                 self.jobs[key] = self.jobs.pop(previous_key)
         old = entries.get(key)
-        legacy = self.legacy_seen.get(job['company'], [])
-        was_legacy_seen = jid in legacy or job.get('apply_url') in legacy
+        was_legacy_seen = self.legacy_known(job)
         first = old.get('first_seen') if old else today
         original = posted_day(job.get('date_posted') or job.get('posted'), self.today)
         prior_original = posted_day(old.get('date_posted'),self.today) if old else None
@@ -175,7 +212,9 @@ class CompanyJobStore:
             entries[key]['expired'] = True
             if was_legacy_seen and not old:
                 entries[key]['first_seen'] = (self.today - timedelta(days=30)).isoformat()
-            self.jobs.pop(key, None)
+            if key in self.jobs:
+                self.retention_deleted_keys.add(key)
+                self.jobs.pop(key, None)
             self.old_count += 1
             return 'old'
         clean = public_job({**job, 'apply_url': job.get('apply_url') or job.get('url'), 'job_id': jid,
@@ -221,6 +260,8 @@ class CompanyJobStore:
             entry['last_closure_check'] = datetime.now(timezone.utc).isoformat()
             if verify_closed(entry['url']):
                 del entries[key]
+                if key in self.jobs:
+                    self.closed_deleted_keys.add(key)
                 self.jobs.pop(key, None)
                 removed += 1
         return removed
@@ -241,12 +282,14 @@ class CompanyJobStore:
         return len(jobs)
 
 
-def save_legacy_batch(jobs, existing=None, company=None, root=None):
+def save_legacy_batch(jobs, existing=None, company=None, root=None, fetch_details=False):
     """Legacy entry points use the same AI/privacy/identity rules as the new workflow."""
     from scripts.company_ai import extract_transient
-    from scripts.company_job_details import confirmed_india_location, details_from_record
+    from scripts.company_job_details import confirmed_india_location, details_from_record, enrich_jobs
+    from scripts.company_run_report import record_batch
     root = Path(root) if root else Path(__file__).resolve().parents[1]
     store = CompanyJobStore(root)
+    prepared = []
     for raw in jobs:
         job = {**raw, **details_from_record(raw)}
         job['company'] = canonical_company(company or job.get('company'))
@@ -255,11 +298,26 @@ def save_legacy_batch(jobs, existing=None, company=None, root=None):
             job['date_posted'] = raw.get('posted') or raw.get('date') or ''
         if not confirmed_india_location(job.get('location')):
             continue
-        previous = store.jobs.get(identity(job), {})
-        if not previous.get('metadata_checked_at'):
+        prepared.append(job)
+    candidates = {}
+    for job in prepared:
+        if store.should_enrich(job):
+            candidates.setdefault(identity(job), job)
+    if fetch_details:
+        enrich_jobs(list(candidates.values()))
+    descriptions_read = enriched = 0
+    outcomes = []
+    for job in prepared:
+        # Recheck after each upsert: repeated records inside this batch are known too.
+        if store.should_enrich(job):
+            descriptions_read += bool(job.get('description'))
+            job['_description_read'] = bool(job.get('description'))
             extract_transient(job)
-        store.upsert(job)
+            enriched += bool(job.get('metadata_checked_at'))
+            job['_ai_enriched'] = bool(job.get('metadata_checked_at'))
+        outcomes.append((job, store.upsert(job)))
     store.save()
+    record_batch(root, store, outcomes, descriptions_read, enriched)
     if existing is not None:
         existing[:] = list(store.jobs.values())
     return store.new_count

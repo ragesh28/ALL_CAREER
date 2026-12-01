@@ -2,6 +2,7 @@ import gzip
 import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
@@ -11,6 +12,11 @@ from scripts.job_archive_paths import ARCHIVE_DIRECTORY
 
 
 class WebCatalogTests(unittest.TestCase):
+    def setUp(self):
+        frozen=patch('scripts.build_web_catalog.india_today',return_value=date(2026,11,17))
+        frozen.start()
+        self.addCleanup(frozen.stop)
+
     def test_prepares_software_jobs_that_accept_zero_years(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -123,7 +129,7 @@ class WebCatalogTests(unittest.TestCase):
             root = Path(directory)
             shards = root / 'data/jobs/developer'
             shards.mkdir(parents=True)
-            legacy = {'title': 'Legacy opening', 'company': 'A', 'location': 'Chennai', 'url': 'https://example.com/old', 'date_posted': '2026-07-01'}
+            legacy = {'title': 'Legacy opening', 'company': 'A', 'location': 'Chennai', 'url': 'https://example.com/old', 'date_posted': '2026-11-05'}
             (shards / 'workindia_chennai.json').write_text(json.dumps([legacy]), encoding='utf-8')
             archive_only = {'title': 'Archived opening', 'company_name': 'B', 'location': 'Chennai', 'apply_link': 'https://apna.co/job/123', 'job_posted_date': '2026-11-01'}
             archive = root / ARCHIVE_DIRECTORY / 'all_jobs_1.json'
@@ -183,7 +189,7 @@ class WebCatalogTests(unittest.TestCase):
             shards = root / 'data/jobs/developer'
             shards.mkdir(parents=True)
             jobs = [
-                {'title': 'Old', 'company': 'A', 'location': 'Chennai', 'source': 'naukri', 'url': 'https://example.com/old', 'date_posted': '2025-01-01'},
+                {'title': 'Old', 'company': 'A', 'location': 'Chennai', 'source': 'naukri', 'url': 'https://example.com/old', 'date_posted': '2026-10-19'},
                 {'title': 'New', 'company': 'A', 'location': 'Chennai', 'source': 'naukri', 'url': 'https://example.com/new', 'date_posted': '2026-11-04', 'is_walkin': True, 'walkin_date': '5 November 2026'},
                 {'title': 'Middle', 'company': {'name': 'B'}, 'location': {'city': 'Bengaluru'}, 'source': 'telegram_post', 'url': 'https://example.com/mid', 'date_posted': '2026-10-20'},
             ]

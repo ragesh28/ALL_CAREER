@@ -78,41 +78,11 @@ class ProxyPool:
         self.requests_used = 0
 
     def check(self):
-        result = {}
-        for index, key in enumerate(self.keys):
-            label = f"scraperapi-{index + 1}"
-            try:
-                response = requests.get("https://api.scraperapi.com/account", params={"api_key": key}, timeout=(8, 15))
-                info = {"http_status": response.status_code, "available": False}
-                if response.status_code == 200:
-                    data = response.json()
-                    used = data.get("requestCount", 0)
-                    limit = data.get("requestLimit", 0)
-                    info.update(remaining=max(0, limit - used), available=limit > used)
-                    info["reason"] = "credits_available" if info["available"] else "quota_exhausted"
-                else:
-                    info["reason"] = "account_request_rejected"
-                result[label] = info
-            except (requests.RequestException, ValueError) as error:
-                result[label] = {"available": False, "reason": type(error).__name__}
-        for label, address in self.proxies:
-            try:
-                response = requests.get("https://ip.oxylabs.io/location", proxies={"http": address, "https": address}, timeout=(5, 12))
-                result[label] = {"available": response.status_code == 200, "http_status": response.status_code}
-            except requests.RequestException as error:
-                info = {"available": False, "reason": type(error).__name__}
-                match = re.search(r"Tunnel connection failed:\s*(\d{3})", str(error))
-                if match:
-                    info["proxy_http_status"] = int(match.group(1))
-                result[label] = info
-        for label, provider, key in self.services:
-            try:
-                response = self.service_request(provider, key, "https://example.com", render=False)
-                result[label] = {"available": response.status_code == 200, "http_status": response.status_code}
-            except requests.RequestException as error:
-                result[label] = {"available": False, "reason": type(error).__name__}
-        self.health = result
-        return result
+        from scripts.company_proxy_health import check_configuration
+        measured = check_configuration(self.configuration)
+        self.health = {row['label']:{**row,'reason':row.get('reason') or row['status']} for row in measured['profiles']}
+        return self.health
+
 
     def browser_proxy(self):
         for label, address in self.proxies:
@@ -143,7 +113,7 @@ class ProxyPool:
         with self.lock:
             budget = int(os.environ.get("COMPANY_PROXY_MAX_REQUESTS", "100"))
             if self.requests_used >= budget:
-                return None, {"method": "proxy", "outcome": "run_request_budget_spent"}
+                return None, {"method": "proxy", "outcome": "run_request_budget_spent", "error_scope":"provider"}
             self.requests_used += 1
         if not render:
             for label, address in self.proxies:
@@ -151,9 +121,9 @@ class ProxyPool:
                     continue
                 try:
                     response = requests.get(url, proxies={"http": address, "https": address}, headers={"User-Agent": "Mozilla/5.0"}, timeout=(8, 30))
-                    return response, {"method": label, "http_status": response.status_code}
+                    return response, {"method": label, "http_status": response.status_code, "error_scope":"provider" if response.status_code==407 else "source"}
                 except requests.RequestException as error:
-                    return None, {"method": label, "outcome": type(error).__name__}
+                    return None, {"method": label, "outcome": type(error).__name__, "error_scope":"provider"}
         for index, key in enumerate(self.keys):
             label = f"scraperapi-{index + 1}"
             info = self.health.get(label, {})
@@ -166,18 +136,18 @@ class ProxyPool:
                 response = requests.get("https://api.scraperapi.com/", params=params, timeout=(10, 75))
                 if response.status_code in (401, 403):
                     info["available"] = False
-                return response, {"method": label + ("-render" if render else "-http"), "http_status": response.status_code}
+                return response, {"method": label + ("-render" if render else "-http"), "http_status": response.status_code, "error_scope":"provider" if response.status_code in (400,401,402,403,407,429) else "source"}
             except requests.RequestException as error:
-                return None, {"method": label, "outcome": type(error).__name__}
+                return None, {"method": label, "outcome": type(error).__name__, "error_scope":"provider"}
         for label, provider, key in self.services:
             if label in excluded or not self.health.get(label, {}).get("available"):
                 continue
             try:
                 response = self.service_request(provider, key, url, render)
-                return response, {"method": label + ("-render" if render else "-http"), "http_status": response.status_code}
+                return response, {"method": label + ("-render" if render else "-http"), "http_status": response.status_code, "error_scope":"provider" if response.status_code in (400,401,402,403,407,429) else "source"}
             except requests.RequestException as error:
-                return None, {"method": label, "outcome": type(error).__name__}
-        return None, {"method": "proxy-render" if render else "proxy-http", "outcome": "no_healthy_configured_provider"}
+                return None, {"method": label, "outcome": type(error).__name__, "error_scope":"provider"}
+        return None, {"method": "proxy-render" if render else "proxy-http", "outcome": "no_healthy_configured_provider", "error_scope":"provider"}
 
     def attempts(self, url, render=False):
         excluded = set()

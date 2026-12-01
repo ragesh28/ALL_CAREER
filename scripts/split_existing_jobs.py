@@ -20,8 +20,10 @@ from pathlib import Path
 
 if __package__:
     from .job_archive_paths import archive_chunks
+    from .job_retention import expired
 else:
     from job_archive_paths import archive_chunks
+    from job_retention import expired
 
 DATA_DIR = "data"
 JOBS_DIR = os.path.join(DATA_DIR, "jobs")
@@ -117,6 +119,8 @@ def main():
         total_jobs_read += c_count
 
         for j in jobs:
+            if expired(j):
+                continue
             role_slug = get_role_slug(j)
             src_raw = j.get('source') or 'other'
             src_slug = slugify(src_raw, default="other")

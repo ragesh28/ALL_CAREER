@@ -3,6 +3,7 @@ import { JOBS_PER_PAGE } from '../data/preparedJobFilters';
 import { Job, ManifestData, SidebarCounts } from '../types/jobs';
 import { catalogJobKey, isWalkinJob, parseExperience, classifyJobCategory, getJobWalkinDates, isOtherSource } from '../utils/filterUtils';
 import { fetchCatalogJson, fetchJsonWithFallback, resolveAssetUrl } from '../utils/urlHelper';
+import { isExpiredListing } from '../utils/jobRetention';
 
 const MAX_SEARCH_PAGES = 24;
 const SEARCH_TIME_BUDGET_MS = 8000;
@@ -62,7 +63,7 @@ export class JobService {
   async loadPreview(): Promise<Job[]> {
     const rows = await fetchCatalogJson('data/web/latest.json', isJobPage);
     if (rows) this.ingestJobs(rows);
-    return rows ?? [];
+    return this.getAllJobs();
   }
 
   async loadPreparedJobs(
@@ -103,7 +104,7 @@ export class JobService {
         this.ingestJobs(rows, true);
         this.preparedPages.set(pagePath, rows);
       }
-      jobs.push(...rows);
+      jobs.push(...rows.filter(row => !isExpiredListing(row as Record<string, unknown>)));
     }
     return { jobs, hasMore: jobs.length < query.count, error: false, total: query.count };
   }
@@ -242,7 +243,7 @@ export class JobService {
     if (!Array.isArray(rows)) return 0;
     let added = 0;
     for (const r of rows) {
-      if (!r) continue;
+      if (!r || isExpiredListing(r as Record<string, unknown>)) continue;
       const compStr = typeof r.company === 'string' ? r.company : (r.company ? String((r.company as any).name || r.company) : 'DIRECT RECRUITER');
       const titleStr = typeof r.title === 'string' ? r.title : (r.title ? String(r.title) : 'Position');
       const locStr = typeof r.location === 'string' ? r.location : (r.location ? String((r.location as any).city || (r.location as any).name || 'India') : 'India');
@@ -313,7 +314,7 @@ export class JobService {
   }
 
   getAllJobs(): Job[] {
-    const list = Array.from(this.allJobsMap.values());
+    const list = Array.from(this.allJobsMap.values()).filter(row => !isExpiredListing(row as Record<string, unknown>));
     list.sort((a, b) => {
       const da = String((a as any).date_posted || a.fetchedAt || a.date || '');
       const db = String((b as any).date_posted || b.fetchedAt || b.date || '');
