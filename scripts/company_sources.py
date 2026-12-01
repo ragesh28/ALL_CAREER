@@ -209,7 +209,7 @@ def browser_listing(name, url, limit=1000):
     return unique_jobs(jobs)[:limit]
 
 
-def scrape_verified_company(name, limit=1000, allow_browser=True):
+def scrape_verified_company(name, limit=1000, allow_browser=True, include_details=True):
     config = configuration(name)
     if not config:
         return []
@@ -245,4 +245,4 @@ def scrape_verified_company(name, limit=1000, allow_browser=True):
         job.setdefault("url", job["apply_url"])
         job.setdefault("source", "company_careers")
     jobs = sorted(unique_jobs(jobs), key=lambda job: confirmed_india_location(job.get("location")), reverse=True)
-    return enrich_jobs(jobs)[:limit]
+    return (enrich_jobs(jobs) if include_details else jobs)[:limit]

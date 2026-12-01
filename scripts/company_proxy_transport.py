@@ -121,9 +121,9 @@ class ProxyPool:
                     continue
                 try:
                     response = requests.get(url, proxies={"http": address, "https": address}, headers={"User-Agent": "Mozilla/5.0"}, timeout=(8, 30))
-                    return response, {"method": label, "http_status": response.status_code}
+                    return response, {"method": label, "http_status": response.status_code, "error_scope":"provider" if response.status_code==407 else "source"}
                 except requests.RequestException as error:
-                    return None, {"method": label, "outcome": type(error).__name__}
+                    return None, {"method": label, "outcome": type(error).__name__, "error_scope":"provider"}
         for index, key in enumerate(self.keys):
             label = f"scraperapi-{index + 1}"
             info = self.health.get(label, {})
@@ -136,17 +136,17 @@ class ProxyPool:
                 response = requests.get("https://api.scraperapi.com/", params=params, timeout=(10, 75))
                 if response.status_code in (401, 403):
                     info["available"] = False
-                return response, {"method": label + ("-render" if render else "-http"), "http_status": response.status_code}
+                return response, {"method": label + ("-render" if render else "-http"), "http_status": response.status_code, "error_scope":"provider" if response.status_code in (400,401,402,403,407,429) else "source"}
             except requests.RequestException as error:
-                return None, {"method": label, "outcome": type(error).__name__}
+                return None, {"method": label, "outcome": type(error).__name__, "error_scope":"provider"}
         for label, provider, key in self.services:
             if label in excluded or not self.health.get(label, {}).get("available"):
                 continue
             try:
                 response = self.service_request(provider, key, url, render)
-                return response, {"method": label + ("-render" if render else "-http"), "http_status": response.status_code}
+                return response, {"method": label + ("-render" if render else "-http"), "http_status": response.status_code, "error_scope":"provider" if response.status_code in (400,401,402,403,407,429) else "source"}
             except requests.RequestException as error:
-                return None, {"method": label, "outcome": type(error).__name__}
+                return None, {"method": label, "outcome": type(error).__name__, "error_scope":"provider"}
         return None, {"method": "proxy-render" if render else "proxy-http", "outcome": "no_healthy_configured_provider", "error_scope":"provider"}
 
     def attempts(self, url, render=False):

@@ -696,6 +696,8 @@
     .company2-state--working { background:#a7f3d0; color:#064e3b; }
     @media(max-width:640px) { .company2-monitor { padding:16px; } .company2-monitor .section-header { flex-wrap:wrap; gap:12px; } }
   </style>
+  <link rel="stylesheet" href="assets/admin-company-monitor.css">
+  <script src="assets/admin-company-monitor.js" defer></script>
 </head>
 <body>
 
@@ -712,7 +714,7 @@
     <div class="nav-actions">
       <div class="pulse-status" id="systemPulse">
         <span class="pulse-dot"></span>
-        <span id="systemStatusText">OPERATIONAL</span>
+        <span id="systemStatusText">LOADING REPORT</span>
       </div>
 
 
@@ -720,7 +722,7 @@
         ⚙️ Settings
       </button>
 
-      <button class="btn-action" onclick="triggerWorkflow('${checkWorkflow}', 'Check API Health')" title="Open the API Credits workflow on GitHub">
+      <button class="btn-action" onclick="triggerWorkflow('check_api_credits.yml')" title="Open the API Credits workflow on GitHub">
         ⚡ Check Credits
       </button>
 
@@ -744,34 +746,34 @@
           <span>TOTAL ECOSYSTEM JOBS</span>
           <span>💼</span>
         </div>
-        <div class="metric-value" id="kpiTotalJobs">720,961</div>
+        <div class="metric-value" id="kpiTotalJobs">—</div>
         <div class="metric-footer">
           <span class="delta-badge delta-cyan">Aggregated Corpus</span>
-          <span>14 Live Portal Sources</span>
+          <span>Published catalog snapshot</span>
         </div>
       </div>
 
       <div class="metric-card">
         <div class="metric-header">
-          <span>JOBS SCRAPED TODAY</span>
+          <span>REPORTED COMPANY JOBS TODAY</span>
           <span>⚡</span>
         </div>
-        <div class="metric-value" id="kpiTodayScraped">6,420</div>
+        <div class="metric-value" id="kpiTodayScraped">—</div>
         <div class="metric-footer">
-          <span class="delta-badge delta-up">+5,940 Added</span>
-          <span class="delta-badge delta-down">-480 Pruned</span>
+          <span class="delta-badge delta-up">Published run counts</span>
+          <span class="delta-badge delta-down">30-day expiry</span>
         </div>
       </div>
 
       <div class="metric-card">
         <div class="metric-header">
-          <span>7-DAY ROLLING AVERAGE</span>
+          <span>RECORDED-DAY AVERAGE</span>
           <span>📈</span>
         </div>
-        <div class="metric-value" id="kpiRollingAvg" style="color: var(--cyan);">5,523</div>
+        <div class="metric-value" id="kpiRollingAvg" style="color: var(--cyan);">—</div>
         <div class="metric-footer">
-          <span class="delta-badge delta-up" id="kpiAvgDelta">↑ +9.6%</span>
-          <span>Prev 7D: <strong id="kpiPrevAvg">5,040</strong>/day (Auto-calc)</span>
+          <span class="delta-badge delta-up" id="kpiAvgDelta">—</span>
+          <span>Prev 7D: <strong id="kpiPrevAvg">—</strong>/day (Auto-calc)</span>
         </div>
       </div>
 
@@ -780,7 +782,7 @@
           <span>ACTIVE RUNNING SCRAPERS</span>
           <span>🤖</span>
         </div>
-        <div class="metric-value" id="kpiActiveScrapers" style="color: var(--emerald);">3</div>
+        <div class="metric-value" id="kpiActiveScrapers" style="color: var(--emerald);">—</div>
         <div class="metric-footer">
           <span class="delta-badge delta-up">Live Pulse</span>
           <span>Naukri + Portals + Aggregator</span>
@@ -789,13 +791,13 @@
 
       <div class="metric-card">
         <div class="metric-header">
-          <span>AI & PROXY SERVICES</span>
+          <span>AI & PROXY PROFILES</span>
           <span>🛡️</span>
         </div>
-        <div class="metric-value" id="kpiApiCount" style="color: var(--violet);">11</div>
+        <div class="metric-value" id="kpiApiCount" style="color: var(--violet);">—</div>
         <div class="metric-footer">
-          <span class="delta-badge delta-up">Quota Healthy</span>
-          <span>Zero Rate-Limit Lockouts</span>
+          <span class="delta-badge delta-up">Measured health</span>
+          <span>Per-provider results below</span>
         </div>
       </div>
     </section>
@@ -805,13 +807,13 @@
       <div class="bezel-inner">
         <div class="section-header">
           <div class="section-title-group">
-            <h2 class="section-title">📊 7-Day Scraping Volume & Peak Performance</h2>
-            <span class="section-tag" id="rollingDateWindow">Last 7 Days (Oct 8 - Oct 14)</span>
+            <h2 class="section-title">Company publishing · last 7 days</h2>
+            <span class="section-tag" id="rollingDateWindow">—</span>
           </div>
 
           <div class="avg-reference-text">
-            <span>Rolling 7D Benchmark: <strong style="color:var(--cyan);" id="chartBenchmarkText">5,523 jobs/day</strong></span>
-            <span>Period Total: <strong style="color:#fff;" id="chartPeriodTotal">38,660 jobs</strong></span>
+            <span>Recorded-day average: <strong style="color:var(--cyan);" id="chartBenchmarkText">—</strong></span>
+            <span>Period Total: <strong style="color:#fff;" id="chartPeriodTotal">—</strong></span>
           </div>
         </div>
 
@@ -819,10 +821,10 @@
         <div class="peak-callout" id="peakDayCallout">
           <div class="peak-badge">
             <span>🏆</span>
-            <span>Highest Scrape Day: <span id="peakDayName" style="color:var(--cyan);">Wednesday, Oct 14</span></span>
+            <span>Highest Scrape Day: <span id="peakDayName" style="color:var(--cyan);">—</span></span>
           </div>
           <div style="font-size:0.85rem; font-weight:700; color:var(--emerald);">
-            <span id="peakDayJobs">6,420 jobs scraped</span> (+16.2% above 7-day average)
+            <span id="peakDayJobs">—</span>
           </div>
         </div>
 
@@ -839,22 +841,20 @@
           <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;">
             <div>
               <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:12px;">
-                Rolling Average Breakdown
+                Measured company publishing
               </div>
-              <div style="font-size:1.4rem; font-family:'Outfit', sans-serif; font-weight:800; color:#fff; margin-bottom:4px;" id="sideAvgVal">
-                5,523 <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">jobs / day</span>
-              </div>
+              <div style="font-size:1.4rem; font-family:'Outfit', sans-serif; font-weight:800; color:#fff; margin-bottom:4px;" id="sideAvgVal">—</div>
               <div style="font-size:0.78rem; color:var(--text-dim); margin-bottom:14px;">
-                Previous 7-Day Period: <strong style="color:var(--text-muted);" id="sidePrevAvg">5,040 / day</strong> (<span style="color:var(--emerald);" id="sideDelta">+9.6%</span>)
+                Previous period: <strong style="color:var(--text-muted);" id="sidePrevAvg">—</strong> (<span style="color:var(--emerald);" id="sideDelta">—</span>)
               </div>
               <div style="font-size:0.75rem; color:var(--cyan); background:rgba(56, 189, 248, 0.1); border:1px solid rgba(56, 189, 248, 0.25); border-radius:8px; padding:8px 12px;">
-                ℹ️ Automatically recalculated every 7 days from persistent scrape telemetry.
+                ℹ️ Only published numeric run reports are counted. Missing days stay unknown.
               </div>
             </div>
 
             <div style="border-top:1px solid rgba(255,255,255,0.06); padding-top:12px; display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
-              <span>Next Cycle Recalc:</span>
-              <strong style="color:#fff;" id="nextRecalcDate">2026-10-21</strong>
+              <span>Updated:</span>
+              <strong style="color:#fff;" id="nextRecalcDate">—</strong>
             </div>
           </div>
         </div>
@@ -867,12 +867,12 @@
         <div class="section-header">
           <div class="section-title-group">
             <h2 class="section-title">⚙️ Workflow Execution Engine</h2>
-            <span class="section-tag" id="wfCountTag">17 Workflows Tracked</span>
+            <span class="section-tag" id="wfCountTag">—</span>
           </div>
 
           <div class="filter-tabs">
             <button class="filter-tab active" onclick="filterWorkflows('all', this)">All Workflows</button>
-            <button class="filter-tab" onclick="filterWorkflows('running', this)">Running (<span id="tabRunningCount">3</span>)</button>
+            <button class="filter-tab" onclick="filterWorkflows('running', this)">Running (<span id="tabRunningCount">—</span>)</button>
             <button class="filter-tab" onclick="filterWorkflows('success', this)">Completed</button>
             <button class="filter-tab" onclick="filterWorkflows('failure', this)">Failed / Issues</button>
           </div>
@@ -900,14 +900,17 @@
       </div>
     </div>
 
-    <section class="section-container company2-monitor" aria-labelledby="company2-heading">
-      <div class="section-header"><div><h2 class="section-title" id="company2-heading">Official company collection</h2><p class="section-subtitle">New listings, locations and extraction health from Big Company Scraper 2.</p></div>
-      <a class="btn-trigger" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/big_company_scraper_2.yml" target="_blank" rel="noopener noreferrer">Open workflow</a></div>
-      <div id="company2-summary" class="company2-summary" role="status">Loading the latest recorded run…</div>
-      <div class="company2-scroll"><table class="data-table"><thead><tr><th>Company</th><th>India listings</th><th>New</th><th>Descriptions read</th><th>Collection status</th><th>New job locations</th></tr></thead><tbody id="company2-companies"><tr><td colspan="6">No recorded run loaded.</td></tr></tbody></table></div>
-      <h3 class="company2-subheading">AI profiles · observed status</h3>
-      <p class="section-subtitle">Calls and outcomes are measured. A daily quota is marked exhausted only when the provider reports it. A new runner does not reset that quota.</p>
-      <div id="company2-ai" class="company2-ai">No health check recorded.</div>
+    <section class="section-container company-monitor" id="company-monitor" aria-labelledby="company-monitor-heading">
+      <div class="cm-heading"><div><h2 id="company-monitor-heading">Big company collection</h2><p>All configured companies, recorded source health, and publishing results.</p></div>
+        <div class="cm-heading-actions"><button type="button" class="cm-button" id="cm-refresh"><span data-cm-icon="refresh"></span>Refresh report</button><a class="cm-button" href="https://github.com/ragesh28/ALL_CAREER/actions" target="_blank" rel="noopener noreferrer">Open workflows ↗</a></div></div>
+      <div class="cm-stats" id="cm-stats"><p class="cm-loading">Loading company evidence…</p></div>
+      <div class="cm-panels"><section class="cm-panel cm-panel--source" aria-labelledby="cm-source-heading"><h3 id="cm-source-heading"><span data-cm-icon="alert"></span>Company sources needing attention</h3><p class="cm-note">Source failures and incomplete extraction, with their run evidence. Unchecked companies have their own filter.</p><ul class="cm-issue-list" id="cm-source-issues"><li>Loading recorded results…</li></ul></section><section class="cm-panel cm-panel--provider" aria-labelledby="cm-provider-heading"><h3 id="cm-provider-heading"><span data-cm-icon="key"></span>Proxy / provider issues</h3><p class="cm-note">Credit, account and connection problems are tracked separately from company website failures.</p><ul class="cm-issue-list" id="cm-provider-issues"><li>No provider check loaded.</li></ul><a class="cm-link" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/check_api_credits.yml" target="_blank" rel="noopener noreferrer">Run a provider check in GitHub ↗</a></section></div>
+      <div class="cm-toolbar"><label class="cm-search"><span data-cm-icon="search"></span><input id="cm-search" type="search" aria-label="Search company collection" placeholder="Search companies or readers…"></label><select class="cm-filter" id="cm-filter" aria-label="Company collection status"><option value="all">All configured companies</option><option value="working">Returning jobs</option><option value="issues">Source checks needing attention</option><option value="provider_issue">Provider dependency</option><option value="no_openings">Confirmed no openings</option><option value="not_checked">Not recently checked</option></select><span class="cm-count" id="cm-count" role="status">Loading…</span></div>
+      <div class="cm-table-scroll" tabindex="0" role="region" aria-label="Company collection results"><table class="cm-table"><thead><tr><th>Company / reader</th><th>Recorded status</th><th>Last returned</th><th>Saved jobs</th><th>New in run</th><th>Descriptions / AI</th><th>Last check</th></tr></thead><tbody id="cm-companies"><tr><td colspan="7" class="cm-empty">No report loaded.</td></tr></tbody></table></div>
+      <p class="cm-updated" id="cm-updated" role="status">Waiting for the published monitor report.</p>
+      <div class="cm-ai-header"><h3 class="cm-subtitle"><span data-cm-icon="key"></span>AI profiles · measured activity</h3><a class="cm-button" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/check_company_ai.yml" target="_blank" rel="noopener noreferrer">Run AI health check in GitHub ↗</a></div>
+      <p class="cm-note" id="cm-ai-note">Waiting for the recorded AI profile inventory.</p><div class="cm-ai-providers" id="cm-ai-providers"></div>
+      <div class="cm-retention" id="cm-retention"></div>
     </section>
 
     <!-- SECTION 3: AI & PROXY API KEY CREDITS MONITOR -->
@@ -952,7 +955,7 @@
         <div class="section-header">
           <div class="section-title-group">
             <h2 class="section-title">🌐 Multi-Portal Corpus Distribution</h2>
-            <span class="section-tag">14 Scraped Portals</span>
+            <span class="section-tag">Published source distribution</span>
           </div>
 
           <div style="font-size:0.78rem; color:var(--text-dim);">
@@ -994,10 +997,10 @@
       <div style="background:rgba(56, 189, 248, 0.08); border:1px solid rgba(56, 189, 248, 0.2); border-radius:12px; padding:12px 16px; margin-bottom:18px;">
         <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:3px;">AUTOMATIC 7-DAY AVERAGE CALCULATION:</div>
         <div style="font-size:1.15rem; font-family:'Outfit', sans-serif; font-weight:800; color:#fff;" id="modalCalculatedAvg">
-          5,523 jobs / day
+          — jobs / day
         </div>
         <div style="font-size:0.74rem; color:var(--text-dim); margin-top:2px;">
-          Previous 7 days: <strong id="modalPrevAvg">5,040 jobs/day</strong> (+9.6%). Recalculated every 7 days automatically.
+          Previous 7 days: <strong id="modalPrevAvg">— jobs/day</strong> Recalculated from published run reports.
         </div>
       </div>
 
@@ -1013,11 +1016,6 @@
         <span style="font-size: 0.72rem; color: var(--text-dim);">Keeps live scraper states, job counts, and credit limits updated in background.</span>
       </div>
 
-      <div class="input-group">
-        <label class="input-label">Anomaly Warning Threshold (Daily Min Jobs)</label>
-        <input type="number" id="targetBenchmarkInput" class="st-input" value="5000" min="500" step="500">
-        <span style="font-size: 0.72rem; color: var(--text-dim);">Alert banner displays if today's scrape is below this threshold. Defaults to 7-day average.</span>
-      </div>
 
       <button class="btn-save" onclick="saveSettings()">Save Configuration</button>
     </div>
@@ -1033,24 +1031,18 @@
 
     // Load Metrics
     async function loadMetrics() {
-      const candidates = [
-        './data/string_theory_metrics.json',
-        'data/string_theory_metrics.json',
-        './data/admin_metrics.json',
-        '/ALL_CAREER/data/string_theory_metrics.json'
-      ];
-
-      for (const url of candidates) {
+      const paths = ['data/string_theory_metrics.json', 'data/admin_metrics.json'];
+      const urls = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+        ? paths : [...paths.map(path => 'https://raw.githubusercontent.com/ragesh28/ALL_CAREER/main/' + path), ...paths];
+      for (const url of urls) {
         try {
-          const res = await fetch(url + '?t=' + Date.now());
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.workflows) return data;
-          }
-        } catch (e) {}
+          const response = await fetch(url + '?v=' + Date.now(), {cache:'no-store', signal:AbortSignal.timeout(10000)});
+          if (response.ok) { const data = await response.json(); if (data && Array.isArray(data.workflows)) return data; }
+        } catch {}
       }
       return null;
     }
+    const metricNumber = value => Number.isFinite(value) ? value.toLocaleString() : 'Not reported';
 
     function showToast(message, isError = false) {
       const container = document.getElementById('toastContainer');
@@ -1092,130 +1084,42 @@
 
     function renderKPIs() {
       if (!currentMetrics) return;
-      const m = currentMetrics;
-      const jm = m.jobMetrics || {};
-      const avg = m.sevenDayRollingAverage || {};
-
-      document.getElementById('kpiTotalJobs').textContent = (jm.totalJobs || 720961).toLocaleString();
-      document.getElementById('kpiTodayScraped').textContent = (jm.todayScraped || 6420).toLocaleString();
-      document.getElementById('kpiRollingAvg').textContent = (avg.currentAvg || 5523).toLocaleString();
-      document.getElementById('kpiPrevAvg').textContent = (avg.previousAvg || 5040).toLocaleString();
-      
-      const deltaEl = document.getElementById('kpiAvgDelta');
-      const dPct = avg.deltaPct || 9.6;
-      deltaEl.textContent = `${dPct >= 0 ? '↑ +' : '↓ '}${dPct}%`;
-      deltaEl.className = dPct >= 0 ? 'delta-badge delta-up' : 'delta-badge delta-down';
-
-      document.getElementById('kpiActiveScrapers').textContent = m.activeScrapersRunning || 2;
-      document.getElementById('tabRunningCount').textContent = m.activeScrapersRunning || 2;
-      document.getElementById('kpiApiCount').textContent = (m.apiCredits || []).length || 11;
-
-      // Status pulse
-      const pulseEl = document.getElementById('systemPulse');
-      const pulseText = document.getElementById('systemStatusText');
-      if (m.systemStatus === 'DEGRADED') {
-        pulseEl.style.background = 'rgba(244, 63, 94, 0.15)';
-        pulseEl.style.borderColor = 'rgba(244, 63, 94, 0.35)';
-        pulseEl.style.color = 'var(--rose)';
-        pulseText.textContent = 'DEGRADED';
-      } else {
-        pulseEl.style.background = 'rgba(16, 185, 129, 0.12)';
-        pulseEl.style.borderColor = 'rgba(16, 185, 129, 0.3)';
-        pulseEl.style.color = 'var(--emerald)';
-        pulseText.textContent = 'OPERATIONAL';
+      const m = currentMetrics, jm = m.jobMetrics || {}, avg = m.sevenDayRollingAverage || {};
+      for (const [id, value] of Object.entries({kpiTotalJobs:jm.totalJobs, kpiTodayScraped:jm.todayScraped,
+        kpiRollingAvg:avg.currentAvg, kpiPrevAvg:avg.previousAvg, kpiActiveScrapers:m.activeScrapersRunning,
+        tabRunningCount:m.activeScrapersRunning, kpiApiCount:Array.isArray(m.apiCredits)?m.apiCredits.length:null})) {
+        document.getElementById(id).textContent = metricNumber(value);
       }
+      const delta = document.getElementById('kpiAvgDelta');
+      delta.textContent = Number.isFinite(avg.deltaPct) ? `${avg.deltaPct >= 0 ? '+' : ''}${avg.deltaPct}%` : 'Not measured';
+      delta.className = 'delta-badge ' + (avg.deltaPct < 0 ? 'delta-down' : 'delta-violet');
+      const pulse = document.getElementById('systemPulse');
+      const healthy = m.systemStatus === 'HEALTHY', failed = m.systemStatus === 'DEGRADED';
+      pulse.style.color = healthy ? 'var(--emerald)' : failed ? 'var(--rose)' : 'var(--text-muted)';
+      document.getElementById('systemStatusText').textContent = healthy ? 'OPERATIONAL' : failed ? 'ISSUES RECORDED' : 'NOT MEASURED';
     }
 
     function renderGraph() {
       if (!currentMetrics) return;
-      const history = currentMetrics.historicalScrapes || [];
-      const avg = currentMetrics.sevenDayRollingAverage || { currentAvg: 5523, previousAvg: 5040, deltaPct: 9.6 };
-
-      document.getElementById('chartBenchmarkText').textContent = `${avg.currentAvg.toLocaleString()} jobs/day`;
-      document.getElementById('chartPeriodTotal').textContent = `${(avg.totalScraped7d || 38660).toLocaleString()} jobs`;
-      document.getElementById('sideAvgVal').innerHTML = `${avg.currentAvg.toLocaleString()} <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">jobs / day</span>`;
-      document.getElementById('sidePrevAvg').textContent = `${(avg.previousAvg || 5040).toLocaleString()} / day`;
-      document.getElementById('sideDelta').textContent = `+${avg.deltaPct || 9.6}%`;
-      if (avg.nextCalculationDate) document.getElementById('nextRecalcDate').textContent = avg.nextCalculationDate;
-
-      // Peak Day Highlight
-      if (avg.peakDay && avg.peakCount) {
-        document.getElementById('peakDayName').textContent = avg.peakDay;
-        document.getElementById('peakDayJobs').textContent = `${avg.peakCount.toLocaleString()} jobs scraped`;
-      }
-
-      // Draw SVG Chart
+      const history = (currentMetrics.historicalScrapes || []).filter(row => Number.isFinite(row.count));
+      const avg = currentMetrics.sevenDayRollingAverage || {};
+      document.getElementById('chartBenchmarkText').textContent = metricNumber(avg.currentAvg) + ' / recorded day';
+      document.getElementById('chartPeriodTotal').textContent = metricNumber(avg.totalScraped7d) + ' jobs';
+      document.getElementById('sideAvgVal').textContent = metricNumber(avg.currentAvg) + ' / recorded day';
+      document.getElementById('sidePrevAvg').textContent = metricNumber(avg.previousAvg);
+      document.getElementById('sideDelta').textContent = Number.isFinite(avg.deltaPct) ? avg.deltaPct + '%' : 'Not measured';
+      document.getElementById('rollingDateWindow').textContent = 'Last 7 days · ' + history.length + ' days with reports';
+      document.getElementById('nextRecalcDate').textContent = 'At each telemetry update';
+      document.getElementById('peakDayName').textContent = avg.peakDay || 'Not reported';
+      document.getElementById('peakDayJobs').textContent = metricNumber(avg.peakCount) + ' new jobs published';
       const svg = document.getElementById('trendChartSvg');
-      if (!svg || history.length === 0) return;
-
-      const maxVal = Math.max(...history.map(d => d.count), avg.currentAvg) * 1.15;
-      const width = 760;
-      const height = 210;
-      const padLeft = 45;
-      const padRight = 30;
-      const padBottom = 35;
-      const padTop = 20;
-
-      const chartW = width - padLeft - padRight;
-      const chartH = height - padTop - padBottom;
-      const colW = chartW / history.length;
-
-      // Benchmark dashed line Y
-      const avgY = padTop + chartH - (avg.currentAvg / maxVal) * chartH;
-
-      let html = `
-        <defs>
-          <linearGradient id="barGradNormal" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
-            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.3"/>
-          </linearGradient>
-          <linearGradient id="barGradPeak" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#34d399" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="#059669" stop-opacity="0.4"/>
-          </linearGradient>
-          <filter id="glowPeak" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="6" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-          </filter>
-        </defs>
-
-        <!-- Benchmark Reference Line -->
-        <line x1="${padLeft}" y1="${avgY}" x2="${width - padRight}" y2="${avgY}" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
-        <text x="${width - padRight - 5}" y="${avgY - 6}" fill="#38bdf8" font-size="10" font-family="'JetBrains Mono', monospace" text-anchor="end" font-weight="600">7D AVG: ${avg.currentAvg.toLocaleString()}</text>
-      `;
-
-      // Find max count for peak highlighting
-      const peakCount = Math.max(...history.map(d => d.count));
-
-      history.forEach((d, i) => {
-        const x = padLeft + i * colW + colW * 0.18;
-        const bWidth = colW * 0.64;
-        const bHeight = (d.count / maxVal) * chartH;
-        const y = padTop + chartH - bHeight;
-        const isPeak = d.count === peakCount;
-
-        const grad = isPeak ? 'url(#barGradPeak)' : 'url(#barGradNormal)';
-        const filter = isPeak ? 'filter="url(#glowPeak)"' : '';
-
-        html += `
-          <!-- Bar -->
-          <rect x="${x}" y="${y}" width="${bWidth}" height="${bHeight}" rx="7" fill="${grad}" ${filter}>
-            <title>${d.day || d.dayShort}: ${d.count.toLocaleString()} jobs scraped</title>
-          </rect>
-
-          <!-- Count Label -->
-          <text x="${x + bWidth / 2}" y="${y - 6}" fill="${isPeak ? '#34d399' : '#e2e8f0'}" font-size="11" font-weight="${isPeak ? '800' : '600'}" font-family="'JetBrains Mono', monospace" text-anchor="middle">
-            ${isPeak ? '★ ' : ''}${d.count.toLocaleString()}
-          </text>
-
-          <!-- Day Label -->
-          <text x="${x + bWidth / 2}" y="${height - 10}" fill="${isPeak ? '#38bdf8' : '#94a3b8'}" font-size="11" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif" text-anchor="middle">
-            ${d.dayShort || d.day}
-          </text>
-        `;
-      });
-
-      svg.innerHTML = html;
+      if (!history.length) { svg.innerHTML = '<text x="380" y="100" text-anchor="middle" fill="#94a3b8" font-size="15">No measured company publishing history yet.</text>'; return; }
+      const max = Math.max(1, ...history.map(row => row.count), avg.currentAvg || 0) * 1.2;
+      const step = 670 / history.length;
+      svg.innerHTML = history.map((row, index) => {
+        const x = 45 + index * step, height = 145 * row.count / max, width = Math.min(76, step * .65);
+        return `<g><rect x="${x}" y="${175-height}" width="${width}" height="${height}" rx="5" fill="#52d6b0"><title>${escapeHtml(row.day)}: ${metricNumber(row.count)} new jobs published</title></rect><text x="${x+width/2}" y="${166-height}" fill="#d6e9f7" text-anchor="middle" font-size="12">${metricNumber(row.count)}</text><text x="${x+width/2}" y="201" fill="#94a3b8" text-anchor="middle" font-size="11">${escapeHtml(row.dayShort || row.day)}</text></g>`;
+      }).join('');
     }
 
     // Render Workflows Table
@@ -1430,7 +1334,7 @@
       }
 
       tbody.innerHTML = list.map(p => {
-        const pct = p.sharePct || 5;
+        const pct = Number.isFinite(p.sharePct) ? p.sharePct : null;
         return `
           <tr>
             <td>
@@ -1444,17 +1348,17 @@
             </td>
             <td>
               <span class="cell-mono" style="font-weight:800; color:#ffffff; font-size:0.95rem;">
-                ${p.total.toLocaleString()}
+                ${metricNumber(p.total)}
               </span>
             </td>
             <td>
               <span class="cell-mono" style="color:var(--emerald); font-weight:700;">
-                +${p.todayAdded.toLocaleString()}
+                ${Number.isFinite(p.todayAdded) ? "+" + metricNumber(p.todayAdded) : "Not reported"}
               </span>
             </td>
             <td>
               <span class="cell-mono" style="color:var(--cyan);">
-                +${p.yesterdayAdded.toLocaleString()}
+                ${Number.isFinite(p.yesterdayAdded) ? "+" + metricNumber(p.yesterdayAdded) : "Not reported"}
               </span>
             </td>
             <td>
@@ -1462,7 +1366,7 @@
                 <span style="color:#fff; font-weight:700;">${pct === null ? 'Not measured' : pct + '%'}</span>
               </div>
               <div class="progress-bar-bg">
-                <div class="progress-bar-fill" style="width: ${Math.min(100, pct * 2.5)}%; background: linear-gradient(90deg, var(--cyan), var(--blue));"></div>
+                <div class="progress-bar-fill" style="width: ${pct === null ? 0 : Math.min(100, pct)}%; background: linear-gradient(90deg, var(--cyan), var(--blue));"></div>
               </div>
             </td>
             <td>
@@ -1474,24 +1378,8 @@
     }
 
 
-    let company2LoadedAt = 0;
     async function loadCompany2Monitor() {
-      if (Date.now() - company2LoadedAt < 30000) return;
-      company2LoadedAt = Date.now();
-      async function read(path) {
-        const response = await fetch(path + '?v=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(12000) });
-        if (!response.ok) throw new Error('Report unavailable');
-        return response.json();
-      }
-      const [collection, health] = await Promise.allSettled([read('data/company_scraper2/latest.json'), read('data/company_scraper2/ai_status.json')]);
-      if (collection.status === 'fulfilled') {
-        const run = collection.value;
-        document.getElementById('company2-summary').textContent = `${Number(run.new_jobs || 0).toLocaleString()} new jobs · ${run.status || 'unknown'} · Updated ${run.updated_at || 'not recorded'}`;
-        document.getElementById('company2-companies').innerHTML = (run.companies || []).map(row => `<tr><td>${escapeHtml(row.company)}</td><td>${Number(row.india_jobs || 0).toLocaleString()}</td><td>${Number(row.new_jobs || 0).toLocaleString()}</td><td>${Number(row.descriptions_read || 0).toLocaleString()}</td><td>${escapeHtml(row.status)}${row.complete_snapshot ? ' · complete snapshot' : ' · partial / not confirmed complete'}</td><td>${Object.entries(row.locations || {}).map(([city, n]) => escapeHtml(city) + ': ' + Number(n).toLocaleString()).join(' · ') || 'No newly stored locations'}</td></tr>`).join('') || '<tr><td colspan="6">No companies processed in this run yet.</td></tr>';
-      } else document.getElementById('company2-summary').textContent = 'No published run available yet. Open the workflow to start or inspect a run.';
-      if (health.status === 'fulfilled') {
-        document.getElementById('company2-ai').innerHTML = Object.values(health.value.accounts || {}).map(profile => `<div class="company2-profile"><strong>${escapeHtml(profile.provider)} · Profile ${Number(profile.slot || 1)}</strong><span class="company2-state ${profile.status === 'working' ? 'company2-state--working' : ''}">${escapeHtml((profile.status || 'not_checked').replaceAll('_', ' '))}</span><p>${Number(profile.calls || 0)} calls · ${Number(profile.successes || 0)} successful</p><p>${Object.entries(profile.models || {}).map(([model, state]) => escapeHtml(model) + ': ' + escapeHtml(state)).join('<br>')}</p>${profile.retry_at ? '<p>Retry after: ' + escapeHtml(profile.retry_at) + '</p>' : ''}</div>`).join('') || 'No AI profiles checked yet. Jobs can still be saved without AI details.';
-      }
+      if (window.CompanyMonitor) await window.CompanyMonitor.refresh();
     }
 
     function renderDashboard() {
@@ -1515,10 +1403,10 @@
 
     // Modal Handlers
     function openSettingsModal() {
-      const avg = currentMetrics?.sevenDayRollingAverage?.currentAvg || 5523;
-      const prev = currentMetrics?.sevenDayRollingAverage?.previousAvg || 5040;
-      document.getElementById('modalCalculatedAvg').textContent = `${avg.toLocaleString()} jobs / day`;
-      document.getElementById('modalPrevAvg').textContent = `${prev.toLocaleString()} jobs / day`;
+      const avg = currentMetrics?.sevenDayRollingAverage?.currentAvg;
+      const prev = currentMetrics?.sevenDayRollingAverage?.previousAvg;
+      document.getElementById('modalCalculatedAvg').textContent = `${metricNumber(avg)} jobs / recorded day`;
+      document.getElementById('modalPrevAvg').textContent = `${metricNumber(prev)} jobs / recorded day`;
       document.getElementById('settingsModal').classList.add('open');
     }
 

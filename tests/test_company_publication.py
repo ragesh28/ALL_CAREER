@@ -16,6 +16,14 @@ def job(n):return {'title':'Engineer','company':'Example','location':'Chennai','
 
 
 class MergeTests(unittest.TestCase):
+    def test_ai_counts_do_not_subtract_yesterdays_base_from_todays_probes(self):
+        old={'date':'2026-11-30','accounts':{'p':{'calls':100,'probe_calls':90}}}
+        ours={'date':'2026-12-01','accounts':{'p':{'calls':2,'probe_calls':2}}}
+        theirs={'date':'2026-12-01','accounts':{'p':{'calls':3,'probe_calls':3}}}
+        merged=merge_json(old,ours,theirs,'data/company_scraper2/ai_status.json')
+        self.assertEqual(merged['accounts']['p']['calls'],5)
+        self.assertEqual(merged['accounts']['p']['probe_calls'],5)
+
     def test_concurrent_lists_preserve_both_new_jobs(self):
         result=merge_job_lists([job(1)],[job(1),job(2)],[job(1),job(3)])
         self.assertEqual({j['job_id'] for j in result},{'1','2','3'})

@@ -87,6 +87,8 @@ def merge_json(base, ours, theirs, path=''):
         if path.endswith('ai_status.json') or '/ai_daily/' in path:
             if ours.get('date','') < theirs.get('date',''):return theirs
             if ours.get('date') != theirs.get('date'):return ours
+            if base.get('date') != ours.get('date'):
+                base = {}
             merged={**theirs,**ours,'accounts':{},'provider_pauses':{}}
             for key in set(ours.get('accounts',{}))|set(theirs.get('accounts',{})):
                 a=ours.get('accounts',{}).get(key,{});b=theirs.get('accounts',{}).get(key,{});previous=base.get('accounts',{}).get(key,{})

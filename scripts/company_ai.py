@@ -162,6 +162,9 @@ class JobAI:
         stat.setdefault('extraction_calls', stat.get('calls',0))
         stat.setdefault('probe_calls', 0)
         stat.setdefault('probe_successes', 0)
+        # Repair totals from older daily snapshots using measured sub-counters.
+        stat['calls'] = max(stat.get('calls',0),stat['extraction_calls']+stat['probe_calls'])
+        stat['successes'] = max(stat.get('successes',0),stat['probe_successes'])
 
     def flush(self):
         self.state['updated_at'] = utcnow().isoformat()

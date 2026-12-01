@@ -11,7 +11,7 @@ Features:
 - Indeed block detection with 1-minute cooldown + auto-resume
 - Stores to Turso DB with deduplication via UNIQUE(url)
 - Progress tracking via scrape_progress.json
-- 20-day retention: removes old jobs
+- 30-day public listing retention; retained identities prevent old jobs resurfacing
 
 Usage:
   py -3.11 step3_big_company_scrape.py           # Full run (all 150 companies)
@@ -47,7 +47,7 @@ BATCH_SIZE = 50
 COOLDOWN_SECONDS = 60       # 1 minute wait on block
 MAX_RETRIES = 3
 RESULTS_PER_SEARCH = 50
-KEEP_DAYS = 20              # Delete jobs older than 20 days
+KEEP_DAYS = 30              # Shared retention contract; identity history is retained.
 
 LOCATIONS = [
     "Bangalore, India",
@@ -147,7 +147,7 @@ def clean_old_jobs(jobs):
 def save_jobs(all_jobs):
     """Extract transient descriptions, then persist the common 30-day catalog."""
     from scripts.company_job_store import save_legacy_batch
-    return save_legacy_batch(enrich_jobs(all_jobs), root=os.getcwd())
+    return save_legacy_batch(all_jobs, root=os.getcwd(), fetch_details=True)
 
 
 def is_blocked(error):
@@ -167,7 +167,7 @@ def scrape_company(company_name, locations, results_wanted=50, proxy_list=None):
     if jobs:
         return jobs, blocked
     from scripts.company_sources import scrape_verified_company
-    recovered = scrape_verified_company(company_name, results_wanted)
+    recovered = scrape_verified_company(company_name, results_wanted, include_details=False)
     if recovered:
         print(f"   Official career fallback: {len(recovered)} linked jobs")
         # The company has been processed through a different source; do not retry
@@ -275,19 +275,10 @@ def run(test_limit=None):
     print(f"  Mode: Indeed -> Original Direct Apply Links")
     print("=" * 60)
 
-    # Also clean old jobs from DB on startup
-    big_jobs_path = os.path.join("workday_scraper", "big_company_jobs.json")
-    if os.path.exists(big_jobs_path):
-        try:
-            with open(big_jobs_path, "r", encoding="utf-8") as f:
-                jobs_list = json.load(f)
-            # Remove old ones
-            jobs_list = clean_old_jobs(jobs_list)
-            # Save back
-            with open(big_jobs_path, "w", encoding="utf-8") as f:
-                json.dump(jobs_list, f, indent=4)
-        except Exception as e:
-            print(f"  [WARN] Failed to clean old local jobs: {e}")
+    # Seed durable identities before removing expired public listings.
+    from scripts.company_job_store import save_legacy_batch
+    from scripts.company_run_report import record_source_result, finish_report
+    save_legacy_batch([], root=os.getcwd())
 
     # Check for resume from previous blocked run
     progress = load_progress()
@@ -298,6 +289,7 @@ def run(test_limit=None):
             print(f"\n  Resuming from company #{start_index + 1}: {companies[start_index]}")
         else:
             print(f"\n  All companies already scraped today!")
+            finish_report(os.getcwd())
             return
 
     print("  Local file workday_scraper/big_company_jobs.json handles deduplication.")
@@ -326,6 +318,7 @@ def run(test_limit=None):
             elapsed_min = int((time.time() - START_TIME) / 60)
             print(f"\n  TIME LIMIT ({elapsed_min} min). Saving progress and stopping.")
             save_progress(i - 1)
+            finish_report(os.getcwd(), 'checkpointed')
             print(f"  Progress saved. GitHub Action will restart in 10 minutes.")
             return
 
@@ -345,6 +338,10 @@ def run(test_limit=None):
                 company_stats.append((company, total_parsed, inserted_count))
             else:
                 company_stats.append((company, 0, 0))
+
+            record_source_result(os.getcwd(), company,
+                'ok' if company_jobs else 'blocked' if was_blocked else 'no_usable_sample',
+                returned=len(company_jobs), source='Indeed search / official career recovery')
 
             if was_blocked:
                 blocked_count += 1
@@ -384,6 +381,7 @@ def run(test_limit=None):
     print(f"     Times blocked       : {blocked_count}")
     print("=" * 60)
     print(f"\n  DONE!")
+    finish_report(os.getcwd())
 
 
 if __name__ == "__main__":

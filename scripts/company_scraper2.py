@@ -89,6 +89,9 @@ def run(configs, root, max_seconds=20700, browser=True, max_jobs=None):
         report['updated_at'] = checkpoint['updated_at']
         report['catalog_total'] = len(store.jobs)
         report['new_jobs'] = store.new_count
+        report['jobs_deleted'] = store.jobs_deleted
+        report['retention'] = {'days':30,'expired_jobs_removed':len(store.retention_deleted_keys),
+                               'closed_jobs_removed':len(store.closed_deleted_keys),'expired_ids_retained':True}
         atomic_json(report_path,report)
         atomic_json(directory / 'runs' / (report['workflow_run_id']+'.json'),report)
 
@@ -103,7 +106,7 @@ def run(configs, root, max_seconds=20700, browser=True, max_jobs=None):
         entry = {'company':config['company'], 'board_id':board_id, 'status':result.status,
                  'http_status':result.http_status, 'returned_records':result.returned, 'india_jobs':len(result.jobs),
                  'complete_snapshot':result.complete, 'new_jobs':0,'existing_jobs':0,'old_jobs':0,
-                 'descriptions_read':0,'ai_enriched':0,'locations':{},'walkins':0,'note':result.note}
+                 'descriptions_read':0,'ai_enriched':0,'locations':{},'walkins':0,'note':result.note,'known_ai_skipped':0}
         report['companies'].append(entry)
         completed_board = True
         present = set()
@@ -116,13 +119,10 @@ def run(configs, root, max_seconds=20700, browser=True, max_jobs=None):
             if STOP or time.monotonic()-started >= max_seconds-45 or (max_jobs and len(processed) >= max_jobs):
                 completed_board = False
                 break
-            original = posted_day(job.get('date_posted') or job.get('posted'))
-            # Already known jobs retain metadata and their original discovery date.
-            previous = store.jobs.get(key, {})
-            history_entry = store.history(config['company'])['entries'].get(key,{})
-            first_day = posted_day(history_entry.get('first_seen'))
-            expired = (original and (india_today()-original).days >= 30) or (first_day and (india_today()-first_day).days >= 30)
-            if (not store.is_known(job) or (not previous.get('metadata_checked_at') and ai.available())) and not expired:
+            # Check both the live catalog and retained identities before reading details.
+            if store.is_known(job):
+                entry['known_ai_skipped'] += 1
+            if store.should_enrich(job):
                 posting_details(job,config,allow_browser=browser)
                 if job.get('description'):
                     entry['descriptions_read'] += 1

@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from scripts.job_archive_paths import ARCHIVE_DIRECTORY, ARCHIVE_PREFIX, archive_chunk_number, archive_chunks
+from scripts.job_retention import age_identity, expired, india_today, listing_day
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
@@ -366,17 +367,23 @@ def read_saved_jobs(path):
 
 _archive_root = None
 _archived_keys = set()
+_archived_ages = {}
 
 
 def archived_keys(refresh=False):
     # Each scraper has a single writer in its checkout. A replay after a Git pull
     # uses a fresh process against the current archives.
-    global _archive_root, _archived_keys
+    global _archive_root, _archived_keys, _archived_ages
     if refresh or _archive_root != ROOT_DIR:
-        _archived_keys = {
-            archive_key(job) for path in get_all_chunk_files()
-            for job in read_saved_jobs(path) if isinstance(job, dict)
-        }
+        _archived_keys, _archived_ages = set(), {}
+        for path in get_all_chunk_files():
+            for job in read_saved_jobs(path):
+                if not isinstance(job,dict):
+                    continue
+                _archived_keys.add(archive_key(job))
+                key, day = age_identity(job), listing_day(job)
+                if day:
+                    _archived_ages[key] = min(day, _archived_ages.get(key,day))
         _archive_root = ROOT_DIR
     return _archived_keys
 
@@ -499,7 +506,8 @@ def store_jobs_granular(jobs):
         return 0
         
     merging = bool(os.environ.get("IS_MERGING_TEMP"))
-    cutoff_date = (datetime.now() - timedelta(days=25)).strftime("%Y-%m-%d")
+    today = india_today()
+    complete = archived_keys()
     
     from collections import defaultdict
     from scripts.split_existing_jobs import slugify, clean_location, get_role_slug
@@ -549,7 +557,9 @@ def store_jobs_granular(jobs):
             date_str = datetime.now().strftime("%Y-%m-%d")
             j["date_posted"] = date_str
             
-        if not merging and date_str and len(date_str) >= 10 and date_str[:10] < cutoff_date:
+        day = min(filter(None, (listing_day(j,today), _archived_ages.get(age_identity(j)))), default=today)
+        j['first_seen'] = day.isoformat()
+        if not merging and expired(j,today):
             continue
             
         if not j.get("role_category"):
@@ -566,7 +576,6 @@ def store_jobs_granular(jobs):
         
     from scripts.optimize_shards import compact_job
 
-    complete = archived_keys()
     additions = {}
     shard_changes = {}
     new_to_shards = []
@@ -581,7 +590,7 @@ def store_jobs_granular(jobs):
         for job in incoming:
             url, title = get_job_url(job), get_job_title_company_key(job)
             prior = (by_url.get(url) if url else None) or (by_title.get(title) if title else None)
-            if prior is None:
+            if prior is None and not expired(job,today):
                 new_rows.append(job)
                 if url:
                     by_url[url] = job
@@ -612,6 +621,10 @@ def store_jobs_granular(jobs):
 
     append_to_archival_chunks(list(additions.values()))
     complete.update(additions)
+    for job in additions.values():
+        key, day = age_identity(job), listing_day(job,today)
+        if day:
+            _archived_ages[key] = min(day,_archived_ages.get(key,day))
     for path, rows in shard_changes.items():
         safe_write_json(path, rows)
     update_indexes_after_add(new_to_shards, new_files_count=new_files)

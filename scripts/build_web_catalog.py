@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import gzip
 import json
+import os
 import re
 import sqlite3
 import subprocess
@@ -14,18 +15,20 @@ from urllib.parse import urlsplit
 import tempfile
 from collections import Counter, defaultdict
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 if __package__:
     from .job_archive_paths import archive_chunks
+    from .job_retention import DAYS, age_identity, listing_day, india_today, parse_day
 else:
     from job_archive_paths import archive_chunks
+    from job_retention import DAYS, age_identity, listing_day, india_today, parse_day
 
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES = {'bengaluru': 'bangalore', 'blr': 'bangalore', 'new delhi': 'delhi'}
 WALKIN = re.compile(r'\b(?:walk[ -]?in|walking interview|direct interview)\b', re.I)
-BUILD_VERSION = 6
+BUILD_VERSION = 7
 PORTALS = ('telegram_message', 'telegram_post', 'google_images', 'freshersworld', 'internshala', 'workindia', 'timesjobs', 'linkedin', 'naukri', 'foundit', 'glassdoor', 'shine', 'hirist', 'apna')
 PREPARED_FILTER_BUILDER = ROOT / 'scripts/build_prepared_job_filters.mjs'
 PREPARED_FILTER_INPUTS = (
@@ -120,18 +123,53 @@ def write_json(path, value):
     return data
 
 
+def previous_expired_count(root, summary, expired_keys):
+    """Count actual removals from the previous public snapshot, not archive size."""
+    if not expired_keys or not summary:
+        return 0
+    try:
+        manifest = checked_catalog_path(root, summary['manifest'])
+        data = json.loads(gzip.decompress(manifest.read_bytes()))
+        removed = set()
+        for descriptor in data['pages']:
+            path = checked_catalog_path(root, descriptor['path'])
+            for row in json.loads(gzip.decompress(path.read_bytes())):
+                j = normalize(row)
+                values = [j.get('url'), j['title'].strip().lower(), str(j.get('company','')).strip().lower(), city_name(j.get('location'))]
+                key = hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()
+                if key in expired_keys:
+                    removed.add(key)
+        return len(removed)
+    except (OSError, ValueError, KeyError, TypeError):
+        # A missing old page cannot be represented as a confirmed zero.
+        return None
+
+
+def checked_catalog_path(root, relative):
+    path = (root / relative).resolve()
+    if not path.is_relative_to((root / 'data/web').resolve()):
+        raise ValueError('Invalid previous catalog path')
+    return path
+
+
 def build(root=ROOT, page_size=250):
     root = Path(root)
     out = root / 'data/web'
     with tempfile.TemporaryDirectory() as temporary, closing(sqlite3.connect(str(Path(temporary) / 'sort.db'))) as db:
-        db.execute('CREATE TABLE jobs (id TEXT PRIMARY KEY, date TEXT, payload TEXT, walkin INTEGER, city TEXT, source TEXT)')
+        db.execute('CREATE TABLE jobs (id TEXT PRIMARY KEY, date TEXT, payload TEXT, walkin INTEGER, city TEXT, source TEXT, age_key TEXT)')
+        db.execute('CREATE TABLE ages (id TEXT PRIMARY KEY, first_day TEXT NOT NULL)')
+        today = india_today()
+        cutoff = (today - timedelta(days=DAYS)).isoformat()
+        undated_path = out / 'undated_first_seen.json'
+        undated = json.loads(undated_path.read_bytes()) if undated_path.exists() else {}
         archives = archive_chunks(root)
         shards = sorted((root / 'data/jobs').glob('*/*.json'))
         if not archives and not shards:
             raise ValueError('No job source files found; keeping the previously published catalog')
         sources = archives + shards + [root / 'data/index/walkin_jobs.json', root / 'scraped_image_walkin_jobs.json']
         inputs_hash = hashlib.sha256()
-        inputs_hash.update(f'web-catalog-{BUILD_VERSION}-{page_size}'.encode())
+        # Even unchanged source files must expire on the next India calendar day.
+        inputs_hash.update(f'web-catalog-{BUILD_VERSION}-{page_size}-{today}'.encode())
         for rules in PREPARED_FILTER_INPUTS:
             inputs_hash.update(rules.read_bytes())
         input_counts = Counter()
@@ -156,15 +194,27 @@ def build(root=ROOT, page_size=250):
             input_counts[kind] += len(rows)
             hint = next((s for s in PORTALS if path.stem.startswith(s + '_')), '') if kind == 'shard' else 'google_images' if path.name == 'scraped_image_walkin_jobs.json' else ''
             inserts = []
+            ages = []
             for row in rows:
                 if not isinstance(row, dict):
                     continue
                 j = normalize(row, hint)
+                age_key = age_identity({**row, 'url': j['url']})
+                day = listing_day(row, today)
+                day_text = (day or today).isoformat()
+                absolute = any(parse_day(row.get(field)) for field in ('date_posted','job_posted_date','posted','date',
+                               'datePosted','first_seen','firstSeen','fetched_at','fetchedAt','created_at'))
+                if not absolute:
+                    undated.setdefault(age_key, day_text)
+                if age_key in undated:
+                    day_text = min(day_text,undated[age_key])
+                ages.append((age_key, day_text))
                 identity = [j.get('url'), j['title'].strip().lower(), str(j.get('company', '')).strip().lower(), city_name(j.get('location'))]
                 key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
-                inserts.append((key, j['date_posted'], json.dumps(j, ensure_ascii=False, separators=(',', ':')), int(j['is_walkin']), city_name(j.get('location')), j['source']))
+                inserts.append((key, j['date_posted'], json.dumps(j, ensure_ascii=False, separators=(',', ':')), int(j['is_walkin']), city_name(j.get('location')), j['source'], age_key))
             prefer = "excluded.date>jobs.date OR excluded.walkin>jobs.walkin OR (jobs.source='other' AND excluded.source!='other')"
-            db.executemany(f'''INSERT INTO jobs VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+            db.executemany('INSERT INTO ages VALUES (?,?) ON CONFLICT(id) DO UPDATE SET first_day=MIN(first_day,excluded.first_day)', ages)
+            db.executemany(f'''INSERT INTO jobs VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
                 date=MAX(jobs.date,excluded.date),
                 source=CASE WHEN {prefer} THEN excluded.source ELSE jobs.source END,
                 walkin=MAX(jobs.walkin,excluded.walkin),
@@ -178,6 +228,14 @@ def build(root=ROOT, page_size=250):
             if previous.get('inputs_hash') == inputs_hash.hexdigest() and previous.get('page_size') == page_size:
                 print('Source jobs unchanged; keeping the existing published snapshot.', flush=True)
                 return previous
+        else:
+            previous = {}
+        expired_keys = {row[0] for row in db.execute('SELECT jobs.id FROM jobs JOIN ages ON jobs.age_key=ages.id WHERE ages.first_day<=?', (cutoff,))}
+        deleted = previous_expired_count(root, previous, expired_keys)
+        db.execute('DELETE FROM jobs WHERE age_key IN (SELECT id FROM ages WHERE first_day<=?)', (cutoff,))
+        # First-seen metadata survives compact shards and browser fallback paths.
+        db.execute("UPDATE jobs SET payload=json_set(payload,'$.first_seen',(SELECT first_day FROM ages WHERE ages.id=jobs.age_key))")
+        write_json(undated_path, undated)
         db.execute('CREATE INDEX newest ON jobs(date DESC, id)')
         db.execute('CREATE INDEX walkin_city ON jobs(walkin,city,date DESC,id)')
         db.execute('CREATE INDEX source_date ON jobs(source,date DESC,id)')
@@ -235,6 +293,12 @@ def build(root=ROOT, page_size=250):
             'sources': counts('source'), 'locations': counts('city'),
             'walkins': {'total': db.execute('SELECT count(*) FROM jobs WHERE walkin=1').fetchone()[0], 'locations': counts('city', 'WHERE walkin=1'), 'sources': counts('source', 'WHERE walkin=1'), 'source_locations': dict(cross), 'date_groups': [[city, src, json.loads(raw), date, count] for (city, src, raw, date), count in date_groups.items()]}
         }
+        report = {'schema_version':1, 'generated_at':summary['generated_at'], 'workflow_run_id':os.environ.get('GITHUB_RUN_ID'),
+                  'days':DAYS, 'cutoff':cutoff, 'active_jobs':summary['total_jobs'], 'expired_excluded':len(expired_keys),
+                  'jobs_deleted':deleted, 'identity_history_preserved':True,
+                  'policy':'30-day public listing expiry. Source archives remain identity and save-recovery receipts.'}
+        write_json(out / 'retention_report.json', report)
+        summary['retention'] = {k:report[k] for k in ('days','cutoff','expired_excluded','jobs_deleted')}
         source_locations = defaultdict(dict)
         for source, city, count in db.execute('SELECT source,city,count(*) FROM jobs GROUP BY source,city'):
             source_locations[source][city] = count

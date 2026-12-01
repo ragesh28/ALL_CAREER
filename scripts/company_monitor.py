@@ -1,0 +1,214 @@
+"""Build public company operations evidence without credentials or job descriptions."""
+import ast
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import re
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+from scripts.company_ai import atomic_json, load_json
+from scripts.company_identity import canonical_company, employer_key
+from scripts.company_job_store import identity, posted_day, india_today
+
+WORKFLOWS = {'indeed':'big_company_scrape.yml','direct':'api_call_jobs.yml',
+             'md':'api_call_jobs2.yml','boards':'big_company_scraper_2.yml'}
+AI_SECRETS = {'cloudflare':'CLOUDFLARE_WORKERS_AI_ACCOUNTS','gemini':'GEMINI_API_KEYS',
+              'groq':'GROQ_API_KEYS','mistral':'MISTRAL_API_KEYS','openrouter':'OPENROUTER_API_KEYS'}
+
+
+def read(path, default):
+    try:
+        return load_json(path, default)
+    except (OSError, ValueError, TypeError):
+        return default
+
+
+def public_url(value):
+    try:
+        parts = urlsplit(str(value or '').strip())
+        if parts.scheme not in ('http','https') or not parts.hostname or parts.username or parts.password:
+            return ''
+        query = [(k,v) for k,v in parse_qsl(parts.query) if not re.search('token|key|secret|auth|password',k,re.I)]
+        return urlunsplit((parts.scheme,parts.netloc,parts.path,urlencode(query),''))
+    except ValueError:
+        return ''
+
+
+def company_registry(root):
+    root = Path(root)
+    rows = {}
+    def add(name, url='', engine='recovery', method='', board_id=''):
+        name = canonical_company(name)
+        if not name:
+            return
+        key = employer_key(name)
+        row = rows.setdefault(key,{'company':name,'career_url':'','sources':[],'workflows':[]})
+        if public_url(url) and not row['career_url']:
+            row['career_url'] = public_url(url)
+        source = {'engine':engine,'method':method or engine,'board_id':board_id}
+        if source not in row['sources']:
+            row['sources'].append(source)
+        workflow = WORKFLOWS.get(engine)
+        if workflow and workflow not in row['workflows']:
+            row['workflows'].append(workflow)
+    for path, engine in [('scripts/company_sources.json','recovery'),('scripts/company_scraper2_sources.json','boards'),('workday_scraper/companies_links.json','direct')]:
+        for row in read(root/path,[]):
+            add(row.get('company'), row.get('career_url') or next(iter(row.get('urls') or []),''), engine,
+                row.get('ats') or ('Public API/browser recovery' if engine=='recovery' else ''),row.get('board_id',''))
+    path = root/'step3_big_company_scrape.py'
+    if path.exists():
+        for node in ast.parse(path.read_text(encoding='utf-8')).body:
+            if isinstance(node,ast.Assign) and any(isinstance(target,ast.Name) and target.id=='TOP_COMPANIES' for target in node.targets):
+                try:
+                    for name in ast.literal_eval(node.value):
+                        add(name,engine='indeed',method='Indeed search / official recovery')
+                except (ValueError, TypeError):
+                    pass
+    path = root/'job_api_calls.md'
+    if path.exists():
+        for block in re.split(r'\n## ',path.read_text(encoding='utf-8')):
+            header = re.match(r'\d+\.\s+(.+?)(?:\s*\(|$)',block)
+            if header:
+                endpoint = re.search(r'`(?:GET |POST )?(https?://[^`\s]+)',block)
+                add(header[1],endpoint[1] if endpoint else '', 'md','Configured API/browser board')
+    return sorted(rows.values(),key=lambda row:row['company'].casefold())
+
+
+def classify_source(row):
+    status = str(row.get('status') or row.get('outcome') or 'not_checked').lower()
+    note = str(row.get('note') or row.get('reason') or '').lower()
+    provider = row.get('error_scope') == 'provider' or status.startswith(('proxy_','provider_'))
+    provider |= status in ('run_request_budget_spent','no_healthy_configured_provider')
+    provider |= bool(re.search(r'(?:hasdata|scraperapi|scrapingant|oxylabs|webshare).*(?:quota|credits|authentication|exhausted|unavailable)',note))
+    if provider:
+        return 'provider_issue','Collection is waiting for a proxy/provider.'
+    if status in ('ok','browser_ok','working','success','collected'):
+        if row.get('returned_records',row.get('india_jobs')) == 0:
+            return 'needs_review','The reader reported success without usable job records.'
+        return 'working','The reader returned jobs.'
+    if status in ('empty_confirmed','no_openings'):
+        return 'no_openings','A complete collection confirmed no current openings.'
+    if status in ('blocked','rate_limited','http_error','endpoint_error','invalid_configuration') or row.get('http_status') in (401,403,404,410,429,500,502,503):
+        return 'source_error', {'blocked':'The source reported blocking.','rate_limited':'The source rate-limited collection.',
+                'invalid_configuration':'The source configuration needs attention.'}.get(status,'The source request failed.')
+    if status in ('not_checked','pending','unknown','not_reported'):
+        return 'not_checked','No recent run result is available.'
+    return 'needs_review', {'no_india_sample':'The reader did not confirm an India job.',
+            'browser_failed':'The browser reader did not complete.', 'no_usable_sample':'No usable job was returned; this does not confirm an empty board.',
+            'partial':'Only a partial collection was obtained.'}.get(status,'The collection needs review.')
+
+
+def timestamp(value):
+    try:
+        return datetime.fromisoformat(str(value).replace('Z','+00:00')).astimezone(timezone.utc)
+    except (ValueError, TypeError):
+        return None
+
+
+def run_reports(root):
+    directory = Path(root)/'data/company_scraper2'
+    reports = {}
+    for path in [directory/'latest.json',*sorted((directory/'runs').glob('*.json'))]:
+        value = read(path,{})
+        if not isinstance(value,dict) or not value.get('workflow_run_id'):
+            continue
+        run = str(value['workflow_run_id'])
+        if run not in reports or str(value.get('updated_at','')) > str(reports[run].get('updated_at','')):
+            reports[run] = value
+    return list(reports.values())
+
+
+def ai_profiles(state):
+    profiles = []
+    keys = state.get('configured_keys')
+    for key, stat in state.get('accounts',{}).items():
+        configured = key in keys if isinstance(keys,list) else stat.get('configured',True)
+        if not configured:
+            continue
+        profiles.append({k:stat[k] for k in ('provider','slot','status','calls','successes','extraction_calls','probe_calls','probe_successes',
+                         'credential_status','credential_http_status','credential_checked_at','models','model','retry_at','checked_at',
+                         'last_probe_at','input_tokens','output_tokens','token_usage_measured') if k in stat})
+    providers = []
+    for provider in AI_SECRETS:
+        rows = [row for row in profiles if row.get('provider')==provider]
+        providers.append({'provider':provider,'secret_name':AI_SECRETS[provider],'configured':len(rows),
+                          'used_for_jobs':sum(row.get('extraction_calls',row.get('calls',0)-row.get('probe_calls',0))>0 for row in rows),
+                          'credential_verified':sum(row.get('credential_status')=='verified' for row in rows),
+                          'working':sum(row.get('status')=='working' for row in rows),
+                          'job_calls':sum(row.get('extraction_calls',row.get('calls',0)-row.get('probe_calls',0)) for row in rows),
+                          'health_calls':sum(row.get('probe_calls',0) for row in rows)})
+    return {'date':state.get('date'),'updated_at':state.get('updated_at'),'day_timezone':'UTC',
+            'profiles':sorted(profiles,key=lambda r:(r['provider'],r.get('slot',0))), 'providers':providers,
+            'configuration_errors':state.get('configuration_errors',[]),
+            'quota_note':'Request counts are measured. Provider credit balances are shown only when reported by that provider.'}
+
+
+def build_monitor(root='.', extra_reports=(), workflows=()):
+    root = Path(root)
+    now = datetime.now(timezone.utc)
+    companies = company_registry(root)
+    registry = {employer_key(row['company']):row for row in companies}
+    reports = run_reports(root) + list(extra_reports)
+    workflow_by_run = {str(w.get('runId')):w.get('workflowFile') for w in workflows if w.get('runId')}
+    results = {}
+    for report in sorted(reports,key=lambda r:r.get('updated_at') or r.get('started_at') or ''):
+        run_id = str(report.get('workflow_run_id',''))
+        workflow = workflow_by_run.get(run_id) or report.get('workflow_file') or ('big_company_scraper_2.yml' if not report.get('workflow') else '')
+        for raw in report.get('companies',[]):
+            key = employer_key(canonical_company(raw.get('company')))
+            if key not in registry:
+                continue
+            checked = raw.get('checked_at') or report.get('updated_at') or report.get('started_at')
+            category, explanation = classify_source(raw)
+            row = {k:raw[k] for k in ('status','http_status','india_jobs','returned_records','new_jobs','existing_jobs','old_jobs','descriptions_read','ai_enriched','known_ai_skipped','complete_snapshot','source') if k in raw}
+            row.update(category=category,explanation=explanation,checked_at=checked,workflow=workflow,run_id=run_id,
+                       stale=not timestamp(checked) or now-timestamp(checked)>timedelta(hours=72),
+                       run_url=f'https://github.com/ragesh28/ALL_CAREER/actions/runs/{run_id}' if run_id.isdigit() else '')
+            results[(key,workflow)] = row
+    catalog = read(root/'workday_scraper/big_company_jobs.json',[])
+    saved = Counter(canonical_company(row.get('company')) for row in catalog)
+    overdue = 0
+    description_rows = 0
+    today = india_today()
+    for row in catalog:
+        dates = [value for value in (posted_day(row.get('first_seen') or row.get('fetched_at'),today),posted_day(row.get('date_posted') or row.get('posted'),today)) if value]
+        overdue += bool(dates and (today-min(dates)).days>=30)
+        description_rows += any(k.lower() in ('description','job_description','jobdescription','descriptionhtml') for k in row)
+    for key,row in registry.items():
+        checks = [check for (company,_),check in results.items() if company==key]
+        fresh = [check for check in checks if not check['stale']]
+        effective = fresh or []
+        if any(check['category']=='working' for check in effective):
+            selected = max((check for check in effective if check['category']=='working'),key=lambda c:c.get('checked_at') or '')
+        elif effective:
+            selected = max(effective,key=lambda c:c.get('checked_at') or '')
+        else:
+            selected = {'category':'not_checked','explanation':'No collection result in the last 72 hours.','checked_at':None,'status':'not_checked'}
+        row.update(selected,checks=checks,saved_jobs=saved[row['company']])
+    history_entries = expired_ids = 0
+    for path in (root/'data/company_job_history').glob('*.json'):
+        entries = read(path,{}).get('entries',{})
+        history_entries += len(entries)
+        expired_ids += sum(bool(entry.get('expired')) for entry in entries.values())
+    proxy = read(root/'data/company_scraper2/proxy_status.json',{})
+    proxy_profiles = proxy.get('profiles',[])
+    issues = [row for row in proxy_profiles if row.get('status') not in ('working','not_checked')]
+    counts = dict(Counter(row['category'] for row in companies))
+    source_failures = [{'company':row['company'],**check} for row in companies for check in row['checks']
+                       if not check['stale'] and check['category'] in ('source_error','needs_review')]
+    counts.update(companies=len(companies),saved_jobs=len(catalog),source_issues=sum(counts.get(category,0) for category in ('source_error','needs_review')),
+                  provider_issues=len(issues))
+    return {'schema_version':1,'generatedAt':now.isoformat(),'companies':companies,'counts':counts,'source_failures':source_failures,
+            'ai':ai_profiles(read(root/'data/company_scraper2/ai_status.json',{})),
+            'proxy_profiles':proxy_profiles,'proxy_checked_at':proxy.get('checked_at'),'provider_issues':issues,
+            'retention_all_jobs':read(root/'data/web/retention_report.json',{}),
+            'retention':{'days':30,'catalog_total':len(catalog),'overdue_listings':overdue,'retained_id_count':history_entries,
+                         'expired_ids_retained':expired_ids,'description_rows':description_rows,
+                         'policy':'Expired listings leave the public catalog; their IDs remain until complete absence checks and confirmed closure.'}}
+
+
+def write_monitor(root='.', extra_reports=(), workflows=()):
+    value = build_monitor(root,extra_reports,workflows)
+    atomic_json(Path(root)/'data/company_scraper2/monitor.json',value)
+    return value

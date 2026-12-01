@@ -47,7 +47,7 @@ def store_jobs_local(jobs, existing_jobs, company_name):
     from pathlib import Path
     from scripts.company_job_store import save_legacy_batch
     root = Path.cwd().parent if Path.cwd().name == 'workday_scraper' else Path.cwd()
-    return save_legacy_batch(jobs, existing=existing_jobs, company=company_name, root=root)
+    return save_legacy_batch(jobs, existing=existing_jobs, company=company_name, root=root, fetch_details=True)
 
 HEADERS = {"User-Agent": "Mozilla/5.0", "Accept": "application/json,text/html,*/*"}
 
@@ -1625,14 +1625,14 @@ def detect_and_scrape(company_name, ats_type, url, limit=2):
     from scripts.company_recovery import posting_url
     config = configuration(company_name) or {}
     if config.get("prefer_verified"):
-        recovered = scrape_verified_company(company_name, limit)
+        recovered = scrape_verified_company(company_name, limit, include_details=False)
         if recovered:
             return recovered
     rows = _detect_and_scrape(company_name, ats_type, url, limit)
     valid = [job for job in rows if job.get("title") and posting_url(job.get("apply_url") or job.get("url") or "")]
     if valid:
         return valid
-    return scrape_verified_company(company_name, limit)
+    return scrape_verified_company(company_name, limit, include_details=False)
 
 
 def _detect_and_scrape(company_name, ats_type, url, limit=2):
@@ -1779,6 +1779,11 @@ def main():
         return
 
     existing_jobs = load_existing_jobs()
+    from pathlib import Path
+    from scripts.company_job_store import save_legacy_batch
+    from scripts.company_run_report import record_source_result, finish_report
+    report_root = Path.cwd().parent if Path.cwd().name == 'workday_scraper' else Path.cwd()
+    save_legacy_batch([], existing=existing_jobs, root=report_root)
     print("  Initializing local storage chunk updates...")
 
     all_results = []
@@ -1794,12 +1799,13 @@ def main():
         print(f"\n[{i+1}/{len(companies)}] {name} ({ats})")
 
         if not urls:
+            record_source_result(report_root,name,'invalid_configuration',source=ats,note='No career URL configured')
             print(f"    -> NO LINK")
             not_working_companies.append(name)
             continue
 
         url = urls[0]
-        jobs = enrich_jobs(detect_and_scrape(name, ats, url, limit=1000))
+        jobs = detect_and_scrape(name, ats, url, limit=1000)
 
         if jobs:
             store_jobs_local(jobs, existing_jobs, name)
@@ -1818,7 +1824,7 @@ def main():
                         "source": "other",
                         **public_job(j),
                         "experience": j.get("experience", ""),
-                        "fetchedAt": fetched_at
+                        "fetchedAt": j.get('first_seen') or j.get('fetched_at') or fetched_at
                     })
             
             if formatted_jobs:
@@ -1837,9 +1843,11 @@ def main():
         else:
             not_working_companies.append(name)
             print(f"    -> FAILED (No jobs found or error)")
+        record_source_result(report_root,name,'ok' if jobs else 'no_usable_sample',returned=len(jobs),source=ats)
 
     if total_new_jobs > 0:
         print(f"\n  Successfully updated chunk files with new jobs.")
+    finish_report(report_root)
 
     print("\n" + "=" * 70)
     print("  FINAL SCRAPE REPORT")

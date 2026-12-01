@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 from scripts.company_ai import JobAI, validate_facts, load_json
 from scripts.company_boards import BoardResult, parse_payload, next_request
-from scripts.company_job_store import CompanyJobStore, canonical_url, identity, posted_day
+from scripts.company_job_store import CompanyJobStore, canonical_url, identity, posted_day, save_legacy_batch
 from scripts.company_scraper2 import run
 from scripts.company_proxy_health import provider_status, check_configuration
 
@@ -130,6 +130,43 @@ class ExtractionTests(unittest.TestCase):
 
 
 class IdentityTests(unittest.TestCase):
+    def test_legacy_history_and_url_aliases_skip_description_fetch_and_ai(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);store=CompanyJobStore(root,date(2026,11,1))
+            store.upsert(job());store.save()
+            with patch('scripts.company_job_store.india_today',return_value=date(2026,12,1)), \
+                 patch('scripts.company_job_details.enrich_jobs') as details, \
+                 patch('scripts.company_ai.extract_transient') as ai:
+                # Native ID missing in a later source; the URL still identifies the expired job.
+                save_legacy_batch([job(job_id='',description='Requires 2 years of experience')],root=root,fetch_details=True)
+                details.assert_called_once_with([])
+                ai.assert_not_called()
+            self.assertEqual(load_json(root/'data/big_company_jobs.json',[]),[])
+            self.assertEqual(len(load_json(root/'data/company_job_history/example.json',{})['entries']),1)
+
+    def test_same_batch_duplicate_job_uses_ai_once_then_becomes_known(self):
+        with tempfile.TemporaryDirectory() as temp, \
+             patch('scripts.company_ai.extract_transient') as ai, \
+             patch('scripts.company_job_details.enrich_jobs') as details:
+            save_legacy_batch([job(description='New job'),job(description='Same job')],root=temp,fetch_details=True)
+            self.assertEqual(ai.call_count,1)
+            self.assertEqual(len(details.call_args.args[0]),1)
+            self.assertEqual(len(load_json(Path(temp)/'data/big_company_jobs.json',[])),1)
+
+    def test_retention_deletion_keeps_the_identity_and_recent_jobs_live(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);store=CompanyJobStore(root,date(2026,11,1))
+            store.upsert(job());store.save()
+            later=CompanyJobStore(root,date(2026,12,1))
+            self.assertEqual(later.jobs_deleted,1)
+            self.assertTrue(later.is_known(job()))
+            self.assertFalse(later.should_enrich(job()))
+            self.assertEqual(later.upsert(job(date_posted='2026-12-01')),'old')
+            self.assertEqual(later.upsert(job(job_id='req-2',apply_url='https://example.test/job/2')),'new')
+            later.save()
+            self.assertEqual(len(load_json(root/'data/big_company_jobs.json',[])),1)
+            self.assertEqual(len(load_json(root/'data/company_job_history/example.json',{})['entries']),2)
+
     def test_publication_timestamp_is_converted_to_india_calendar_day(self):
         self.assertEqual(posted_day('2026-11-23T22:00:00Z',date(2026,11,24)),date(2026,11,24))
     def test_keeps_id_query_but_discards_tracking(self):

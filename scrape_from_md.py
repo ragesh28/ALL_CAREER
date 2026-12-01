@@ -1267,9 +1267,12 @@ def get_company_career_url(info):
 def update_big_company_jobs(all_results, company_info_map):
     from scripts.company_job_store import save_legacy_batch
     from scripts.company_job_details import confirmed_india_location
+    from scripts.company_run_report import record_source_result, finish_report
+    save_legacy_batch([], root=os.getcwd())
     total_scraped = total_india = new_jobs = 0
     for raw_name, result in all_results.items():
         if result.get('status') != 'OK':
+            record_source_result(os.getcwd(),clean_company_name(raw_name),'no_usable_sample',source='Configured API/browser board',note='No usable jobs returned by the configured reader')
             continue
         rows = result.get('all_jobs') or result.get('sample_jobs') or []
         if not isinstance(rows, list):
@@ -1278,8 +1281,9 @@ def update_big_company_jobs(all_results, company_info_map):
         normalize_job_links(rows, get_company_career_url(company_info_map.get(raw_name, {})))
         total_scraped += len(rows)
         total_india += sum(confirmed_india_location(j.get('location')) for j in rows)
-        enrich_jobs(rows)
-        new_jobs += save_legacy_batch(rows, company=company, root=os.getcwd())
+        new_jobs += save_legacy_batch(rows, company=company, root=os.getcwd(), fetch_details=True)
+        record_source_result(os.getcwd(),company,'ok' if rows else 'no_usable_sample',returned=len(rows),source='Configured API/browser board')
+    finish_report(os.getcwd())
     return total_scraped, total_india, new_jobs
 
 

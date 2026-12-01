@@ -1,4 +1,6 @@
 export interface Job {
+  first_seen?: string;
+  date_posted?: string;
   apply_url?: string;
   id?: number | string;
   _id?: number;
