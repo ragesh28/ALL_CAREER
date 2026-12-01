@@ -135,7 +135,8 @@ def ai_profiles(state):
             continue
         profiles.append({k:stat[k] for k in ('provider','slot','status','calls','successes','extraction_calls','probe_calls','probe_successes',
                          'credential_status','credential_http_status','credential_checked_at','models','model','retry_at','checked_at',
-                         'last_probe_at','input_tokens','output_tokens','token_usage_measured') if k in stat})
+                         'last_probe_at','input_tokens','output_tokens','token_usage_measured',
+                         'catalog_status','catalog_checked_at','available_models','contract_checks') if k in stat})
     providers = []
     for provider in AI_SECRETS:
         rows = [row for row in profiles if row.get('provider')==provider]
@@ -186,6 +187,7 @@ def catalog_retention(root):
 
 
 def build_monitor(root='.', extra_reports=(), workflows=()):
+    from scripts.company_experience import recovery_summary
     root = Path(root)
     now = datetime.now(timezone.utc)
     companies = company_registry(root)
@@ -244,6 +246,7 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
                   provider_issues=len(issues))
     return {'schema_version':1,'generatedAt':now.isoformat(),'companies':companies,'counts':counts,'source_failures':source_failures,
             'ai':ai_profiles(read(root/'data/company_scraper2/ai_status.json',{})),
+            'experience_recovery':recovery_summary(root,{identity(job) for job in catalog},{identity(job) for job in catalog if job.get('experience')}),
             'proxy_profiles':proxy_profiles,'proxy_checked_at':proxy.get('checked_at'),'provider_issues':issues,
             'retention_all_jobs':catalog_retention(root),
             'retention':{'days':30,'catalog_total':len(catalog),'overdue_listings':overdue,'retained_id_count':history_entries,

@@ -17,6 +17,7 @@ from scripts.company_ai import JobAI, atomic_json, load_json
 from scripts.company_boards import scrape_board, posting_details
 from scripts.company_job_details import details_from_record, confirmed_india_location
 from scripts.company_job_store import CompanyJobStore, identity, posted_day, india_today
+from scripts.company_experience import ExperienceRecovery
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'scripts/company_scraper2_sources.json'
@@ -77,6 +78,7 @@ def run(configs, root, max_seconds=20700, browser=True, max_jobs=None):
     store = CompanyJobStore(root)
     ai = JobAI(directory / 'ai_status.json')
     ai.deadline = started + max_seconds - 30
+    recovery = ExperienceRecovery(root,ai,ai.deadline)
     report = {'workflow_run_id':os.environ.get('GITHUB_RUN_ID','local'), 'cycle':checkpoint['cycle'], 'started_at':datetime.now(timezone.utc).isoformat(), 'companies':[], 'locations':{}, 'new_jobs':0, 'walkins':0, 'status':'running'}
     report_path = directory / 'latest.json'
     pending = [c for c in configs if c['board_id'] not in checkpoint['completed_boards']]
@@ -120,21 +122,20 @@ def run(configs, root, max_seconds=20700, browser=True, max_jobs=None):
                 completed_board = False
                 break
             # Check both the live catalog and retained identities before reading details.
-            if store.is_known(job):
+            if store.is_known(job) and not recovery.eligible(job,store):
                 entry['known_ai_skipped'] += 1
-            if store.should_enrich(job):
+            new_candidate = store.should_enrich(job)
+            if recovery.eligible(job,store):
+                recovery.process(job,store,lambda item:posting_details(item,config,allow_browser=browser))
+            elif new_candidate:
                 posting_details(job,config,allow_browser=browser)
                 if job.get('description'):
-                    entry['descriptions_read'] += 1
-                    job.update({k:v for k,v in details_from_record(job).items() if v})
-                    before = sum(s['successes'] for s in ai.state['accounts'].values())
-                    facts = ai.extract(job['description'])
-                    if sum(s['successes'] for s in ai.state['accounts'].values()) > before:
-                        job['metadata_checked_at'] = datetime.now(timezone.utc).isoformat()
-                    if facts:
-                        entry['ai_enriched'] += 1
-                    for k,v in facts.items():
+                    for k,v in ai.extract(job['description'],max_attempts=1).items():
                         if not job.get(k):job[k]=v
+            if job.get('description'):
+                entry['descriptions_read'] += 1
+            if job.get('metadata_checked_at'):
+                entry['ai_enriched'] += 1
             outcome = store.upsert(job)
             if outcome=='new':
                 entry['new_jobs'] += 1

@@ -9,7 +9,6 @@ import json
 import os
 import re
 import time
-from functools import lru_cache
 from urllib.parse import urlparse, urljoin
 
 import requests
@@ -177,6 +176,13 @@ def details_from_record(record):
     if record.get("minimumExperienceInYears") is not None:
         low, high = record["minimumExperienceInYears"], record.get("maximumExperienceInYears")
         result.setdefault("experience", f"{low}-{high} years" if high is not None else f"Minimum {low} years")
+    requirement = record.get('experienceRequirements')
+    if not result.get('experience') and isinstance(requirement,dict):
+        months = requirement.get('monthsOfExperience')
+        if isinstance(months,(int,float)) and not isinstance(months,bool) and 0<=months<=1200:
+            result['experience'] = 'Fresher' if months==0 else f'{months:g} months'
+    if not result.get('experience') and isinstance(requirement,str) and re.search(r'\d+\s*\+?\s*(?:years?|months?)|fresher|no\s+experience',requirement,re.I):
+        result['experience'] = text(requirement)[:180]
     if not result.get("date_posted") and record.get("postedTs"):
         from datetime import datetime, timezone
         try:
@@ -248,8 +254,7 @@ def _jobpostings(value):
                 yield from _jobpostings(child)
 
 
-@lru_cache(maxsize=2048)
-def fetch_details(url):
+def _fetch_details(url):
     """Only accept job-specific structured data or known description containers."""
     import json
     parsed = urlparse(url)
@@ -332,6 +337,8 @@ def fetch_details(url):
                     return {**details, "description_source": candidate}
                 continue
             soup = BeautifulSoup(response.text, "html.parser")
+            final_url = response.url if isinstance(getattr(response,'url',None),str) else candidate
+            page = urlparse(final_url)
             if parsed.hostname == "careers.zohocorp.com":
                 for records in inline_job_data(soup):
                     for row in records if isinstance(records, list) else []:
@@ -353,7 +360,7 @@ def fetch_details(url):
                     if posted:
                         details["date_posted"] = posted.group(1)
                     return {**details, "description_source": candidate}
-            if parsed.hostname in ("www.google.com", "google.com") and "/careers/applications/jobs/results/" in parsed.path:
+            if page.hostname in ("www.google.com", "google.com") and "/careers/applications/jobs/results/" in page.path:
                 sections = []
                 for heading in soup.find_all(["h2", "h3"]):
                     label = heading.get_text(" ", strip=True).lower().rstrip(":")
@@ -366,7 +373,7 @@ def fetch_details(url):
                 try:
                     for job in _jobpostings(json.loads(script.string or script.get_text())):
                         # Avoid borrowing a different job's description from list pages.
-                        if job.get("url") and str(job["url"]).split("?")[0].rstrip("/") != url.split("?")[0].rstrip("/"):
+                        if job.get("url") and str(job["url"]).split("?")[0].rstrip("/") not in {target.split("?")[0].rstrip("/") for target in (url,final_url)}:
                             continue
                         details = details_from_record(job)
                         if details.get("description"):
@@ -381,6 +388,23 @@ def fetch_details(url):
         except (requests.RequestException, ValueError, TypeError):
             continue
     return {}
+
+
+_detail_cache = {}
+
+
+def fetch_details(url):
+    # Empty failures must be retried; caching them made recovery a no-op.
+    if url in _detail_cache:
+        return dict(_detail_cache[url])
+    details = _fetch_details(url)
+    if details.get('description'):
+        if len(_detail_cache)>=2048:_detail_cache.pop(next(iter(_detail_cache)))
+        _detail_cache[url] = dict(details)
+    return details
+
+
+fetch_details.cache_clear = _detail_cache.clear
 
 
 def enrich_jobs(jobs, limit=None):

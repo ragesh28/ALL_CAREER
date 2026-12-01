@@ -85,11 +85,14 @@ export const fetchJsonWithFallback = async <T = any>(
   fallbackPaths: string[] = []
 ): Promise<T | null> => {
   const allPaths = [primaryPath, ...fallbackPaths];
+  // Company metadata can be repaired without adding a new job or changing its
+  // first-seen date. Reload the mutable list instead of reusing an old response.
+  const fresh = /(?:^|\/)big_company_jobs\.json$/.test(primaryPath);
 
   for (const p of allPaths) {
     if (p.startsWith('http://') || p.startsWith('https://')) {
       try {
-        const res = await fetch(p);
+        const res = await fetch(fresh ? freshDataUrl(p) : p, fresh ? { cache: 'no-store' } : undefined);
         if (res.ok) {
           const data = await res.json();
           if (data) return data as T;
@@ -115,7 +118,7 @@ export const fetchJsonWithFallback = async <T = any>(
 
     for (const url of uniqueCandidates) {
       try {
-        const res = await fetch(url);
+        const res = await fetch(fresh ? freshDataUrl(url) : url, fresh ? { cache: 'no-store' } : undefined);
         if (res.ok) {
           const data = await res.json();
           if (data) return data as T;

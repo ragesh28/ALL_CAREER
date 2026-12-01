@@ -66,7 +66,7 @@ class ExtractionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             session=Mock()
             session.get.return_value=response(200,{'data':[]})
-            session.post.return_value=response(200,{'choices':[{'message':{'content':'{}'}}],'usage':{'prompt_tokens':12,'completion_tokens':3}})
+            session.post.return_value=response(200,{'choices':[{'message':{'content':json.dumps({'experience':{'value':'2 years','evidence':'at least 2 years of work experience'},'experience_status':'mentioned'})}}],'usage':{'prompt_tokens':12,'completion_tokens':3}})
             ai=JobAI(Path(directory)/'status.json',{'GROQ_API_KEYS':'fake-secret'},session)
             ai.probe()
             stat=next(iter(ai.state['accounts'].values()))
@@ -146,18 +146,18 @@ class IdentityTests(unittest.TestCase):
                  patch('scripts.company_ai.extract_transient') as ai:
                 # Native ID missing in a later source; the URL still identifies the expired job.
                 save_legacy_batch([job(job_id='',description='Requires 2 years of experience')],root=root,fetch_details=True)
-                details.assert_called_once_with([])
+                details.assert_not_called()
                 ai.assert_not_called()
             self.assertEqual(load_json(root/'data/big_company_jobs.json',[]),[])
             self.assertEqual(len(load_json(root/'data/company_job_history/example.json',{})['entries']),1)
 
     def test_same_batch_duplicate_job_uses_ai_once_then_becomes_known(self):
         with tempfile.TemporaryDirectory() as temp, \
-             patch('scripts.company_ai.extract_transient') as ai, \
+             patch('scripts.company_experience.ExperienceRecovery.process') as ai, \
              patch('scripts.company_job_details.enrich_jobs') as details:
             save_legacy_batch([job(description='New job'),job(description='Same job')],root=temp,fetch_details=True)
             self.assertEqual(ai.call_count,1)
-            self.assertEqual(len(details.call_args.args[0]),1)
+            details.assert_not_called()
             self.assertEqual(len(load_json(Path(temp)/'data/big_company_jobs.json',[])),1)
 
     def test_retention_deletion_keeps_the_identity_and_recent_jobs_live(self):

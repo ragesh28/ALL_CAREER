@@ -1,0 +1,72 @@
+name: Recover Big Company Experience
+on:
+  schedule:
+    - cron: '30 22 * * *' # 04:00 India; also runs after company collection.
+  workflow_run:
+    workflows: ['Big Company Scraper 2', 'API Call Jobs Scraper', 'api_call_jobs2', 'Big Company Jobs Scraper']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      companies:
+        description: Optional comma-separated employer names
+        type: string
+        default: ''
+      limit:
+        description: Maximum active jobs to check (1–500)
+        type: number
+        default: 100
+permissions:
+  contents: write
+concurrency:
+  group: company-experience-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONUNBUFFERED: '1'
+      CLOUDFLARE_WORKERS_AI_ACCOUNTS: ${{ secrets.CLOUDFLARE_WORKERS_AI_ACCOUNTS }}
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
+      MISTRAL_API_KEYS: ${{ secrets.MISTRAL_API_KEYS }}
+      OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
+      COMPANY_AI_MAX_CALLS: '1500'
+      COMPANY_AI_MAX_SECONDS: '6000'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /seen_job_ids.json
+            /workday_scraper/big_company_jobs.json
+            /data/big_company_jobs.json
+            /data/company_job_history/
+            /data/company_scraper2/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 curl_cffi
+      - name: Recover missing experience without republishing old jobs as new
+        env:
+          COMPANIES: ${{ inputs.companies }}
+          LIMIT: ${{ inputs.limit || 100 }}
+        run: python -m scripts.company_experience --companies "$COMPANIES" --limit "$LIMIT" --max-seconds 6600
+      - name: Save job metadata and bounded recovery outcomes
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPANY_PUBLISH_GITHUB_API: '1'
+        run: |
+          set -euo pipefail
+          git add -A -- workday_scraper/big_company_jobs.json data/big_company_jobs.json data/company_job_history data/company_scraper2
+          python -m scripts.publish_company_catalog
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experience-recovery-${{ github.run_id }}
+          retention-days: 7
+          path: data/company_scraper2/

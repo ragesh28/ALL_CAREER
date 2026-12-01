@@ -57,7 +57,7 @@ def record_batch(root, store, outcomes, descriptions_read=0, enriched=0):
         row['checked_at'] = timestamp()
         if outcome in ('new','existing','old'):
             row[{'new':'new_jobs','existing':'existing_jobs','old':'old_jobs'}[outcome]] += 1
-        if outcome != 'new':
+        if outcome != 'new' and not job.get('_recovery_attempted') and not job.get('_ai_enriched'):
             row['known_ai_skipped'] += 1
         row['descriptions_read'] += int(bool(job.get('_description_read')))
         row['ai_enriched'] += int(bool(job.get('_ai_enriched')))
