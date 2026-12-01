@@ -398,7 +398,7 @@ def fetch_details(url):
     if url in _detail_cache:
         return dict(_detail_cache[url])
     details = _fetch_details(url)
-    if details.get('description'):
+    if details.get('description') and not details['description'].rstrip().endswith(('...', '…')):
         if len(_detail_cache)>=2048:_detail_cache.pop(next(iter(_detail_cache)))
         _detail_cache[url] = dict(details)
     return details
