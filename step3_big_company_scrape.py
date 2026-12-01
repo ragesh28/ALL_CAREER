@@ -163,10 +163,14 @@ def is_blocked(error):
 
 def scrape_company(company_name, locations, results_wanted=50, proxy_list=None):
     """Keep Indeed's recent-job search, with verified official career recovery."""
+    from scripts.company_sources import configuration, scrape_verified_company
+    if (configuration(company_name) or {}).get('prefer_verified'):
+        recovered = scrape_verified_company(company_name,results_wanted,include_details=False)
+        if recovered:
+            return recovered,False
     jobs, blocked = _scrape_company(company_name, locations, results_wanted, proxy_list)
     if jobs:
         return jobs, blocked
-    from scripts.company_sources import scrape_verified_company
     recovered = scrape_verified_company(company_name, results_wanted, include_details=False)
     if recovered:
         print(f"   Official career fallback: {len(recovered)} linked jobs")

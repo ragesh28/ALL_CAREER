@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: '0 * * * *'
   workflow_run:
-    workflows: ['Big Company Scraper 2', 'API Call Jobs Scraper', 'api_call_jobs2', 'Big Company Jobs Scraper', 'Recover Big Company Experience', 'Check Company AI Health', 'Check API Credits', 'Publish Fast Web Catalog']
+    workflows: ['Big Company Scraper 2', 'API Call Jobs Scraper', 'api_call_jobs2', 'Big Company Jobs Scraper', 'Recover Big Company Experience', 'Check Company AI Health', 'Check API Credits', 'Check Company Sources', 'Publish Fast Web Catalog']
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -30,6 +30,7 @@ jobs:
             /data/company_scraper2/
             /data/company_job_history/
             /data/web/summary.json
+            /data/web/collection_history.json
             /data/web/retention_report.json
             /data/web/retention_runs/
             /data/admin_metrics.json

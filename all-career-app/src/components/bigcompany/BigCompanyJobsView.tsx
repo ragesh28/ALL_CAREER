@@ -3,9 +3,11 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Banknote, Route, BriefcaseBusiness, CalendarDays, History, Home, MapPin, RotateCcw, Search, Send, X } from 'lucide-react';
 import { AuthenticLogoBox } from '../alljobs/JobCard';
 import { ROLE_KEYWORDS } from '../../utils/filterUtils';
-import { matchesCompanyExperience } from '../../utils/companyExperience';
+import { matchesCompanyExperienceGroup } from '../../utils/companyExperience';
 import { bridgeService } from '../../services/bridgeService';
 import { resolveAssetUrl, fetchJsonWithFallback } from '../../utils/urlHelper';
+import { companyBusinessTypes, COMPANY_BUSINESS_LABELS, companyCityLabel, companyMatchesCity, type CompanyBusinessType } from '../../utils/companyJobPresentation';
+import { isExpiredListing } from '../../utils/jobRetention';
 import { STRING_THEORY_LOGO } from '../../utils/brandLogo';
 
 interface BigCompanyJob {
@@ -34,10 +36,10 @@ interface BigCompanyJobsViewProps {
 
 // 39 Top Cities from big_company_jobs.html
 const BIG_COMPANY_CITIES = [
-  'Bangalore', 'Bengaluru', 'Chennai', 'Hyderabad', 'Mumbai', 'Delhi', 'Pune', 'Noida', 'Kolkata', 
-  'Ahmedabad', 'Remote', 'Trivandrum', 'Kochi', 'Coimbatore', 'Jaipur', 'Lucknow', 'Indore', 
-  'Nagpur', 'Bhubaneswar', 'Patna', 'Chandigarh', 'Guwahati', 'Visakhapatnam', 'Surat', 'Vadodara', 
-  'Gurgaon', 'Ghaziabad', 'Faridabad', 'Thiruvananthapuram', 'Mangalore', 'Mysore', 'Trichy', 
+  'Bengaluru', 'Chennai', 'Hyderabad', 'Mumbai', 'Delhi', 'Pune', 'Noida', 'Kolkata',
+  'Ahmedabad', 'Remote', 'Trivandrum', 'Kochi', 'Coimbatore', 'Jaipur', 'Lucknow', 'Indore',
+  'Nagpur', 'Bhubaneswar', 'Patna', 'Chandigarh', 'Guwahati', 'Visakhapatnam', 'Surat', 'Vadodara',
+  'Gurgaon', 'Ghaziabad', 'Faridabad', 'Thiruvananthapuram', 'Mangalore', 'Mysore', 'Trichy',
   'Madurai', 'Bhopal', 'Nashik', 'Secunderabad', 'Guntur', 'Vijayawada', 'Warangal'
 ];
 
@@ -165,6 +167,7 @@ const FILTER_BADGES = {
   role: { label: 'Role', Icon: BriefcaseBusiness },
   search: { label: 'Search', Icon: Search },
   experience: { label: 'Experience', Icon: BriefcaseBusiness },
+  companyType: { label: 'Company type', Icon: BriefcaseBusiness },
 };
 
 function FilterBadge({ kind, value, onRemove }: {
@@ -205,6 +208,8 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
   const [selectedLocations, setSelectedLocations] = useState<Set<string>>(new Set());
   const [selectedRoles, setSelectedRoles] = useState<Set<string>>(new Set());
   const [experience, setExperience] = useState('');
+  const [exactExperience, setExactExperience] = useState(false);
+  const [companyTypes, setCompanyTypes] = useState<Set<CompanyBusinessType>>(new Set());
   const [sortBy, setSortBy] = useState<'date' | 'company'>('date');
   const [currentPage, setCurrentPage] = useState(1);
   const JOBS_PER_PAGE = 50;
@@ -222,7 +227,8 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
     date: true,
     location: true,
     roles: true,
-    experience: true
+    experience: true,
+    companyType: true
   });
 
   const toggleSection = (s: keyof typeof openSections) => {
@@ -239,7 +245,7 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
           'workday_scraper/big_company_jobs.json'
         ]);
         if (data && isMounted && Array.isArray(data)) {
-          setJobs(data);
+          setJobs(data.filter(job => !isExpiredListing(job as unknown as Record<string,unknown>)));
           setLoading(false);
           return;
         }
@@ -253,7 +259,7 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
         if (fbRes.ok) {
           const data = await fbRes.json();
           if (isMounted && Array.isArray(data)) {
-            setJobs(data);
+            setJobs(data.filter(job => !isExpiredListing(job as unknown as Record<string,unknown>)));
           }
         }
       } catch (e) {
@@ -293,12 +299,13 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
   // Helper to check match excluding one dimension for dynamic faceted counting
   const checkJobMatchWithout = (
     j: BigCompanyJob,
-    excludeDim: 'none' | 'location' | 'role' | 'date',
+    excludeDim: 'none' | 'location' | 'role' | 'date' | 'companyType',
     term: string
   ): boolean => {
     if (experience !== '') {
-      if (!matchesCompanyExperience(j.experience, Number(experience))) return false;
+      if (!matchesCompanyExperienceGroup(j.experience, Number(experience), exactExperience)) return false;
     }
+    if (excludeDim !== 'companyType' && companyTypes.size && !companyBusinessTypes(j.company).some(type => companyTypes.has(type))) return false;
     // 1. Search Query
     if (term) {
       const hay = [j.title, j.company, j.location].filter(Boolean).join(' ').toLowerCase();
@@ -325,10 +332,9 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
 
     // 3. Location Filter
     if (excludeDim !== 'location' && selectedLocations.size > 0) {
-      const jLoc = (j.location || '').toLowerCase();
       let matchedLoc = false;
       for (const loc of selectedLocations) {
-        if (jLoc.includes(loc.toLowerCase())) {
+        if (companyMatchesCity(j.location, loc)) {
           matchedLoc = true;
           break;
         }
@@ -370,7 +376,7 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
       }
       return (b.first_seen || b.fetched_at || b.fetchedAt || b.date || '').localeCompare(a.first_seen || a.fetched_at || a.fetchedAt || a.date || '');
     });
-  }, [jobs, searchTerm, selectedDateFilter, selectedLocations, selectedRoles, sortBy, experience]);
+  }, [jobs, searchTerm, selectedDateFilter, selectedLocations, selectedRoles, sortBy, experience, exactExperience, companyTypes]);
 
   // Dynamic Faceted Counts for real-time counts across filters
   const dynamicCounts = useMemo(() => {
@@ -384,9 +390,8 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
     // 1. Dynamic Location counts: for jobs matching all active filters EXCEPT location
     for (const j of jobs) {
       if (checkJobMatchWithout(j, 'location', term)) {
-        const locLow = (j.location || '').toLowerCase();
         for (const c of BIG_COMPANY_CITIES) {
-          if (locLow.includes(c.toLowerCase())) {
+          if (companyMatchesCity(j.location, c)) {
             locCounts[c] = (locCounts[c] || 0) + 1;
           }
         }
@@ -412,8 +417,10 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
       }
     }
 
-    return { locCounts, roleCounts };
-  }, [jobs, searchTerm, selectedDateFilter, selectedLocations, selectedRoles, experience]);
+    const typeCounts = {product:0,services:0};
+    for (const job of jobs) if(checkJobMatchWithout(job,'companyType',term)) for(const type of companyBusinessTypes(job.company)) typeCounts[type]++;
+    return { locCounts, roleCounts, typeCounts };
+  }, [jobs, searchTerm, selectedDateFilter, selectedLocations, selectedRoles, experience, exactExperience, companyTypes]);
 
   // Pagination slice
   const totalPages = Math.max(1, Math.ceil(filteredJobs.length / JOBS_PER_PAGE));
@@ -422,7 +429,7 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
     return filteredJobs.slice(start, start + JOBS_PER_PAGE);
   }, [filteredJobs, currentPage]);
 
-  const totalApplied = (selectedDateFilter !== 'all' ? 1 : 0) + selectedLocations.size + selectedRoles.size + (experience !== '' ? 1 : 0);
+  const totalApplied = (selectedDateFilter !== 'all' ? 1 : 0) + selectedLocations.size + selectedRoles.size + (experience !== '' ? 1 : 0) + companyTypes.size;
   const query = searchTerm.trim();
   const activeCount = totalApplied + (query ? 1 : 0);
   const postedDate = DATE_RANGES.find(option => option.id === selectedDateFilter)?.label;
@@ -430,6 +437,8 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
   const clearAllFilters = () => {
     setSearchTerm('');
     setExperience('');
+    setExactExperience(false);
+    setCompanyTypes(new Set());
     setSelectedDateFilter('all');
     setSelectedLocations(new Set());
     setSelectedRoles(new Set());
@@ -543,13 +552,21 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
               <span aria-hidden="true">{openSections.experience ? '−' : '+'}</span>
             </button>
             {openSections.experience && <div className="company-experience-control">
-              <label htmlFor="company-experience">Your work experience</label>
-              <select id="company-experience" value={experience} onChange={event => { setExperience(event.target.value); setCurrentPage(1); }}>
-                <option value="">Any experience</option>
-                {Array.from({ length: 31 }, (_, years) => <option value={years} key={years}>{years === 0 ? '0 years / Fresher' : `${years} ${years === 1 ? 'year' : 'years'}`}</option>)}
-              </select>
-              <p>Shows jobs whose stated experience range includes yours. Jobs without a known requirement are excluded when this filter is selected.</p>
+              <div className="exp-slider-wrap">
+                <div className={`exp-slider-bubble ${experience === '' ? 'is-everything' : Number(experience)>=10 ? 'is-ten-plus' : ''}`} style={{left:experience===''?'50px':`calc(${(Number(experience)+1)/11*100}% + ${16-(Number(experience)+1)/11*32}px)`}} aria-hidden="true"><span>{experience===''?'Everything':experience==='10'?'10+':experience}</span></div>
+                <label className="sr-only" htmlFor="company-experience">Work experience in years</label>
+                <input id="company-experience" className="exp-range-slider" type="range" min="-1" max="10" step="1" value={experience===''?-1:Number(experience)} aria-valuetext={experience===''?'Any experience':experience==='10'?'10 or more years':`${experience} years`} onChange={event=>{setExperience(event.target.value==='-1'?'':event.target.value);setCurrentPage(1);}}/>
+                <div className="exp-number-scale">{Array.from({length:12},(_,index)=>index-1).map(years=><button type="button" key={years} className={(experience===''?years===-1:Number(experience)===years)?'active':''} aria-pressed={experience===''?years===-1:Number(experience)===years} onClick={()=>{setExperience(years===-1?'':String(years));setCurrentPage(1);}}>{years===-1?'All':years===10?'10+':years}</button>)}</div>
+                <div className="exp-slider-labels"><span>Everything</span><span>10+ years</span></div>
+                {experience!=='' && experience!=='10' && <label className="company-exact-experience"><input type="checkbox" checked={exactExperience} onChange={event=>{setExactExperience(event.target.checked);setCurrentPage(1);}}/>Exactly {experience} {experience==='1'?'year':'years'} only</label>}
+              </div>
+              <p>Matches the stated experience requirement. Unknown requirements stay out of a selected experience filter.</p>
             </div>}
+          </section>
+
+          <section className={`filter-section ${openSections.companyType?'open':''}`}>
+            <button type="button" className="filter-section-header company-experience-header" onClick={()=>toggleSection('companyType')} aria-expanded={openSections.companyType}><span className="filter-section-label"><BriefcaseBusiness size={14} aria-hidden="true"/>Company type{companyTypes.size>0&&<span className="filter-count show">{companyTypes.size}</span>}</span><span aria-hidden="true">{openSections.companyType?'−':'+'}</span></button>
+            {openSections.companyType&&<div className="company-type-options">{(['product','services'] as CompanyBusinessType[]).map(type=><label className="company-type-option" key={type}><input type="checkbox" checked={companyTypes.has(type)} onChange={()=>{setCompanyTypes(previous=>{const next=new Set(previous);next.has(type)?next.delete(type):next.add(type);return next;});setCurrentPage(1);}}/><span>{COMPANY_BUSINESS_LABELS[type]}</span><span className="source-count">{dynamicCounts.typeCounts[type].toLocaleString()}</span></label>)}<p>Grouped by the employer’s main business. Hybrid employers can appear in both groups.</p></div>}
           </section>
 
           {/* 2. Location */}
@@ -700,7 +717,8 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
                     setCurrentPage(1);
                   }} />
                 )}
-                {experience !== '' && <FilterBadge kind="experience" value={`${experience} years`} onRemove={() => { setExperience(''); setCurrentPage(1); }} />}
+                {experience !== '' && <FilterBadge kind="experience" value={`${exactExperience && experience!=='10'?'Exactly ':''}${experience==='10'?'10+':experience} years`} onRemove={() => { setExperience(''); setCurrentPage(1); }} />}
+                {[...companyTypes].map(type=><FilterBadge key={type} kind="companyType" value={COMPANY_BUSINESS_LABELS[type]} onRemove={()=>{setCompanyTypes(previous=>new Set([...previous].filter(value=>value!==type)));setCurrentPage(1);}}/>)}
                 {[...selectedLocations].map(location => (
                   <FilterBadge key={location} kind="location" value={location} onRemove={() => {
                     setSelectedLocations(previous => new Set([...previous].filter(value => value !== location)));
@@ -753,7 +771,7 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
                 const date = posted ? formatDate(posted) : `Found ${formatDate(job.first_seen || job.fetched_at || job.fetchedAt).toLowerCase()}`;
                 const applyUrl = job.apply_url || job.url || '';
                 const rawLoc = job.location && job.location !== 'nan' && job.location !== 'None' ? job.location : 'India';
-                const cityLoc = rawLoc.split(',')[0].trim();
+                const cityLoc = companyCityLabel(rawLoc);
 
                 return (
                   <div key={`${job.company}-${job.title}-${idx}`} className="job-card" style={{ animationDelay: `${(idx % 30) * 0.03}s` }}>
@@ -767,7 +785,7 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
 
                     <div className="job-meta">
                       <div className="meta-row">
-                        <div className="meta-badge loc"><MapPin size={13} aria-hidden="true" />{cityLoc}</div>
+                        <div className="meta-badge loc" title={cityLoc}><MapPin size={13} aria-hidden="true" />{cityLoc}</div>
                       </div>
                       <div className="meta-row">
                         {date && <div className="meta-badge date"><CalendarDays size={13} aria-hidden="true" />{date}</div>}

@@ -1,0 +1,48 @@
+"""Bounded, read-only live collection checks, with no AI or job publication."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import os
+from pathlib import Path
+import re
+import time
+
+from scripts.company_ai import atomic_json
+from scripts.company_monitor import company_registry
+from scripts.company_sources import scrape_verified_company
+
+
+def check(companies, root='.'):
+    started=datetime.now(timezone.utc).isoformat()
+    def one(name):
+        before=time.monotonic()
+        try:
+            jobs=scrape_verified_company(name,50,allow_browser=False,include_details=False,budget=45)
+            row={'company':name,'status':'ok' if jobs else 'no_usable_sample','india_jobs':len(jobs),
+                 'returned_records':len(jobs),'complete_snapshot':False,'checked_at':datetime.now(timezone.utc).isoformat(),
+                 'source':'Shared official public readers','seconds':round(time.monotonic()-before,1)}
+        except Exception as error:
+            row={'company':name,'status':'reader_error','note':type(error).__name__,
+                 'complete_snapshot':False,'checked_at':datetime.now(timezone.utc).isoformat()}
+        print(name+': '+row['status']+' · '+str(row.get('india_jobs',0))+' India jobs',flush=True)
+        return row
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        rows=list(pool.map(one,companies))
+    run=os.environ.get('GITHUB_RUN_ID') or 'local-'+datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')
+    report={'workflow_run_id':run,'workflow_file':'check_company_sources.yml','started_at':started,
+            'updated_at':datetime.now(timezone.utc).isoformat(),'status':'completed','publication_verified':False,
+            'evidence':'live_public_collection_check','companies':rows}
+    atomic_json(Path(root)/'data/company_scraper2/runs'/f'{run}.json',report)
+    return report
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--companies',default='');args=parser.parse_args()
+    names=[name.strip() for name in args.companies.split(',') if name.strip()]
+    if not names:
+        from scripts.company_monitor import build_monitor
+        names=sorted({row['company'] for row in build_monitor()['source_failures']})
+    configured={row['company'] for row in company_registry() if row['configured']}
+    if len(names)>100 or any(name not in configured for name in names):
+        raise SystemExit('Use at most 100 configured exact company names.')
+    check(names)

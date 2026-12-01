@@ -12,6 +12,7 @@ from scripts.company_ai import atomic_json
 from scripts.company_identity import canonical_company, employer_key
 from scripts.company_monitor import AI_SECRETS, company_registry, read, run_reports, timestamp, write_monitor
 from scripts.job_retention import IST, india_today
+from scripts.job_collection_metrics import collection_series
 
 REPO = 'ragesh28/ALL_CAREER'
 ROOT = Path(__file__).resolve().parents[1]
@@ -163,6 +164,13 @@ def build_metrics(root=ROOT, workflows=None, extra_reports=None):
     sources = counts.get('sources') or counts.get('source_counts') or {}
     sources = {name:value for name,value in sources.items() if isinstance(value,int)} if isinstance(sources,dict) else {}
     total = counts.get('total_jobs',counts.get('total'))
+    all_history = read(root/'data/web/collection_history.json',{})
+    collections = {
+        'all_jobs':collection_series(all_history.get('days',[]),india_today(),total,
+            all_history.get('scope','Publication identity tracking has not run yet.'),all_history.get('updated_at')),
+        'big_company_jobs':collection_series(history,india_today(),monitor['counts']['saved_jobs'],
+            'Verified new jobs saved by company collection workflows. Repeat jobs and metadata-only recovery are excluded.',
+            max((r.get('updated_at','') for r in reports if r.get('publication_verified')),default=None))}
     now = datetime.now(timezone.utc)
     today_rows = [report for report in reports if report.get('publication_verified') and (timestamp(report.get('started_at')) or datetime.min.replace(tzinfo=timezone.utc)).astimezone(IST).date()==india_today()]
     known_new = [report['new_jobs'] for report in today_rows if isinstance(report.get('new_jobs'),int)]
@@ -186,6 +194,7 @@ def build_metrics(root=ROOT, workflows=None, extra_reports=None):
                           'coverage':'Only workflows with published numeric run reports contribute to daily counts.'},
             'visitorMetrics':{'measured':False,'todayVisitors':None,'yesterdayVisitors':None,'totalPageviews':None},
             'apiCredits':api_credits(monitor),'sourceDistribution':distribution,'workflows':workflows,'historicalScrapes':history,
+            'jobCollections':collections,
             'companyMonitor':{'companies':monitor['counts']['companies'],'source_issues':monitor['counts']['source_issues'],
                               'provider_issues':monitor['counts']['provider_issues']}}
 

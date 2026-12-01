@@ -1,0 +1,59 @@
+from datetime import date
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts.walkin_policy import expired_interview, interview_dates, normalize_walkin, official_naukri_walkin, explicit_event
+from scripts.expire_walkins import cleanup
+from scripts.build_web_catalog import build
+
+
+class WalkinPolicyTests(unittest.TestCase):
+    def test_contact_fields_false_flags_and_ordinary_flyers_are_not_events(self):
+        self.assertFalse(official_naukri_walkin({'walkinJob':'false','walkInDetail':{'contactPhone':'9876543210'}}))
+        self.assertFalse(official_naukri_walkin({'walkInDetail':{'startDate':None,'contactName':'Recruiter'}}))
+        self.assertTrue(official_naukri_walkin({'walkinJob':True}))
+        self.assertTrue(official_naukri_walkin({'walkInDetail':{'walkinStartDate':'2026-12-05'}}))
+        ordinary={'title':'AI Automation Engineer','source':'naukri','is_walkin':True,'walkin_date':'Dec 1 - Dec 5',
+                  'description':'Freshers only. Salary 4 LPA. Contact 9876543210. Interview assessments required.'}
+        self.assertFalse(normalize_walkin(ordinary)['is_walkin'])
+        self.assertNotIn('walkin_date',normalize_walkin(ordinary))
+        self.assertFalse(normalize_walkin({'title':'Data Engineer','source':'google_images','contact_phone':'9876543210'})['is_walkin'])
+        self.assertFalse(explicit_event('No walk-in interviews. Apply online.'))
+        self.assertTrue(normalize_walkin({'title':'Engineer','ocr_text':'Walk-in interview on 5 Dec'})['is_walkin'])
+
+    def test_last_event_day_is_inclusive_and_posting_date_is_not_the_event(self):
+        event={'title':'Walk-in Java Developer','walkin_date':'Nov 12 - Nov 13','date_posted':'2026-11-10'}
+        self.assertFalse(expired_interview(event,date(2026,11,13)))
+        self.assertTrue(expired_interview(event,date(2026,11,14)))
+        self.assertTrue(expired_interview(event,date(2026,12,1)))
+        self.assertEqual(max(interview_dates({**event,'walkin_date':'12-14 Nov'},date(2026,12,1))),date(2026,11,14))
+        self.assertFalse(expired_interview({**event,'walkin_date':'Nov 28 - Dec 5'},date(2026,12,1)))
+        self.assertFalse(expired_interview({'title':'Walk-in Developer','date_posted':'2026-12-01'},date(2026,12,1)))
+
+    def test_cleanup_preserves_archive_receipts_and_regular_image_jobs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);shard=root/'data/jobs/developer/naukri_chennai.json';shard.parent.mkdir(parents=True)
+            old={'title':'Walk-in Developer','walkin_date':'Nov 12','date_posted':'2026-11-10','url':'https://example.test/1'}
+            regular={'title':'Data Engineer','source':'google_images','is_walkin':False,'url':'https://example.test/2'}
+            shard.write_text(json.dumps([old,regular]));archive=root/'all_jobs_1.json';archive.write_text(json.dumps([old,regular]))
+            receipt=archive.read_bytes()
+            with patch('scripts.expire_walkins.india_today',return_value=date(2026,11,13)):
+                result=cleanup(root)
+            self.assertEqual(result['expired_interviews_removed'],1)
+            self.assertEqual(len(json.loads(shard.read_bytes())),1);self.assertEqual(archive.read_bytes(),receipt)
+
+    def test_catalog_drops_expired_walkins_but_keeps_ordinary_flyers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);archive=root/'all_jobs_1.json'
+            jobs=[{'title':'Walk-in Engineer','walkin_date':'2026-11-28','date_posted':'2026-11-27','url':'https://example.test/old'},
+                  {'title':'Data Engineer','source':'google_images','date_posted':'2026-12-01','url':'https://example.test/regular'}]
+            archive.write_text(json.dumps(jobs))
+            with patch('scripts.build_web_catalog.india_today',return_value=date(2026,12,1)):
+                summary=build(root)
+            self.assertEqual(summary['total_jobs'],1);self.assertEqual(summary['walkins']['total'],0)
+
+
+if __name__=='__main__':unittest.main()

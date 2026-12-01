@@ -1,0 +1,47 @@
+name: Check Company Sources
+on:
+  workflow_dispatch:
+    inputs:
+      companies:
+        description: Comma-separated exact company names; blank checks companies needing attention
+        type: string
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: company-source-health
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPANY_AI_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            data/company_scraper2
+            workday_scraper
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 curl_cffi
+      - name: Test current public readers without changing jobs
+        env:
+          COMPANIES: ${{ inputs.companies }}
+        run: python -m scripts.check_company_sources --companies "$COMPANIES"
+      - name: Publish measured source status
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPANY_PUBLISH_GITHUB_API: '1'
+        run: |
+          git add -- data/company_scraper2/runs
+          python -m scripts.publish_company_catalog
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: company-source-health
+          path: data/company_scraper2/runs/${{ github.run_id }}.json
+          if-no-files-found: warn

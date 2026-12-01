@@ -8,6 +8,7 @@ from pathlib import Path
 
 from scripts.job_archive_paths import ARCHIVE_DIRECTORY, ARCHIVE_PREFIX, archive_chunk_number, archive_chunks
 from scripts.job_retention import age_identity, expired, india_today, listing_day
+from scripts.walkin_policy import is_walkin, normalize_walkin, expired_interview
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
@@ -536,12 +537,8 @@ def store_jobs_granular(jobs):
                 title=str(j.get("title") or j.get("role") or ""),
                 description=str(j.get("description") or j.get("other_details") or "")
             )
-            src_val = str(j.get("source") or "").lower()
-            is_explicit_walkin = (
-                j.get("is_walkin") in (True, "true") or j.get("walkin_date") or j.get("walkin_dates")
-                or src_val == "google_images" or "flyer" in src_val or "walkin" in src_val
-            )
-            if w_info.get("is_walkin") or is_explicit_walkin:
+            j = normalize_walkin(j)
+            if is_walkin(j):
                 j["is_walkin"] = True
                 if w_info.get("walkin_date") and not j.get("walkin_date"):
                     j["walkin_date"] = w_info["walkin_date"]
@@ -549,6 +546,8 @@ def store_jobs_granular(jobs):
                     j["walkin_time"] = w_info["walkin_time"]
             else:
                 j["is_walkin"] = False
+            if not merging and expired_interview(j,today):
+                continue
         except Exception:
             pass
             
@@ -590,7 +589,7 @@ def store_jobs_granular(jobs):
         for job in incoming:
             url, title = get_job_url(job), get_job_title_company_key(job)
             prior = (by_url.get(url) if url else None) or (by_title.get(title) if title else None)
-            if prior is None and not expired(job,today):
+            if prior is None and not expired(job,today) and not expired_interview(job,today):
                 new_rows.append(job)
                 if url:
                     by_url[url] = job

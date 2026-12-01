@@ -1,20 +1,15 @@
 export function isWalkinJob(job: any): boolean {
   if (!job) return false;
-  if (job.is_walkin === true || job.is_walkin === 'true') return true;
-  if (Boolean(job.walkin_date)) return true;
-  if (Array.isArray(job.walkin_dates) && job.walkin_dates.length > 0) return true;
-
-  const src = String(job.source || '').toLowerCase();
-  if (src === 'google_images' || src === 'google images' || src.includes('flyer')) return true;
-
-  const title = String(job.title || job.role || '');
-  const desc = String(job.description || job.other_details || '');
-  const walkKwRegex = /\b(walk[\s-]?in|walking[\s-]?interview|walkin|walk-in drive|direct interview)\b/i;
-
-  if (walkKwRegex.test(title) || walkKwRegex.test(desc)) {
-    return true;
-  }
-  return false;
+  if (job.walkin_verified === true) return true;
+  const title = String(job.title || job.role || '').replace(/^walk[ -]?in\s*\|\|\s*/i, '');
+  const description = String(job.description || job.other_details || job.ocr_text || '');
+  const text = [title, description, job.walkin_evidence || ''].join('\n')
+    .replace(/\b(?:no|not|without)\s+(?:a\s+)?walk[\s-]?in(?:\s+interviews?)?\b/gi, '');
+  if (/\b(walk[\s-]?ins?|walking[\s-]?interview|direct[\s-]+interview|open[\s-]+interview)\b/i.test(text)) return true;
+  if (job.is_walkin === false || job.is_walkin === 'false') return false;
+  // Only compact legacy records may use their retained event flag and date.
+  return !description && (job.is_walkin === true || job.is_walkin === 'true') &&
+    Boolean(job.walkin_date || (Array.isArray(job.walkin_dates) && job.walkin_dates.length));
 }
 
 export const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -58,12 +53,12 @@ export interface WalkinDateItem {
   dateObj: Date;
 }
 
-export function parseWalkinDateObjects(rawDateStr: string | undefined | null, referenceDate?: string): WalkinDateItem[] {
-  const now = new Date();
+export function parseWalkinDateObjects(rawDateStr: string | undefined | null, referenceDate?: string, includePast = false, clock = Date.now()): WalkinDateItem[] {
+  const now = indiaCalendarToday(clock);
   now.setHours(0, 0, 0, 0);
   const maxFuture = new Date(now.getTime() + 60 * 24 * 60 * 60 * 1000); // 60 days rolling window
   maxFuture.setHours(23, 59, 59, 999);
-  const currentYear = now.getFullYear();
+  const currentYear = /^\d{4}-\d{2}-\d{2}/.test(referenceDate || '') ? Number(referenceDate!.slice(0,4)) : now.getFullYear();
   const resultDates: WalkinDateItem[] = [];
 
   if (!rawDateStr || typeof rawDateStr !== 'string') return resultDates;
@@ -71,11 +66,12 @@ export function parseWalkinDateObjects(rawDateStr: string | undefined | null, re
   text = text.replace(/\b(\d{1,2}(?:st|nd|rd|th)?)([A-Za-z]{3,9})\b/gi, '$1 $2');
 
   function addDate(y: number, m: number, d: number) {
+    if(referenceDate && !/\b20\d{2}\b/.test(text) && Number(referenceDate.slice(5,7))>=11 && m<=1 && y===currentYear) y++;
     if (m >= 0 && m <= 11 && d >= 1 && d <= 31) {
       const dObj = new Date(y, m, d);
       dObj.setHours(0, 0, 0, 0);
       if (dObj.getFullYear() !== y || dObj.getMonth() !== m || dObj.getDate() !== d) return;
-      if (dObj >= now && dObj <= maxFuture) {
+      if (includePast || dObj >= now && dObj <= maxFuture) {
         resultDates.push({
           label: `${MONTH_SHORT[m]} ${d}`,
           dateObj: dObj
@@ -123,7 +119,7 @@ export function parseWalkinDateObjects(rawDateStr: string | undefined | null, re
     if (m1 !== -1 && m2 !== -1) {
       if (isRange) {
         const sDate = new Date(yr, m1, d1);
-        const eDate = new Date(yr, m2, d2);
+        const eDate = new Date(yr+(m2<m1?1:0), m2, d2);
         sDate.setHours(0, 0, 0, 0); eDate.setHours(0, 0, 0, 0);
         const diff = Math.round((eDate.getTime() - sDate.getTime()) / 86400000);
         if (diff >= 0 && diff <= 90) {
@@ -256,6 +252,20 @@ export function getWalkinDateObjects(job: any): WalkinDateItem[] {
 
 export function getJobWalkinDates(job: any): string[] {
   return getWalkinDateObjects(job).map(item => item.label);
+}
+
+function indiaCalendarToday(clock = Date.now()): Date {
+  const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(clock));
+  const value = (type: string) => Number(parts.find(part=>part.type===type)?.value);
+  return new Date(value('year'),value('month')-1,value('day'));
+}
+
+export function isExpiredWalkinJob(job: any, now=Date.now()): boolean {
+  if (!isWalkinJob(job)) return false;
+  const reference = job.date_posted || job.fetchedAt || job.fetched_at || job.first_seen || job.date;
+  const raw = Array.isArray(job.walkin_dates) ? job.walkin_dates : [job.walkin_date || extractWalkinDateFromText(job.title) || extractWalkinDateFromText(job.description)];
+  const dates = raw.flatMap((value: unknown) => typeof value === 'string' ? parseWalkinDateObjects(value,reference,true,now) : []);
+  return dates.length>0 && Math.max(...dates.map(item=>item.dateObj.getTime())) < indiaCalendarToday(now).getTime();
 }
 
 export const catalogCity = (value: string) =>

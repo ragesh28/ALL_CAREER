@@ -60,7 +60,7 @@ jobs:
         run: |
           git config --local user.name  "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          python merge_scraped_jobs.py --commit-message "chore: naukri progress checkpoint [skip ci]" naukri_progress.json
+          python merge_scraped_jobs.py --expire-walkins --commit-message "chore: naukri progress checkpoint [skip ci]" naukri_progress.json
 
       # ── 7. Auto-restart if not finished ────────────────────────────────
       - name: Auto-restart if time limit hit

@@ -90,10 +90,10 @@ def classify_source(row):
     provider |= bool(re.search(r'(?:hasdata|scraperapi|scrapingant|oxylabs|webshare).*(?:quota|credits|authentication|exhausted|unavailable)',note))
     if provider:
         return 'provider_issue','Collection is waiting for a proxy/provider.'
-    if status in ('ok','browser_ok','working','success','collected'):
+    if status in ('ok','browser_ok','working','success','collected') or status=='partial' and row.get('india_jobs',0)>0:
         if row.get('returned_records',row.get('india_jobs')) == 0:
             return 'needs_review','The reader reported success without usable job records.'
-        return 'working','The reader returned jobs.'
+        return 'working','The reader returned India jobs; collection is partial.' if status=='partial' else 'The reader returned jobs.'
     if status in ('empty_confirmed','no_openings'):
         return 'no_openings','A complete collection confirmed no current openings.'
     if status in ('blocked','rate_limited','http_error','endpoint_error','invalid_configuration') or row.get('http_status') in (401,403,404,410,429,500,502,503):
@@ -240,13 +240,17 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
     proxy_profiles = proxy.get('profiles',[])
     issues = [row for row in proxy_profiles if row.get('status') not in ('working','not_checked')]
     counts = dict(Counter(row['category'] for row in companies))
-    source_failures = [{'company':row['company'],**check} for row in companies for check in row['checks']
-                       if not check['stale'] and check['category'] in ('source_error','needs_review')]
+    failures = [{'company':row['company'],**check} for row in companies for check in row['checks']
+                if not check['stale'] and check['category'] in ('source_error','needs_review')]
+    working = {row['company'] for row in companies if row['category'] in ('working','no_openings')}
+    source_failures = [check for check in failures if check['company'] not in working]
+    alternate_failures = [check for check in failures if check['company'] in working]
     counts.update(companies=len(companies),configured_companies=sum(bool(row.get('configured')) for row in companies),
                   catalog_only_companies=sum(not row.get('configured') for row in companies),
                   saved_jobs=len(catalog),source_issues=sum(counts.get(category,0) for category in ('source_error','needs_review')),
-                  provider_issues=len(issues))
-    return {'schema_version':1,'generatedAt':now.isoformat(),'companies':companies,'counts':counts,'source_failures':source_failures,
+                  provider_issues=len(issues),alternate_route_issues=len(alternate_failures))
+    return {'schema_version':2,'generatedAt':now.isoformat(),'companies':companies,'counts':counts,'source_failures':source_failures,
+            'alternate_route_failures':alternate_failures,
             'ai':ai_profiles(read(root/'data/company_scraper2/ai_status.json',{})),
             'experience_recovery':recovery_summary(root,{identity(job) for job in catalog},{identity(job) for job in catalog if job.get('experience')}),
             'proxy_profiles':proxy_profiles,'proxy_checked_at':proxy.get('checked_at'),'provider_issues':issues,

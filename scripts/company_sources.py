@@ -36,6 +36,11 @@ def configuration(name):
     return next((row for row in registry() if row["company"].casefold() == canonical.casefold()), None)
 
 
+@lru_cache(maxsize=1)
+def board_registry():
+    return json.loads((ROOT / 'scripts/company_scraper2_sources.json').read_text(encoding='utf-8'))
+
+
 def next_page(feed, payload, count):
     """Only paginate documented/observed listing shapes, never detail endpoints."""
     result = deepcopy(feed)
@@ -209,23 +214,33 @@ def browser_listing(name, url, limit=1000):
     return unique_jobs(jobs)[:limit]
 
 
-def scrape_verified_company(name, limit=1000, allow_browser=True, include_details=True):
+def scrape_verified_company(name, limit=1000, allow_browser=True, include_details=True, budget=180):
+    deadline = time.monotonic()+budget
     config = configuration(name)
+    board = next((row for row in board_registry() if row['company'].casefold()==ALIASES.get(name.casefold(),name).casefold()),None)
+    if not config and board:
+        config = {'company':board['company'],'career_url':board['career_url'],'feeds':[]}
     if not config:
         return []
     sample_limit = int(os.environ.get("COMPANY_SAMPLE_LIMIT", limit))
     limit = max(1, min(limit, sample_limit))
     jobs = []
+    # All collection engines share the verified board adapters. A foreign-only
+    # result must not suppress another India reader, nor be saved as India.
+    if board:
+        from scripts.company_boards import scrape_board
+        result = scrape_board(board,max_pages=max(2,min(60,(limit+19)//20)),budget=min(60,max(1,deadline-time.monotonic())),browser=False)
+        jobs.extend(result.jobs)
     for feed in config.get("feeds", []):
-        found, _ = fetch_feed_pages(feed, limit=limit, budget=60)
-        jobs.extend(found)
-        if any(confirmed_india_location(job.get("location")) for job in jobs):
+        if jobs or time.monotonic()>=deadline:
             break
-    if not jobs and config.get("career_url"):
+        found, _ = fetch_feed_pages(feed, limit=limit, budget=min(60,max(1,deadline-time.monotonic())))
+        jobs.extend(job for job in found if confirmed_india_location(job.get('location')))
+    if not jobs and config.get("career_url") and time.monotonic()<deadline:
         try:
-            response = public_request("GET", config["career_url"], headers=HEADERS, timeout=(5, 12))
+            response = public_request("GET", config["career_url"], headers=HEADERS, timeout=(5,min(12,max(1,deadline-time.monotonic()))))
             if response.status_code == 200:
-                jobs = jobs_from_html(response.text, response.url)
+                jobs = [job for job in jobs_from_html(response.text, response.url) if confirmed_india_location(job.get('location'))]
         except requests.RequestException:
             pass
     browser_url = config["career_url"]
@@ -234,7 +249,7 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         parsed = urlsplit(workday["url"])
         site = parsed.path.strip("/").split("/")[3]
         browser_url = f"{parsed.scheme}://{parsed.netloc}/{site}"
-    if not jobs and allow_browser and (config.get("browser_verified") or workday):
+    if not jobs and allow_browser and time.monotonic()<deadline and (config.get("browser_verified") or workday):
         try:
             jobs = browser_listing(config["company"], browser_url, limit)
         except Exception as error:
@@ -244,5 +259,5 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         job.setdefault("company", name)
         job.setdefault("url", job["apply_url"])
         job.setdefault("source", "company_careers")
-    jobs = sorted(unique_jobs(jobs), key=lambda job: confirmed_india_location(job.get("location")), reverse=True)
+    jobs = [job for job in unique_jobs(jobs) if confirmed_india_location(job.get('location'))]
     return (enrich_jobs(jobs) if include_details else jobs)[:limit]

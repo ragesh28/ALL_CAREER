@@ -16,7 +16,7 @@ def git(*args):
     return subprocess.run(["git", *args], check=True, text=True, stdout=subprocess.PIPE).stdout
 
 
-def merge_checkpoint(message=None, checkpoint_paths=()):
+def merge_checkpoint(message=None, checkpoint_paths=(), expire_walkins=False):
     import storage
 
     jobs = storage.read_saved_jobs(TEMP_FILE) if TEMP_FILE.is_file() else []
@@ -57,6 +57,13 @@ def merge_checkpoint(message=None, checkpoint_paths=()):
             raise RuntimeError("Some journaled jobs are missing from the archive")
         print(f"Verified {len(expected)} journaled jobs in the archive.")
 
+    if expire_walkins:
+        # Replay cleanup AFTER restoring/rebasing the generated shards. Running
+        # it before journal replay would silently bring ended interviews back.
+        from scripts.expire_walkins import cleanup
+        print(cleanup(Path.cwd()))
+        checkpoint_paths = (*checkpoint_paths,'scraped_image_walkin_jobs.json')
+
     if message:
         paths = [path for path in (*SHARD_PATHS, *checkpoint_paths)
                  if Path(path).exists() or git("ls-files", "--", path)]
@@ -75,6 +82,7 @@ def merge_checkpoint(message=None, checkpoint_paths=()):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit-message")
+    parser.add_argument('--expire-walkins',action='store_true')
     parser.add_argument("checkpoint_paths", nargs="*")
     args = parser.parse_args()
-    merge_checkpoint(args.commit_message, args.checkpoint_paths)
+    merge_checkpoint(args.commit_message, args.checkpoint_paths,args.expire_walkins)

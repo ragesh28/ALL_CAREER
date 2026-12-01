@@ -4239,7 +4239,7 @@ select.filter-select option,
   font-weight: 600;
   letter-spacing: 0.015em;
   cursor: pointer;
-  box-shadow: 
+  box-shadow:
     0 4px 16px -2px rgba(0, 0, 0, 0.45),
     inset 0 1px 1px rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(14px);
@@ -4267,7 +4267,7 @@ select.filter-select option,
   background: linear-gradient(135deg, rgba(51, 65, 85, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
   border-color: rgba(56, 189, 248, 0.45);
   color: #ffffff;
-  box-shadow: 
+  box-shadow:
     0 6px 22px -2px rgba(0, 0, 0, 0.55),
     0 0 16px rgba(56, 189, 248, 0.22),
     inset 0 1px 1px rgba(255, 255, 255, 0.2);
@@ -4723,7 +4723,25 @@ select.filter-select option,
 .company-job-fact--experience { background:#f7d787; color:#352206; }
 .company-job-fact--salary { background:#a7f3d0; color:#064e3b; }
 .company-job-fact--walkin { background:#bae6fd; color:#0c4a6e; }
-.bigcompany-jobs-page .job-card { height:auto; min-height:270px; }
+.bigcompany-jobs-page .jobs-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); align-items:stretch; }
+.bigcompany-jobs-page .job-card { height:auto; min-height:218px; gap:8px; }
+.bigcompany-jobs-page .company-job-facts:empty { display:none; }
+.bigcompany-jobs-page .company-job-facts { margin:0 0 4px; gap:6px; }
+.bigcompany-jobs-page .meta-badge.loc { max-width:100%; white-space:normal; line-height:1.4; }
+.bigcompany-jobs-page .card-footer { margin-top:auto; }
+.bigcompany-jobs-page .topnav-center,.bigcompany-jobs-page .topnav-search { min-width:0; }
+.bigcompany-jobs-page .topnav-search input { min-width:0; width:100%; }
+.bigcompany-jobs-page .company-type-options { display:grid; gap:12px; padding:16px 20px 20px; }
+.company-type-option { display:flex; align-items:center; gap:10px; cursor:pointer; min-height:32px; color:#d4e5f4; font-size:.88rem; }
+.company-type-option input,.company-exact-experience input { accent-color:#34d399; width:17px; height:17px; flex-shrink:0; }
+.company-type-option input,.company-exact-experience input { appearance:none; border:1px solid #44617c; border-radius:4px; background:#0d192a; cursor:pointer; }
+.company-type-option input:checked,.company-exact-experience input:checked { background:#34d399 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230b2631' stroke-width='1.8'%3E%3Cpath d='m4 9 3 3 7-7'/%3E%3C/svg%3E") center/16px no-repeat; border-color:#34d399; }
+.company-type-option .source-count { margin-left:auto; }
+.company-type-options p { font-size:.74rem; color:#9baec5; line-height:1.6; margin:0; }
+.company-exact-experience { display:flex; gap:9px; align-items:center; color:#d8e5f3; padding:12px 10px; background:#172438; border-radius:8px; font-size:.8rem; cursor:pointer; }
+.bigcompany-jobs-page .exp-number-scale button { border:0; background:transparent; color:#849bb8; padding:2px 3px; border-radius:4px; font:inherit; font-size:.72rem; cursor:pointer; }
+.bigcompany-jobs-page .exp-number-scale button.active { color:#52c9ef; background:#163a50; }
+.bigcompany-jobs-page .exp-number-scale button:focus-visible,.company-type-option input:focus-visible { outline:2px solid #67e8f9; outline-offset:3px; }
 .bigcompany-jobs-page .card-footer { flex-shrink:0; gap:12px; }
 .bigcompany-jobs-page .company-job-facts { flex-shrink:0; }
 .bigcompany-jobs-page .bigcompany-filter-badge { display:inline-flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid #385775; border-radius:11px; background:#18283c; color:#e8f3ff; cursor:pointer; transition:transform 180ms,background 180ms; }
@@ -4738,6 +4756,8 @@ select.filter-select option,
 .bigcompany-filter-item--experience .bigcompany-filter-icon { background:#f7d787; color:#352206; }
 @media(max-width:640px) { .company-experience-control { padding:0 16px 18px; } .company-job-fact { font-size:.73rem; } }
 @media(max-width:640px) {
-  .bigcompany-jobs-page .topnav-logo > span:last-child { display:none; }
+  .bigcompany-jobs-page .topnav-logo > span:last-child { display:none !important; }
   .bigcompany-jobs-page .topnav-count { white-space:nowrap; font-size:.75rem; }
+  .bigcompany-jobs-page .topnav-center,.bigcompany-jobs-page .topnav-search { min-width:42px; }
+  .bigcompany-jobs-page .topnav-search svg { flex-shrink:0; }
 }

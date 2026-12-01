@@ -816,7 +816,9 @@ async def main():
                         roles_list = []
 
                     # 4. Walk-in vs Direct Hiring determination
-                    is_walkin = any(w in raw_ocr for w in walkin_keywords) or (res.job_type == "walk_in_interview")
+                    from scripts.walkin_policy import explicit_event, EVENT
+                    is_walkin = explicit_event(raw_ocr)
+                    event_match = EVENT.search(raw_ocr) if is_walkin else None
                     source_type = "Walk-in Interview Flyer" if is_walkin else "Direct Hiring Flyer"
 
                     # 5. Job Title
@@ -858,6 +860,8 @@ async def main():
                         "source": "Google Images (HasData)",
                         "source_type": source_type,
                         "is_walkin": bool(is_walkin),
+                        "walkin_verified": bool(is_walkin),
+                        "walkin_evidence": raw_ocr[max(0,event_match.start()-40):event_match.end()+100] if event_match else "",
                         "company": co_name,
                         "company_canonical": co_canonical,
                         "company_confidence": res.company.confidence if res.company else 0.0,

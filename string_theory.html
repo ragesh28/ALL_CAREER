@@ -696,8 +696,10 @@
     .company2-state--working { background:#a7f3d0; color:#064e3b; }
     @media(max-width:640px) { .company2-monitor { padding:16px; } .company2-monitor .section-header { flex-wrap:wrap; gap:12px; } }
   </style>
-  <link rel="stylesheet" href="assets/admin-company-monitor.css?v=experience-v1">
-  <script src="assets/admin-company-monitor.js?v=experience-v1" defer></script>
+  <link rel="stylesheet" href="assets/admin-company-monitor.css?v=collection-v2">
+  <script src="assets/admin-company-monitor.js?v=collection-v2" defer></script>
+  <link rel="stylesheet" href="assets/admin-job-volume.css?v=1">
+  <script src="assets/admin-job-volume.js?v=1" defer></script>
 </head>
 <body>
 
@@ -743,7 +745,7 @@
     <section class="metrics-grid">
       <div class="metric-card">
         <div class="metric-header">
-          <span>TOTAL ECOSYSTEM JOBS</span>
+          <span>ALL JOBS · ACTIVE LISTINGS</span>
           <span>💼</span>
         </div>
         <div class="metric-value" id="kpiTotalJobs">—</div>
@@ -755,7 +757,7 @@
 
       <div class="metric-card">
         <div class="metric-header">
-          <span>REPORTED COMPANY JOBS TODAY</span>
+          <span>BIG COMPANY · NEW TODAY</span>
           <span>⚡</span>
         </div>
         <div class="metric-value" id="kpiTodayScraped">—</div>
@@ -767,13 +769,13 @@
 
       <div class="metric-card">
         <div class="metric-header">
-          <span>RECORDED-DAY AVERAGE</span>
+          <span>BIG COMPANY · LAST 7 DAYS</span>
           <span>📈</span>
         </div>
         <div class="metric-value" id="kpiRollingAvg" style="color: var(--cyan);">—</div>
         <div class="metric-footer">
           <span class="delta-badge delta-up" id="kpiAvgDelta">—</span>
-          <span>Prev 7D: <strong id="kpiPrevAvg">—</strong>/day (Auto-calc)</span>
+          <span>New jobs in verified publishing reports</span>
         </div>
       </div>
 
@@ -802,64 +804,7 @@
       </div>
     </section>
 
-    <!-- SECTION 1: 7-DAY SCRAPING GRAPH & PEAK HIGHLIGHT -->
-    <div class="bezel-outer">
-      <div class="bezel-inner">
-        <div class="section-header">
-          <div class="section-title-group">
-            <h2 class="section-title">Company publishing · last 7 days</h2>
-            <span class="section-tag" id="rollingDateWindow">—</span>
-          </div>
-
-          <div class="avg-reference-text">
-            <span>Recorded-day average: <strong style="color:var(--cyan);" id="chartBenchmarkText">—</strong></span>
-            <span>Period Total: <strong style="color:#fff;" id="chartPeriodTotal">—</strong></span>
-          </div>
-        </div>
-
-        <!-- PEAK DAY HIGHLIGHT BANNER -->
-        <div class="peak-callout" id="peakDayCallout">
-          <div class="peak-badge">
-            <span>🏆</span>
-            <span>Highest Scrape Day: <span id="peakDayName" style="color:var(--cyan);">—</span></span>
-          </div>
-          <div style="font-size:0.85rem; font-weight:700; color:var(--emerald);">
-            <span id="peakDayJobs">—</span>
-          </div>
-        </div>
-
-        <!-- BENTO CHART & STATS -->
-        <div class="chart-bento">
-          <!-- Interactive SVG Volume Chart -->
-          <div style="height: 230px; width: 100%; position: relative;">
-            <svg viewBox="0 0 760 220" style="width: 100%; height: 100%; overflow: visible;" id="trendChartSvg">
-              <!-- Rendered dynamically -->
-            </svg>
-          </div>
-
-          <!-- 7-Day Metric Summary Box -->
-          <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:12px;">
-                Measured company publishing
-              </div>
-              <div style="font-size:1.4rem; font-family:'Outfit', sans-serif; font-weight:800; color:#fff; margin-bottom:4px;" id="sideAvgVal">—</div>
-              <div style="font-size:0.78rem; color:var(--text-dim); margin-bottom:14px;">
-                Previous period: <strong style="color:var(--text-muted);" id="sidePrevAvg">—</strong> (<span style="color:var(--emerald);" id="sideDelta">—</span>)
-              </div>
-              <div style="font-size:0.75rem; color:var(--cyan); background:rgba(56, 189, 248, 0.1); border:1px solid rgba(56, 189, 248, 0.25); border-radius:8px; padding:8px 12px;">
-                ℹ️ Only published numeric run reports are counted. Missing days stay unknown.
-              </div>
-            </div>
-
-            <div style="border-top:1px solid rgba(255,255,255,0.06); padding-top:12px; display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
-              <span>Updated:</span>
-              <strong style="color:#fff;" id="nextRecalcDate">—</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <section class="jv-dashboard" id="job-volume-dashboard" aria-label="Separate All Jobs and Big Company Jobs collection history"><p class="cm-loading">Loading recorded daily collection…</p></section>
 
     <!-- SECTION 2: WORKFLOW EXECUTION ENGINE (SINGLE BOX TABLE GRID) -->
     <div class="bezel-outer">
@@ -904,7 +849,8 @@
       <div class="cm-heading"><div><h2 id="company-monitor-heading">Big company collection</h2><p>All configured companies, recorded source health, and publishing results.</p></div>
         <div class="cm-heading-actions"><button type="button" class="cm-button" id="cm-refresh"><span data-cm-icon="refresh"></span>Refresh report</button><a class="cm-button" href="https://github.com/ragesh28/ALL_CAREER/actions" target="_blank" rel="noopener noreferrer">Open workflows ↗</a></div></div>
       <div class="cm-stats" id="cm-stats"><p class="cm-loading">Loading company evidence…</p></div>
-      <div class="cm-panels"><section class="cm-panel cm-panel--source" aria-labelledby="cm-source-heading"><h3 id="cm-source-heading"><span data-cm-icon="alert"></span>Company sources needing attention</h3><p class="cm-note">Source failures and incomplete extraction, with their run evidence. Unchecked companies have their own filter.</p><ul class="cm-issue-list" id="cm-source-issues"><li>Loading recorded results…</li></ul></section><section class="cm-panel cm-panel--provider" aria-labelledby="cm-provider-heading"><h3 id="cm-provider-heading"><span data-cm-icon="key"></span>Proxy / provider issues</h3><p class="cm-note">Credit, account and connection problems are tracked separately from company website failures.</p><ul class="cm-issue-list" id="cm-provider-issues"><li>No provider check loaded.</li></ul><a class="cm-link" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/check_api_credits.yml" target="_blank" rel="noopener noreferrer">Run a provider check in GitHub ↗</a></section></div>
+      <div class="cm-panels"><section class="cm-panel cm-panel--source" aria-labelledby="cm-source-heading"><h3 id="cm-source-heading"><span data-cm-icon="alert"></span>Company sources needing attention</h3><p class="cm-note">Companies without a working recent route. Alternate-route warnings and provider limits are listed separately.</p><ul class="cm-issue-list" id="cm-source-issues"><li>Loading recorded results…</li></ul></section><section class="cm-panel cm-panel--provider" aria-labelledby="cm-provider-heading"><h3 id="cm-provider-heading"><span data-cm-icon="key"></span>Proxy / provider issues</h3><p class="cm-note">Credit, account and connection problems are tracked separately from company website failures.</p><ul class="cm-issue-list" id="cm-provider-issues"><li>No provider check loaded.</li></ul><a class="cm-link" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/check_api_credits.yml" target="_blank" rel="noopener noreferrer">Run a provider check in GitHub ↗</a></section></div>
+      <div id="cm-alternate-issues"></div>
       <div class="cm-toolbar"><label class="cm-search"><span data-cm-icon="search"></span><input id="cm-search" type="search" aria-label="Search company collection" placeholder="Search companies or readers…"></label><select class="cm-filter" id="cm-filter" aria-label="Company collection status"><option value="all">All configured companies</option><option value="working">Returning jobs</option><option value="issues">Source checks needing attention</option><option value="provider_issue">Provider dependency</option><option value="no_openings">Confirmed no openings</option><option value="not_checked">Not recently checked</option></select><span class="cm-count" id="cm-count" role="status">Loading…</span></div>
       <div class="cm-table-scroll" tabindex="0" role="region" aria-label="Company collection results"><table class="cm-table"><thead><tr><th>Company / reader</th><th>Recorded status</th><th>Last returned</th><th>Saved jobs</th><th>New in run</th><th>Descriptions / AI</th><th>Last check</th></tr></thead><tbody id="cm-companies"><tr><td colspan="7" class="cm-empty">No report loaded.</td></tr></tbody></table></div>
       <p class="cm-updated" id="cm-updated" role="status">Waiting for the published monitor report.</p>
@@ -1092,13 +1038,13 @@
       if (!currentMetrics) return;
       const m = currentMetrics, jm = m.jobMetrics || {}, avg = m.sevenDayRollingAverage || {};
       for (const [id, value] of Object.entries({kpiTotalJobs:jm.totalJobs, kpiTodayScraped:jm.todayScraped,
-        kpiRollingAvg:avg.currentAvg, kpiPrevAvg:avg.previousAvg, kpiActiveScrapers:m.activeScrapersRunning,
+        kpiRollingAvg:m.jobCollections?.big_company_jobs?.last7Days ?? avg.totalScraped7d, kpiActiveScrapers:m.activeScrapersRunning,
         tabRunningCount:m.activeScrapersRunning, kpiApiCount:Array.isArray(m.apiCredits)?m.apiCredits.length:null})) {
         document.getElementById(id).textContent = metricNumber(value);
       }
       const delta = document.getElementById('kpiAvgDelta');
-      delta.textContent = Number.isFinite(avg.deltaPct) ? `${avg.deltaPct >= 0 ? '+' : ''}${avg.deltaPct}%` : 'Not measured';
-      delta.className = 'delta-badge ' + (avg.deltaPct < 0 ? 'delta-down' : 'delta-violet');
+      delta.textContent = `${m.jobCollections?.big_company_jobs?.recordedDays ?? avg.observedDays ?? 0}/7 days recorded`;
+      delta.className = 'delta-badge delta-cyan';
       const pulse = document.getElementById('systemPulse');
       const healthy = m.systemStatus === 'HEALTHY', failed = m.systemStatus === 'DEGRADED';
       pulse.style.color = healthy ? 'var(--emerald)' : failed ? 'var(--rose)' : 'var(--text-muted)';
@@ -1107,25 +1053,7 @@
 
     function renderGraph() {
       if (!currentMetrics) return;
-      const history = (currentMetrics.historicalScrapes || []).filter(row => Number.isFinite(row.count));
-      const avg = currentMetrics.sevenDayRollingAverage || {};
-      document.getElementById('chartBenchmarkText').textContent = metricNumber(avg.currentAvg) + ' / recorded day';
-      document.getElementById('chartPeriodTotal').textContent = metricNumber(avg.totalScraped7d) + ' jobs';
-      document.getElementById('sideAvgVal').textContent = metricNumber(avg.currentAvg) + ' / recorded day';
-      document.getElementById('sidePrevAvg').textContent = metricNumber(avg.previousAvg);
-      document.getElementById('sideDelta').textContent = Number.isFinite(avg.deltaPct) ? avg.deltaPct + '%' : 'Not measured';
-      document.getElementById('rollingDateWindow').textContent = 'Last 7 days · ' + history.length + ' days with reports';
-      document.getElementById('nextRecalcDate').textContent = 'At each telemetry update';
-      document.getElementById('peakDayName').textContent = avg.peakDay || 'Not reported';
-      document.getElementById('peakDayJobs').textContent = metricNumber(avg.peakCount) + ' new jobs published';
-      const svg = document.getElementById('trendChartSvg');
-      if (!history.length) { svg.innerHTML = '<text x="380" y="100" text-anchor="middle" fill="#94a3b8" font-size="15">No measured company publishing history yet.</text>'; return; }
-      const max = Math.max(1, ...history.map(row => row.count), avg.currentAvg || 0) * 1.2;
-      const step = 670 / history.length;
-      svg.innerHTML = history.map((row, index) => {
-        const x = 45 + index * step, height = 145 * row.count / max, width = Math.min(76, step * .65);
-        return `<g><rect x="${x}" y="${175-height}" width="${width}" height="${height}" rx="5" fill="#52d6b0"><title>${escapeHtml(row.day)}: ${metricNumber(row.count)} new jobs published</title></rect><text x="${x+width/2}" y="${166-height}" fill="#d6e9f7" text-anchor="middle" font-size="12">${metricNumber(row.count)}</text><text x="${x+width/2}" y="201" fill="#94a3b8" text-anchor="middle" font-size="11">${escapeHtml(row.dayShort || row.day)}</text></g>`;
-      }).join('');
+      window.JobVolume?.render(currentMetrics.jobCollections || {});
     }
 
     // Render Workflows Table

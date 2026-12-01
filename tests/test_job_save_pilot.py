@@ -22,6 +22,26 @@ def job(source="naukri", item="first", **fields):
 
 
 class JobSavePilotTest(unittest.TestCase):
+    def test_legacy_false_walkin_journal_keeps_its_archival_identity(self):
+        record=job(title='Walk-in || AI Automation Engineer',is_walkin=True,
+                   walkin_date=(storage.india_today()+timedelta(days=1)).isoformat(),
+                   description='Freshers only. Salary 4 LPA. Contact the recruiter. Interview assessments required.')
+        expected=storage.archive_key(record)
+        with patch.dict('os.environ',{'IS_MERGING_TEMP':'1'}):
+            storage.store_jobs_batch([record])
+        self.assertIn(expected,storage.archived_keys(refresh=True))
+        self.assertFalse(storage.read_saved_jobs(self.archive)[0]['is_walkin'])
+        summary=build(self.root)
+        self.assertEqual(summary['walkins']['total'],0)
+        self.assertEqual(json.loads((self.root/'data/web/latest.json').read_bytes())[0]['title'],'AI Automation Engineer')
+
+    def test_expired_interview_journal_is_durable_without_republishing(self):
+        old=job(title='Walk-in Java Developer',walkin_date=(storage.india_today()-timedelta(days=1)).isoformat())
+        with patch.dict('os.environ',{'IS_MERGING_TEMP':'1'}):
+            self.assertEqual(storage.store_jobs_batch([old]),1)
+        self.assertEqual(len(storage.read_saved_jobs(self.archive)),1)
+        self.assertEqual(list(Path(storage.JOBS_DIR).glob('*/*.json')),[])
+
     def test_expired_journal_replay_is_durable_without_republishing_the_job(self):
         old=job(date_posted=(storage.india_today()-timedelta(days=30)).isoformat())
         with patch.dict('os.environ',{'IS_MERGING_TEMP':'1'}):
@@ -72,7 +92,7 @@ class JobSavePilotTest(unittest.TestCase):
         self.assertEqual(len(storage.read_saved_jobs(self.archive)), 2)
 
     def test_legacy_shard_only_and_interruption_after_archival_write(self):
-        record = job("telegram_post", is_walkin=True, walkin_dates=["Nov 18"])
+        record = job("telegram_post", is_walkin=True, walkin_dates=[(storage.india_today()+timedelta(days=1)).isoformat()])
         self.assertEqual(storage.store_jobs_batch([record]), 1)
         self.archive.unlink()
         self.journal.unlink()
@@ -134,7 +154,12 @@ class JobSavePilotTest(unittest.TestCase):
         git("remote", "add", "origin", str(upstream))
         progress = self.root / "naukri_progress.json"
         storage.safe_write_json(progress, {"finished": False, "index": 1})
-        git("add", progress.name)
+        ended=job(item='ended-interview',title='Walk-in Java Developer',is_walkin=True,
+                  walkin_date=(storage.india_today()-timedelta(days=1)).isoformat())
+        old_shard=self.root/'data/jobs/old/naukri_chennai.json'
+        storage.safe_write_json(old_shard,[ended])
+        storage.safe_write_json(self.archive,[ended])
+        git("add", progress.name,'data')
         git("commit", "-m", "fixture")
         git("push", "-u", "origin", "main")
         initial = git("-C", str(upstream), "rev-parse", "refs/heads/main")
@@ -150,15 +175,16 @@ class JobSavePilotTest(unittest.TestCase):
 
                 with patch.object(merge_scraped_jobs, "git", side_effect=fail_once):
                     with self.assertRaises(subprocess.CalledProcessError):
-                        merge_scraped_jobs.merge_checkpoint("Save scraped batch", [progress.name])
+                        merge_scraped_jobs.merge_checkpoint("Save scraped batch", [progress.name],expire_walkins=True)
                 self.assertTrue(self.journal.is_file())
                 self.assertEqual(git("-C", str(upstream), "rev-parse", "refs/heads/main"), initial)
 
-        merge_scraped_jobs.merge_checkpoint("Save scraped batch", [progress.name])
+        merge_scraped_jobs.merge_checkpoint("Save scraped batch", [progress.name],expire_walkins=True)
         self.assertFalse(self.journal.exists())
         self.assertEqual(json.loads(git("-C", str(upstream), "show", "main:" + progress.name))["index"], 2)
         remote_rows = json.loads(git("-C", str(upstream), "show", "main:data/job_archives/all_jobs_1.json"))
-        self.assertEqual([row["url"] for row in remote_rows], [job()["url"]])
+        self.assertEqual({row["url"] for row in remote_rows}, {ended['url'],job()["url"]})
+        self.assertEqual(json.loads(git('-C',str(upstream),'show','main:data/jobs/old/naukri_chennai.json')),[])
 
 
 if __name__ == "__main__":

@@ -46,10 +46,13 @@ jobs:
             /scripts/build_prepared_job_filters.mjs
             /scripts/job_archive_paths.py
             /scripts/job_retention.py
+            /scripts/job_collection_metrics.py
+            /scripts/walkin_policy.py
             /all-career-app/package.json
             /all-career-app/src/data/preparedJobFilters.ts
             /all-career-app/src/utils/filterUtils.ts
             /data/jobs/
+            /data/job_collection/
             /data/job_archives/
             /data/index/
             /data/web/
@@ -69,7 +72,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add -- data/web
+          git add -- data/web data/job_collection
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'chore(web): publish newest-first browser pages [skip ci]'
           # Scrapers can finish during the build. Rebase preserves their source data.
@@ -85,5 +88,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: public-catalog-retention
-          path: data/web/retention_report.json
+          path: |
+            data/web/retention_report.json
+            data/web/collection_history.json
           if-no-files-found: error

@@ -92,7 +92,8 @@ class CompanyMonitorTests(unittest.TestCase):
             self.assertEqual(report['counts']['working'],1)
             self.assertEqual(report['counts']['provider_issue'],1)
             self.assertEqual(report['counts']['not_checked'],1)
-            self.assertEqual([row['company'] for row in report['source_failures']],['Google'])
+            self.assertEqual(report['source_failures'],[])
+            self.assertEqual([row['company'] for row in report['alternate_route_failures']],['Google'])
             self.assertNotIn('Meta',[row['company'] for row in report['source_failures']])
 
     def test_ai_removed_keys_are_not_counted_and_probe_calls_are_not_job_calls(self):

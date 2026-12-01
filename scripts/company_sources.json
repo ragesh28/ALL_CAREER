@@ -37,10 +37,25 @@
   },
   {
     "company": "Accenture",
-    "career_url": "https://www.accenture.com/in-en/careers/jobsearch",
-    "feeds": [],
+    "career_url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
+    "feeds": [
+      {
+        "url": "https://accenture.wd103.myworkdayjobs.com/wday/cxs/accenture/AccentureCareers/jobs",
+        "method": "POST",
+        "payload": {
+          "limit": 20,
+          "offset": 0,
+          "searchText": "",
+          "appliedFacets": {
+            "locationCountry": [
+              "c4f78be1a8f14da0ab49ce1162348a5e"
+            ]
+          }
+        }
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Adobe",
@@ -186,10 +201,25 @@
   },
   {
     "company": "Automation Anywhere",
-    "career_url": "https://www.automationanywhere.com/company/careers",
-    "feeds": [],
+    "career_url": "https://automationanywhere.wd5.myworkdayjobs.com/AutomationAnywhereJobs",
+    "feeds": [
+      {
+        "url": "https://automationanywhere.wd5.myworkdayjobs.com/wday/cxs/automationanywhere/AutomationAnywhereJobs/jobs",
+        "method": "POST",
+        "payload": {
+          "limit": 20,
+          "offset": 0,
+          "searchText": "",
+          "appliedFacets": {
+            "locationCountry": [
+              "c4f78be1a8f14da0ab49ce1162348a5e"
+            ]
+          }
+        }
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Bain & Company",
@@ -342,9 +372,14 @@
   {
     "company": "Celonis",
     "career_url": "https://www.celonis.com/careers/jobs/",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://boards-api.greenhouse.io/v1/boards/celonis/jobs?content=true",
+        "method": "GET"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Chargebee",
@@ -492,9 +527,14 @@
   {
     "company": "Databricks",
     "career_url": "https://www.databricks.com/company/careers/open-positions",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true",
+        "method": "GET"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Datadog",
@@ -612,10 +652,25 @@
   },
   {
     "company": "Fidelity Investments",
-    "career_url": "https://jobs.fidelity.com/",
-    "feeds": [],
+    "career_url": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers",
+    "feeds": [
+      {
+        "url": "https://fmr.wd1.myworkdayjobs.com/wday/cxs/fmr/FidelityCareers/jobs",
+        "method": "POST",
+        "payload": {
+          "limit": 20,
+          "offset": 0,
+          "searchText": "",
+          "appliedFacets": {
+            "locationCountry": [
+              "c4f78be1a8f14da0ab49ce1162348a5e"
+            ]
+          }
+        }
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Flipkart",
@@ -1216,10 +1271,25 @@
   },
   {
     "company": "Palo Alto Networks",
-    "career_url": "https://jobs.paloaltonetworks.com/en/jobs/",
-    "feeds": [],
+    "career_url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers",
+    "feeds": [
+      {
+        "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/wday/cxs/paloaltonetworks/panwexternalcareers/jobs",
+        "method": "POST",
+        "payload": {
+          "limit": 20,
+          "offset": 0,
+          "searchText": "",
+          "appliedFacets": {
+            "locationCountry": [
+              "c4f78be1a8f14da0ab49ce1162348a5e"
+            ]
+          }
+        }
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "PayPal",
@@ -1648,7 +1718,7 @@
   },
   {
     "company": "TotalEnergies",
-    "career_url": "https://careers.totalenergies.com/en_US/careers/SearchJobs",
+    "career_url": "https://jobs.totalenergies.com/en_US/careers/SearchJobs",
     "feeds": [],
     "browser_verified": false,
     "prefer_verified": false
