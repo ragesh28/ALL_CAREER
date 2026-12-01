@@ -285,12 +285,12 @@ class CompanyJobStore:
 def save_legacy_batch(jobs, existing=None, company=None, root=None, fetch_details=False):
     """Legacy entry points use the same AI/privacy/identity rules as the new workflow."""
     from scripts.company_ai import extract_transient
-    from scripts.company_job_details import confirmed_india_location, details_from_record, enrich_jobs
+    from scripts.company_job_details import confirmed_india_location, details_from_record, enrich_jobs, fetch_details as fetch_posting_details
     from scripts.company_run_report import record_batch
-    from scripts.company_experience import ExperienceRecovery
+    from scripts.company_experience import legacy_recovery
     root = Path(root) if root else Path(__file__).resolve().parents[1]
     store = CompanyJobStore(root)
-    recovery = ExperienceRecovery(root)
+    recovery = legacy_recovery(root)
     prepared = []
     for raw in jobs:
         job = {**raw, **details_from_record(raw)}
@@ -311,9 +311,9 @@ def save_legacy_batch(jobs, existing=None, company=None, root=None, fetch_detail
         if key in processed:
             pass
         elif recovery.eligible(job,store):
+            job['_recovery_attempted'] = True
             def recover_details(item):
-                enrich_jobs([item],limit=1)
-                return item
+                return fetch_posting_details(item['apply_url'])
             recovery.process(job,store,recover_details if fetch_details else None)
         elif new_candidate:
             if fetch_details:enrich_jobs([job],limit=1)

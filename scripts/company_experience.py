@@ -14,6 +14,14 @@ from scripts.company_job_store import identity, canonical_url
 TERMINAL = {'mentioned', 'not_mentioned', 'description_error', 'ai_error'}
 ERRORS = {'description_error', 'ai_error'}
 MAX_ATTEMPTS = 3
+_legacy_recoveries = {}
+
+
+def legacy_recovery(root):
+    key = str(Path(root).resolve())
+    if key not in _legacy_recoveries:
+        _legacy_recoveries[key] = ExperienceRecovery(root,deadline=time.monotonic()+float(os.environ.get('COMPANY_DETAIL_BUDGET_SECONDS','180')))
+    return _legacy_recoveries[key]
 
 
 def now():
@@ -187,10 +195,12 @@ def run_backfill(root='.', limit=100, max_seconds=6600, companies=()):
         if done>=limit or time.monotonic()>=recovery.deadline:break
         if not recovery.eligible(raw,store):continue
         job = dict(raw)
+        before = job.get('metadata_checked_at')
         recovery.process(job,store,lambda item:fetch_details(item['apply_url']))
         outcome = store.upsert(job)
         job['_description_read'] = bool(job.get('description'))
-        job['_ai_enriched'] = bool(job.get('metadata_checked_at'))
+        job['_ai_enriched'] = bool(job.get('metadata_checked_at') and job.get('metadata_checked_at')!=before)
+        job['_recovery_attempted'] = True
         record_batch(root,store,[(job,outcome)])
         done += 1
         # Checkpoint each job, with descriptions stripped by the shared store.

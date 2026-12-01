@@ -122,7 +122,7 @@ def run(configs, root, max_seconds=20700, browser=True, max_jobs=None):
                 completed_board = False
                 break
             # Check both the live catalog and retained identities before reading details.
-            if store.is_known(job):
+            if store.is_known(job) and not recovery.eligible(job,store):
                 entry['known_ai_skipped'] += 1
             new_candidate = store.should_enrich(job)
             if recovery.eligible(job,store):

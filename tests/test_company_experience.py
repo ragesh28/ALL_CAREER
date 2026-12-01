@@ -201,6 +201,12 @@ class RecoveryTests(unittest.TestCase):
 
     def test_failed_detail_results_are_not_cached(self):
         fetch_details.cache_clear()
+        with patch('scripts.company_job_details._fetch_details',side_effect=[{}, {'description':DESCRIPTION}]) as fetch:
+            self.assertEqual(fetch_details('https://example.test/job/1'),{})
+            self.assertEqual(fetch_details('https://example.test/job/1')['description'],DESCRIPTION)
+            self.assertEqual(fetch_details('https://example.test/job/1')['description'],DESCRIPTION)
+            self.assertEqual(fetch.call_count,2)
+        fetch_details.cache_clear()
 
     def test_google_legacy_url_uses_redirected_role_page(self):
         fetch_details.cache_clear()
@@ -210,12 +216,6 @@ class RecoveryTests(unittest.TestCase):
         with patch('scripts.company_job_details.requests.get',return_value=result):
             details=fetch_details('https://careers.google.com/jobs/results/123-engineer/')
             self.assertIn('three years',details['description'])
-        fetch_details.cache_clear()
-        with patch('scripts.company_job_details._fetch_details',side_effect=[{}, {'description':DESCRIPTION}]) as fetch:
-            self.assertEqual(fetch_details('https://example.test/job/1'),{})
-            self.assertEqual(fetch_details('https://example.test/job/1')['description'],DESCRIPTION)
-            self.assertEqual(fetch_details('https://example.test/job/1')['description'],DESCRIPTION)
-            self.assertEqual(fetch.call_count,2)
         fetch_details.cache_clear()
 
 
