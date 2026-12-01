@@ -12,7 +12,7 @@ from scripts.company_identity import accepted_company_job, canonical_company
 
 PUBLIC_FIELDS = {'title', 'company', 'source_company', 'location', 'apply_url', 'job_id', 'source', 'experience', 'salary',
                  'date_posted', 'posted', 'fetched_at', 'first_seen', 'last_seen', 'company_logo',
-                 'company_website', 'job_type', 'work_mode', 'employment_type', 'is_walkin',
+                 'company_website', 'job_type', 'work_mode', 'employment_type', 'is_walkin', 'walkin_verified',
                  'walkin_date', 'walkin_dates', 'walkin_time', 'walkin_venue', 'contact_phone', 'contact_email', 'metadata_checked_at'}
 
 

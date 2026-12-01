@@ -1,5 +1,5 @@
 from contextlib import chdir
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 import subprocess
@@ -22,6 +22,35 @@ def job(source="naukri", item="first", **fields):
 
 
 class JobSavePilotTest(unittest.TestCase):
+    def test_existing_jobs_accept_verified_event_corrections_without_new_archive_rows(self):
+        original=job(title='Walk-in || AI Automation Engineer',is_walkin=True,
+                     walkin_date=(storage.india_today()+timedelta(days=1)).isoformat())
+        self.assertEqual(storage.store_jobs_batch([original]),1)
+        archived=self.archive.read_bytes()
+        shard=next(Path(storage.JOBS_DIR).glob('*/*.json'));before=shard.read_bytes()
+        self.journal.unlink(missing_ok=True)
+        stamp=datetime.now(timezone.utc)
+        verified={**original,'title':'AI Automation Engineer','is_walkin':True,'walkin_verified':True,'walkin_checked':True,
+                  'walkin_checked_at':stamp.isoformat()}
+        self.assertEqual(storage.store_jobs_batch([verified]),0)
+        self.assertEqual(self.archive.read_bytes(),archived)
+        pending=storage.read_saved_jobs(self.journal)
+        self.assertEqual(len(pending),1)
+        # Simulate checkpoint restore, then replay a metadata-only journal.
+        receipt=self.root/'data/index/walkin_verifications.json';receipt.unlink();shard.write_bytes(before)
+        with patch.dict('os.environ',{'IS_MERGING_TEMP':'1'}):storage.store_jobs_batch(pending)
+        self.assertTrue(receipt.exists())
+        self.assertEqual(build(self.root)['walkins']['total'],1)
+        stale={**verified,'is_walkin':False,'walkin_verified':False,
+               'walkin_checked_at':(stamp-timedelta(seconds=1)).isoformat()}
+        self.assertEqual(storage.store_jobs_batch([stale]),0)
+        self.assertEqual(build(self.root)['walkins']['total'],1)
+        negative={**verified,'is_walkin':False,'walkin_verified':False,
+                  'walkin_checked_at':(stamp+timedelta(seconds=1)).isoformat()}
+        self.assertEqual(storage.store_jobs_batch([negative]),0)
+        self.assertEqual(build(self.root)['walkins']['total'],0)
+        self.assertEqual(self.archive.read_bytes(),archived)
+
     def test_legacy_false_walkin_journal_keeps_its_archival_identity(self):
         record=job(title='Walk-in || AI Automation Engineer',is_walkin=True,
                    walkin_date=(storage.india_today()+timedelta(days=1)).isoformat(),
@@ -92,7 +121,7 @@ class JobSavePilotTest(unittest.TestCase):
         self.assertEqual(len(storage.read_saved_jobs(self.archive)), 2)
 
     def test_legacy_shard_only_and_interruption_after_archival_write(self):
-        record = job("telegram_post", is_walkin=True, walkin_dates=[(storage.india_today()+timedelta(days=1)).isoformat()])
+        record = job("telegram_post", title='Walk-in Software Engineer', is_walkin=True, walkin_dates=[(storage.india_today()+timedelta(days=1)).isoformat()])
         self.assertEqual(storage.store_jobs_batch([record]), 1)
         self.archive.unlink()
         self.journal.unlink()

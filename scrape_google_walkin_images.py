@@ -861,6 +861,8 @@ async def main():
                         "source_type": source_type,
                         "is_walkin": bool(is_walkin),
                         "walkin_verified": bool(is_walkin),
+                        "walkin_checked": True,
+                        "walkin_checked_at": datetime.now(timezone.utc).isoformat(),
                         "walkin_evidence": raw_ocr[max(0,event_match.start()-40):event_match.end()+100] if event_match else "",
                         "company": co_name,
                         "company_canonical": co_canonical,

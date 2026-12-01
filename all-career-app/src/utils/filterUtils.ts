@@ -1,5 +1,6 @@
 export function isWalkinJob(job: any): boolean {
   if (!job) return false;
+  if (job.walkin_checked === true) return job.is_walkin === true && job.walkin_verified === true;
   if (job.walkin_verified === true) return true;
   const title = String(job.title || job.role || '').replace(/^walk[ -]?in\s*\|\|\s*/i, '');
   const description = String(job.description || job.other_details || job.ocr_text || '');
@@ -7,9 +8,8 @@ export function isWalkinJob(job: any): boolean {
     .replace(/\b(?:no|not|without)\s+(?:a\s+)?walk[\s-]?in(?:\s+interviews?)?\b/gi, '');
   if (/\b(walk[\s-]?ins?|walking[\s-]?interview|direct[\s-]+interview|open[\s-]+interview)\b/i.test(text)) return true;
   if (job.is_walkin === false || job.is_walkin === 'false') return false;
-  // Only compact legacy records may use their retained event flag and date.
-  return !description && (job.is_walkin === true || job.is_walkin === 'true') &&
-    Boolean(job.walkin_date || (Array.isArray(job.walkin_dates) && job.walkin_dates.length));
+  // Legacy flags/dates may have come from contact-only metadata.
+  return false;
 }
 
 export const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

@@ -19,6 +19,7 @@ class WalkinPolicyTests(unittest.TestCase):
         ordinary={'title':'AI Automation Engineer','source':'naukri','is_walkin':True,'walkin_date':'Dec 1 - Dec 5',
                   'description':'Freshers only. Salary 4 LPA. Contact 9876543210. Interview assessments required.'}
         self.assertFalse(normalize_walkin(ordinary)['is_walkin'])
+        self.assertFalse(normalize_walkin({'title':'Walk-in || AI Automation Engineer','is_walkin':True,'walkin_date':'30 Nov - 31 Dec'})['is_walkin'])
         self.assertNotIn('walkin_date',normalize_walkin(ordinary))
         self.assertFalse(normalize_walkin({'title':'Data Engineer','source':'google_images','contact_phone':'9876543210'})['is_walkin'])
         self.assertFalse(explicit_event('No walk-in interviews. Apply online.'))

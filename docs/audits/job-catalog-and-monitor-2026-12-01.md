@@ -4,7 +4,9 @@
 
 The Naukri reader previously accepted any nonempty `walkInDetail` object, including contact-only metadata, as an interview event. Storage, catalog publication, and the browser also promoted image/flyer sources into walk-ins without checking the text.
 
-The shared policy now requires explicit event wording, an official event flag/date, or a retained dated event in a compact legacy record. A phone number, generic interview assessment, or image source alone is insufficient. OCR-derived events retain a short evidence snippet; ordinary hiring flyers remain ordinary jobs. The supplied Evodigital description contains no walk-in event and is classified as an ordinary fresher job.
+The shared policy now requires explicit event wording or a verified official event. A phone number, generic interview assessment, image source, or legacy flag/date alone is insufficient. OCR-derived events retain a short evidence snippet; ordinary hiring flyers remain ordinary jobs. Both the supplied Evodigital description and its compact legacy record are classified as an ordinary fresher job.
+
+Fresh event checks are stored by stable identity in a separate verification index. This lets a corrected positive or negative result update an existing job without treating it as a new listing or changing its archival identity. The same corrections are journaled, reapplied after checkpoint recovery, and consumed by the catalog publisher and daily cleanup. Full descriptions are not part of this event index.
 
 Known interview dates expire after the final event day in India time. The browser rejects ended interviews immediately, the hourly catalog excludes them, and Naukri's daily checkpoint cleans active indexes **after** restoring/rebasing and replaying its job journal. Original archive receipts remain. This ordering prevents checkpoint replay from undoing cleanup.
 

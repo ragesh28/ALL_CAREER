@@ -2,6 +2,14 @@ import glob
 import json
 import re
 import os
+if __package__:
+    from .walkin_policy import normalize_walkin, is_walkin, expired_interview
+    from .walkin_verification import load as load_events, apply as apply_event
+    from .job_retention import age_identity
+else:
+    from walkin_policy import normalize_walkin, is_walkin, expired_interview
+    from walkin_verification import load as load_events, apply as apply_event
+    from job_retention import age_identity
 
 WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WALKIN_REGEX = re.compile(r'\b(walk[\s-]?in|walking[\s-]?interview|walkin|walk-in drive|direct interview)\b', re.IGNORECASE)
@@ -16,6 +24,7 @@ def extract_date(text):
 def main():
     seen_keys = set()
     all_walkins = []
+    events=load_events(WORKSPACE_DIR)['entries']
 
     # 1. First load shards from data/jobs
     shards = glob.glob(os.path.join(WORKSPACE_DIR, 'data', 'jobs', '**', '*.json'), recursive=True)
@@ -28,6 +37,7 @@ def main():
                 if not isinstance(jobs, list):
                     continue
                 for j in jobs:
+                    j=normalize_walkin(apply_event(j,events.get(age_identity(j))))
                     title = str(j.get('title') or j.get('role') or '')
                     desc = str(j.get('description') or j.get('other_details') or '')
                     src = str(j.get('source') or j.get('platform') or '').lower().strip()
@@ -35,11 +45,7 @@ def main():
                         base = os.path.basename(sf)
                         src = base.split('_')[0].lower()
                     
-                    is_walk = False
-                    if 'google' in src or 'image' in src or j.get('flyer_image_url'):
-                        is_walk = True
-                    elif WALKIN_REGEX.search(title) or WALKIN_REGEX.search(desc) or j.get('is_walkin') is True:
-                        is_walk = True
+                    is_walk = is_walkin(j) and not expired_interview(j)
                     
                     if is_walk:
                         j['source'] = src
@@ -66,6 +72,8 @@ def main():
         with open(img_path, 'r', encoding='utf-8', errors='ignore') as f:
             img_jobs = json.load(f)
             for j in img_jobs:
+                j=normalize_walkin(apply_event(j,events.get(age_identity(j))))
+                if not is_walkin(j) or expired_interview(j):continue
                 j['source'] = 'google_images'
                 if not j.get('date'):
                     j['date'] = j.get('walkin_date') or '2026-09-22'

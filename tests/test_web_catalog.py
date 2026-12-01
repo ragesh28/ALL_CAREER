@@ -175,7 +175,7 @@ class WebCatalogTests(unittest.TestCase):
             (shards / 'naukri_chennai.json').write_text(json.dumps([job]), encoding='utf-8')
             index = root / 'data/index'
             index.mkdir()
-            (index / 'walkin_jobs.json').write_text(json.dumps([{**job, 'source': 'naukri', 'date_posted': '2026-11-01', 'is_walkin': True, 'walkin_date': '25 November 2026'}]), encoding='utf-8')
+            (index / 'walkin_jobs.json').write_text(json.dumps([{**job, 'source': 'naukri', 'date_posted': '2026-11-01', 'walkin_verified': True, 'is_walkin': True, 'walkin_date': '25 November 2026'}]), encoding='utf-8')
             summary = build(root)
             row = json.loads((root / 'data/web/latest.json').read_bytes())[0]
             self.assertEqual(summary['walkins']['total'], 1)
@@ -190,7 +190,7 @@ class WebCatalogTests(unittest.TestCase):
             shards.mkdir(parents=True)
             jobs = [
                 {'title': 'Old', 'company': 'A', 'location': 'Chennai', 'source': 'naukri', 'url': 'https://example.com/old', 'date_posted': '2026-10-19'},
-                {'title': 'New', 'company': 'A', 'location': 'Chennai', 'source': 'naukri', 'url': 'https://example.com/new', 'date_posted': '2026-11-04', 'is_walkin': True, 'walkin_date': '25 November 2026'},
+                {'title': 'New', 'company': 'A', 'location': 'Chennai', 'source': 'naukri', 'url': 'https://example.com/new', 'date_posted': '2026-11-04', 'walkin_verified': True, 'is_walkin': True, 'walkin_date': '25 November 2026'},
                 {'title': 'Middle', 'company': {'name': 'B'}, 'location': {'city': 'Bengaluru'}, 'source': 'telegram_post', 'url': 'https://example.com/mid', 'date_posted': '2026-10-20'},
             ]
             (shards / 'naukri_chennai.json').write_text(json.dumps(jobs), encoding='utf-8')

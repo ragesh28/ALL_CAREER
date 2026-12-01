@@ -48,6 +48,7 @@ jobs:
             /scripts/job_retention.py
             /scripts/job_collection_metrics.py
             /scripts/walkin_policy.py
+            /scripts/walkin_verification.py
             /all-career-app/package.json
             /all-career-app/src/data/preparedJobFilters.ts
             /all-career-app/src/utils/filterUtils.ts

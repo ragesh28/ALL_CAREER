@@ -5,19 +5,22 @@ from pathlib import Path
 
 from scripts.walkin_policy import expired_interview, is_walkin, normalize_walkin
 from scripts.job_retention import india_today
+from scripts.job_retention import age_identity
+from scripts.walkin_verification import load, apply
 
 
 def cleanup(root='.'):
     root=Path(root);today=india_today()
     files=[*sorted((root/'data/jobs').glob('*/*.json')),root/'data/index/walkin_jobs.json',root/'scraped_image_walkin_jobs.json']
     removed=changed=0
+    events=load(root)['entries']
     for path in files:
         if not path.exists():continue
         rows=json.loads(path.read_bytes())
         if not isinstance(rows,list):raise ValueError(f'Expected job list: {path}')
         clean=[]
         for raw in rows:
-            job=normalize_walkin(raw)
+            job=normalize_walkin(apply(raw,events.get(age_identity(raw))))
             if expired_interview(job,today):removed+=1;continue
             if path.name=='walkin_jobs.json' and not is_walkin(job):continue
             clean.append(job)

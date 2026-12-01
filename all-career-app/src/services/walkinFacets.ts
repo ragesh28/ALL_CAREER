@@ -30,7 +30,7 @@ export function calculateWalkinFacets(input: WalkinFacetInput): WalkinFacets {
     const matchesSource = matchesCatalogSource(source, input.sources);
     if (!matchesLocation && !matchesSource) continue;
 
-    const labels = getJobWalkinDates({ is_walkin: true, walkin_dates: rawDates, date: reference });
+    const labels = getJobWalkinDates({ walkin_verified: true, is_walkin: true, walkin_dates: rawDates, date: reference });
     const matchesDate = !selectedDates.size || labels.some(label => selectedDates.has(label));
     if (matchesLocation && matchesDate) sources[source] = (sources[source] || 0) + count;
     if (matchesSource && matchesDate) locations[city] = (locations[city] || 0) + count;

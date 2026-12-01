@@ -38,13 +38,15 @@ def event_text(job):
 
 
 def is_walkin(job):
+    if job.get('walkin_checked') is True:
+        return job.get('is_walkin') is True and job.get('walkin_verified') is True
     if explicit_event(event_text(job)) or job.get('walkin_verified') is True:
         return True
     if job.get('is_walkin') in (False,'false'):
         return False
-    # Compact legacy records can retain a verified date while omitting the JD.
-    has_description = bool(job.get('description') or job.get('other_details') or job.get('ocr_text'))
-    return not has_description and job.get('is_walkin') in (True,'true') and bool(interview_dates(job))
+    # Old imports invented dates/labels from contact metadata. A retained flag
+    # and date alone are not evidence, even when the description was omitted.
+    return False
 
 
 def interview_dates(job, today=None):

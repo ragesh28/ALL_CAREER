@@ -8,6 +8,7 @@ import { mergePracticeProblems } from '../src/utils/practiceFilters.ts';
 const now=Date.parse('2026-12-01T09:00:00Z');
 assert.equal(isWalkinJob({source:'google_images',title:'Data Engineer',contact_phone:'9876543210'}),false);
 assert.equal(isWalkinJob({is_walkin:true,walkin_date:'Dec 1',title:'Walk-in || AI Automation Engineer',description:'Freshers only. Call the recruiter. Interview assessments required.'}),false);
+assert.equal(isWalkinJob({is_walkin:true,walkin_date:'30 Nov - 31 Dec',title:'Walk-in || AI Automation Engineer'}),false);
 assert.equal(isWalkinJob({title:'Walk-in Developer',walkin_date:'Dec 5'}),true);
 assert.equal(isWalkinJob({title:'No walk-in interviews. Apply online.'}),false);
 assert.equal(isExpiredWalkinJob({title:'Walk-in Developer',walkin_date:'Nov 28',date_posted:'2026-11-25'},now),true);

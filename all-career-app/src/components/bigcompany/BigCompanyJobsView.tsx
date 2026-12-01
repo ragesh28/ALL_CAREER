@@ -2,7 +2,7 @@ import { MobileFilters } from '../common/MobileFilters';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Banknote, Route, BriefcaseBusiness, CalendarDays, History, Home, MapPin, RotateCcw, Search, Send, X } from 'lucide-react';
 import { AuthenticLogoBox } from '../alljobs/JobCard';
-import { ROLE_KEYWORDS } from '../../utils/filterUtils';
+import { ROLE_KEYWORDS, isWalkinJob } from '../../utils/filterUtils';
 import { matchesCompanyExperienceGroup } from '../../utils/companyExperience';
 import { bridgeService } from '../../services/bridgeService';
 import { resolveAssetUrl, fetchJsonWithFallback } from '../../utils/urlHelper';
@@ -798,7 +798,7 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
                     <div className="company-job-facts" aria-label="Verified job details">
                       {job.experience && <span className="company-job-fact company-job-fact--experience"><BriefcaseBusiness size={14} aria-hidden="true" />{job.experience}</span>}
                       {job.salary && <span className="company-job-fact company-job-fact--salary"><Banknote size={14} aria-hidden="true" />{job.salary}</span>}
-                      {(job.is_walkin || job.walkin_date) && <span className="company-job-fact company-job-fact--walkin"><Route size={14} aria-hidden="true" />Walk-in{job.walkin_date ? ` · ${job.walkin_date}` : ''}</span>}
+                      {isWalkinJob(job) && <span className="company-job-fact company-job-fact--walkin"><Route size={14} aria-hidden="true" />Walk-in{job.walkin_date ? ` · ${job.walkin_date}` : ''}</span>}
                     </div>
 
                     <div className="card-footer">

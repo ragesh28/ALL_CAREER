@@ -285,6 +285,7 @@ def scrape_naukri_page(role, city, page):
             date_posted  = parse_date_posted(posted_label)
 
             from extractor_utils import extract_skills, extract_walkin_info
+            from datetime import timezone
             
             tags_skills = job_obj.get("tagsAndSkills", "")
             raw_jd = job_obj.get("jobDescription", "")
@@ -304,7 +305,7 @@ def scrape_naukri_page(role, city, page):
 
             # Check walk-in details from API payload
             walkin_details = job_obj.get("walkInDetail") or job_obj.get("walkinDetails") or {}
-            from scripts.walkin_policy import official_naukri_walkin
+            from scripts.walkin_policy import official_naukri_walkin, explicit_event, event_text
             is_walkin_flag = official_naukri_walkin(job_obj)
 
             w_date = None
@@ -364,7 +365,7 @@ def scrape_naukri_page(role, city, page):
             skills = extract_skills(combined_text)
 
             w_info = extract_walkin_info(title=title, description=full_description)
-            is_walk = is_walkin_flag or w_info.get("is_walkin", False)
+            is_walk = is_walkin_flag or explicit_event(event_text({'title':title,'description':full_description}))
             final_w_date = w_date or w_info.get("walkin_date")
             final_w_time = w_time or w_info.get("walkin_time")
 
@@ -387,7 +388,9 @@ def scrape_naukri_page(role, city, page):
                     "experience":  experience,
                     "skills":      skills,
                     "is_walkin":   is_walk,
-                    "walkin_verified": bool(is_walkin_flag),
+                    "walkin_verified": bool(is_walk),
+                    "walkin_checked": True,
+                    "walkin_checked_at": datetime.now(timezone.utc).isoformat(),
                     "walkin_date": final_w_date,
                     "walkin_time": final_w_time,
                     "description": full_description,
