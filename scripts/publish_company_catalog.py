@@ -17,7 +17,8 @@ from datetime import datetime, timezone
 
 ALLOWED = ('data/company_job_history/', 'data/company_scraper2/', 'data/job_archives/', 'jobs_by_role/')
 FILES = {'workday_scraper/big_company_jobs.json','data/big_company_jobs.json','scrape_progress.json',
-         'scrape_checkpoint.json','seen_job_ids.json','scraped_jobs_output.json','role_index.json'}
+         'scrape_checkpoint.json','seen_job_ids.json','scraped_jobs_output.json','role_index.json',
+         'data/admin_metrics.json','data/string_theory_metrics.json'}
 MISSING = object()
 
 
@@ -72,6 +73,9 @@ def merge_json(base, ours, theirs, path=''):
         return MISSING if theirs==base else theirs
     if theirs is MISSING or theirs==base:return without_descriptions(ours)
     if ours==base:return without_descriptions(theirs)
+    if isinstance(ours,dict) and isinstance(theirs,dict) and (path in ('data/admin_metrics.json','data/string_theory_metrics.json','data/company_scraper2/monitor.json') or path.endswith('/proxy_status.json')):
+        field = 'checked_at' if path.endswith('/proxy_status.json') else 'generatedAt'
+        return without_descriptions(max((ours,theirs),key=lambda value:value.get(field,'')))
     if isinstance(ours,list) and isinstance(theirs,list):
         if any(isinstance(j,dict) and (j.get('apply_url') or j.get('url')) for j in ours+theirs):
             return merge_job_lists(base if isinstance(base,list) else [],ours,theirs)
@@ -80,7 +84,7 @@ def merge_json(base, ours, theirs, path=''):
     if isinstance(ours,dict) and isinstance(theirs,dict):
         base=base if isinstance(base,dict) else {}
         if 'first_seen' in ours and 'last_seen' in ours:return merge_rows(base,ours,theirs)
-        if path.endswith('ai_status.json'):
+        if path.endswith('ai_status.json') or '/ai_daily/' in path:
             if ours.get('date','') < theirs.get('date',''):return theirs
             if ours.get('date') != theirs.get('date'):return ours
             merged={**theirs,**ours,'accounts':{},'provider_pauses':{}}

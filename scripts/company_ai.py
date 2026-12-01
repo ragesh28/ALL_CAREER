@@ -104,6 +104,8 @@ class JobAI:
             saved = load_json(self.path, {})
         except ValueError:
             saved = {}
+        if self.path.name == 'ai_status.json' and isinstance(saved,dict) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(saved.get('date',''))):
+            atomic_json(self.path.parent/'ai_daily'/(saved['date']+'.json'),saved)
         self.state = saved if isinstance(saved,dict) and saved.get('date') == today else {'date': today, 'accounts': {}, 'provider_pauses': {}}
         if not isinstance(self.state.get('accounts'),dict):
             self.state['accounts'] = {}
@@ -164,6 +166,14 @@ class JobAI:
     def flush(self):
         self.state['updated_at'] = utcnow().isoformat()
         atomic_json(self.path, self.state)
+        if self.path.name == 'ai_status.json':
+            atomic_json(self.path.parent/'ai_daily'/(self.state['date']+'.json'),self.state)
+            for path in (self.path.parent/'ai_daily').glob('*.json'):
+                try:
+                    if (utcnow().date()-datetime.fromisoformat(path.stem).date()).days>30:
+                        path.unlink()
+                except ValueError:
+                    pass
 
     def available(self):
         now = utcnow().isoformat()

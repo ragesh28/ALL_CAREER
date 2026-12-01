@@ -12,6 +12,7 @@ from scripts.company_ai import JobAI, validate_facts, load_json
 from scripts.company_boards import BoardResult, parse_payload, next_request
 from scripts.company_job_store import CompanyJobStore, canonical_url, identity, posted_day
 from scripts.company_scraper2 import run
+from scripts.company_proxy_health import provider_status, check_configuration
 
 
 def job(**changes):
@@ -25,6 +26,24 @@ def response(status=200, payload=None, text='', headers=None):
 
 
 class ExtractionTests(unittest.TestCase):
+    def test_proxy_quota_is_a_provider_problem_and_missing_balance_is_unknown(self):
+        quota=provider_status(response(403,{},'Insufficient API credits'),'hasdata')
+        self.assertEqual(quota['status'],'quota_exhausted')
+        self.assertEqual(quota['error_scope'],'provider')
+        unknown=provider_status(response(200,{'data':{}}),'hasdata')
+        self.assertFalse(unknown['quota_measured'])
+        self.assertNotIn('remaining',unknown)
+
+    def test_proxy_key_checks_use_account_metadata_and_never_publish_keys(self):
+        session=Mock()
+        session.get.return_value=response(200,{'data':{'availableCredits':7}})
+        report=check_configuration({'HASDATA_API_KEYS':'first-secret,second-secret'},session)
+        self.assertEqual(len(report['profiles']),2)
+        self.assertEqual([row['remaining'] for row in report['profiles']],[7,7])
+        self.assertTrue(all('/user/me/usage' in call.args[0] for call in session.get.call_args_list))
+        self.assertNotIn('first-secret',json.dumps(report))
+        self.assertNotIn('second-secret',json.dumps(report))
+
     def test_cloudflare_quota_error_inside_http_200_pauses_requests(self):
         with tempfile.TemporaryDirectory() as directory:
             session=Mock()
