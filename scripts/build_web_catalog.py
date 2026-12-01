@@ -28,7 +28,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES = {'bengaluru': 'bangalore', 'blr': 'bangalore', 'new delhi': 'delhi'}
 WALKIN = re.compile(r'\b(?:walk[ -]?in|walking interview|direct interview)\b', re.I)
-BUILD_VERSION = 7
+BUILD_VERSION = 8
 PORTALS = ('telegram_message', 'telegram_post', 'google_images', 'freshersworld', 'internshala', 'workindia', 'timesjobs', 'linkedin', 'naukri', 'foundit', 'glassdoor', 'shine', 'hirist', 'apna')
 PREPARED_FILTER_BUILDER = ROOT / 'scripts/build_prepared_job_filters.mjs'
 PREPARED_FILTER_INPUTS = (
@@ -217,7 +217,7 @@ def build(root=ROOT, page_size=250):
                 day_text = (day or today).isoformat()
                 absolute = any(parse_day(row.get(field)) for field in ('date_posted','job_posted_date','posted','date',
                                'datePosted','first_seen','firstSeen','fetched_at','fetchedAt','created_at'))
-                if not absolute:
+                if day is None or not absolute:
                     undated.setdefault(age_key, day_text)
                 if age_key in undated:
                     day_text = min(day_text,undated[age_key])
