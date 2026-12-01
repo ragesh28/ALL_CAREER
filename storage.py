@@ -574,8 +574,11 @@ def store_jobs_granular(jobs):
         return 0
         
     from scripts.optimize_shards import compact_job
+    from scripts import walkin_verification
+    event_state, event_changes = walkin_verification.merge(ROOT_DIR,[job for batch in grouped.values() for job in batch])
 
     additions = {}
+    event_journal = {}
     shard_changes = {}
     new_to_shards = []
     new_files = 0
@@ -586,9 +589,16 @@ def store_jobs_granular(jobs):
         by_url = {get_job_url(job): job for job in previous}
         by_title = {get_job_title_company_key(job): job for job in previous}
         new_rows = []
+        metadata_changed = False
         for job in incoming:
+            event = event_state['entries'].get(age_identity(job))
+            job = walkin_verification.apply(job,event)
             url, title = get_job_url(job), get_job_title_company_key(job)
             prior = (by_url.get(url) if url else None) or (by_title.get(title) if title else None)
+            if prior is not None and event:
+                updated = walkin_verification.apply(prior,event)
+                if updated != prior:
+                    prior.clear();prior.update(updated);metadata_changed=True
             if prior is None and not expired(job,today) and not expired_interview(job,today):
                 new_rows.append(job)
                 if url:
@@ -600,21 +610,22 @@ def store_jobs_granular(jobs):
             candidate = job
             if prior is not None and not merging and archive_key(prior) != archive_key(job):
                 candidate = prior
+            event_journal[age_identity(job)] = candidate
             key = archive_key(candidate)
             if key not in complete:
                 additions.setdefault(key, candidate)
-        if new_rows:
+        if new_rows or metadata_changed:
             shard_changes[path] = [compact_job(job) for job in new_rows + previous]
             new_to_shards.extend(new_rows)
             new_files += int(not exists)
 
-    if not merging and (additions or new_to_shards):
+    if not merging and (additions or new_to_shards or event_changes):
         # Journal before changing any shard or archive. The workflow replays this
         # buffer against the upstream snapshot before committing the checkpoint.
         buffer = Path(ROOT_DIR) / "temp_new_jobs.json"
         pending = {archive_key(job): job for job in read_saved_jobs(buffer)} if buffer.is_file() else {}
         pending.update(additions)
-        for job in new_to_shards:
+        for job in [*new_to_shards,*[event_journal.get(age_identity(item),item) for item in event_changes]]:
             pending[archive_key(job)] = job
         safe_write_json(buffer, list(pending.values()))
 
@@ -626,6 +637,8 @@ def store_jobs_granular(jobs):
             _archived_ages[key] = min(day,_archived_ages.get(key,day))
     for path, rows in shard_changes.items():
         safe_write_json(path, rows)
+    if event_changes:
+        walkin_verification.save(ROOT_DIR,event_state)
     update_indexes_after_add(new_to_shards, new_files_count=new_files)
 
     print(f"[store_jobs_granular] Archived {len(additions)} jobs, updated {len(shard_changes)} shards.")

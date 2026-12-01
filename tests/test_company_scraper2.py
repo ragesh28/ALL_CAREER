@@ -93,6 +93,12 @@ class ExtractionTests(unittest.TestCase):
             session.post.assert_not_called()
     def test_candidate_age_is_not_work_experience(self):
         self.assertEqual(validate_facts({'experience':{'value':'28 years','evidence':'Age: 28 years'}},'Age: 28 years'),{})
+    def test_generic_interview_steps_are_not_a_walkin_event(self):
+        desc='Interview date: 2026-12-05. Online assessments and a recruiter call.'
+        self.assertEqual(validate_facts({'walkin_date':{'value':'2026-12-05','evidence':'Interview date: 2026-12-05'}},desc),{})
+        desc='Walk-in interview on 2026-12-05 at our Chennai office.'
+        result=validate_facts({'walkin_date':{'value':'2026-12-05','evidence':desc}},desc)
+        self.assertTrue(result['walkin_verified'])
     def test_requires_verbatim_evidence_and_rejects_experience_as_posting_date(self):
         desc='Required experience: at least 2 years of work experience. Salary: INR 5 LPA.'
         facts={'experience':{'value':'2 years','evidence':'at least 2 years of work experience'},

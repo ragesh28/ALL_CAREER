@@ -23,16 +23,18 @@ if __package__:
     from .job_retention import DAYS, age_identity, listing_day, india_today, parse_day
     from .job_collection_metrics import record_all_jobs
     from .walkin_policy import normalize_walkin, expired_interview
+    from .walkin_verification import load as load_events, apply as apply_event, RELATIVE as EVENT_FILE
 else:
     from job_archive_paths import archive_chunks
     from job_retention import DAYS, age_identity, listing_day, india_today, parse_day
     from job_collection_metrics import record_all_jobs
     from walkin_policy import normalize_walkin, expired_interview
+    from walkin_verification import load as load_events, apply as apply_event, RELATIVE as EVENT_FILE
 
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES = {'bengaluru': 'bangalore', 'blr': 'bangalore', 'new delhi': 'delhi'}
 WALKIN = re.compile(r'\b(?:walk[ -]?in|walking interview|direct interview)\b', re.I)
-BUILD_VERSION = 9
+BUILD_VERSION = 10
 PORTALS = ('telegram_message', 'telegram_post', 'google_images', 'freshersworld', 'internshala', 'workindia', 'timesjobs', 'linkedin', 'naukri', 'foundit', 'glassdoor', 'shine', 'hirist', 'apna')
 PREPARED_FILTER_BUILDER = ROOT / 'scripts/build_prepared_job_filters.mjs'
 PREPARED_FILTER_INPUTS = (
@@ -117,7 +119,7 @@ def normalize(job, source_hint=''):
     if not j['is_walkin']:
         j['title']=re.sub(r'^walk[ -]?in\s*\|\|\s*','',j['title'],flags=re.I)
     # Only display data goes into browser pages; full originals stay in source shards.
-    keys = ('company_logo', 'company_website', 'title', 'role', 'company', 'location', 'source', 'url', 'date_posted', 'experience', 'salary', 'skills', 'is_walkin', 'walkin_verified', 'walkin_evidence', 'walkin_date', 'walkin_dates', 'walkin_time', 'telegram_url', 'contact_email', 'contact_phone', 'flyer_image_url', 'venue', 'description', 'role_search', 'job_type')
+    keys = ('company_logo', 'company_website', 'title', 'role', 'company', 'location', 'source', 'url', 'date_posted', 'experience', 'salary', 'skills', 'is_walkin', 'walkin_verified', 'walkin_checked', 'walkin_evidence', 'walkin_date', 'walkin_dates', 'walkin_time', 'telegram_url', 'contact_email', 'contact_phone', 'flyer_image_url', 'venue', 'description', 'role_search', 'job_type')
     return {k: (str(j[k])[:3000] if k == 'description' else j[k]) for k in keys if j.get(k) is not None}
 
 
@@ -192,6 +194,8 @@ def build(root=ROOT, page_size=250):
             raise ValueError('No job source files found; keeping the previously published catalog')
         sources = archives + shards + [root / 'data/index/walkin_jobs.json', root / 'scraped_image_walkin_jobs.json']
         inputs_hash = hashlib.sha256()
+        events=load_events(root)['entries']
+        if (root/EVENT_FILE).exists():inputs_hash.update((root/EVENT_FILE).read_bytes())
         # Even unchanged source files must expire on the next India calendar day.
         inputs_hash.update(f'web-catalog-{BUILD_VERSION}-{page_size}-{today}'.encode())
         for rules in PREPARED_FILTER_INPUTS:
@@ -223,7 +227,9 @@ def build(root=ROOT, page_size=250):
             for row in rows:
                 if not isinstance(row, dict):
                     continue
-                j = normalize(row, hint)
+                raw_url = row.get('url') or row.get('apply_url') or row.get('apply_link') or row.get('linkedin_url') or row.get('permanent_url') or row.get('source_url') or row.get('telegram_url') or row.get('flyer_image_url')
+                event=events.get(age_identity({**row,'url':raw_url}))
+                j = normalize(apply_event(row,event), hint)
                 if expired_interview(j,today):
                     input_counts['expired_interviews'] += 1
                     ended_interview_keys.add(catalog_identity(j))

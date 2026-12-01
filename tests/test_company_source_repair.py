@@ -7,6 +7,14 @@ from scripts.company_sources import scrape_verified_company
 
 
 class SourceRepairTests(unittest.TestCase):
+    def test_source_health_cli_supplies_the_registry_root(self):
+        from scripts.check_company_sources import main
+        with patch('scripts.check_company_sources.company_registry',return_value=[{'company':'Example','configured':True}]) as registry,\
+             patch('scripts.check_company_sources.check') as check:
+            main(['--companies','Example'])
+        registry.assert_called_once_with('.')
+        check.assert_called_once_with(['Example'])
+
     def test_workday_custom_bullet_locations_are_not_discarded(self):
         rows=records_from_json({'jobPostings':[{'title':'Software Engineer','externalPath':'/job/Chennai/Engineer_R1234',
              'bulletFields':['R1234','Chennai, India']} ]},'https://example.wd1.myworkdayjobs.com/wday/cxs/example/External/jobs')

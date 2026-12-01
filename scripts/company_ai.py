@@ -126,11 +126,14 @@ def validate_facts(raw, description):
                     continue
             except ValueError:
                 continue
-        if field.startswith('walkin_') and not re.search(r'walk[ -]?in|interview', description, re.I):
-            continue
+        if field.startswith('walkin_'):
+            from scripts.walkin_policy import explicit_event
+            if not explicit_event(description):
+                continue
         result[field] = value.strip()
     if any(k.startswith('walkin_') for k in result):
         result['is_walkin'] = True
+        result['walkin_verified'] = True
     return result
 
 
