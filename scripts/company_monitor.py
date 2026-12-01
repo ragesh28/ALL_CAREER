@@ -152,6 +152,39 @@ def ai_profiles(state):
             'quota_note':'Request counts are measured. Provider credit balances are shown only when reported by that provider.'}
 
 
+def record_catalog_retention(root):
+    root = Path(root)
+    report = read(root/'data/web/retention_report.json',{})
+    run_id = str(report.get('workflow_run_id',''))
+    if not run_id.isdigit() or not timestamp(report.get('generated_at')):
+        return
+    fields = ('schema_version','generated_at','workflow_run_id','days','cutoff','active_jobs',
+              'expired_excluded','jobs_deleted','identity_history_preserved','unchanged_snapshot','policy')
+    directory = root/'data/company_scraper2/retention_runs'
+    atomic_json(directory/(run_id+'.json'),{key:report[key] for key in fields if key in report})
+    for path in directory.glob('*.json'):
+        date = timestamp(read(path,{}).get('generated_at'))
+        if date and (datetime.now(timezone.utc)-date).days>30:
+            path.unlink()
+
+
+def catalog_retention(root):
+    root = Path(root)
+    latest = read(root/'data/web/retention_report.json',{})
+    paths = [*(root/'data/company_scraper2/retention_runs').glob('*.json'),*(root/'data/web/retention_runs').glob('*.json')]
+    by_run = {str(report.get('workflow_run_id')):report for path in paths
+              if isinstance((report:=read(path,{})),dict) and report.get('workflow_run_id')}
+    if latest.get('workflow_run_id'):
+        by_run[str(latest['workflow_run_id'])] = latest
+    if not latest and by_run:
+        latest = max(by_run.values(),key=lambda report:report.get('generated_at',''))
+    from scripts.job_retention import IST
+    measured = [report['jobs_deleted'] for report in by_run.values()
+                if (date:=timestamp(report.get('generated_at'))) and date.astimezone(IST).date()==india_today()
+                and isinstance(report.get('jobs_deleted'),int) and not isinstance(report['jobs_deleted'],bool)]
+    return {**latest,'deleted_today':sum(measured) if measured else None,'measured_runs_today':len(measured),'day_timezone':'Asia/Kolkata'}
+
+
 def build_monitor(root='.', extra_reports=(), workflows=()):
     root = Path(root)
     now = datetime.now(timezone.utc)
@@ -212,13 +245,14 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
     return {'schema_version':1,'generatedAt':now.isoformat(),'companies':companies,'counts':counts,'source_failures':source_failures,
             'ai':ai_profiles(read(root/'data/company_scraper2/ai_status.json',{})),
             'proxy_profiles':proxy_profiles,'proxy_checked_at':proxy.get('checked_at'),'provider_issues':issues,
-            'retention_all_jobs':read(root/'data/web/retention_report.json',{}),
+            'retention_all_jobs':catalog_retention(root),
             'retention':{'days':30,'catalog_total':len(catalog),'overdue_listings':overdue,'retained_id_count':history_entries,
                          'expired_ids_retained':expired_ids,'description_rows':description_rows,
                          'policy':'Expired listings leave the public catalog; their IDs remain until complete absence checks and confirmed closure.'}}
 
 
 def write_monitor(root='.', extra_reports=(), workflows=()):
+    record_catalog_retention(root)
     value = build_monitor(root,extra_reports,workflows)
     atomic_json(Path(root)/'data/company_scraper2/monitor.json',value)
     return value

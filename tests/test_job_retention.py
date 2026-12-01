@@ -42,11 +42,12 @@ class JobRetentionTests(unittest.TestCase):
             report=json.loads((root/'data/web/retention_report.json').read_bytes())
             self.assertEqual(report['jobs_deleted'],1)
             self.assertEqual(report['expired_excluded'],1)
-            with patch('scripts.build_web_catalog.india_today',return_value=date(2026,12,2)),patch.dict('os.environ',{'GITHUB_RUN_ID':'next-run'}):
+            with patch('scripts.build_web_catalog.india_today',return_value=date(2026,12,2)),patch.dict('os.environ',{'GITHUB_RUN_ID':'9001'}):
                 build(root)
             next_report=json.loads((root/'data/web/retention_report.json').read_bytes())
             self.assertEqual(next_report['jobs_deleted'],0)
-            self.assertEqual(next_report['workflow_run_id'],'next-run')
+            self.assertEqual(next_report['workflow_run_id'],'9001')
+            self.assertEqual(json.loads((root/'data/web/retention_runs/9001.json').read_bytes()),next_report)
             self.assertEqual(path.read_bytes(),original)
             # A new fetch date cannot make the same original URL young again.
             rows.append({**rows[0],'date_posted':'2026-12-02','title':'Updated Engineer'})
