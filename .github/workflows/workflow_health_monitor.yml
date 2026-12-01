@@ -31,6 +31,7 @@ jobs:
             /data/company_job_history/
             /data/web/summary.json
             /data/web/retention_report.json
+            /data/web/retention_runs/
             /data/admin_metrics.json
             /data/string_theory_metrics.json
       - uses: actions/setup-python@v5
@@ -48,4 +49,5 @@ jobs:
           COMPANY_PUBLISH_GITHUB_API: '1'
         run: |
           git add -- data/admin_metrics.json data/string_theory_metrics.json data/company_scraper2/monitor.json
+          if [ -d data/company_scraper2/retention_runs ]; then git add -A -- data/company_scraper2/retention_runs; fi
           python -m scripts.publish_company_catalog

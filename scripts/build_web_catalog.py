@@ -152,6 +152,19 @@ def checked_catalog_path(root, relative):
     return path
 
 
+def write_retention_report(out, report):
+    write_json(out / 'retention_report.json', report)
+    run = str(report.get('workflow_run_id',''))
+    directory = out / 'retention_runs'
+    if run.isdigit():
+        write_json(directory / (run+'.json'),report)
+    for path in directory.glob('*.json'):
+        value = json.loads(path.read_bytes())
+        stamp = datetime.fromisoformat(value['generated_at'].replace('Z','+00:00'))
+        if (datetime.now(timezone.utc)-stamp).days>30:
+            path.unlink()
+
+
 def build(root=ROOT, page_size=250):
     root = Path(root)
     out = root / 'data/web'
@@ -234,7 +247,9 @@ def build(root=ROOT, page_size=250):
                               'active_jobs':previous['total_jobs'],'jobs_deleted':0,
                               'expired_excluded':previous.get('retention',{}).get('expired_excluded'),
                               'identity_history_preserved':True,'unchanged_snapshot':True}
-                    write_json(out / 'retention_report.json',report)
+                    write_retention_report(out,report)
+                elif recorded:
+                    write_retention_report(out,recorded)
                 print('Source jobs unchanged; keeping the existing published snapshot.', flush=True)
                 return previous
         else:
@@ -306,7 +321,7 @@ def build(root=ROOT, page_size=250):
                   'days':DAYS, 'cutoff':cutoff, 'active_jobs':summary['total_jobs'], 'expired_excluded':len(expired_keys),
                   'jobs_deleted':deleted, 'identity_history_preserved':True,
                   'policy':'30-day public listing expiry. Source archives remain identity and save-recovery receipts.'}
-        write_json(out / 'retention_report.json', report)
+        write_retention_report(out, report)
         summary['retention'] = {k:report[k] for k in ('days','cutoff','expired_excluded','jobs_deleted')}
         source_locations = defaultdict(dict)
         for source, city, count in db.execute('SELECT source,city,count(*) FROM jobs GROUP BY source,city'):

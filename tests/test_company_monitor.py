@@ -5,11 +5,27 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.company_monitor import ai_profiles, build_monitor, classify_source, company_registry, public_url
+from scripts.company_monitor import ai_profiles, build_monitor, classify_source, company_registry, public_url, write_monitor
 from scripts.admin_company_metrics import build_metrics, report_from_log, workflow_statuses, measured_days
 
 
 class CompanyMonitorTests(unittest.TestCase):
+    def test_zero_deletion_runs_do_not_erase_the_days_previous_expiries(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);self.fixture(root)
+            now=datetime.now(timezone.utc).isoformat()
+            report={'generated_at':now,'workflow_run_id':'123','jobs_deleted':17,'active_jobs':100}
+            path=root/'data/web/retention_report.json';path.write_text(json.dumps(report))
+            first=write_monitor(root)
+            path.write_text(json.dumps({**report,'workflow_run_id':'124','jobs_deleted':0}))
+            second=write_monitor(root)
+            self.assertEqual(second['retention_all_jobs']['jobs_deleted'],0)
+            self.assertEqual(second['retention_all_jobs']['deleted_today'],17)
+            self.assertEqual(second['retention_all_jobs']['measured_runs_today'],2)
+            self.assertTrue((root/'data/company_scraper2/retention_runs/123.json').exists())
+            # Re-reading the same run never counts its deletions twice.
+            self.assertEqual(write_monitor(root)['retention_all_jobs']['deleted_today'],17)
+
     def test_three_am_india_runs_count_toward_the_correct_local_day(self):
         rows=[{'started_at':'2026-11-30T21:30:00Z','new_jobs':7,'publication_verified':True},
               {'started_at':'2026-11-30T21:30:00Z','new_jobs':99,'publication_verified':False}]
