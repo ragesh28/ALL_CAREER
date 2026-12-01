@@ -196,6 +196,19 @@ class CompanyJobStore:
             jid = entries[previous_key]['job_id']
             key = identity({**job,'job_id':jid})
         if previous_key and previous_key != key:
+            recovery = self.root/'data/company_scraper2/experience'
+            prior_state = load_json(recovery/(previous_key+'.json'),{})
+            if prior_state:
+                current_state = load_json(recovery/(key+'.json'),{})
+                candidates = [row for row in (prior_state,current_state) if row]
+                complete = [row for row in candidates if row.get('status') in ('mentioned','not_mentioned')]
+                state = dict(max(complete or candidates,key=lambda row:row.get('updated_at','')))
+                state['job_key'] = key
+                for counter in ('description_attempts','description_failures','ai_attempts'):
+                    state[counter] = max(row.get(counter,0) for row in candidates)
+                atomic_json(recovery/(key+'.json'),state)
+                # Keep the old alias receipt too: a crash before history/catalog
+                # publication must not reset its three-attempt budget.
             entries[key] = entries.pop(previous_key)
             if previous_key in self.jobs:
                 self.jobs[key] = self.jobs.pop(previous_key)

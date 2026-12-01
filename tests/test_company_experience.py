@@ -207,6 +207,18 @@ class RecoveryTests(unittest.TestCase):
             self.assertIn(CF_QUALITY_MODELS[0],ai.session.post.call_args.args[0])
             self.assertEqual(recovery.state(row,store)['ai_attempts'],3)
 
+    def test_native_id_promotion_preserves_terminal_outcome_and_attempt_budget(self):
+        with tempfile.TemporaryDirectory() as root:
+            store=CompanyJobStore(root)
+            row=job(job_id='');store.upsert(row)
+            recovery=ExperienceRecovery(root,self.ai(root,[]))
+            key=identity(row)
+            recovery.save({'job_key':key,'status':'not_mentioned','ai_attempts':1})
+            store.upsert(job());store.save()
+            self.assertEqual(recovery.state(job(),store)['status'],'not_mentioned')
+            self.assertFalse(recovery.eligible(job(),store))
+            self.assertEqual(recovery.state(job(),store)['ai_attempts'],1)
+
     def test_missing_provider_defers_instead_of_inventing_unknown_failure(self):
         with tempfile.TemporaryDirectory() as root:
             ai=JobAI(Path(root)/'ai.json',{})
