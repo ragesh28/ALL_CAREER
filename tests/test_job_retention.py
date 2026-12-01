@@ -60,14 +60,15 @@ class JobRetentionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
             (root/'all_jobs_1.json').write_text(json.dumps([{'title':'Engineer','company':'Example','url':'https://example.test/jobs/1'},
-                {'title':'Engineer 2','company':'Example','url':'https://example.test/jobs/2','date_posted':'2 days ago'}]))
+                {'title':'Engineer 2','company':'Example','url':'https://example.test/jobs/2','date_posted':'2 days ago'},
+                {'title':'Engineer 3','company':'Example','url':'https://example.test/jobs/3','date_posted':'2099-01-01'}]))
             with patch('scripts.build_web_catalog.india_today',return_value=date(2026,11,1)):
                 summary=build(root)
                 preview=json.loads((root/'data/web/latest.json').read_bytes())
                 self.assertEqual(next(row for row in preview if row['url'].endswith('/1'))['first_seen'],'2026-11-01')
             with patch('scripts.build_web_catalog.india_today',return_value=date(2026,12,1)):
                 self.assertEqual(build(root)['total_jobs'],0)
-            self.assertEqual(len(json.loads((root/'data/web/undated_first_seen.json').read_bytes())),2)
+            self.assertEqual(len(json.loads((root/'data/web/undated_first_seen.json').read_bytes())),3)
 
 
 if __name__=='__main__':unittest.main()

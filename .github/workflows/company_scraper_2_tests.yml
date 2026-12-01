@@ -1,9 +1,9 @@
 name: Company Scraper 2 Checks
 on:
   pull_request:
-    paths: ['scripts/company*', 'scripts/publish_company_catalog.py', 'tests/test_company*', 'scrape_from_md.py', 'step3_big_company_scrape.py', 'workday_scraper/**', 'all-career-app/**', '.github/workflows/*company*']
+    paths: ['scripts/company*', 'scripts/publish_company_catalog.py', 'tests/test_company*', 'scripts/build_web_catalog.py', 'scripts/job_retention.py', 'storage.py', 'tests/test_job*', 'tests/test_web_catalog.py', '.github/workflows/publish_web_catalog.yml', 'scrape_from_md.py', 'step3_big_company_scrape.py', 'workday_scraper/**', 'all-career-app/**', '.github/workflows/*company*']
   push:
-    paths: ['scripts/company*', 'scripts/publish_company_catalog.py', 'tests/test_company*', 'scrape_from_md.py', 'step3_big_company_scrape.py', 'workday_scraper/**', 'all-career-app/**', '.github/workflows/*company*']
+    paths: ['scripts/company*', 'scripts/publish_company_catalog.py', 'tests/test_company*', 'scripts/build_web_catalog.py', 'scripts/job_retention.py', 'storage.py', 'tests/test_job*', 'tests/test_web_catalog.py', '.github/workflows/publish_web_catalog.yml', 'scrape_from_md.py', 'step3_big_company_scrape.py', 'workday_scraper/**', 'all-career-app/**', '.github/workflows/*company*']
 permissions:
   contents: read
 jobs:
