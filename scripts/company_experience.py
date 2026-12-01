@@ -85,7 +85,7 @@ class ExperienceRecovery:
             record.update(status='deferred',reason='ai_unavailable')
             self.save(record)
             return job
-        while incomplete(description) and record['description_failures']<MAX_ATTEMPTS:
+        while incomplete(description) and not job.get('experience') and record['description_failures']<MAX_ATTEMPTS:
             if time.monotonic()>=self.deadline:
                 record.update(status='deferred',reason='workflow_budget')
                 self.save(record)

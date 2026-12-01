@@ -100,14 +100,18 @@ def validate_facts(raw, description):
             continue
         # Every number in the returned fact must actually appear in its evidence.
         numeric_evidence = evidence
-        if field=='experience' and re.search(r'\b(?:freshers?\s+(?:are\s+)?(?:welcome|eligible)|no\s+(?:prior\s+|previous\s+|work\s+)*experience\s+(?:is\s+)?(?:required|needed))\b',evidence,re.I):
+        fresher_evidence = bool(re.search(r'\b(?:freshers?|(?:fresh|new|recent)\s+graduates?|no\s+(?:prior\s+|previous\s+|work\s+)*experience\s+(?:is\s+)?(?:required|needed)|(?:0|zero)\s+years?)\b',evidence,re.I))
+        fresher_evidence &= not bool(re.search(r'\bfreshers?\b.{0,25}\b(?:not eligible|not allowed|cannot apply)\b',evidence,re.I))
+        if field=='experience' and re.search(r'\bfresher|no\s+(?:prior\s+|work\s+)*experience',value,re.I) and not fresher_evidence:
+            continue
+        if field=='experience' and fresher_evidence:
             numbers = re.findall(r'\d+(?:\.\d+)?',value)
             if numbers and all(float(number)==0 for number in numbers):value='Fresher'
         for number, word in enumerate(('zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty')):
             numeric_evidence = re.sub(r'\b'+word+r'\b', str(number), numeric_evidence, flags=re.I)
         if any(n not in re.findall(r'\d+(?:\.\d+)?', numeric_evidence) for n in re.findall(r'\d+(?:\.\d+)?', value)):
             continue
-        if field == 'experience' and not experience_signal(evidence):
+        if field == 'experience' and not (experience_signal(evidence) or fresher_evidence):
             continue
         if field == 'experience' and re.search(r'\b(?:age|aged|born|years? old|founded|established)\b',evidence,re.I):
             continue

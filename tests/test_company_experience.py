@@ -115,6 +115,19 @@ class RecoveryTests(unittest.TestCase):
         evidence='No prior work experience required'
         self.assertEqual(validate_facts({'experience':{'value':'0 years','evidence':evidence}},evidence)['experience'],'Fresher')
 
+    def test_experienced_requirement_cannot_be_relabelled_fresher(self):
+        evidence='Minimum 5 years of experience'
+        self.assertEqual(validate_facts({'experience':{'value':'Fresher','evidence':evidence}},evidence),{})
+
+    def test_structured_experience_stops_detail_retries_without_description(self):
+        with tempfile.TemporaryDirectory() as root:
+            fetch=Mock(return_value={'experience':'3 years'})
+            row=job();store=CompanyJobStore(root)
+            recovery=ExperienceRecovery(root,self.ai(root,[]))
+            recovery.process(row,store,fetch)
+            self.assertEqual(fetch.call_count,1)
+            self.assertEqual(row['experience'],'3 years')
+
     def test_three_detail_failures_are_checkpointed_and_never_call_ai(self):
         with tempfile.TemporaryDirectory() as root:
             ai=self.ai(root,[])
