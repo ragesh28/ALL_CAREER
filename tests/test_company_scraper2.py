@@ -39,6 +39,7 @@ class ExtractionTests(unittest.TestCase):
     def test_probe_calls_are_separate_from_job_usage_and_tokens_are_measured(self):
         with tempfile.TemporaryDirectory() as directory:
             session=Mock()
+            session.get.return_value=response(200,{'data':[]})
             session.post.return_value=response(200,{'choices':[{'message':{'content':'{}'}}],'usage':{'prompt_tokens':12,'completion_tokens':3}})
             ai=JobAI(Path(directory)/'status.json',{'GROQ_API_KEYS':'fake-secret'},session)
             ai.probe()

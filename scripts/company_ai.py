@@ -172,8 +172,12 @@ class JobAI:
     def probe(self):
         accounts = self.accounts
         self.probing = True
+        self.deadline = min(self.deadline,time.monotonic()+self.max_seconds)
         try:
             for account in accounts:
+                if time.monotonic() >= self.deadline:
+                    break
+                self.probe_credential(account)
                 before = self.state['accounts'][account['key']].get('calls',0)
                 for model in account['models']:
                     self.accounts = [{**account, 'models': (model,)}]
@@ -187,6 +191,25 @@ class JobAI:
             self.accounts = accounts
             self.probing = False
             self.flush()
+
+    def probe_credential(self, account):
+        """Read metadata even when inference is paused; never bypass quota stops."""
+        provider = account['provider']
+        if provider == 'cloudflare':
+            return  # A successful configured inference already verifies this credential.
+        endpoints = {'groq':'https://api.groq.com/openai/v1/models',
+                     'mistral':'https://api.mistral.ai/v1/models',
+                     'openrouter':'https://openrouter.ai/api/v1/key',
+                     'gemini':'https://generativelanguage.googleapis.com/v1beta/models'}
+        stat = self.state['accounts'][account['key']]
+        headers = {'x-goog-api-key':account['token']} if provider == 'gemini' else {'Authorization':'Bearer '+account['token']}
+        remaining = max(1,min(8,self.deadline-time.monotonic()))
+        try:
+            response = self.session.get(endpoints[provider],headers=headers,timeout=(min(4,remaining),remaining))
+            stat.update(credential_checked_at=utcnow().isoformat(),credential_http_status=response.status_code,
+                        credential_status='verified' if response.status_code==200 else 'rejected' if response.status_code in (401,403) else 'not_verified')
+        except requests.RequestException:
+            stat.update(credential_checked_at=utcnow().isoformat(),credential_status='network_error')
 
     def _call(self, account, model, content):
         headers = {'Authorization': 'Bearer ' + account['token']}
@@ -271,6 +294,7 @@ class JobAI:
                     if not isinstance(raw, dict):
                         raise ValueError('Expected an object')
                     stat.update(status='working', model=model, successes=stat['successes'] + 1)
+                    stat.update(credential_status='verified',credential_checked_at=utcnow().isoformat())
                     if self.probing:
                         stat['probe_successes'] = stat.get('probe_successes',0) + 1
                     usage = (data.get('result',{}).get('usage') if provider == 'cloudflare' else data.get('usage')) or data.get('usageMetadata') or {}
