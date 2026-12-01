@@ -3373,7 +3373,7 @@
             try {
                 const fetchPromises = uncached.map(async (item) => {
                     try {
-                        const res = await fetch(item.path);
+                        const res = await fetch('https://raw.githubusercontent.com/ragesh28/ALL_CAREER/main/' + item.path);
                         if (res.ok) {
                             const data = await res.json();
                             shardCache.set(item.path, data);
@@ -3411,7 +3411,7 @@
             ];
             popularShards.forEach(item => {
                 if (!shardCache.has(item.path)) {
-                    fetch(item.path)
+                    fetch('https://raw.githubusercontent.com/ragesh28/ALL_CAREER/main/' + item.path)
                         .then(r => r.ok ? r.json() : null)
                         .then(data => {
                             if (data) {
