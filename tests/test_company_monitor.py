@@ -3,12 +3,22 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts.company_monitor import ai_profiles, build_monitor, classify_source, company_registry, public_url
-from scripts.admin_company_metrics import build_metrics, report_from_log
+from scripts.admin_company_metrics import build_metrics, report_from_log, workflow_statuses
 
 
 class CompanyMonitorTests(unittest.TestCase):
+    def test_workflow_status_is_for_production_main_not_experimental_branch_runs(self):
+        definitions=[{'id':1,'name':'Example','path':'.github/workflows/example.yml','state':'active'}]
+        run=[{'databaseId':11,'status':'completed','conclusion':'success','createdAt':'2026-12-01T00:00:00Z','updatedAt':'2026-12-01T00:01:00Z'}]
+        with tempfile.TemporaryDirectory() as temp,patch('scripts.admin_company_metrics.gh_json',side_effect=[definitions,run]) as call:
+            rows=workflow_statuses(temp)
+            args=call.call_args_list[1].args[0]
+            self.assertEqual(args[args.index('--branch')+1],'main')
+            self.assertEqual(rows[0]['branch'],'main')
+
     def fixture(self, root):
         for name in ('scripts','workday_scraper','data/company_scraper2/runs','data/web'):
             (root/name).mkdir(parents=True,exist_ok=True)

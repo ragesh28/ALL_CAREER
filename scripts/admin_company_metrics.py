@@ -43,7 +43,7 @@ def workflow_statuses(root=ROOT):
     reports = {str(report.get('workflow_run_id')):report for report in run_reports(root)}
     retention = read(Path(root)/'data/web/retention_report.json',{})
     def latest(definition):
-        rows = gh_json(['run','list','--repo',REPO,'--workflow',str(definition['id']),'--limit','4','--json','databaseId,status,conclusion,createdAt,updatedAt,event,url'],[])
+        rows = gh_json(['run','list','--repo',REPO,'--workflow',str(definition['id']),'--branch','main','--limit','4','--json','databaseId,status,conclusion,createdAt,updatedAt,event,url'],[])
         run = rows[0] if rows else {}
         filename = Path(definition.get('path','')).name
         start = timestamp(run.get('createdAt'))
@@ -56,7 +56,7 @@ def workflow_statuses(root=ROOT):
             metrics = {'newJobsStored':None,'jobsDeleted':retention.get('jobs_deleted'),
                        'activeJobs':retention.get('active_jobs'),'expiredExcluded':retention.get('expired_excluded')}
         return {'name':definition['name'],'workflowId':definition['id'],'workflowFile':filename,
-                'status':run.get('status','not_run'),'conclusion':run.get('conclusion') or run.get('status','not_run'),
+                'status':run.get('status','not_run'),'conclusion':run.get('conclusion') or run.get('status','not_run'),'branch':'main',
                 'isRunning':run.get('status')=='in_progress','duration':duration(seconds),'durationSeconds':int(seconds),
                 'accumulatedDuration':duration(seconds),'accumulatedSeconds':int(seconds),
                 'lastRunTime':run.get('createdAt'),'trigger':run.get('event'),'runId':run.get('databaseId'),
