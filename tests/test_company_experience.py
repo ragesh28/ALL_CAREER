@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 
 from scripts.company_ai import JobAI, CF_MODELS, CF_QUALITY_MODELS, validate_facts
 from scripts.company_experience import ExperienceRecovery, recovery_summary, run_backfill
-from scripts.company_job_details import fetch_details
+from scripts.company_job_details import fetch_details, details_from_record
 from scripts.company_job_store import CompanyJobStore, identity, save_legacy_batch
 from scripts.publish_company_catalog import merge_json
 
@@ -198,6 +198,18 @@ class RecoveryTests(unittest.TestCase):
     def test_malformed_evidence_and_education_do_not_become_experience(self):
         for evidence in ('Four year university degree','We have 20 years of history','Junior graduate engineer'):
             self.assertEqual(validate_facts({'experience':{'value':'Fresher','evidence':evidence}},evidence),{})
+
+    def test_structured_experience_and_zero_months_are_preserved(self):
+        self.assertEqual(details_from_record({'experienceRequirements':{'monthsOfExperience':0}})['experience'],'Fresher')
+        self.assertEqual(details_from_record({'experienceRequirements':{'monthsOfExperience':18}})['experience'],'18 months')
+        self.assertEqual(details_from_record({'experienceRequirements':'3 years'})['experience'],'3 years')
+        self.assertNotIn('experience',details_from_record({'experienceRequirements':'Not specified'}))
+
+    def test_required_practical_work_and_written_numbers_validate(self):
+        evidence='At least twelve years of related experience'
+        self.assertEqual(validate_facts({'experience':{'value':'12 years','evidence':evidence}},evidence)['experience'],'12 years')
+        evidence='5 years developing Python software'
+        self.assertEqual(validate_facts({'experience':{'value':'5 years','evidence':evidence}},evidence)['experience'],'5 years')
 
     def test_failed_detail_results_are_not_cached(self):
         fetch_details.cache_clear()

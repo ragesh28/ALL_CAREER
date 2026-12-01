@@ -176,6 +176,13 @@ def details_from_record(record):
     if record.get("minimumExperienceInYears") is not None:
         low, high = record["minimumExperienceInYears"], record.get("maximumExperienceInYears")
         result.setdefault("experience", f"{low}-{high} years" if high is not None else f"Minimum {low} years")
+    requirement = record.get('experienceRequirements')
+    if not result.get('experience') and isinstance(requirement,dict):
+        months = requirement.get('monthsOfExperience')
+        if isinstance(months,(int,float)) and not isinstance(months,bool) and 0<=months<=1200:
+            result['experience'] = 'Fresher' if months==0 else f'{months:g} months'
+    if not result.get('experience') and isinstance(requirement,str) and re.search(r'\d+\s*\+?\s*(?:years?|months?)|fresher|no\s+experience',requirement,re.I):
+        result['experience'] = text(requirement)[:180]
     if not result.get("date_posted") and record.get("postedTs"):
         from datetime import datetime, timezone
         try:
