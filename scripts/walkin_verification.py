@@ -47,8 +47,7 @@ def merge(root, jobs):
             for field in ('walkin_date','walkin_dates','walkin_time'):record.pop(field,None)
         previous=entries.get(key)
         if previous and previous.get('walkin_checked_at','')>stamp:continue
-        comparison=lambda value:{k:v for k,v in (value or {}).items() if k!='walkin_checked_at'}
-        if comparison(previous)!=comparison(record):
+        if previous!=record:
             entries[key]=record;changed.append(job)
     return state,changed
 

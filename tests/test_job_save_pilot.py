@@ -41,12 +41,14 @@ class JobSavePilotTest(unittest.TestCase):
         with patch.dict('os.environ',{'IS_MERGING_TEMP':'1'}):storage.store_jobs_batch(pending)
         self.assertTrue(receipt.exists())
         self.assertEqual(build(self.root)['walkins']['total'],1)
+        confirmed={**verified,'walkin_checked_at':(stamp+timedelta(seconds=2)).isoformat()}
+        self.assertEqual(storage.store_jobs_batch([confirmed]),0)
         stale={**verified,'is_walkin':False,'walkin_verified':False,
-               'walkin_checked_at':(stamp-timedelta(seconds=1)).isoformat()}
+               'walkin_checked_at':(stamp+timedelta(seconds=1)).isoformat()}
         self.assertEqual(storage.store_jobs_batch([stale]),0)
         self.assertEqual(build(self.root)['walkins']['total'],1)
         negative={**verified,'is_walkin':False,'walkin_verified':False,
-                  'walkin_checked_at':(stamp+timedelta(seconds=1)).isoformat()}
+                  'walkin_checked_at':(stamp+timedelta(seconds=3)).isoformat()}
         self.assertEqual(storage.store_jobs_batch([negative]),0)
         self.assertEqual(build(self.root)['walkins']['total'],0)
         self.assertEqual(self.archive.read_bytes(),archived)
