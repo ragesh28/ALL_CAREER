@@ -194,10 +194,27 @@ def run_backfill(root='.', limit=100, max_seconds=6600, companies=()):
     """Resume only unfinished active jobs, independent of listing-page coverage."""
     from scripts.company_job_details import fetch_details
     from scripts.company_job_store import CompanyJobStore
+    from scripts.company_identity import canonical_company
     from scripts.company_run_report import record_batch, finish_report
     store = CompanyJobStore(root)
     recovery = ExperienceRecovery(root,deadline=time.monotonic()+max_seconds-30)
     wanted = {name.casefold() for name in companies}
+    configs = load_json(Path(__file__).with_name('company_scraper2_sources.json'),[])
+
+    def read_description(job):
+        # Reuse the job-specific ATS reader where the listing URL is a JS shell.
+        # This never re-scrapes a whole board to recover one description.
+        from urllib.parse import urlsplit
+        host = urlsplit(job['apply_url']).hostname
+        for config in configs:
+            if (config.get('ats') in ('workable','kpit','eightfold','oracle_hcm')
+                and job.get('job_id')
+                and canonical_company(config.get('company'))==canonical_company(job.get('company'))
+                and urlsplit(config.get('endpoint','')).hostname==host):
+                from scripts.company_boards import posting_details
+                posting_details(job,config,allow_browser=False)
+                if job.get('description') or job.get('experience'):return job
+        return fetch_details(job['apply_url'])
     done = 0
     # A deferred job cannot starve untouched jobs on every run.
     jobs = sorted(list(store.jobs.values()),key=lambda job:recovery.state(job,store).get('updated_at',''))
@@ -207,7 +224,7 @@ def run_backfill(root='.', limit=100, max_seconds=6600, companies=()):
         if not recovery.eligible(raw,store):continue
         job = dict(raw)
         before = job.get('metadata_checked_at')
-        recovery.process(job,store,lambda item:fetch_details(item['apply_url']))
+        recovery.process(job,store,read_description)
         outcome = store.upsert(job)
         job['_description_read'] = bool(job.get('description'))
         job['_ai_enriched'] = bool(job.get('metadata_checked_at') and job.get('metadata_checked_at')!=before)

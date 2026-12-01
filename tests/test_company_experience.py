@@ -238,6 +238,32 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual(next(row for row in rows if row['job_id']=='req-1')['experience'],'2 years')
             for path in Path(root).rglob('*.json'):self.assertNotIn(DESCRIPTION,path.read_text())
 
+    def test_backfill_uses_individual_ats_reader_instead_of_a_js_shell(self):
+        with tempfile.TemporaryDirectory() as root:
+            store=CompanyJobStore(root);store.upsert(job(company='Micron Technology',apply_url='https://micron.eightfold.ai/careers/job/123'));store.save()
+            recovery=ExperienceRecovery(root,self.ai(root,[]))
+            def details(row,config,**kwargs):
+                self.assertEqual(config['ats'],'eightfold')
+                row['experience']='3 years'
+                return row
+            with patch('scripts.company_experience.ExperienceRecovery',return_value=recovery),patch('scripts.company_boards.posting_details',side_effect=details) as specific,patch('scripts.company_job_details.fetch_details') as generic:
+                report=run_backfill(root,limit=1)
+                self.assertEqual(report['experience_recovered'],1)
+                self.assertEqual(specific.call_count,1)
+                generic.assert_not_called()
+
+    def test_metadata_recovery_does_not_hide_a_collection_failure(self):
+        from scripts.company_monitor import build_monitor
+        from datetime import datetime,timezone
+        stamp=datetime.now(timezone.utc).isoformat()
+        with tempfile.TemporaryDirectory() as root:
+            store=CompanyJobStore(root);store.upsert(job());store.save()
+            reports=[{'workflow_run_id':'1','workflow_file':'api_call_jobs.yml','updated_at':stamp,'companies':[{'company':'Example','status':'blocked','http_status':403}]},
+                     {'workflow_run_id':'2','workflow_file':'recover_company_experience.yml','updated_at':stamp,'companies':[{'company':'Example','status':'ok','india_jobs':1}]}]
+            monitor=build_monitor(root,extra_reports=reports)
+            row=next(row for row in monitor['companies'] if row['company']=='Example')
+            self.assertEqual(row['category'],'source_error')
+
     def test_missing_provider_defers_instead_of_inventing_unknown_failure(self):
         with tempfile.TemporaryDirectory() as root:
             ai=JobAI(Path(root)/'ai.json',{})

@@ -198,6 +198,8 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
     for report in sorted(reports,key=lambda r:r.get('updated_at') or r.get('started_at') or ''):
         run_id = str(report.get('workflow_run_id',''))
         workflow = workflow_by_run.get(run_id) or report.get('workflow_file') or ('big_company_scraper_2.yml' if not report.get('workflow') else '')
+        if workflow=='recover_company_experience.yml':
+            continue  # Metadata recovery is not evidence that listing collection works.
         for raw in report.get('companies',[]):
             key = employer_key(canonical_company(raw.get('company')))
             if key not in registry:
