@@ -253,6 +253,16 @@ class RecoveryTests(unittest.TestCase):
         late={'status':'pending','updated_at':'2026-12-01T02:00:00Z','ai_attempts':2}
         self.assertEqual(merge_json({},late,good,path)['status'],'not_mentioned')
 
+    def test_later_source_metadata_clears_an_active_admin_error_without_ai(self):
+        with tempfile.TemporaryDirectory() as root:
+            key=identity(job())
+            recovery=ExperienceRecovery(root,self.ai(root,[]))
+            recovery.save({'job_key':key,'status':'ai_error','ai_attempts':3})
+            summary=recovery_summary(root,{key},{key})
+            self.assertEqual(summary['counts'],{'mentioned':1})
+            self.assertEqual(summary['issues'],[])
+            self.assertEqual(recovery.ai.calls,0)
+
     def test_malformed_evidence_and_education_do_not_become_experience(self):
         for evidence in ('Four year university degree','We have 20 years of history','Junior graduate engineer'):
             self.assertEqual(validate_facts({'experience':{'value':'Fresher','evidence':evidence}},evidence),{})

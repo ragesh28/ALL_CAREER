@@ -176,13 +176,13 @@ class ExperienceRecovery:
         return job
 
 
-def recovery_summary(root, active_keys=None):
+def recovery_summary(root, active_keys=None, resolved_keys=()):
     counts = {}
     issues = []
     for path in (Path(root)/'data/company_scraper2/experience').glob('*.json'):
         row = load_json(path,{})
         if active_keys is not None and row.get('job_key') not in active_keys:continue
-        status = row.get('status','pending')
+        status = 'mentioned' if row.get('job_key') in resolved_keys else row.get('status','pending')
         counts[status] = counts.get(status,0)+1
         if status in ERRORS or status=='deferred':
             issues.append(row)
@@ -220,7 +220,7 @@ def run_backfill(root='.', limit=100, max_seconds=6600, companies=()):
     store.save()
     finish_report(root)
     report = {'jobs_checked':done,'experience_recovered':recovery.recovered,
-              'description_reads':recovery.reads,'ai_calls':recovery.calls,**recovery_summary(root,set(store.jobs))}
+              'description_reads':recovery.reads,'ai_calls':recovery.calls,**recovery_summary(root,set(store.jobs),{key for key,row in store.jobs.items() if row.get('experience')})}
     print({key:value for key,value in report.items() if key!='issues'},flush=True)
     return report
 

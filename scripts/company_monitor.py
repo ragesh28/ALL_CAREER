@@ -246,7 +246,7 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
                   provider_issues=len(issues))
     return {'schema_version':1,'generatedAt':now.isoformat(),'companies':companies,'counts':counts,'source_failures':source_failures,
             'ai':ai_profiles(read(root/'data/company_scraper2/ai_status.json',{})),
-            'experience_recovery':recovery_summary(root,{identity(job) for job in catalog}),
+            'experience_recovery':recovery_summary(root,{identity(job) for job in catalog},{identity(job) for job in catalog if job.get('experience')}),
             'proxy_profiles':proxy_profiles,'proxy_checked_at':proxy.get('checked_at'),'provider_issues':issues,
             'retention_all_jobs':catalog_retention(root),
             'retention':{'days':30,'catalog_total':len(catalog),'overdue_listings':overdue,'retained_id_count':history_entries,
