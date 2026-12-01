@@ -1,0 +1,27 @@
+name: Walk-in Policy Checks
+on:
+  push:
+    paths: ['scripts/walkin*.py','scripts/expire_walkins.py','scrape_naukri.py','scrape_google_walkin_images.py','tests/test_walkin_policy.py','.github/workflows/walkin-policy-checks.yml']
+  pull_request:
+    paths: ['scripts/walkin*.py','scripts/expire_walkins.py','scrape_naukri.py','scrape_google_walkin_images.py','tests/test_walkin_policy.py','.github/workflows/walkin-policy-checks.yml']
+permissions:
+  contents: read
+jobs:
+  event-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            all-career-app/src/data
+            all-career-app/src/utils
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m unittest tests.test_walkin_policy -v

@@ -305,7 +305,7 @@ def scrape_naukri_page(role, city, page):
 
             # Check walk-in details from API payload
             walkin_details = job_obj.get("walkInDetail") or job_obj.get("walkinDetails") or {}
-            from scripts.walkin_policy import official_naukri_walkin, explicit_event, event_text
+            from scripts.walkin_policy import official_naukri_walkin, naukri_event_evidence
             is_walkin_flag = official_naukri_walkin(job_obj)
 
             w_date = None
@@ -365,14 +365,12 @@ def scrape_naukri_page(role, city, page):
             skills = extract_skills(combined_text)
 
             w_info = extract_walkin_info(title=title, description=full_description)
-            is_walk = is_walkin_flag or explicit_event(event_text({'title':title,'description':full_description}))
+            is_walk = naukri_event_evidence(job_obj, title, full_description)
             final_w_date = w_date or w_info.get("walkin_date")
             final_w_time = w_time or w_info.get("walkin_time")
 
-            # Strict rule: must have walk-in keywords or official flag
-            walk_kw = re.compile(r'\b(walk[\s-]?in|walking[\s-]?interview|walkin)\b', re.IGNORECASE)
-            if not (is_walkin_flag or walk_kw.search(title) or walk_kw.search(full_description)):
-                is_walk = False
+            # Keep dates only when the native fields prove an interview event.
+            if not is_walk:
                 final_w_date = None
                 final_w_time = None
 
