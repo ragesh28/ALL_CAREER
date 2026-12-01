@@ -25,6 +25,38 @@ def response(status=200, payload=None, text='', headers=None):
 
 
 class ExtractionTests(unittest.TestCase):
+    def test_cloudflare_quota_error_inside_http_200_pauses_requests(self):
+        with tempfile.TemporaryDirectory() as directory:
+            session=Mock()
+            session.post.return_value=response(200,{'success':False,'errors':[{'code':4006,'message':'Daily free allocation exhausted'}]})
+            ai=JobAI(Path(directory)/'status.json',{'CLOUDFLARE_WORKERS_AI_ACCOUNTS':json.dumps([{'account_id':'a'*32,'api_token':'fake-secret'}])},session)
+            self.assertEqual(ai.extract('Requires 2 years of experience'),{})
+            self.assertFalse(ai.available())
+            self.assertEqual(ai.extract('Another new job'),{})
+            self.assertEqual(session.post.call_count,1)
+            self.assertEqual(next(iter(ai.state['accounts'].values()))['status'],'daily_quota_exhausted')
+
+    def test_probe_calls_are_separate_from_job_usage_and_tokens_are_measured(self):
+        with tempfile.TemporaryDirectory() as directory:
+            session=Mock()
+            session.post.return_value=response(200,{'choices':[{'message':{'content':'{}'}}],'usage':{'prompt_tokens':12,'completion_tokens':3}})
+            ai=JobAI(Path(directory)/'status.json',{'GROQ_API_KEYS':'fake-secret'},session)
+            ai.probe()
+            stat=next(iter(ai.state['accounts'].values()))
+            self.assertEqual((stat['probe_calls'],stat['extraction_calls']),(1,0))
+            ai.extract('New job description')
+            self.assertEqual((stat['calls'],stat['probe_calls'],stat['extraction_calls']),(2,1,1))
+            self.assertEqual((stat['input_tokens'],stat['output_tokens']),(24,6))
+            self.assertNotIn('fake-secret',json.dumps(ai.state))
+
+    def test_configuration_counts_deduplicate_keys_and_report_invalid_slots_safely(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ai=JobAI(Path(directory)/'status.json',{'GROQ_API_KEYS':'first\nsecond,first','CLOUDFLARE_WORKERS_AI_ACCOUNTS':json.dumps([{'account_id':'too-short','api_token':'fake-secret'}])})
+            self.assertEqual(len(ai.accounts),2)
+            self.assertEqual(ai.state['configured_accounts'],2)
+            self.assertEqual(len(ai.state['configuration_errors']),1)
+            self.assertNotIn('fake-secret',json.dumps(ai.state))
+
     def test_no_model_request_starts_after_checkpoint_deadline(self):
         with tempfile.TemporaryDirectory() as d:
             session=Mock()

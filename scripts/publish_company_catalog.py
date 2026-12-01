@@ -87,7 +87,9 @@ def merge_json(base, ours, theirs, path=''):
             for key in set(ours.get('accounts',{}))|set(theirs.get('accounts',{})):
                 a=ours.get('accounts',{}).get(key,{});b=theirs.get('accounts',{}).get(key,{});previous=base.get('accounts',{}).get(key,{})
                 current=dict(max((a,b),key=lambda r:r.get('checked_at','')))
-                for metric in ('calls','successes'):current[metric]=b.get(metric,0)+max(0,a.get(metric,0)-previous.get(metric,0))
+                for metric in ('calls','successes','extraction_calls','probe_calls','probe_successes','input_tokens','output_tokens'):
+                    if metric in a or metric in b:
+                        current[metric]=b.get(metric,0)+max(0,a.get(metric,0)-previous.get(metric,0))
                 merged['accounts'][key]=current
             for provider in set(ours.get('provider_pauses',{}))|set(theirs.get('provider_pauses',{})):
                 merged['provider_pauses'][provider]=max(ours.get('provider_pauses',{}).get(provider,''),theirs.get('provider_pauses',{}).get(provider,''))
@@ -154,10 +156,11 @@ def publish(repo='.', runner_temp=None, api_client=None):
                 keys,urls=snapshot
                 return identity(row) in keys or any(not row.get('job_id') or not other.get('job_id') or row.get('job_id')==other.get('job_id') for other in urls.get(canonical_url(row.get('apply_url','')),[]))
             actual_new=[j for j in ours[catalog] if not known(j,base_index) and not known(j,remote_index) and known(j,merged_index)]
+            actual_deleted=[j for j in remote.get(catalog,[]) if not known(j,merged_index)] if isinstance(remote.get(catalog),list) else []
             by_company=Counter(j.get('company') for j in actual_new)
             for path,report in merged.items():
                 if path.startswith('data/company_scraper2/') and isinstance(report,dict) and str(report.get('workflow_run_id',''))==os.environ.get('GITHUB_RUN_ID',''):
-                    report.update(new_jobs=len(actual_new),locations=dict(Counter(j.get('location','Unknown') for j in actual_new)),catalog_total=len(merged[catalog]),walkins=sum(bool(j.get('is_walkin')) for j in actual_new))
+                    report.update(new_jobs=len(actual_new),jobs_deleted=len(actual_deleted),locations=dict(Counter(j.get('location','Unknown') for j in actual_new)),catalog_total=len(merged[catalog]),walkins=sum(bool(j.get('is_walkin')) for j in actual_new),publication_verified=True)
                     for entry in report.get('companies',[]):
                         own=[j for j in actual_new if j.get('company')==entry.get('company')]
                         entry.update(new_jobs=by_company[entry.get('company')],locations=dict(Counter(j.get('location','Unknown') for j in own)))

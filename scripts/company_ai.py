@@ -44,6 +44,16 @@ def compact(value):
     return re.sub(r'\s+', ' ', str(value)).strip().casefold()
 
 
+def parse_keys(value):
+    try:
+        decoded = json.loads(value or '[]')
+        if isinstance(decoded, list):
+            return list(dict.fromkeys(item.strip() for item in decoded if isinstance(item,str) and item.strip()))
+    except (ValueError, TypeError):
+        pass
+    return list(dict.fromkeys(item.strip() for item in re.split(r'[,\r\n]+', value or '') if item.strip()))
+
+
 def validate_facts(raw, description):
     """A model answer without matching evidence is never published."""
     result = {}
@@ -94,8 +104,15 @@ class JobAI:
             saved = load_json(self.path, {})
         except ValueError:
             saved = {}
-        self.state = saved if saved.get('date') == today else {'date': today, 'accounts': {}, 'provider_pauses': {}}
+        self.state = saved if isinstance(saved,dict) and saved.get('date') == today else {'date': today, 'accounts': {}, 'provider_pauses': {}}
+        if not isinstance(self.state.get('accounts'),dict):
+            self.state['accounts'] = {}
+        self.state.setdefault('provider_pauses', {})
         self.accounts = []
+        self.probing = False
+        self.state['configuration_errors'] = []
+        for stat in self.state['accounts'].values():
+            stat['configured'] = False
         self.max_calls = int(self.env.get('COMPANY_AI_MAX_CALLS', '3000'))
         self.max_seconds = float(self.env.get('COMPANY_AI_MAX_SECONDS','900'))
         self.seconds_used = 0.0
@@ -111,10 +128,13 @@ class JobAI:
             self.state['configuration_error'] = 'Cloudflare account configuration must be an array'
         for index, account in enumerate(accounts):
             if not isinstance(account, dict):
+                self.state['configuration_errors'].append({'provider':'cloudflare','slot':index+1,'reason':'Expected an account object'})
                 continue
             account_id, token = account.get('account_id', ''), account.get('api_token', '')
-            if re.fullmatch(r'[a-fA-F0-9]{32}', account_id) and token:
+            if isinstance(account_id,str) and re.fullmatch(r'[a-fA-F0-9]{32}', account_id) and isinstance(token,str) and token.strip():
                 self._add('cloudflare', token, CF_MODELS, index, account_id)
+            else:
+                self.state['configuration_errors'].append({'provider':'cloudflare','slot':index+1,'reason':'Account ID must contain 32 hexadecimal characters and a token is required'})
         providers = (
             ('gemini', 'GEMINI_API_KEYS', ('gemini-2.5-flash-lite', 'gemini-2.5-flash')),
             ('groq', 'GROQ_API_KEYS', ('llama-3.1-8b-instant',)),
@@ -122,14 +142,24 @@ class JobAI:
             ('openrouter', 'OPENROUTER_API_KEYS', ('google/gemma-3-4b-it:free',)),
         )
         for provider, name, models in providers:
-            for index, token in enumerate(dict.fromkeys(k.strip() for k in self.env.get(name, '').split(',') if k.strip())):
+            for index, token in enumerate(parse_keys(self.env.get(name, ''))):
                 self._add(provider, token, models, index)
+        self.state['configured_accounts'] = len(self.accounts)
+        self.state['configured_keys'] = [account['key'] for account in self.accounts]
 
     def _add(self, provider, token, models, index, account_id=''):
         # Public slot identifiers cannot reconstruct credentials or account IDs.
         key = provider + '-' + hashlib.sha256((account_id + token).encode()).hexdigest()[:10]
+        if any(account['key'] == key for account in self.accounts):
+            return
         self.accounts.append({'provider': provider, 'token': token, 'account_id': account_id, 'models': models, 'key': key})
         self.state['accounts'].setdefault(key, {'provider': provider, 'slot': index + 1, 'status': 'not_checked', 'calls': 0, 'successes': 0, 'models': {}})
+        stat = self.state['accounts'][key]
+        stat['configured'] = True
+        stat['slot'] = index + 1
+        stat.setdefault('extraction_calls', stat.get('calls',0))
+        stat.setdefault('probe_calls', 0)
+        stat.setdefault('probe_successes', 0)
 
     def flush(self):
         self.state['updated_at'] = utcnow().isoformat()
@@ -141,16 +171,21 @@ class JobAI:
 
     def probe(self):
         accounts = self.accounts
+        self.probing = True
         try:
             for account in accounts:
+                before = self.state['accounts'][account['key']].get('calls',0)
                 for model in account['models']:
                     self.accounts = [{**account, 'models': (model,)}]
                     self.extract('Software Engineer. Required experience: at least 2 years of work experience. Salary: INR 5 LPA.')
                 stat = self.state['accounts'][account['key']]
+                if stat.get('calls',0) > before:
+                    stat['last_probe_at'] = utcnow().isoformat()
                 if stat.get('status') not in ('daily_quota_exhausted','quota_exhausted','rate_limited','authentication_failed') and 'working' in stat['models'].values():
                     stat['status'] = 'working'
         finally:
             self.accounts = accounts
+            self.probing = False
             self.flush()
 
     def _call(self, account, model, content):
@@ -181,18 +216,27 @@ class JobAI:
             for model in account['models']:
                 if self.calls >= self.max_calls or self.seconds_used >= self.max_seconds or time.monotonic() >= self.deadline:
                     return {}
-                if stat['models'].get(model) in ('unavailable', 'invalid_json'):
+                if stat['models'].get(model) in ('unavailable', 'invalid_json') and not self.probing:
                     continue
                 self.calls += 1
                 stat['calls'] += 1
+                counter = 'probe_calls' if self.probing else 'extraction_calls'
+                stat[counter] = stat.get(counter,0) + 1
                 started = time.monotonic()
                 try:
                     response = self._call(account, model, description[:18000])
                     stat.update(http_status=response.status_code, checked_at=utcnow().isoformat())
-                    if response.status_code == 429 or response.status_code == 402:
+                    try:
+                        payload = response.json()
+                    except ValueError:
+                        payload = {}
+                    errors = payload.get('errors',[]) if isinstance(payload,dict) else []
+                    error_codes = {str(item.get('code')) for item in errors if isinstance(item,dict)}
+                    daily_error = bool(error_codes & {'4006','3036'})
+                    if response.status_code in (429,402) or daily_error:
                         # Quota is tied to the provider/account, never the runner IP.
                         message = response.text.lower()
-                        daily = any(s in message for s in ('daily', 'neurons', '3036'))
+                        daily = daily_error or any(s in message for s in ('daily', 'neurons', '3036','4006'))
                         exhausted = response.status_code == 402 or any(s in message for s in ('quota','credit balance','insufficient credits'))
                         reset = (utcnow().replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)) if daily else utcnow() + timedelta(seconds=max(60, min(86400, int(response.headers.get('Retry-After', '300')) if response.headers.get('Retry-After', '').isdigit() else 86400 if exhausted else 300)))
                         stat.update(status='daily_quota_exhausted' if daily else 'quota_exhausted' if exhausted else 'rate_limited', retry_at=reset.isoformat())
@@ -206,7 +250,9 @@ class JobAI:
                         stat['models'][model] = 'unavailable'
                         stat['status'] = 'model_failed'
                         continue
-                    data = response.json()
+                    if not isinstance(payload,dict):
+                        raise ValueError('Expected an API object')
+                    data = payload
                     if provider == 'cloudflare' and data.get('success') is False:
                         stat['models'][model] = 'unavailable'
                         stat['status'] = 'model_failed'
@@ -225,6 +271,17 @@ class JobAI:
                     if not isinstance(raw, dict):
                         raise ValueError('Expected an object')
                     stat.update(status='working', model=model, successes=stat['successes'] + 1)
+                    if self.probing:
+                        stat['probe_successes'] = stat.get('probe_successes',0) + 1
+                    usage = (data.get('result',{}).get('usage') if provider == 'cloudflare' else data.get('usage')) or data.get('usageMetadata') or {}
+                    if not isinstance(usage,dict):
+                        usage = {}
+                    for target, names in (('input_tokens',('prompt_tokens','input_tokens','promptTokenCount')),
+                                          ('output_tokens',('completion_tokens','output_tokens','candidatesTokenCount'))):
+                        measured = next((usage[name] for name in names if isinstance(usage.get(name),int) and not isinstance(usage[name],bool)), None)
+                        if measured is not None:
+                            stat[target] = stat.get(target,0) + max(0,measured)
+                            stat['token_usage_measured'] = True
                     stat.pop('retry_at', None)
                     stat['models'][model] = 'working'
                     return validate_facts(raw, description)
