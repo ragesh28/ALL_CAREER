@@ -11,6 +11,7 @@ import subprocess
 from scripts.company_ai import atomic_json
 from scripts.company_identity import canonical_company, employer_key
 from scripts.company_monitor import AI_SECRETS, company_registry, read, run_reports, timestamp, write_monitor
+from scripts.job_retention import IST, india_today
 
 REPO = 'ragesh28/ALL_CAREER'
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,13 +117,13 @@ def legacy_observations(workflows, root=ROOT):
 
 
 def measured_days(reports, days=7):
-    today = datetime.now(timezone.utc).date()
+    today = india_today()
     daily = defaultdict(int)
     for report in reports:
         date = timestamp(report.get('started_at'))
         value = report.get('new_jobs')
-        if date and report.get('publication_verified') and isinstance(value,int) and not isinstance(value,bool) and 0 <= (today-date.date()).days < days:
-            daily[date.date()] += value
+        if date and report.get('publication_verified') and isinstance(value,int) and not isinstance(value,bool) and 0 <= (today-date.astimezone(IST).date()).days < days:
+            daily[date.astimezone(IST).date()] += value
     return [{'day':day.isoformat(),'dayShort':day.strftime('%a'),'count':count,'newAdded':count} for day,count in sorted(daily.items())]
 
 
@@ -163,7 +164,7 @@ def build_metrics(root=ROOT, workflows=None, extra_reports=None):
     sources = {name:value for name,value in sources.items() if isinstance(value,int)} if isinstance(sources,dict) else {}
     total = counts.get('total_jobs',counts.get('total'))
     now = datetime.now(timezone.utc)
-    today_rows = [report for report in reports if report.get('publication_verified') and (timestamp(report.get('started_at')) or datetime.min.replace(tzinfo=timezone.utc)).date()==now.date()]
+    today_rows = [report for report in reports if report.get('publication_verified') and (timestamp(report.get('started_at')) or datetime.min.replace(tzinfo=timezone.utc)).astimezone(IST).date()==india_today()]
     known_new = [report['new_jobs'] for report in today_rows if isinstance(report.get('new_jobs'),int)]
     known_deleted = [report['jobs_deleted'] for report in today_rows if isinstance(report.get('jobs_deleted'),int)]
     average = round(sum(row['count'] for row in history)/len(history)) if history else None

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import tempfile
@@ -6,10 +6,16 @@ import unittest
 from unittest.mock import patch
 
 from scripts.company_monitor import ai_profiles, build_monitor, classify_source, company_registry, public_url
-from scripts.admin_company_metrics import build_metrics, report_from_log, workflow_statuses
+from scripts.admin_company_metrics import build_metrics, report_from_log, workflow_statuses, measured_days
 
 
 class CompanyMonitorTests(unittest.TestCase):
+    def test_three_am_india_runs_count_toward_the_correct_local_day(self):
+        rows=[{'started_at':'2026-11-30T21:30:00Z','new_jobs':7,'publication_verified':True},
+              {'started_at':'2026-11-30T21:30:00Z','new_jobs':99,'publication_verified':False}]
+        with patch('scripts.admin_company_metrics.india_today',return_value=date(2026,12,1)):
+            self.assertEqual(measured_days(rows),[{'day':'2026-12-01','dayShort':'Tue','count':7,'newAdded':7}])
+
     def test_workflow_status_is_for_production_main_not_experimental_branch_runs(self):
         definitions=[{'id':1,'name':'Example','path':'.github/workflows/example.yml','state':'active'}]
         run=[{'databaseId':11,'status':'completed','conclusion':'success','createdAt':'2026-12-01T00:00:00Z','updatedAt':'2026-12-01T00:01:00Z'}]
