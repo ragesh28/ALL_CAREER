@@ -101,6 +101,20 @@ class RecoveryTests(unittest.TestCase):
             self.assertIn(CF_MODELS[1],ai.session.post.call_args.args[0])
             self.assertEqual(ai.calls,2)
 
+    def test_gated_model_does_not_disable_a_verified_account(self):
+        with tempfile.TemporaryDirectory() as root:
+            ai=self.ai(root,[response(status=403),response(fact())])
+            stat=next(iter(ai.state['accounts'].values()))
+            stat['credential_status']='verified'
+            row=job(description=DESCRIPTION)
+            ExperienceRecovery(root,ai).process(row,CompanyJobStore(root))
+            self.assertEqual(row['experience'],'2 years')
+            self.assertNotIn('retry_at',stat)
+
+    def test_zero_years_with_explicit_no_experience_quote_means_fresher(self):
+        evidence='No prior work experience required'
+        self.assertEqual(validate_facts({'experience':{'value':'0 years','evidence':evidence}},evidence)['experience'],'Fresher')
+
     def test_three_detail_failures_are_checkpointed_and_never_call_ai(self):
         with tempfile.TemporaryDirectory() as root:
             ai=self.ai(root,[])

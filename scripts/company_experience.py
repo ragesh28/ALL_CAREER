@@ -135,13 +135,20 @@ class ExperienceRecovery:
             self.save(record)
             facts = self.ai.extract(description,max_attempts=1,quality=attempt==3,require_experience=True)
             sent = self.ai.calls-before
+            quality = attempt==3
+            if not sent and not quality and self.ai.available():
+                # If no normal model is callable, use an available quality model
+                # instead of deferring forever without spending a single call.
+                facts = self.ai.extract(description,max_attempts=1,quality=True,require_experience=True)
+                sent = self.ai.calls-before
+                quality = True
             if not sent:
                 record['ai_attempts'] -= 1
                 break
             self.calls += sent
             outcome = self.ai.last_result
             record['attempt_log'].append({
-                'attempt':attempt, 'tier':'quality' if attempt==3 else 'normal',
+                'attempt':attempt, 'tier':'quality' if quality else 'normal',
                 'provider':outcome.get('provider'), 'model':outcome.get('model'),
                 'outcome':outcome.get('outcome','invalid_response'), 'checked_at':now(),
             })
