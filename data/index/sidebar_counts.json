@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1317362,
+  "total_jobs": 1318617,
   "sources": {
-    "naukri": 401029,
+    "naukri": 402280,
     "linkedin": 345335,
     "timesjobs": 163942,
     "indeed": 129102,
@@ -13,7 +13,7 @@
     "glassdoor": 4842,
     "freshersworld": 9974,
     "telegram": 3577,
-    "other": 6328,
+    "other": 6332,
     "bebee": 60,
     "jobrapidocom": 69,
     "simplyhired": 64,
@@ -294,19 +294,19 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 276669,
-    "mumbai": 171793,
-    "delhi": 141257,
-    "chennai": 141433,
-    "hyderabad": 129258,
-    "pune": 107698,
-    "noida": 63931,
-    "ahmedabad": 50012,
-    "kolkata": 46153,
+    "bangalore": 276864,
+    "mumbai": 172025,
+    "delhi": 141465,
+    "chennai": 141587,
+    "hyderabad": 129324,
+    "pune": 107846,
+    "noida": 64016,
+    "ahmedabad": 50085,
+    "kolkata": 46193,
     "all_india": 23174,
-    "coimbatore": 26841,
-    "kochi": 20463,
-    "remote": 12176,
+    "coimbatore": 26865,
+    "kochi": 20478,
+    "remote": 12190,
     "jaipur": 10639,
     "maharashtra": 12434,
     "indore": 6576,
@@ -362,7 +362,7 @@
     "rennes": 81,
     "message_remote": 112,
     "sanand": 99,
-    "madurai": 219,
+    "madurai": 220,
     "trivandrum": 308,
     "ambala": 182,
     "message_chennai": 107,
@@ -1512,5 +1512,5 @@
     "chandmari": 1,
     "khadakpada": 1
   },
-  "generated_at": "2026-11-30T21:47:59.252419"
+  "generated_at": "2026-12-01T02:04:05.206303"
 }
