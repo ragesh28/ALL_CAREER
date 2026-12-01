@@ -133,6 +133,7 @@ def ai_profiles(state):
     for provider in AI_SECRETS:
         rows = [row for row in profiles if row.get('provider')==provider]
         providers.append({'provider':provider,'secret_name':AI_SECRETS[provider],'configured':len(rows),
+                          'retry_at':state.get('provider_pauses',{}).get(provider),
                           'used_for_jobs':sum(row.get('extraction_calls',row.get('calls',0)-row.get('probe_calls',0))>0 for row in rows),
                           'credential_verified':sum(row.get('credential_status')=='verified' for row in rows),
                           'working':sum(row.get('status')=='working' for row in rows),
