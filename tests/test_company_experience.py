@@ -253,6 +253,16 @@ class RecoveryTests(unittest.TestCase):
         late={'status':'pending','updated_at':'2026-12-01T02:00:00Z','ai_attempts':2}
         self.assertEqual(merge_json({},late,good,path)['status'],'not_mentioned')
 
+    def test_backfill_preserves_other_collectors_concurrent_metadata(self):
+        base=[job(experience='2 years',salary='INR 5 LPA')]
+        ours=[job(experience='3 years',salary='INR 5 LPA')]
+        theirs=[job(experience='2 years',salary='INR 6 LPA')]
+        merged=merge_json(base,ours,theirs,'data/big_company_jobs.json')
+        self.assertEqual(merged[0]['experience'],'3 years')
+        self.assertEqual(merged[0]['salary'],'INR 6 LPA')
+        merged=merge_json(base,base,[job(experience='4 years',salary='INR 5 LPA')],'data/big_company_jobs.json')
+        self.assertEqual(merged[0]['experience'],'4 years')
+
     def test_later_source_metadata_clears_an_active_admin_error_without_ai(self):
         with tempfile.TemporaryDirectory() as root:
             key=identity(job())

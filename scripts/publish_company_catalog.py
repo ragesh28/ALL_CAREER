@@ -34,7 +34,10 @@ def at(repo, revision, path):
 def merge_rows(base, ours, theirs):
     result = dict(theirs)
     for key,value in ours.items():
-        if value not in ('',None):result[key]=value
+        # A backfill holds the whole catalog in memory. Its untouched fields
+        # must not overwrite metadata another collector repaired meanwhile.
+        if value not in ('',None) and (key not in base or value!=base[key] or key not in theirs):
+            result[key]=value
     for key in ('first_seen','fetched_at','date_posted'):
         values=[r.get(key) for r in (base,ours,theirs) if r.get(key)]
         if values:result[key]=min(values)
