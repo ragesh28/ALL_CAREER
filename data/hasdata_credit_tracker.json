@@ -324,6 +324,12 @@
       "credits_used": 100,
       "jobs_extracted": 457,
       "cities_processed": 20
+    },
+    {
+      "date": "2026-12-01",
+      "credits_used": 20,
+      "jobs_extracted": 137,
+      "cities_processed": 20
     }
   ],
   "cycle_history": [
@@ -340,9 +346,16 @@
       "end_date": "2026-11-01",
       "credits_used": 1800,
       "total_pool": 4000
+    },
+    {
+      "month": "2026-11",
+      "start_date": "2026-11-01",
+      "end_date": "2026-12-01",
+      "credits_used": 2000,
+      "total_pool": 4000
     }
   ],
-  "cycle_month": "2026-11",
-  "cycle_start_date": "2026-11-01",
-  "cycle_used_credits": 2000
+  "cycle_month": "2026-12",
+  "cycle_start_date": "2026-12-01",
+  "cycle_used_credits": 20
 }
