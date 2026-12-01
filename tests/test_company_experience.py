@@ -324,6 +324,14 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual(fetch.call_count,2)
         fetch_details.cache_clear()
 
+    def test_truncated_description_is_retried_instead_of_cached(self):
+        fetch_details.cache_clear()
+        with patch('scripts.company_job_details._fetch_details',side_effect=[{'description':'Preview only...'}, {'description':DESCRIPTION}]) as fetch:
+            self.assertEqual(fetch_details('https://example.test/job/1')['description'],'Preview only...')
+            self.assertEqual(fetch_details('https://example.test/job/1')['description'],DESCRIPTION)
+            self.assertEqual(fetch.call_count,2)
+        fetch_details.cache_clear()
+
     def test_google_legacy_url_uses_redirected_role_page(self):
         fetch_details.cache_clear()
         result=Mock(status_code=200,headers={'Content-Type':'text/html'},
