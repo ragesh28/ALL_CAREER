@@ -312,7 +312,7 @@
     "career_url": "https://bloomberg.avature.net/careers/SearchJobs",
     "ats": "avature_html",
     "method": "GET",
-    "endpoint": "https://bloomberg.avature.net/careers/SearchJobs/?jobRecordsPerPage=12&jobOffset=0",
+    "endpoint": "https://bloomberg.avature.net/careers/SearchJobs/?search=India&jobRecordsPerPage=100",
     "company_website": "https://www.bloomberg.com",
     "group": "new_35",
     "board_id": "bloomberg",
@@ -342,9 +342,9 @@
   {
     "company": "EPAM Systems",
     "career_url": "https://careers.epam.com/en/jobs/india",
-    "ats": "custom_html",
+    "ats": "epam",
     "method": "GET",
-    "endpoint": "https://careers.epam.com/en/jobs/india",
+    "endpoint": "https://careers.epam.com/api/jobs/v2/search/careers-i18n?facets=country%3D4060741400035606931&from=0&lang=en&size=20&sortBy=relevance&websiteLocale=en-us",
     "company_website": "https://www.epam.com",
     "group": "new_35",
     "board_id": "epam-systems"

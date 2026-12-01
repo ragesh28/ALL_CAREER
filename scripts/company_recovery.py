@@ -60,6 +60,8 @@ def posting_url(url):
         return True
     if parsed.hostname == "careers.societegenerale.com" and re.search(r"/job-offers/[^/]*\d[^/]+$", "/" + path):
         return True
+    if parsed.hostname in ('www.atlassian.com','atlassian.com') and re.fullmatch(r'company/careers/details/\d+',path):
+        return True
     if parsed.hostname == "careers.publicissapient.com" and re.search(r"/job-details/\d{4}-\d+-", "/" + path):
         return True
     if parsed.hostname in ("jobs.lever.co", "jobs.eu.lever.co", "jobs.ashbyhq.com", "jobs.gem.com", "jobs.smartrecruiters.com") and re.search(r"[a-f0-9]{8}-[a-f0-9-]{20,}", path):
@@ -129,6 +131,8 @@ def records_from_json(payload, source_url):
             absolute = urljoin(origin + "/", link)
             if posting_url(absolute) and absolute not in seen:
                 location = next((location_text(details_record.get(key)) for key in ("location", "locationsText", "locations", "jobLocation", "PrimaryLocation", "displayLocation", "City", "city", "post_location_name", "jobLocationShort", "sfstd_jobLocation_obj", "address") if location_text(details_record.get(key))), "")
+                if not location and '/wday/cxs/' in parsed.path:
+                    location = next((text(value) for value in row.get('bulletFields',[]) if confirmed_india_location(text(value))), '')
                 country = row.get("Country") or row.get("Country1") or row.get("country") or row.get("countryName")
                 if country and not isinstance(country, (list, dict)) and text(country) not in location:
                     location = ", ".join(filter(None, [location, text(row.get("State")), text(country)]))
@@ -181,8 +185,19 @@ def jobs_from_html(content, page_url):
         heading = anchor.select_one("h2,h3,h4,.job-title")
         if heading:
             title = heading.get_text(" ", strip=True)
-        card = anchor.find_parent(["li", "article"]) or anchor.parent
+        card = anchor.find_parent(["li", "article", "tr"]) or anchor.parent
         loc = card.select_one('[class*="location"],[itemprop="jobLocation"]') if card else None
+        if urlsplit(page_url).hostname in ('www.atlassian.com','atlassian.com') and card and card.name=='tr':
+            cells=card.find_all('td',recursive=False)
+            loc=cells[1] if len(cells)==2 else loc
+        if not loc:
+            # Avature and other HTML boards wrap title/location in a div, not
+            # an article. Stop before a multi-job list or the whole page.
+            for parent in list(anchor.parents)[:4]:
+                if sum(posting_url(urljoin(page_url,a.get('href',''))) for a in parent.select('a[href]'))>1:
+                    break
+                loc=parent.select_one('[class*="location"],[itemprop="jobLocation"],.list-item-jobCountry')
+                if loc:break
         jobs.append({"title": title, "apply_url": url, "location": loc.get_text(" ", strip=True) if loc else ""})
     return unique_jobs(jobs)
 

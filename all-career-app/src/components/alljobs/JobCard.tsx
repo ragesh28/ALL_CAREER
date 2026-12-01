@@ -146,7 +146,8 @@ export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany }
   } else {
     dateStr = formatAuthenticDate(rawDate);
   }
-  const cleanTitle = job.title || job.role || 'Position';
+  const rawTitle = job.title || job.role || 'Position';
+  const cleanTitle = isWalkin ? rawTitle : rawTitle.replace(/^walk[ -]?in\s*\|\|\s*/i,'');
   const applyUrl = job.url || (job as any).apply_url || job.telegram_url || job.flyer_image_url || '';
 
   const category = job._normCategory || classifyJobCategory(job);

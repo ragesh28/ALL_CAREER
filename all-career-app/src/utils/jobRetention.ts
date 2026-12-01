@@ -1,3 +1,4 @@
+import { isExpiredWalkinJob } from './filterUtils.ts';
 const DAY = 86400000;
 const IST_OFFSET = 330 * 60000;
 
@@ -8,5 +9,5 @@ export function isExpiredListing(job: Record<string, unknown>, now = Date.now())
     .filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value))
     .map(value => Date.parse(value + 'T00:00:00Z') / DAY)
     .filter(value => Number.isFinite(value) && value <= today);
-  return dates.length > 0 && today - Math.min(...dates) >= 30;
+  return isExpiredWalkinJob(job,now) || dates.length > 0 && today - Math.min(...dates) >= 30;
 }

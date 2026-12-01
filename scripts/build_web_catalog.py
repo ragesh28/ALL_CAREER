@@ -21,14 +21,18 @@ from pathlib import Path
 if __package__:
     from .job_archive_paths import archive_chunks
     from .job_retention import DAYS, age_identity, listing_day, india_today, parse_day
+    from .job_collection_metrics import record_all_jobs
+    from .walkin_policy import normalize_walkin, expired_interview
 else:
     from job_archive_paths import archive_chunks
     from job_retention import DAYS, age_identity, listing_day, india_today, parse_day
+    from job_collection_metrics import record_all_jobs
+    from walkin_policy import normalize_walkin, expired_interview
 
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES = {'bengaluru': 'bangalore', 'blr': 'bangalore', 'new delhi': 'delhi'}
 WALKIN = re.compile(r'\b(?:walk[ -]?in|walking interview|direct interview)\b', re.I)
-BUILD_VERSION = 8
+BUILD_VERSION = 9
 PORTALS = ('telegram_message', 'telegram_post', 'google_images', 'freshersworld', 'internshala', 'workindia', 'timesjobs', 'linkedin', 'naukri', 'foundit', 'glassdoor', 'shine', 'hirist', 'apna')
 PREPARED_FILTER_BUILDER = ROOT / 'scripts/build_prepared_job_filters.mjs'
 PREPARED_FILTER_INPUTS = (
@@ -109,9 +113,9 @@ def normalize(job, source_hint=''):
     j['source'] = source_name(j.get('source') or j.get('platform'), source_hint, j['url'])
     date = str(j.get('date_posted') or j.get('job_posted_date') or j.get('fetchedAt') or j.get('fetched_at') or j.get('date') or '')
     j['date_posted'] = date[:10] if re.match(r'^\d{4}-\d{2}-\d{2}', date) else ''
-    j['is_walkin'] = j.get('is_walkin') in (True, 'true') or bool(j.get('walkin_date') or j.get('walkin_dates')) or bool(WALKIN.search(j['title'] + ' ' + str(j.get('description') or ''))) or j['source'] in ('google_images', 'flyer')
+    j = normalize_walkin(j)
     # Only display data goes into browser pages; full originals stay in source shards.
-    keys = ('company_logo', 'company_website', 'title', 'role', 'company', 'location', 'source', 'url', 'date_posted', 'experience', 'salary', 'skills', 'is_walkin', 'walkin_date', 'walkin_dates', 'walkin_time', 'telegram_url', 'contact_email', 'contact_phone', 'flyer_image_url', 'venue', 'description', 'role_search', 'job_type')
+    keys = ('company_logo', 'company_website', 'title', 'role', 'company', 'location', 'source', 'url', 'date_posted', 'experience', 'salary', 'skills', 'is_walkin', 'walkin_verified', 'walkin_evidence', 'walkin_date', 'walkin_dates', 'walkin_time', 'telegram_url', 'contact_email', 'contact_phone', 'flyer_image_url', 'venue', 'description', 'role_search', 'job_type')
     return {k: (str(j[k])[:3000] if k == 'description' else j[k]) for k in keys if j.get(k) is not None}
 
 
@@ -121,6 +125,11 @@ def write_json(path, value):
     if not path.exists() or path.read_bytes() != data:
         path.write_bytes(data)
     return data
+
+
+def catalog_identity(job):
+    values = [job.get('url'),job['title'].strip().lower(),str(job.get('company','')).strip().lower(),city_name(job.get('location'))]
+    return hashlib.sha256(json.dumps(values,sort_keys=True).encode()).hexdigest()
 
 
 def previous_expired_count(root, summary, expired_keys):
@@ -186,6 +195,7 @@ def build(root=ROOT, page_size=250):
         for rules in PREPARED_FILTER_INPUTS:
             inputs_hash.update(rules.read_bytes())
         input_counts = Counter()
+        ended_interview_keys = set()
         recovered_conflicts = []
         for path in sources:
             if not path.exists():
@@ -212,6 +222,10 @@ def build(root=ROOT, page_size=250):
                 if not isinstance(row, dict):
                     continue
                 j = normalize(row, hint)
+                if expired_interview(j,today):
+                    input_counts['expired_interviews'] += 1
+                    ended_interview_keys.add(catalog_identity(j))
+                    continue
                 age_key = age_identity({**row, 'url': j['url']})
                 day = listing_day(row, today)
                 day_text = (day or today).isoformat()
@@ -255,8 +269,14 @@ def build(root=ROOT, page_size=250):
         else:
             previous = {}
         expired_keys = {row[0] for row in db.execute('SELECT jobs.id FROM jobs JOIN ages ON jobs.age_key=ages.id WHERE ages.first_day<=?', (cutoff,))}
-        deleted = previous_expired_count(root, previous, expired_keys)
+        deleted = previous_expired_count(root, previous, expired_keys | ended_interview_keys)
         db.execute('DELETE FROM jobs WHERE age_key IN (SELECT id FROM ages WHERE first_day<=?)', (cutoff,))
+        def previous_identity(raw):
+            # Older public pages omitted native IDs. Resolve an unchanged
+            # public record to its current stable identity before bootstrapping.
+            found = db.execute('SELECT age_key FROM jobs WHERE id=?',(catalog_identity(normalize(raw)),)).fetchone()
+            return found[0] if found else age_identity(raw)
+        record_all_jobs(root, db, previous, resolve_identity=previous_identity)
         # First-seen metadata survives compact shards and browser fallback paths.
         db.execute("UPDATE jobs SET payload=json_set(payload,'$.first_seen',(SELECT first_day FROM ages WHERE ages.id=jobs.age_key))")
         write_json(undated_path, undated)

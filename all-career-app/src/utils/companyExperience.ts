@@ -1,11 +1,11 @@
 /** Match only a stated requirement; titles and seniority never supply a range. */
-export function matchesCompanyExperience(requirement: string | undefined, years: number): boolean {
+export function companyExperienceRange(requirement: string | undefined): [number,number] | null {
   const value = (requirement || '').toLowerCase();
   const numbers = (value.match(/\d+(?:\.\d+)?/g) || []).map(Number);
   if (!numbers.length) {
-    if (/fresher|entry.level|fresh graduate/.test(value)) return years === 0;
-    if (/intern|trainee/.test(value)) return years >= 0 && years <= 1;
-    return false;
+    if (/fresher|entry.level|fresh graduate/.test(value)) return [0,0];
+    if (/intern|trainee/.test(value)) return [0,1];
+    return null;
   }
   const divisor = /month/.test(value) && !/year|yr/.test(value) ? 12 : 1;
   let minimum = numbers[0] / divisor;
@@ -15,5 +15,17 @@ export function matchesCompanyExperience(requirement: string | undefined, years:
     maximum = Math.max(numbers[0], numbers[1]) / divisor;
   } else if (/\+|minimum|at least|above|more than/.test(value)) maximum = Infinity;
   else if (/up to|maximum|less than/.test(value)) minimum = 0;
-  return years >= minimum && years <= maximum;
+  return [minimum,maximum];
+}
+
+export function matchesCompanyExperience(requirement: string | undefined, years: number): boolean {
+  const range=companyExperienceRange(requirement);
+  return Boolean(range && years>=range[0] && years<=range[1]);
+}
+
+export function matchesCompanyExperienceGroup(requirement: string | undefined, years: number, exact=false): boolean {
+  const range=companyExperienceRange(requirement);
+  if(!range)return false;
+  if(years>=10)return range[1]>=10;
+  return exact ? range[0]===years && range[1]===years : years>=range[0] && years<=range[1];
 }

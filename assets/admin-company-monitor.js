@@ -20,7 +20,13 @@
   }
   function issueLists(){
     const source=data.source_failures||[];
-    document.getElementById('cm-source-issues').innerHTML=source.length?source.map(row=>`<li><strong>${escape(row.company)}</strong> ${badge(row.category)}<small>${escape(row.explanation)}${row.http_status?' · HTTP '+number(row.http_status):''}</small><small>${escape(row.workflow||row.source||'Collection route')} · ${time(row.checked_at)}${link(row.run_url)?' · <a class="cm-link" href="'+link(row.run_url)+'" target="_blank" rel="noopener noreferrer">Run evidence</a>':''}</small></li>`).join(''):'<li>No recent source failures were recorded. Unchecked companies are listed separately.</li>';
+    const grouped=new Map();
+    source.forEach(row=>grouped.set(row.company,[...(grouped.get(row.company)||[]),row]));
+    const route=row=>`<li>${badge(row.category)}<small>${escape(row.explanation)}${row.http_status?' · HTTP '+number(row.http_status):''}</small><small>${escape(row.workflow||row.source||'Collection route')} · ${time(row.checked_at)}${link(row.run_url)?' · <a class="cm-link" href="'+link(row.run_url)+'" target="_blank" rel="noopener noreferrer">Run evidence</a>':''}</small></li>`;
+    document.getElementById('cm-source-issues').innerHTML=grouped.size?[...grouped].map(([company,checks])=>`<li><strong>${escape(company)}</strong>${checks.length===1?route(checks[0]).replace(/^<li>|<\/li>$/g,''):`<details class="cm-checks" open><summary>${checks.length} collection routes need review</summary><ul>${checks.map(route).join('')}</ul></details>`}</li>`).join(''):'<li>No recent source failures were recorded. Unchecked companies are listed separately.</li>';
+    const alternate=document.getElementById('cm-alternate-issues');
+    const warnings=data.alternate_route_failures||[];
+    if(alternate) alternate.innerHTML=warnings.length?`<details class="cm-alternate"><summary>${new Set(warnings.map(row=>row.company)).size} companies have another verified route · view alternate-route warnings</summary><p class="cm-note">These failures remain recorded. Another recent route returned jobs or confirmed no current openings for each company.</p><ul class="cm-issue-list">${warnings.map(row=>`<li><strong>${escape(row.company)}</strong>${route(row).replace(/^<li>|<\/li>$/g,'')}</li>`).join('')}</ul></details>`:'';
     const providers=data.provider_issues||[];
     document.getElementById('cm-provider-issues').innerHTML=providers.length?providers.map(row=>`<li><strong>${escape(row.label)}</strong> ${badge(row.status)}<small>${escape(row.secret_name||'')} · ${row.http_status?'HTTP '+number(row.http_status):escape(row.reason||'Connection could not be verified')}</small><small>${row.quota_measured?number(row.remaining)+' provider credits reported remaining':'Credit balance not reported'} · ${time(data.proxy_checked_at)}</small></li>`).join(''):'<li>No provider errors recorded'+(data.proxy_checked_at?' at '+time(data.proxy_checked_at):'; run a proxy health check to measure them')+'.</li>';
   }
@@ -30,7 +36,7 @@
     const filter=document.getElementById('cm-filter').value;
     const companies=data.companies||[];
     const matches=companies.filter(row=>(!query||[row.company,...(row.workflows||[]),...(row.sources||[]).map(source=>source.method)].join(' ').toLowerCase().includes(query))&&
-      (filter==='all'||filter==='issues'&&(row.checks||[]).some(check=>!check.stale&&['source_error','needs_review'].includes(check.category))||row.category===filter));
+      (filter==='all'||filter==='issues'&&['source_error','needs_review'].includes(row.category)||row.category===filter));
     document.getElementById('cm-count').textContent=`Showing ${matches.length.toLocaleString()} of ${companies.length.toLocaleString()} companies`;
     document.getElementById('cm-companies').innerHTML=matches.map(row=>{
       const checks=row.checks||[];
@@ -65,7 +71,7 @@
   }
   function render(){
     const counts=data.counts||{},sourceFailures=data.source_failures||[];
-    document.getElementById('cm-stats').innerHTML=[['Tracked employers',counts.companies],['Returning jobs',counts.working||0],['Source checks to review',sourceFailures.length],['Provider issues',counts.provider_issues||0]].map(([title,count])=>`<div class="cm-stat"><strong>${number(count)}</strong><span>${escape(title)}</span></div>`).join('');
+    document.getElementById('cm-stats').innerHTML=[['Tracked employers',counts.companies],['Returning jobs',counts.working||0],['Companies needing attention',counts.source_issues??new Set(sourceFailures.map(row=>row.company)).size],['Provider issues',counts.provider_issues||0]].map(([title,count])=>`<div class="cm-stat"><strong>${number(count)}</strong><span>${escape(title)}</span></div>`).join('');
     document.getElementById('cm-updated').textContent='Report updated '+time(data.generatedAt)+' · — means the workflow did not record this metric.';
     issueLists();rows();ai();recovery();retention();
   }

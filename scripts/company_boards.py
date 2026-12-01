@@ -55,6 +55,19 @@ def parse_payload(data, config):
     ats, endpoint = config['ats'], config['endpoint']
     p = urlsplit(endpoint)
     origin = f'{p.scheme}://{p.netloc}'
+    if ats == 'epam':
+        jobs = []
+        for row in data.get('data',{}).get('jobs',[]):
+            if row.get('is_expired') or row.get('is_hidden'):
+                continue
+            location = '; '.join(', '.join(filter(None,(city.get('name'),(city.get('country') or {}).get('name'))))
+                                 for city in row.get('city',[]) if isinstance(city,dict))
+            description = '\n'.join([row.get('text') or '',*[str(value) for key in ('requirements','responsibilities')
+                                    for value in (row.get('category') or {}).get(key,[]) or []]])
+            url = (row.get('seo') or {}).get('url','')
+            if url.startswith('/en/vacancy/'):
+                jobs.append(normalized({**row,'description':description},config,url,title=row.get('name'),location=location,job_id=row.get('uid')))
+        return jobs
     if ats in ('greenhouse', 'lever', 'gem', 'smartrecruiters', 'verified'):
         if ats == 'gem':
             return [normalized(r, config, r['absolute_url'], location=location_text(r.get('location')), posted=r.get('first_published_at'))
@@ -134,6 +147,9 @@ def parse_payload(data, config):
 
 def next_request(config, url, body, data, count):
     ats = config['ats']
+    if ats == 'epam':
+        offset = int(dict(parse_qsl(urlsplit(url).query)).get('from',0))+count
+        return (replace_query(url, **{'from':offset}),body) if count and offset < data.get('data',{}).get('total',0) else None
     if ats == 'workday':
         body = deepcopy(body)
         body['offset'] += count
@@ -229,10 +245,13 @@ def scrape_board(config, max_pages=60, budget=180, browser=False):
             if 'json' in content_type:
                 data = response.json()
                 required = {'greenhouse':'jobs','workday':'jobPostings','smartrecruiters':'content','jibe':'jobs','oracle_hcm':'items','kpit':'jobs','workable':'results','zerodha':'data'}.get(config['ats'])
+                if config['ats']=='epam' and (not isinstance(data,dict) or not isinstance(data.get('data'),dict) or not isinstance(data['data'].get('jobs'),list)):
+                    result.status='parse_error';result.note='Expected EPAM job list missing';break
                 if required and (not isinstance(data,dict) or not isinstance(data.get(required),list)):
                     result.status='parse_error';result.note='Expected listing array missing';break
                 found = parse_payload(data, config)
                 raw_count = len(data.get('jobPostings',[])) if config['ats']=='workday' else len(data.get('content',[])) if config['ats']=='smartrecruiters' else len(data.get('jobs',[])) if config['ats'] in ('jibe','kpit') else len((data.get('data') or data).get('positions',[])) if config['ats']=='eightfold' else len((data.get('items') or [{}])[0].get('requisitionList',[])) if config['ats']=='oracle_hcm' else len(data.get('results',[])) if config['ats']=='workable' else len(found)
+                if config['ats']=='epam':raw_count=len(data['data']['jobs'])
                 following = next_request(config,url,body,data,raw_count)
             else:
                 found = html_records(response.text, config, response.url)

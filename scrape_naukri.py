@@ -304,7 +304,8 @@ def scrape_naukri_page(role, city, page):
 
             # Check walk-in details from API payload
             walkin_details = job_obj.get("walkInDetail") or job_obj.get("walkinDetails") or {}
-            is_walkin_flag = bool(job_obj.get("walkinJob")) or bool(walkin_details)
+            from scripts.walkin_policy import official_naukri_walkin
+            is_walkin_flag = official_naukri_walkin(job_obj)
 
             w_date = None
             w_time = None
@@ -386,6 +387,7 @@ def scrape_naukri_page(role, city, page):
                     "experience":  experience,
                     "skills":      skills,
                     "is_walkin":   is_walk,
+                    "walkin_verified": bool(is_walkin_flag),
                     "walkin_date": final_w_date,
                     "walkin_time": final_w_time,
                     "description": full_description,

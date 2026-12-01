@@ -72,3 +72,11 @@ All Career is a personal and educational project. Confirm current dates and elig
 - String Theory reports new jobs by company/location and measured AI health. Checkpoints resume unfinished collection; provider quotas are respected.
 
 [Workflow, secret setup, identity rules and recovery guide](docs/company-scraper-2.md)
+
+### Walk-in dates and job filters
+
+Walk-in listings require an explicit interview event. A phone number or a hiring flyer alone does not make a job a walk-in. Listings with a known interview end date leave active search after that day, using India time; archived identity receipts still prevent duplicates.
+
+Big Company Jobs offers product/service company filters, city-only location labels, and an experience slider. Learn Coding’s Top Interview 150 follows the official LeetCode study plan, with topics and available acceptance/frequency data.
+
+The admin dashboard has separate All Jobs and Big Company Jobs collection charts. New-job counts use recorded publication evidence; missing dates are shown as unrecorded, and repeat collection does not count an existing listing as new. Company website failures, alternate-route warnings, and proxy limits are reported separately.
