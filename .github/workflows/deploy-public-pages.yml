@@ -10,7 +10,7 @@ on:
         type: string
         default: ''
   workflow_run:
-    workflows: ['Publish Fast Web Catalog', 'Workflow Health & Telemetry Monitor', 'Big Company Jobs Scraper', 'Big Company Scraper 2', 'API Call Jobs Scraper', 'api_call_jobs2', 'Check Company AI Health']
+    workflows: ['Publish Fast Web Catalog', 'Workflow Health & Telemetry Monitor', 'Big Company Jobs Scraper', 'Big Company Scraper 2', 'API Call Jobs Scraper', 'api_call_jobs2', 'Recover Big Company Experience', 'Check Company AI Health']
     types: [completed]
     branches: [main]
 

@@ -22,16 +22,16 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests beautifulsoup4
-      - name: Test configured small extraction models without publishing credentials
-        timeout-minutes: 5
+      - name: Discover available models and test normal and quality extraction
+        timeout-minutes: 11
         env:
           CLOUDFLARE_WORKERS_AI_ACCOUNTS: ${{ secrets.CLOUDFLARE_WORKERS_AI_ACCOUNTS }}
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GROQ_API_KEYS: ${{ secrets.GROQ_API_KEYS }}
           MISTRAL_API_KEYS: ${{ secrets.MISTRAL_API_KEYS }}
           OPENROUTER_API_KEYS: ${{ secrets.OPENROUTER_API_KEYS }}
-          COMPANY_AI_MAX_CALLS: '80'
-          COMPANY_AI_MAX_SECONDS: '240'
+          COMPANY_AI_MAX_CALLS: '100'
+          COMPANY_AI_MAX_SECONDS: '600'
         run: python -m scripts.company_scraper2 --check-ai
       - name: Save measured status
         timeout-minutes: 10

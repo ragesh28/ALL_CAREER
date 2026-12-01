@@ -287,8 +287,10 @@ def save_legacy_batch(jobs, existing=None, company=None, root=None, fetch_detail
     from scripts.company_ai import extract_transient
     from scripts.company_job_details import confirmed_india_location, details_from_record, enrich_jobs
     from scripts.company_run_report import record_batch
+    from scripts.company_experience import ExperienceRecovery
     root = Path(root) if root else Path(__file__).resolve().parents[1]
     store = CompanyJobStore(root)
+    recovery = ExperienceRecovery(root)
     prepared = []
     for raw in jobs:
         job = {**raw, **details_from_record(raw)}
@@ -299,23 +301,31 @@ def save_legacy_batch(jobs, existing=None, company=None, root=None, fetch_detail
         if not confirmed_india_location(job.get('location')):
             continue
         prepared.append(job)
-    candidates = {}
-    for job in prepared:
-        if store.should_enrich(job):
-            candidates.setdefault(identity(job), job)
-    if fetch_details:
-        enrich_jobs(list(candidates.values()))
     descriptions_read = enriched = 0
     outcomes = []
+    processed = set()
     for job in prepared:
-        # Recheck after each upsert: repeated records inside this batch are known too.
-        if store.should_enrich(job):
-            descriptions_read += bool(job.get('description'))
-            job['_description_read'] = bool(job.get('description'))
+        # Known active jobs can recover missing experience; expired IDs cannot.
+        new_candidate = store.should_enrich(job)
+        key = recovery.key(job,store)
+        if key in processed:
+            pass
+        elif recovery.eligible(job,store):
+            def recover_details(item):
+                enrich_jobs([item],limit=1)
+                return item
+            recovery.process(job,store,recover_details if fetch_details else None)
+        elif new_candidate:
+            if fetch_details:enrich_jobs([job],limit=1)
             extract_transient(job)
-            enriched += bool(job.get('metadata_checked_at'))
-            job['_ai_enriched'] = bool(job.get('metadata_checked_at'))
+        if key in processed:
+            job.pop('description',None)
+        job['_description_read'] = bool(job.get('description'))
+        job['_ai_enriched'] = bool(job.get('metadata_checked_at'))
+        descriptions_read += job['_description_read']
+        enriched += job['_ai_enriched']
         outcomes.append((job, store.upsert(job)))
+        processed.add(recovery.key(job,store))
     store.save()
     record_batch(root, store, outcomes, descriptions_read, enriched)
     if existing is not None:
