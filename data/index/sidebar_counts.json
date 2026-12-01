@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1320713,
+  "total_jobs": 1322123,
   "sources": {
-    "naukri": 402280,
+    "naukri": 403684,
     "linkedin": 346513,
     "timesjobs": 163942,
     "indeed": 130003,
@@ -13,7 +13,7 @@
     "glassdoor": 4842,
     "freshersworld": 9974,
     "telegram": 3577,
-    "other": 6343,
+    "other": 6349,
     "bebee": 60,
     "jobrapidocom": 69,
     "simplyhired": 64,
@@ -294,19 +294,19 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 277078,
-    "mumbai": 172270,
-    "delhi": 141661,
-    "chennai": 141705,
-    "hyderabad": 129569,
-    "pune": 108047,
-    "noida": 64100,
-    "ahmedabad": 50217,
-    "kolkata": 46235,
+    "bangalore": 277294,
+    "mumbai": 172458,
+    "delhi": 141848,
+    "chennai": 141871,
+    "hyderabad": 129624,
+    "pune": 108183,
+    "noida": 64218,
+    "ahmedabad": 50320,
+    "kolkata": 46329,
     "all_india": 23179,
-    "coimbatore": 26917,
-    "kochi": 20523,
-    "remote": 12205,
+    "coimbatore": 26985,
+    "kochi": 20588,
+    "remote": 12217,
     "jaipur": 10639,
     "maharashtra": 12534,
     "indore": 6576,
@@ -474,7 +474,7 @@
     "vapi": 9,
     "eu": 4,
     "across_india": 27,
-    "trichy": 89,
+    "trichy": 90,
     "perundurai": 2,
     "jhajjar": 4,
     "south_goa": 6,
@@ -1510,7 +1510,8 @@
     "neemrana": 1,
     "ernad": 1,
     "chandmari": 1,
-    "khadakpada": 1
+    "khadakpada": 1,
+    "new_zealand": 1
   },
-  "generated_at": "2026-12-01T07:18:57.674899"
+  "generated_at": "2026-12-01T07:59:17.431235"
 }
