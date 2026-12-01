@@ -9,7 +9,7 @@ Features:
 - Falls back to Indeed URL if no direct link available
 - Processes in batches of 50 companies (fresh session per batch)
 - Indeed block detection with 1-minute cooldown + auto-resume
-- Stores to Turso DB with deduplication via UNIQUE(url)
+- Saves both company catalogs with shared native-ID / URL identity history
 - Progress tracking via scrape_progress.json
 - 30-day public listing retention; retained identities prevent old jobs resurfacing
 

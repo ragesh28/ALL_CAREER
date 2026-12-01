@@ -68,7 +68,8 @@ def age_identity(job):
     parts = urlsplit(str(raw))
     query = [(k, v) for k, v in parse_qsl(parts.query)
              if not re.match(r'^(utm_|ref$|referrer$|tracking|source$|trk$)', k, re.I)]
-    specific = parts.path.strip('/').lower() not in ('', 'jobs', 'careers', 'job-search', 'search') or query
+    specific = parts.path.strip('/').lower() not in ('', 'job', 'jobs', 'careers', 'job-search', 'search') or any(
+        re.fullmatch(r'(?:job_?id|requisition_?id|position_?id|jk|jid|gh_jid|rid|id)', k, re.I) for k,_ in query)
     url = urlunsplit(('https', parts.netloc.lower(), parts.path.rstrip('/'), urlencode(sorted(query)), ''))
     if raw and specific:
         values = ['url', url]

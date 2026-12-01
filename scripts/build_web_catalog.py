@@ -226,6 +226,13 @@ def build(root=ROOT, page_size=250):
         if previous_path.exists():
             previous = json.loads(previous_path.read_bytes())
             if previous.get('inputs_hash') == inputs_hash.hexdigest() and previous.get('page_size') == page_size:
+                if os.environ.get('GITHUB_RUN_ID'):
+                    report = {'schema_version':1, 'generated_at':datetime.now(timezone.utc).isoformat(),
+                              'workflow_run_id':os.environ['GITHUB_RUN_ID'],'days':DAYS,'cutoff':cutoff,
+                              'active_jobs':previous['total_jobs'],'jobs_deleted':0,
+                              'expired_excluded':previous.get('retention',{}).get('expired_excluded'),
+                              'identity_history_preserved':True,'unchanged_snapshot':True}
+                    write_json(out / 'retention_report.json',report)
                 print('Source jobs unchanged; keeping the existing published snapshot.', flush=True)
                 return previous
         else:

@@ -25,6 +25,8 @@ class JobRetentionTests(unittest.TestCase):
         two={'url':'https://example.test/jobs/123?ref=board','title':'Software Engineer','location':'Bangalore'}
         self.assertEqual(age_identity(one),age_identity(two))
         self.assertNotEqual(age_identity(one),age_identity({**two,'url':'https://example.test/jobs/456'}))
+        generic={'url':'https://example.test/search?location=India','company':'Example','source':'direct','job_id':'A'}
+        self.assertNotEqual(age_identity(generic),age_identity({**generic,'job_id':'B'}))
 
     def test_expiry_rebuilds_without_changed_sources_preserves_receipts_and_counts_actual_deletions(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -40,6 +42,11 @@ class JobRetentionTests(unittest.TestCase):
             report=json.loads((root/'data/web/retention_report.json').read_bytes())
             self.assertEqual(report['jobs_deleted'],1)
             self.assertEqual(report['expired_excluded'],1)
+            with patch('scripts.build_web_catalog.india_today',return_value=date(2026,12,2)),patch.dict('os.environ',{'GITHUB_RUN_ID':'next-run'}):
+                build(root)
+            next_report=json.loads((root/'data/web/retention_report.json').read_bytes())
+            self.assertEqual(next_report['jobs_deleted'],0)
+            self.assertEqual(next_report['workflow_run_id'],'next-run')
             self.assertEqual(path.read_bytes(),original)
             # A new fetch date cannot make the same original URL young again.
             rows.append({**rows[0],'date_posted':'2026-12-02','title':'Updated Engineer'})
