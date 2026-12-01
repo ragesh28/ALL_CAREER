@@ -259,6 +259,14 @@
   <script>
     let manifestData = null;
 
+    async function fetchPublicShard(filePath) {
+      // The raw source shards stay in Git rather than the Pages package.
+      if (filePath.startsWith('data/jobs/')) {
+        return fetch('https://raw.githubusercontent.com/ragesh28/ALL_CAREER/main/' + filePath);
+      }
+      return fetch(filePath);
+    }
+
     async function init() {
       const startT = performance.now();
       try {
@@ -395,7 +403,7 @@
         const path = `data/jobs/${roleKey}/${sourceKey}_${loc}.json`;
         if (!shardCache.has(path)) {
           // Low-priority background fetch
-          fetch(path)
+          fetchPublicShard(path)
             .then(res => res.ok ? res.json() : null)
             .then(data => {
               if (data) shardCache.set(path, data);
@@ -430,7 +438,7 @@
           jobs = shardCache.get(filePath);
           isCacheHit = true;
         } else {
-          const res = await fetch(filePath);
+          const res = await fetchPublicShard(filePath);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           jobs = await res.json();
           shardCache.set(filePath, jobs);

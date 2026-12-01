@@ -64,7 +64,6 @@ jobs:
             /workday_scraper/big_company_jobs.json
             /workday_scraper/companies_links.json
             /data/index/
-            /data/jobs/
             /all_career_auto_apply.js
             /all_career_auto_apply.css
             /companies.js
@@ -74,6 +73,7 @@ jobs:
             /top150.js
             /skills_map.json
             /scripts/deploy_pages.cjs
+            /scripts/package_public_site.cjs
       - name: Checkout only the deployment helper for artifact recovery
         if: github.event_name == 'workflow_dispatch' && inputs.artifact_run_id != ''
         uses: actions/checkout@v4
@@ -85,23 +85,7 @@ jobs:
       - name: Package public website
         if: inputs.artifact_run_id == '' || github.event_name != 'workflow_dispatch'
         shell: bash
-        run: |
-          mkdir site
-          git sparse-checkout list | while IFS= read -r path; do
-            source=${path#/}
-            case "$source" in scripts/*) continue ;; esac
-            if [ -e "$source" ]; then
-              cp -r --parents -- "$source" site/
-            fi
-          done
-          test -f site/index.html
-          test -f site/about.html
-          test -f site/data/web/summary.json
-          test -f site/data/web/latest.json
-          if find site -type f \( -name '*.py' -o -name '*.sql' -o -name '*.db' -o -name 'whoami.txt' \) | grep -q .; then
-            echo 'Unexpected source or database file in Pages artifact'
-            exit 1
-          fi
+        run: node scripts/package_public_site.cjs site
       - uses: actions/upload-pages-artifact@v4
         if: inputs.artifact_run_id == '' || github.event_name != 'workflow_dispatch'
         id: upload

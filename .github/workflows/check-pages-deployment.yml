@@ -1,9 +1,9 @@
 name: Pages Deployment Checks
 on:
   push:
-    paths: ['scripts/deploy_pages.cjs','tests/test_deploy_pages.cjs','.github/workflows/deploy-public-pages.yml','.github/workflows/check-pages-deployment.yml']
+    paths: ['scripts/deploy_pages.cjs','scripts/package_public_site.cjs','tests/test_deploy_pages.cjs','tests/test_package_public_site.cjs','granular_jobs.html','.github/workflows/deploy-public-pages.yml','.github/workflows/check-pages-deployment.yml']
   pull_request:
-    paths: ['scripts/deploy_pages.cjs','tests/test_deploy_pages.cjs','.github/workflows/deploy-public-pages.yml','.github/workflows/check-pages-deployment.yml']
+    paths: ['scripts/deploy_pages.cjs','scripts/package_public_site.cjs','tests/test_deploy_pages.cjs','tests/test_package_public_site.cjs','granular_jobs.html','.github/workflows/deploy-public-pages.yml','.github/workflows/check-pages-deployment.yml']
 permissions:
   contents: read
 jobs:
@@ -16,8 +16,10 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/deploy_pages.cjs
+            /scripts/package_public_site.cjs
             /tests/test_deploy_pages.cjs
+            /tests/test_package_public_site.cjs
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test tests/test_deploy_pages.cjs
+      - run: node --test tests/test_deploy_pages.cjs tests/test_package_public_site.cjs
