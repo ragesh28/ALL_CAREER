@@ -5,12 +5,20 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.walkin_policy import expired_interview, interview_dates, normalize_walkin, official_naukri_walkin, explicit_event
+from scripts.walkin_policy import expired_interview, interview_dates, normalize_walkin, official_naukri_walkin, explicit_event, naukri_event_evidence
 from scripts.expire_walkins import cleanup
 from scripts.build_web_catalog import build
 
 
 class WalkinPolicyTests(unittest.TestCase):
+    def test_fresh_native_titles_are_evidence_but_imported_prefixes_are_not(self):
+        self.assertTrue(naukri_event_evidence({},'Walk-in || Java Developer','Java skills required.'))
+        self.assertTrue(naukri_event_evidence({},'Engineer','Direct interview on 5 December.'))
+        self.assertFalse(naukri_event_evidence({'walkInDetail':{'contactPhone':'9876543210'}},
+                         'AI Automation Engineer','Freshers only. Contact the recruiter.'))
+        self.assertFalse(normalize_walkin({'title':'Walk-in || AI Automation Engineer','is_walkin':True,
+                         'walkin_date':'30 Nov - 31 Dec'})['is_walkin'])
+
     def test_contact_fields_false_flags_and_ordinary_flyers_are_not_events(self):
         self.assertFalse(official_naukri_walkin({'walkinJob':'false','walkInDetail':{'contactPhone':'9876543210'}}))
         self.assertFalse(official_naukri_walkin({'walkInDetail':{'startDate':None,'contactName':'Recruiter'}}))

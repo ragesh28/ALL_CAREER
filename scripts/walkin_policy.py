@@ -37,6 +37,12 @@ def event_text(job):
     return '\n'.join([title,*[str(job.get(key) or '') for key in ('description','other_details','ocr_text','walkin_evidence')]])
 
 
+def naukri_event_evidence(record, title, description):
+    # These are native portal fields, before our importer adds a display label.
+    # A genuine employer-written title can itself say "Walk-in || Developer".
+    return official_naukri_walkin(record) or explicit_event(str(title or '')+'\n'+str(description or ''))
+
+
 def is_walkin(job):
     if job.get('walkin_checked') is True:
         return job.get('is_walkin') is True and job.get('walkin_verified') is True
