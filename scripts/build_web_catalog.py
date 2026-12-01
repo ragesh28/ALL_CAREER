@@ -114,6 +114,8 @@ def normalize(job, source_hint=''):
     date = str(j.get('date_posted') or j.get('job_posted_date') or j.get('fetchedAt') or j.get('fetched_at') or j.get('date') or '')
     j['date_posted'] = date[:10] if re.match(r'^\d{4}-\d{2}-\d{2}', date) else ''
     j = normalize_walkin(j)
+    if not j['is_walkin']:
+        j['title']=re.sub(r'^walk[ -]?in\s*\|\|\s*','',j['title'],flags=re.I)
     # Only display data goes into browser pages; full originals stay in source shards.
     keys = ('company_logo', 'company_website', 'title', 'role', 'company', 'location', 'source', 'url', 'date_posted', 'experience', 'salary', 'skills', 'is_walkin', 'walkin_verified', 'walkin_evidence', 'walkin_date', 'walkin_dates', 'walkin_time', 'telegram_url', 'contact_email', 'contact_phone', 'flyer_image_url', 'venue', 'description', 'role_search', 'job_type')
     return {k: (str(j[k])[:3000] if k == 'description' else j[k]) for k in keys if j.get(k) is not None}

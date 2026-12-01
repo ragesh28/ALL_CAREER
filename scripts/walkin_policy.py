@@ -99,8 +99,6 @@ def normalize_walkin(job):
     result = dict(job)
     result['is_walkin'] = is_walkin(job)
     if not result['is_walkin']:
-        if result.get('title'):
-            result['title']=re.sub(r'^walk[ -]?in\s*\|\|\s*','',str(result['title']),flags=re.I)
         for key in ('walkin_date','walkin_dates','walkin_time'):
             result.pop(key,None)
     return result

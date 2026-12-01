@@ -22,6 +22,19 @@ def job(source="naukri", item="first", **fields):
 
 
 class JobSavePilotTest(unittest.TestCase):
+    def test_legacy_false_walkin_journal_keeps_its_archival_identity(self):
+        record=job(title='Walk-in || AI Automation Engineer',is_walkin=True,
+                   walkin_date=(storage.india_today()+timedelta(days=1)).isoformat(),
+                   description='Freshers only. Salary 4 LPA. Contact the recruiter. Interview assessments required.')
+        expected=storage.archive_key(record)
+        with patch.dict('os.environ',{'IS_MERGING_TEMP':'1'}):
+            storage.store_jobs_batch([record])
+        self.assertIn(expected,storage.archived_keys(refresh=True))
+        self.assertFalse(storage.read_saved_jobs(self.archive)[0]['is_walkin'])
+        summary=build(self.root)
+        self.assertEqual(summary['walkins']['total'],0)
+        self.assertEqual(json.loads((self.root/'data/web/latest.json').read_bytes())[0]['title'],'AI Automation Engineer')
+
     def test_expired_interview_journal_is_durable_without_republishing(self):
         old=job(title='Walk-in Java Developer',walkin_date=(storage.india_today()-timedelta(days=1)).isoformat())
         with patch.dict('os.environ',{'IS_MERGING_TEMP':'1'}):
