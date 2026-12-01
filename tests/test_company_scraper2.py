@@ -44,6 +44,13 @@ class ExtractionTests(unittest.TestCase):
         self.assertNotIn('first-secret',json.dumps(report))
         self.assertNotIn('second-secret',json.dumps(report))
 
+    def test_proxy_report_identifies_the_actual_origin_secret_without_its_value(self):
+        session=Mock();session.get.return_value=response(200,{'requestLimit':1000,'requestCount':1})
+        report=check_configuration({'SCRAPERAPI_KEY':'first-secret','SCRAPERAPI_KEY_2':'second-secret','SCRAPERAPI_KEYS_LIST':'third-secret,first-secret'},session)
+        self.assertEqual([row['secret_name'] for row in report['profiles']],['SCRAPERAPI_KEY','SCRAPERAPI_KEY_2','SCRAPERAPI_KEYS_LIST'])
+        self.assertEqual(len(report['profiles']),3)
+        self.assertNotIn('first-secret',json.dumps(report))
+
     def test_cloudflare_quota_error_inside_http_200_pauses_requests(self):
         with tempfile.TemporaryDirectory() as directory:
             session=Mock()

@@ -64,12 +64,14 @@ def check_configuration(configuration=None, session=None):
     session = session or requests
     tasks = []
     scraper_keys = []
+    scraper_origins = {}
     for name in ('SCRAPERAPI_KEY','SCRAPERAPI_KEY_2','SCRAPERAPI_KEYS_LIST','SCRAPERAPI_KEYS'):
         for key in parse_values(configuration.get(name,'')):
             if isinstance(key,str) and key and key not in scraper_keys:
                 scraper_keys.append(key)
+                scraper_origins[key] = name
     for index,key in enumerate(scraper_keys):
-        tasks.append((f'scraperapi-{index+1}','scraperapi','SCRAPERAPI_KEYS_LIST',
+        tasks.append((f'scraperapi-{index+1}','scraperapi',scraper_origins[key],
                       'https://api.scraperapi.com/account',{'params':{'api_key':key}}))
     for variable,provider,endpoint in [('HASDATA_API_KEYS','hasdata','https://api.hasdata.com/user/me/usage'),
                                        ('SCRAPINGANT_API_KEYS','scrapingant','https://api.scrapingant.com/v2/usage')]:
