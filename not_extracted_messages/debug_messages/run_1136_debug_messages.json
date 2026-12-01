@@ -1,0 +1,23 @@
+{
+  "workflow_run_number": "1136",
+  "workflow_run_id": "46594572029",
+  "timestamp": "2026-12-01T07:17:59.911360",
+  "runtime_minutes": 10.98,
+  "messages_processed": 55,
+  "new_jobs_stored": 11,
+  "skipped_jobs_count": 39,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 15,
+  "text_messages_processed": 40,
+  "stored_locations": {
+    "India": 2,
+    "Unknown": 4,
+    "Remote": 1,
+    "Hyderabad / Bangalore": 1,
+    "Bengaluru": 1,
+    "Hyderabad, Telangana, India": 1,
+    "Across India": 1
+  },
+  "stored_walkins": 1,
+  "debug_failed_messages": []
+}
