@@ -43,6 +43,19 @@ class CompanyMonitorTests(unittest.TestCase):
             meta=next(row for row in company_registry(root) if row['company']=='Meta')
             self.assertEqual(len(meta['sources']),2)
 
+    def test_saved_distinct_subsidiary_is_listed_without_claiming_a_configured_reader(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);self.fixture(root)
+            (root/'workday_scraper/big_company_jobs.json').write_text(json.dumps([
+                {'company':'GE Vernova','title':'Engineer','first_seen':'2026-12-01'}]))
+            report=build_monitor(root)
+            self.assertEqual(report['counts']['companies'],4)
+            self.assertEqual(report['counts']['configured_companies'],3)
+            ge=next(row for row in report['companies'] if row['company']=='GE Vernova')
+            self.assertFalse(ge['configured'])
+            self.assertEqual(ge['saved_jobs'],1)
+            self.assertEqual(ge['category'],'not_checked')
+
     def test_provider_failure_is_not_reported_as_a_broken_company_website(self):
         row={'status':'blocked','http_status':403,'error_scope':'provider'}
         self.assertEqual(classify_source(row)[0],'provider_issue')

@@ -54,7 +54,7 @@
   }
   function render(){
     const counts=data.counts||{},sourceFailures=data.source_failures||[];
-    document.getElementById('cm-stats').innerHTML=[['Configured companies',counts.companies],['Returning jobs',counts.working||0],['Source checks to review',sourceFailures.length],['Provider issues',counts.provider_issues||0]].map(([title,count])=>`<div class="cm-stat"><strong>${number(count)}</strong><span>${escape(title)}</span></div>`).join('');
+    document.getElementById('cm-stats').innerHTML=[['Tracked employers',counts.companies],['Returning jobs',counts.working||0],['Source checks to review',sourceFailures.length],['Provider issues',counts.provider_issues||0]].map(([title,count])=>`<div class="cm-stat"><strong>${number(count)}</strong><span>${escape(title)}</span></div>`).join('');
     document.getElementById('cm-updated').textContent='Report updated '+time(data.generatedAt)+' · — means the workflow did not record this metric.';
     issueLists();rows();ai();retention();
   }

@@ -43,7 +43,9 @@ def company_registry(root):
         if not name:
             return
         key = employer_key(name)
-        row = rows.setdefault(key,{'company':name,'career_url':'','sources':[],'workflows':[]})
+        row = rows.setdefault(key,{'company':name,'career_url':'','sources':[],'workflows':[],'configured':False})
+        if engine != 'catalog':
+            row['configured'] = True
         if public_url(url) and not row['career_url']:
             row['career_url'] = public_url(url)
         source = {'engine':engine,'method':method or engine,'board_id':board_id}
@@ -72,6 +74,11 @@ def company_registry(root):
             if header:
                 endpoint = re.search(r'`(?:GET |POST )?(https?://[^`\s]+)',block)
                 add(header[1],endpoint[1] if endpoint else '', 'md','Configured API/browser board')
+    # Distinct subsidiaries in saved listings must not disappear or be folded into
+    # a different parent company merely because their current config uses that parent.
+    for name in sorted({canonical_company(job.get('company')) for job in read(root/'workday_scraper/big_company_jobs.json',[]) if isinstance(job,dict)}):
+        if employer_key(name) not in rows:
+            add(name,engine='catalog',method='Saved employer; no separate current source configuration')
     return sorted(rows.values(),key=lambda row:row['company'].casefold())
 
 
@@ -198,7 +205,9 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
     counts = dict(Counter(row['category'] for row in companies))
     source_failures = [{'company':row['company'],**check} for row in companies for check in row['checks']
                        if not check['stale'] and check['category'] in ('source_error','needs_review')]
-    counts.update(companies=len(companies),saved_jobs=len(catalog),source_issues=sum(counts.get(category,0) for category in ('source_error','needs_review')),
+    counts.update(companies=len(companies),configured_companies=sum(bool(row.get('configured')) for row in companies),
+                  catalog_only_companies=sum(not row.get('configured') for row in companies),
+                  saved_jobs=len(catalog),source_issues=sum(counts.get(category,0) for category in ('source_error','needs_review')),
                   provider_issues=len(issues))
     return {'schema_version':1,'generatedAt':now.isoformat(),'companies':companies,'counts':counts,'source_failures':source_failures,
             'ai':ai_profiles(read(root/'data/company_scraper2/ai_status.json',{})),
