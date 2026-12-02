@@ -330,6 +330,12 @@
       "credits_used": 20,
       "jobs_extracted": 137,
       "cities_processed": 20
+    },
+    {
+      "date": "2026-12-02",
+      "credits_used": 100,
+      "jobs_extracted": 423,
+      "cities_processed": 20
     }
   ],
   "cycle_history": [
@@ -357,5 +363,5 @@
   ],
   "cycle_month": "2026-12",
   "cycle_start_date": "2026-12-01",
-  "cycle_used_credits": 20
+  "cycle_used_credits": 120
 }
