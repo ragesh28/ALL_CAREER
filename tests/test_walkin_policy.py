@@ -7,10 +7,47 @@ from unittest.mock import patch
 
 from scripts.walkin_policy import expired_interview, interview_dates, normalize_walkin, official_naukri_walkin, explicit_event, naukri_event_evidence
 from scripts.expire_walkins import cleanup
-from scripts.build_web_catalog import build
+from scripts.build_web_catalog import build, normalize
 
 
 class WalkinPolicyTests(unittest.TestCase):
+    def test_full_description_proof_survives_browser_compaction(self):
+        row={'title':'Walk-in || Java Developer','description':('Java skills required. '*200)+'Walk-in interview on 5 Dec.',
+             'date_posted':'2026-12-01','walkin_date':'Dec 5'}
+        compact=normalize(row)
+        self.assertNotIn('Walk-in interview',compact['description'])
+        self.assertTrue(compact['walkin_verified'])
+        self.assertTrue(normalize_walkin(compact)['is_walkin'])
+
+    def test_duplicate_selection_keeps_the_event_flag_with_its_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            common={'title':'Engineer','company':'Example','url':'https://example.test/same'}
+            old={**common,'date_posted':'2026-11-29','description':'Walk-in interview on Dec 5','walkin_date':'Dec 5'}
+            corrected={**common,'date_posted':'2026-12-01','is_walkin':False,'walkin_checked':True,'walkin_verified':False}
+            (root/'all_jobs_1.json').write_text(json.dumps([old,corrected]))
+            with patch('scripts.build_web_catalog.india_today',return_value=date(2026,12,1)):
+                result=build(root)
+            self.assertEqual(result['total_jobs'],1)
+            self.assertEqual(result['walkins']['total'],0)
+            row=json.loads((root/'data/web/latest.json').read_bytes())[0]
+            self.assertFalse(row['is_walkin'])
+
+    def test_expired_archive_variant_does_not_report_a_surviving_job_as_deleted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);archive=root/'all_jobs_1.json'
+            common={'title':'Engineer','company':'Example','url':'https://example.test/same'}
+            old={**common,'date_posted':'2026-11-29','description':'Walk-in interview on Nov 30','walkin_date':'Nov 30'}
+            archive.write_text(json.dumps([old]))
+            with patch('scripts.build_web_catalog.india_today',return_value=date(2026,11,30)):
+                build(root)
+            corrected={**common,'date_posted':'2026-12-01','is_walkin':False,'walkin_checked':True,'walkin_verified':False}
+            archive.write_text(json.dumps([old,corrected]))
+            with patch('scripts.build_web_catalog.india_today',return_value=date(2026,12,1)):
+                result=build(root)
+            self.assertEqual(result['total_jobs'],1)
+            self.assertEqual(result['retention']['jobs_deleted'],0)
+
     def test_fresh_native_titles_are_evidence_but_imported_prefixes_are_not(self):
         self.assertTrue(naukri_event_evidence({},'Walk-in || Java Developer','Java skills required.'))
         self.assertTrue(naukri_event_evidence({},'Engineer','Direct interview on 5 December.'))

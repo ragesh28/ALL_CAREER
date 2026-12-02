@@ -34,7 +34,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES = {'bengaluru': 'bangalore', 'blr': 'bangalore', 'new delhi': 'delhi'}
 WALKIN = re.compile(r'\b(?:walk[ -]?in|walking interview|direct interview)\b', re.I)
-BUILD_VERSION = 10
+BUILD_VERSION = 11
 PORTALS = ('telegram_message', 'telegram_post', 'google_images', 'freshersworld', 'internshala', 'workindia', 'timesjobs', 'linkedin', 'naukri', 'foundit', 'glassdoor', 'shine', 'hirist', 'apna')
 PREPARED_FILTER_BUILDER = ROOT / 'scripts/build_prepared_job_filters.mjs'
 PREPARED_FILTER_INPUTS = (
@@ -252,10 +252,9 @@ def build(root=ROOT, page_size=250):
             db.executemany(f'''INSERT INTO jobs VALUES (?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
                 date=MAX(jobs.date,excluded.date),
                 source=CASE WHEN {prefer} THEN excluded.source ELSE jobs.source END,
-                walkin=MAX(jobs.walkin,excluded.walkin),
+                walkin=CASE WHEN {prefer} THEN excluded.walkin ELSE jobs.walkin END,
                 payload=json_set(CASE WHEN {prefer} THEN excluded.payload ELSE jobs.payload END,
-                    '$.date_posted',MAX(jobs.date,excluded.date),
-                    '$.is_walkin',json(CASE WHEN MAX(jobs.walkin,excluded.walkin)=1 THEN 'true' ELSE 'false' END))''', inserts)
+                    '$.date_posted',MAX(jobs.date,excluded.date))''', inserts)
         db.commit()
         previous_path = out / 'summary.json'
         if previous_path.exists():
@@ -277,6 +276,9 @@ def build(root=ROOT, page_size=250):
         else:
             previous = {}
         expired_keys = {row[0] for row in db.execute('SELECT jobs.id FROM jobs JOIN ages ON jobs.age_key=ages.id WHERE ages.first_day<=?', (cutoff,))}
+        # An expired archive variant can coexist with a corrected ordinary job.
+        # Count removals only when no active variant survives under that key.
+        ended_interview_keys = {key for key in ended_interview_keys if not db.execute('SELECT 1 FROM jobs WHERE id=?',(key,)).fetchone()}
         deleted = previous_expired_count(root, previous, expired_keys | ended_interview_keys)
         db.execute('DELETE FROM jobs WHERE age_key IN (SELECT id FROM ages WHERE first_day<=?)', (cutoff,))
         def previous_identity(raw):
