@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1331765,
+  "total_jobs": 1331781,
   "sources": {
     "naukri": 404799,
     "linkedin": 350023,
@@ -40,8 +40,8 @@
     "talentcom": 11,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 1770,
-    "telegram_post": 863,
+    "telegram_message": 1782,
+    "telegram_post": 867,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -294,16 +294,16 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 278979,
-    "mumbai": 173459,
+    "bangalore": 278984,
+    "mumbai": 173460,
     "delhi": 142754,
-    "chennai": 142832,
+    "chennai": 142834,
     "hyderabad": 130457,
     "pune": 109027,
-    "noida": 64628,
+    "noida": 64629,
     "ahmedabad": 50685,
     "kolkata": 46668,
-    "all_india": 23179,
+    "all_india": 23182,
     "coimbatore": 27206,
     "kochi": 20822,
     "remote": 12333,
@@ -351,7 +351,7 @@
     "thiruvananthapuram": 121,
     "dehradun": 207,
     "pimpri_chinchwad": 156,
-    "visakhapatnam": 206,
+    "visakhapatnam": 207,
     "tiruppur": 112,
     "west_bengal": 1526,
     "guwahati": 180,
@@ -528,11 +528,11 @@
     "melbourne": 4,
     "greater_london": 1,
     "singapore": 13,
-    "london": 4,
+    "london": 5,
     "brussels": 1,
     "herndon": 1,
     "paris": 2,
-    "amsterdam": 1,
+    "amsterdam": 2,
     "manila": 1,
     "santiago": 1,
     "warsaw_metropolitan_area": 1,
@@ -1524,7 +1524,8 @@
     "madhopuri": 1,
     "dharapuram": 1,
     "natham": 1,
-    "maynaguri": 1
+    "maynaguri": 1,
+    "london_vancouver": 1
   },
-  "generated_at": "2026-12-02T02:46:18.964934"
+  "generated_at": "2026-12-02T04:47:50.145660"
 }
