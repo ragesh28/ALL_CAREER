@@ -106,6 +106,10 @@ def expired_interview(job, today=None):
 def normalize_walkin(job):
     result = dict(job)
     result['is_walkin'] = is_walkin(job)
+    if result['is_walkin']:
+        # Publishers shorten descriptions. Preserve the decision made from the
+        # complete source text, rather than requiring its discarded tail again.
+        result['walkin_verified'] = True
     if not result['is_walkin']:
         for key in ('walkin_date','walkin_dates','walkin_time'):
             result.pop(key,None)
