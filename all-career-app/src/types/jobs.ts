@@ -11,6 +11,9 @@ export interface Job {
   company_website?: string;
   location?: string;
   experience?: string;
+  salary?: string;
+  posted?: string;
+  fetched_at?: string;
   date?: string;
   fetchedAt?: string;
   source?: string;

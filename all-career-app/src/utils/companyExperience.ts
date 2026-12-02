@@ -29,3 +29,17 @@ export function matchesCompanyExperienceGroup(requirement: string | undefined, y
   if(years>=10)return range[1]>=10;
   return exact ? range[0]===years && range[1]===years : years>=range[0] && years<=range[1];
 }
+
+/** Compact badge only. Keep the original range for eligibility and its tooltip. */
+export function formatCompanyExperience(requirement: string | undefined): string {
+  const value = String(requirement || '').trim();
+  if (!value || /^(?:n\/?a|unknown|not (?:mentioned|specified|available))$/i.test(value)) return '';
+  if (/fresher|entry.level|fresh graduate|no\s+(?:prior\s+|work\s+)?experience/i.test(value)) return 'Fresher';
+  if (!/\d/.test(value)) return '';
+  const range = companyExperienceRange(value);
+  if (!range) return '';
+  const [minimum, maximum] = range;
+  if (minimum === 0) return 'Fresher';
+  const number = String(Number(minimum.toFixed(2)));
+  return minimum === maximum ? number : number + '+';
+}
