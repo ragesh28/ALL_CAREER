@@ -144,7 +144,7 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
   const topicVisibilityToggle = (placement: string) => <button type="button" className={`practice-problem-topics-toggle ${placement}`}
     aria-label={topicsHidden ? 'Show problem topics' : 'Hide problem topics'} aria-expanded={!topicsHidden}
     aria-controls="practice-problem-results" onClick={()=>setTopicsHidden(value=>!value)}>
-    {topicsHidden ? <Eye size={13} aria-hidden="true"/> : <EyeOff size={13} aria-hidden="true"/>}
+    {topicsHidden ? <Eye size={15} aria-hidden="true"/> : <EyeOff size={15} aria-hidden="true"/>}
     {topicsHidden ? 'SHOW' : 'HIDE'}</button>;
   return <main className="practice-content" ref={content}>
     <section className="practice-context" aria-label="Question collection">

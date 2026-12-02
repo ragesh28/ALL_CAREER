@@ -1,34 +1,16 @@
 import { MobileFilters } from '../common/MobileFilters';
-import React, { useState, useEffect, useMemo } from 'react';
-import { Banknote, Route, BriefcaseBusiness, CalendarDays, History, Home, MapPin, RotateCcw, Search, Send, X } from 'lucide-react';
-import { AuthenticLogoBox } from '../alljobs/JobCard';
-import { ROLE_KEYWORDS, isWalkinJob } from '../../utils/filterUtils';
-import { matchesCompanyExperienceGroup } from '../../utils/companyExperience';
+import React, { useState, useEffect, useMemo, useDeferredValue } from 'react';
+import { BriefcaseBusiness, CalendarDays, History, Home, MapPin, RotateCcw, Search, Send, X } from 'lucide-react';
+import { JobCard } from '../alljobs/JobCard';
+import { ROLE_KEYWORDS } from '../../utils/filterUtils';
+import { indexCompanyJobs, filterCompanyJobs, type CompanyJobRecord } from '../../utils/companyJobFilters';
 import { bridgeService } from '../../services/bridgeService';
-import { resolveAssetUrl, fetchJsonWithFallback } from '../../utils/urlHelper';
-import { companyBusinessTypes, COMPANY_BUSINESS_LABELS, companyCityLabel, companyMatchesCity, type CompanyBusinessType } from '../../utils/companyJobPresentation';
+import { fetchJsonWithFallback } from '../../utils/urlHelper';
+import { COMPANY_BUSINESS_LABELS, type CompanyBusinessType } from '../../utils/companyJobPresentation';
 import { isExpiredListing } from '../../utils/jobRetention';
 import { STRING_THEORY_LOGO } from '../../utils/brandLogo';
 
-interface BigCompanyJob {
-  experience?: string;
-  salary?: string;
-  date_posted?: string;
-  first_seen?: string;
-  is_walkin?: boolean;
-  walkin_date?: string;
-  company_logo?: string;
-  company_website?: string;
-  title: string;
-  company: string;
-  location: string;
-  apply_url?: string;
-  url?: string;
-  posted?: string;
-  fetched_at?: string;
-  fetchedAt?: string;
-  date?: string;
-}
+type BigCompanyJob = CompanyJobRecord;
 
 interface BigCompanyJobsViewProps {
   onGoHub: () => void;
@@ -144,23 +126,6 @@ const DATE_RANGES = [
   { id: '15d', label: 'Last 15 Days' }
 ];
 
-function formatDate(dateStr?: string) {
-  if (!dateStr) return '';
-  const clean = dateStr.replace(/[^a-zA-Z0-9\s-:,]/g, '').trim();
-  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(clean);
-  const [year, month, day] = clean.split('-').map(Number);
-  const d = dateOnly ? new Date(year, month - 1, day) : new Date(clean);
-  if (isNaN(d.getTime())) return clean;
-  const now = new Date();
-  if (dateOnly) now.setHours(0, 0, 0, 0);
-  const diffMs = now.getTime() - d.getTime();
-  const diffDays = Math.floor(diffMs / 86400000);
-  if (diffDays === 0) return 'Today';
-  if (diffDays === 1) return 'Yesterday';
-  if (diffDays > 1 && diffDays <= 7) return `${diffDays} days ago`;
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-}
-
 const FILTER_BADGES = {
   date: { label: 'Posted Date', Icon: CalendarDays },
   location: { label: 'Location', Icon: MapPin },
@@ -202,7 +167,7 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
   const [jobs, setJobs] = useState<BigCompanyJob[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Filters state (strictly: Date Posted, Location, and Role Category only)
+  // Controls update immediately; result computation uses a deferred snapshot.
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedDateFilter, setSelectedDateFilter] = useState('all');
   const [selectedLocations, setSelectedLocations] = useState<Set<string>>(new Set());
@@ -296,131 +261,15 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
     return filteredRoles.slice(0, 8);
   }, [showMoreRoles, roleSearch, filteredRoles]);
 
-  // Helper to check match excluding one dimension for dynamic faceted counting
-  const checkJobMatchWithout = (
-    j: BigCompanyJob,
-    excludeDim: 'none' | 'location' | 'role' | 'date' | 'companyType',
-    term: string
-  ): boolean => {
-    if (experience !== '') {
-      if (!matchesCompanyExperienceGroup(j.experience, Number(experience), exactExperience)) return false;
-    }
-    if (excludeDim !== 'companyType' && companyTypes.size && !companyBusinessTypes(j.company).some(type => companyTypes.has(type))) return false;
-    // 1. Search Query
-    if (term) {
-      const hay = [j.title, j.company, j.location].filter(Boolean).join(' ').toLowerCase();
-      if (!hay.includes(term)) return false;
-    }
-
-    // 2. Date Filter
-    if (excludeDim !== 'date' && selectedDateFilter !== 'all') {
-      const dateStr = (j.date_posted || j.posted || j.date || '').slice(0, 10);
-      if (!dateStr) return false;
-      if (dateStr) {
-        const jd = new Date(dateStr);
-        if (!isNaN(jd.getTime())) {
-          const now = new Date();
-          now.setHours(0, 0, 0, 0);
-          const diffDays = Math.floor((now.getTime() - jd.getTime()) / 86400000);
-          if (selectedDateFilter === '24h' && diffDays > 1) return false;
-          if (selectedDateFilter === '3d' && diffDays > 3) return false;
-          if (selectedDateFilter === '7d' && diffDays > 7) return false;
-          if (selectedDateFilter === '15d' && diffDays > 15) return false;
-        }
-      }
-    }
-
-    // 3. Location Filter
-    if (excludeDim !== 'location' && selectedLocations.size > 0) {
-      let matchedLoc = false;
-      for (const loc of selectedLocations) {
-        if (companyMatchesCity(j.location, loc)) {
-          matchedLoc = true;
-          break;
-        }
-      }
-      if (!matchedLoc) return false;
-    }
-
-    // 4. Role Filter (Exact regex word-boundary keyword matching from big_company_jobs.html)
-    if (excludeDim !== 'role' && selectedRoles.size > 0) {
-      const titleLow = (j.title || '').toLowerCase();
-      let matchedRole = false;
-      for (const role of selectedRoles) {
-        const kws = ROLE_KEYWORDS[role] || [role.toLowerCase()];
-        const match = kws.some(kw => {
-          if (kw.endsWith(' ')) {
-            return titleLow.includes(kw);
-          }
-          const esc_kw = kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-          const regex = new RegExp('(?:^|\\s|[\\-_/,])' + esc_kw + '(?:$|\\s|[\\-_/,])', 'i');
-          return regex.test(titleLow);
-        });
-        if (match) {
-          matchedRole = true;
-          break;
-        }
-      }
-      if (!matchedRole) return false;
-    }
-
-    return true;
-  };
-
-  // Main filtered jobs matching real web format
-  const filteredJobs = useMemo(() => {
-    const term = searchTerm.toLowerCase().trim();
-    return jobs.filter(j => checkJobMatchWithout(j, 'none', term)).sort((a, b) => {
-      if (sortBy === 'company') {
-        return (a.company || '').localeCompare(b.company || '');
-      }
-      return (b.first_seen || b.fetched_at || b.fetchedAt || b.date || '').localeCompare(a.first_seen || a.fetched_at || a.fetchedAt || a.date || '');
-    });
-  }, [jobs, searchTerm, selectedDateFilter, selectedLocations, selectedRoles, sortBy, experience, exactExperience, companyTypes]);
-
-  // Dynamic Faceted Counts for real-time counts across filters
-  const dynamicCounts = useMemo(() => {
-    const term = searchTerm.toLowerCase().trim();
-    const locCounts: Record<string, number> = {};
-    const roleCounts: Record<string, number> = {};
-
-    BIG_COMPANY_CITIES.forEach(c => { locCounts[c] = 0; });
-    BIG_COMPANY_ROLES.forEach(r => { roleCounts[r] = 0; });
-
-    // 1. Dynamic Location counts: for jobs matching all active filters EXCEPT location
-    for (const j of jobs) {
-      if (checkJobMatchWithout(j, 'location', term)) {
-        for (const c of BIG_COMPANY_CITIES) {
-          if (companyMatchesCity(j.location, c)) {
-            locCounts[c] = (locCounts[c] || 0) + 1;
-          }
-        }
-      }
-    }
-
-    // 2. Dynamic Role counts: for jobs matching all active filters EXCEPT role
-    for (const j of jobs) {
-      if (checkJobMatchWithout(j, 'role', term)) {
-        const titleLow = (j.title || '').toLowerCase();
-        for (const role of BIG_COMPANY_ROLES) {
-          const kws = ROLE_KEYWORDS[role] || [role.toLowerCase()];
-          const match = kws.some(kw => {
-            if (kw.endsWith(' ')) return titleLow.includes(kw);
-            const esc_kw = kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-            const regex = new RegExp('(?:^|\\s|[\\-_/,])' + esc_kw + '(?:$|\\s|[\\-_/,])', 'i');
-            return regex.test(titleLow);
-          });
-          if (match) {
-            roleCounts[role] = (roleCounts[role] || 0) + 1;
-          }
-        }
-      }
-    }
-
-    const typeCounts = {product:0,services:0};
-    for (const job of jobs) if(checkJobMatchWithout(job,'companyType',term)) for(const type of companyBusinessTypes(job.company)) typeCounts[type]++;
-    return { locCounts, roleCounts, typeCounts };
-  }, [jobs, searchTerm, selectedDateFilter, selectedLocations, selectedRoles, experience, exactExperience, companyTypes]);
+  const index = useMemo(() => indexCompanyJobs(jobs, BIG_COMPANY_CITIES, BIG_COMPANY_ROLES, ROLE_KEYWORDS), [jobs]);
+  const controls = useMemo(() => ({ searchTerm, selectedDateFilter, selectedLocations, selectedRoles,
+    experience, exactExperience, companyTypes, sortBy }),
+    [searchTerm, selectedDateFilter, selectedLocations, selectedRoles, experience, exactExperience, companyTypes, sortBy]);
+  const resultFilters = useDeferredValue(controls);
+  const updatingResults = controls !== resultFilters;
+  const result = useMemo(() => filterCompanyJobs(index, resultFilters), [index, resultFilters]);
+  const filteredJobs = result.jobs;
+  const dynamicCounts = result.counts;
 
   // Pagination slice
   const totalPages = Math.max(1, Math.ceil(filteredJobs.length / JOBS_PER_PAGE));
@@ -484,6 +333,7 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
           <div className="topnav-auto-apply-group">
             <button
               className="auto-apply-nav-btn"
+              disabled={loading || updatingResults || !pageJobs.length}
               onClick={handleAutoApply}
               title="Auto Apply to visible jobs on this page"
             >
@@ -500,8 +350,9 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
             </button>
           </div>
 
-          <div className="topnav-count">
+          <div className="topnav-count" aria-live="polite">
             Showing <span style={{ color: '#34d399', fontWeight: 800 }}>{filteredJobs.length.toLocaleString()}</span> jobs
+            {updatingResults && <span className="company-filter-status" role="status">Updating…</span>}
           </div>
         </div>
       </nav>
@@ -765,60 +616,9 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
 
           {/* Jobs Grid (Real Big Company Jobs) */}
           {!loading && pageJobs.length > 0 && (
-            <div className="jobs-grid" id="jobsGrid">
-              {pageJobs.map((job, idx) => {
-                const posted = job.date_posted || job.posted || job.date;
-                const date = posted ? formatDate(posted) : `Found ${formatDate(job.first_seen || job.fetched_at || job.fetchedAt).toLowerCase()}`;
-                const applyUrl = job.apply_url || job.url || '';
-                const rawLoc = job.location && job.location !== 'nan' && job.location !== 'None' ? job.location : 'India';
-                const cityLoc = companyCityLabel(rawLoc);
-
-                return (
-                  <div key={`${job.company}-${job.title}-${idx}`} className="job-card" style={{ animationDelay: `${(idx % 30) * 0.03}s` }}>
-                    <div className="card-top">
-                      <AuthenticLogoBox company={job.company} job={{ ...job, url: job.apply_url || job.url }} />
-                      <div className="card-info">
-                        <div className="company-name">{job.company}</div>
-                        <div className="job-title" title={job.title}>{job.title || 'Open Position'}</div>
-                      </div>
-                    </div>
-
-                    <div className="job-meta">
-                      <div className="meta-row">
-                        <div className="meta-badge loc" title={cityLoc}><MapPin size={13} aria-hidden="true" />{cityLoc}</div>
-                      </div>
-                      <div className="meta-row">
-                        {date && <div className="meta-badge date"><CalendarDays size={13} aria-hidden="true" />{date}</div>}
-                        <div className="meta-badge" style={{ color: 'var(--text-main)', borderColor: 'var(--border)' }}>
-                          Direct Apply
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="company-job-facts" aria-label="Verified job details">
-                      {job.experience && <span className="company-job-fact company-job-fact--experience"><BriefcaseBusiness size={14} aria-hidden="true" />{job.experience}</span>}
-                      {job.salary && <span className="company-job-fact company-job-fact--salary"><Banknote size={14} aria-hidden="true" />{job.salary}</span>}
-                      {isWalkinJob(job) && <span className="company-job-fact company-job-fact--walkin"><Route size={14} aria-hidden="true" />Walk-in{job.walkin_date ? ` · ${job.walkin_date}` : ''}</span>}
-                    </div>
-
-                    <div className="card-footer">
-                      <span className="card-role" title={job.title}>
-                        {job.title}
-                      </span>
-                      {applyUrl ? (
-                        <a
-                          href={applyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="apply-btn"
-                        >
-                          <Send size={13} aria-hidden="true" /> Apply
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-                );
-              })}
+            <div className={`jobs-grid ${updatingResults ? 'company-results-pending' : ''}`} id="jobsGrid" aria-busy={updatingResults}>
+              {pageJobs.map((job, idx) => <JobCard key={job._companyCardKey}
+                job={job} index={idx} kind="company" />)}
             </div>
           )}
 

@@ -32,6 +32,13 @@ If the entire posting says nothing about required work experience or fresher
 eligibility, return experience:null and experience_status:"not_mentioned".
 Never use null as a substitute for reading the experience requirement. Never
 claim not_mentioned when a work-experience requirement is present.'''
+PROMPT += '''
+Keep experience values compact: "Fresher" for explicit zero experience, "1" for
+an exact year requirement, or "5+" for an explicitly stated minimum. Do not add
+"years of professional experience" or other prose. Preserve both endpoints of
+a bounded requirement as "6-10" so experience filters keep the upper limit;
+the website displays that range as "6+". Keep month units, e.g. "6 months", when
+the source uses months; never relabel months as years. Evidence stays verbatim.'''
 
 
 def experience_signal(description):

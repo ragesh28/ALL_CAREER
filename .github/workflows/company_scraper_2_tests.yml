@@ -45,6 +45,8 @@ jobs:
         working-directory: all-career-app
       - run: node --experimental-strip-types scripts/test-company-experience.mjs
         working-directory: all-career-app
+      - run: node --experimental-strip-types scripts/test-company-filter-index.mjs
+        working-directory: all-career-app
       - run: node --experimental-strip-types scripts/test-company-data-refresh.mjs
         working-directory: all-career-app
       - run: node --experimental-strip-types scripts/test-job-retention.mjs

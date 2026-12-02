@@ -4723,11 +4723,14 @@ select.filter-select option,
 .company-job-fact--experience { background:#f7d787; color:#352206; }
 .company-job-fact--salary { background:#a7f3d0; color:#064e3b; }
 .company-job-fact--walkin { background:#bae6fd; color:#0c4a6e; }
-.bigcompany-jobs-page .jobs-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); align-items:stretch; }
-.bigcompany-jobs-page .job-card { height:auto; min-height:218px; gap:8px; }
-.bigcompany-jobs-page .company-job-facts:empty { display:none; }
-.bigcompany-jobs-page .company-job-facts { margin:0 0 4px; gap:6px; }
-.bigcompany-jobs-page .meta-badge.loc { max-width:100%; white-space:normal; line-height:1.4; }
+.bigcompany-jobs-page .jobs-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); }
+.bigcompany-jobs-page .job-card { height:210px; min-height:0; gap:10px; }
+.bigcompany-jobs-page .meta-badge { min-width:0; }
+.bigcompany-jobs-page .meta-badge > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bigcompany-jobs-page .meta-badge > svg { flex-shrink:0; }
+.bigcompany-jobs-page .meta-badge.exp { color:#facc15; }
+.bigcompany-jobs-page .meta-badge.salary { color:#8ee8cc; border-color:#315d55; background:#163c35; }
+.company-filter-status { display:inline-block; margin-left:8px; color:#a9c9d9; font-size:.72rem; }
 .bigcompany-jobs-page .card-footer { margin-top:auto; }
 .bigcompany-jobs-page .topnav-center,.bigcompany-jobs-page .topnav-search { min-width:0; }
 .bigcompany-jobs-page .topnav-search input { min-width:0; width:100%; }

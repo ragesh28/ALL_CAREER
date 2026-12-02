@@ -83,12 +83,12 @@
 .practice-page .practice-topics .topic-grid::-webkit-scrollbar { width: 7px; }
 .practice-page .practice-topics .topic-grid::-webkit-scrollbar-track { background: #111e32; border-radius: 6px; }
 .practice-page .practice-topics .topic-grid::-webkit-scrollbar-thumb { background: #557393; border-radius: 6px; border: 1px solid #111e32; }
-.practice-page .practice-topics .topic-btn { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; white-space: normal; text-align: left; background: #182b43; border: 1px solid #365271; color: #d1e0f5; padding: 7px 10px; border-radius: 7px; font: inherit; font-size: .76rem; line-height: 1.4; cursor: pointer; }
+.practice-page .practice-topics .topic-btn { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; white-space: normal; text-align: left; background: #223d57; border: 1px solid #4b6d8b; color: #f6f9ff; padding: 8px 11px; border-radius: 7px; font: inherit; font-size: .81rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
 .practice-page .practice-topics .topic-btn > span:first-child { overflow-wrap: anywhere; }
-.practice-page .practice-topics .topic-btn:hover { border-color: #7a9ab6; }
-.practice-page .practice-topics .topic-btn.active { background: #b7ebf2; border-color: #b7ebf2; color: #083343; box-shadow: none; }
-.practice-page .practice-topics .topic-count { flex-shrink: 0; display: inline-block; padding: 2px 5px; background: #c8d9ec; color: #142b45; border-radius: 4px; font-size: .66rem; font-variant-numeric: tabular-nums; }
-.practice-page .practice-topics .topic-btn.active .topic-count { color: #d7f8ff; background: #17556b; }
+.practice-page .practice-topics .topic-btn:hover { border-color: #86b8d3; background: #2c4b68; }
+.practice-page .practice-topics .topic-btn.active { background: #205878; border-color: #65b8d1; color: #ffffff; box-shadow: inset 0 0 0 1px #65b8d1; }
+.practice-page .practice-topics .topic-count { flex-shrink: 0; display: inline-block; min-width: 22px; padding: 2px 5px; background: #122b40; color: #a9e8f9; border-radius: 4px; font-size: .71rem; text-align: center; font-variant-numeric: tabular-nums; }
+.practice-page .practice-topics .topic-btn.active .topic-count { color: #0e3542; background: #b8e4ec; }
 .practice-topic-scroll-hint { margin-top: 8px; color: #9cb4cd; font-size: .67rem; }
 .practice-topic-scroll-hint, .practice-page .practice-topics .topic-search-empty { line-height: 1.6; }
 .practice-page .practice-search-input-wrapper { display: flex; flex: 1 1 15rem; min-width: 0; width: auto; gap: 10px; align-items: center; border-radius: 9px; background: #0c1729; border: 1px solid #334963; padding: 0 12px; transform: none; }
@@ -115,7 +115,7 @@
 .practice-result-summary { margin: 0; color: #b1ccdf; font-size: .78rem; line-height: 1.7; font-variant-numeric: tabular-nums; }
 .result-topic-visibility { display: none; align-items: center; gap: 8px; font-size: .7rem; color: #a9c9da; }
 .results-no-table .result-topic-visibility { display: inline-flex; }
-.practice-problem-topics-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; padding: 5px 8px; border: 1px solid #34738b; border-radius: 6px; background: #163e53; color: #caf6ff; font: inherit; font-size: .59rem; letter-spacing: .05em; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.practice-problem-topics-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 7px 11px; border: 1px solid #4c8da7; border-radius: 7px; background: #20516a; color: #f1fcff; font: inherit; font-size: .73rem; letter-spacing: .04em; font-weight: 800; cursor: pointer; white-space: nowrap; }
 .practice-problem-topics-toggle[aria-expanded="false"] { background: #584520; border-color: #a38343; color: #ffedb6; }
 .practice-problem-topics-toggle:hover { filter: brightness(1.15); }
 .problem-topics-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
@@ -131,13 +131,20 @@
 .practice-page .practice-metrics-table tbody tr:hover { background: #163148; }
 .practice-col-id { width: 5.25rem; }
 .practice-col-topics { width: 29%; }
-.with-hidden-topics .practice-col-topics { width: 8.75rem; }
+.with-hidden-topics .practice-col-topics { width: 10rem; }
 .practice-col-metric { width: 6.5rem; }
 .practice-col-difficulty { width: 6.2rem; }
 .practice-page .practice-metrics-table td { padding: 15px 10px; font-size: .8rem; }
 .practice-page .practice-metrics-table .problem-id { white-space: nowrap; word-break: normal; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
 .practice-page .problem-link { overflow-wrap: anywhere; font-size: .82rem; line-height: 1.55; }
 .practice-page .topic-tag { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+.practice-page .practice-content .problem-topic-list .topic-tag { color:#f7fbff; font-size:.75rem; line-height:1.4; }
+.practice-page .practice-content .topic-tag.tone-emerald { background:#234e48; border-color:#447e6e; }
+.practice-page .practice-content .topic-tag.tone-cyan { background:#24485b; border-color:#477b91; }
+.practice-page .practice-content .topic-tag.tone-violet { background:#493e61; border-color:#7d6a9e; }
+.practice-page .practice-content .topic-tag.tone-rose { background:#613846; border-color:#a3657c; }
+.practice-page .practice-content .topic-tag.tone-amber { background:#5a472d; border-color:#927344; }
+.practice-page .practice-content .topic-tag.tone-slate { background:#33475d; border-color:#607b97; }
 .practice-page .problem-metric { max-width: 100%; }
 .practice-empty { padding: 44px 20px; color: #b3c5de; text-align: center; line-height: 1.8; }
 .practice-empty h3 { color: #edf5ff; font-size: 1rem; }

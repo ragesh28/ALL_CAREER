@@ -1,13 +1,16 @@
 import React, { useState, useEffect, useMemo, useRef, useId } from 'react';
-import { BriefcaseBusiness, CalendarDays, Mail, MapPin, Phone, Route, Send } from 'lucide-react';
+import { Banknote, BriefcaseBusiness, CalendarDays, Mail, MapPin, Phone, Route, Send } from 'lucide-react';
 import { Job } from '../../types/jobs';
 import { COMPANY_SITE_ICONS, getCompanyLogoData, formatAuthenticDate, formatWalkinDate, detectPortalInfo } from '../../utils/companyLogos';
 import { classifyJobCategory, getJobWalkinDates, isWalkinJob } from '../../utils/filterUtils';
+import { formatCompanyExperience } from '../../utils/companyExperience';
+import { companyCityLabel } from '../../utils/companyJobPresentation';
 
 interface JobCardProps {
   job: Job;
   index?: number;
   onSelectCompany?: (comp: string) => void;
+  kind?: 'company';
 }
 
 function imageUrl(value: unknown, base = window.location.href): string {
@@ -120,17 +123,23 @@ function JobLogo({ company, job }: { company: string; job?: Job }) {
   );
 }
 
-export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany }) => {
+export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany, kind }) => {
   const companyName = job.company || 'DIRECT RECRUITER';
   const portalInfo = detectPortalInfo(job);
 
   const rawLoc = (job.location || '').trim();
   const hasLoc = rawLoc && !['nan', 'none', 'null'].includes(rawLoc.toLowerCase());
-  const cityLoc = hasLoc ? rawLoc.split(',')[0].trim() : 'India';
+  const cityLoc = kind === 'company' ? companyCityLabel(rawLoc) : hasLoc ? rawLoc.split(',')[0].trim() : 'India';
 
-  const exp = job.experience;
+  const exp = kind === 'company' ? formatCompanyExperience(job.experience) : job.experience;
+  const salaryValue = kind === 'company' ? String(job.salary || '').trim() : '';
+  const salaryNumbers = salaryValue.match(/\d+(?:\.\d+)?/g);
+  const salary = salaryValue && !/^(?:n\/?a|unknown|not disclosed|not mentioned)$/i.test(salaryValue)
+    && (!salaryNumbers || salaryNumbers.some(number => Number(number) > 0)) ? salaryValue : '';
   const isWalkin = isWalkinJob(job);
-  const rawDate = job.date || (job as any).date_posted || (job as any).posted || (job as any).fetchedAt || '';
+  const postedDate = job.date_posted || job.posted || job.date || '';
+  const rawDate = kind === 'company' ? postedDate || job.first_seen || job.fetched_at || job.fetchedAt || ''
+    : job.date || job.date_posted || job.posted || job.fetchedAt || '';
   const walkinDates = job._walkinDatesList || getJobWalkinDates(job);
   let dateStr = '';
   if (isWalkin) {
@@ -145,10 +154,11 @@ export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany }
     }
   } else {
     dateStr = formatAuthenticDate(rawDate);
+    if (kind === 'company' && !postedDate && dateStr) dateStr = 'Found ' + dateStr.toLowerCase();
   }
   const rawTitle = job.title || job.role || 'Position';
   const cleanTitle = isWalkin ? rawTitle : rawTitle.replace(/^walk[ -]?in\s*\|\|\s*/i,'');
-  const applyUrl = job.url || (job as any).apply_url || job.telegram_url || job.flyer_image_url || '';
+  const applyUrl = (kind === 'company' ? job.apply_url || job.url : job.url || job.apply_url) || job.telegram_url || job.flyer_image_url || '';
 
   const category = job._normCategory || classifyJobCategory(job);
   const phoneDialog = useRef<HTMLDialogElement>(null);
@@ -231,8 +241,8 @@ export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany }
 
       <div className="job-meta">
         <div className="meta-row">
-          <div className="meta-badge loc"><MapPin size={13} aria-hidden="true" />{cityLoc}</div>
-          {exp && <div className="meta-badge exp"><BriefcaseBusiness size={13} aria-hidden="true" />{exp}</div>}
+          <div className="meta-badge loc" title={cityLoc}><MapPin size={13} aria-hidden="true" /><span>{cityLoc}</span></div>
+          {exp && <div className="meta-badge exp" title={job.experience}><BriefcaseBusiness size={13} aria-hidden="true" /><span>{exp}</span></div>}
         </div>
 
         <div className="meta-row">
@@ -250,7 +260,7 @@ export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany }
             )
           )}
           <div className="meta-badge" style={{ color: 'var(--text-main)', borderColor: 'var(--border)' }}>
-            {portalInfo.label ? (
+            {kind === 'company' ? 'Direct Apply' : portalInfo.label ? (
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                 {portalInfo.logo && (
                   <img
@@ -268,6 +278,7 @@ export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany }
               'Direct Apply'
             )}
           </div>
+          {salary && <div className="meta-badge salary" title={salary}><Banknote size={13} aria-hidden="true" /><span>{salary}</span></div>}
         </div>
       </div>
 
