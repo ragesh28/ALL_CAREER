@@ -1,5 +1,6 @@
 import re
 from skills_dictionary import SKILLS_DICT
+from scripts.experience_policy import MAX_EXPERIENCE_YEARS
 
 # Word-to-number mapping for 0–30 (used by extract_experience)
 _WORD_TO_NUM = {
@@ -83,7 +84,7 @@ def extract_experience(description, title=""):
     # Look for experience ranges or years
     # Matches:
     # "3-5 years", "2 to 5 Yrs", "1 - 3 year", "5+ years", "10+ Yrs", "2 years"
-    pattern = r'\b(\d+)\s*(?:-|to|\+)?\s*(\d*)\s*(?:year|yr|Yr)s?\b'
+    pattern = r'(?<![\w.−-])(\d+)\s*(?:[-–—−]|to|\+)?\s*(\d*)\s*(?:year|yr)s?\b'
     matches = re.finditer(pattern, converted, re.IGNORECASE)
 
     # We want to find the first reasonable match in the text
@@ -92,8 +93,8 @@ def extract_experience(description, title=""):
         min_val = int(match.group(1))
         max_val_str = match.group(2)
 
-        # Guard: limit max experience to 30 years to avoid matching phone numbers or zip codes
-        if min_val > 30:
+        # Reject corrupt OCR amounts instead of treating their trailing digits as experience.
+        if min_val > MAX_EXPERIENCE_YEARS or (max_val_str and int(max_val_str) > MAX_EXPERIENCE_YEARS):
             continue
 
         # Determine format
@@ -102,7 +103,7 @@ def extract_experience(description, title=""):
         elif max_val_str:
             try:
                 max_val = int(max_val_str)
-                if max_val <= 30:
+                if max_val <= MAX_EXPERIENCE_YEARS:
                     return f"{min_val}-{max_val} Yrs"
             except ValueError:
                 pass

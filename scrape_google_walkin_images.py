@@ -37,6 +37,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 ROOT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT_DIR))
 
+from scripts.experience_policy import sanitize_experience
 from image_pipeline.pipeline import ImageToJobPipeline
 from image_pipeline.ingestion.deduplicator import JobDeduplicator
 
@@ -454,7 +455,7 @@ def sync_to_walkin_index(new_jobs: list):
             "flyer_image_url": job.get("flyer_image_url") or u,
             "contact_phone": job.get("contact_phone") or "",
             "contact_email": job.get("contact_email") or "",
-            "experience": job.get("experience") or "Fresher / Experienced",
+            "experience": sanitize_experience(job.get("experience")),
             "salary": job.get("salary") or "Best in Industry",
             "venue": job.get("venue") or "",
             "dedup_hash": h
@@ -877,7 +878,7 @@ async def main():
                         "date_posted": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                         "walkin_date": walkin_date_val,
                         "walkin_time": walkin_time_val,
-                        "experience": res.experience or "Fresher / Experienced",
+                        "experience": sanitize_experience(res.experience),
                         "salary": res.salary or "Best in Industry",
                         "contact_email": res.contact_email or "",
                         "contact_phone": res.contact_phone or "",

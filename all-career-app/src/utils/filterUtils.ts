@@ -1,3 +1,5 @@
+import { validExperience, MAX_EXPERIENCE_YEARS } from './experiencePolicy.ts';
+
 export function isWalkinJob(job: any): boolean {
   if (!job) return false;
   if (job.walkin_checked === true) return job.is_walkin === true && job.walkin_verified === true;
@@ -286,17 +288,18 @@ export function catalogJobKey(job: {
 }
 
 export function parseExperience(expStr: string | undefined | null): [number | null, number | null] {
-  if (!expStr) return [null, null];
+  if (!validExperience(expStr)) return [null, null];
   const s = String(expStr).toLowerCase().trim();
 
   // 1. Try to extract numbers first (HIGHEST PRIORITY)
-  const nums = s.match(/\d+/g);
+  const nums = s.match(/\d+(?:\.\d+)?/g);
   if (nums) {
-    const parsed = nums.map(Number).filter(n => n <= 30);
+    const divisor = /month/.test(s) && !/year|yr/.test(s) ? 12 : 1;
+    const parsed = nums.map(n => Number(n) / divisor);
     if (parsed.length >= 2) {
       return [Math.min(parsed[0], parsed[1]), Math.max(parsed[0], parsed[1])];
     } else if (parsed.length === 1) {
-      if (s.includes('+') || s.includes('to ')) return [parsed[0], 30];
+      if (s.includes('+') || s.includes('to ')) return [parsed[0], MAX_EXPERIENCE_YEARS];
       if (s.includes('-')) return [0, parsed[0]];
       return [parsed[0], parsed[0]];
     }
@@ -305,10 +308,10 @@ export function parseExperience(expStr: string | undefined | null): [number | nu
   // 2. Keyword fallback (no numbers found)
   if (s.includes('fresher') || s.includes('entry')) return [0, 0];
   if (s.includes('intern') || s.includes('trainee')) return [0, 1];
-  if (s.includes('lead') || s.includes('tech lead')) return [7, 30];
-  if (s.includes('senior') || s === 'sr') return [5, 30];
-  if (s.includes('principal') || s.includes('staff')) return [10, 30];
-  if (s.includes('manager') || s.includes('director')) return [8, 30];
+  if (s.includes('lead') || s.includes('tech lead')) return [7, MAX_EXPERIENCE_YEARS];
+  if (s.includes('senior') || s === 'sr') return [5, MAX_EXPERIENCE_YEARS];
+  if (s.includes('principal') || s.includes('staff')) return [10, MAX_EXPERIENCE_YEARS];
+  if (s.includes('manager') || s.includes('director')) return [8, MAX_EXPERIENCE_YEARS];
 
   return [null, null];
 }

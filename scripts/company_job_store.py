@@ -70,6 +70,8 @@ def posted_day(value, today=None):
 
 
 def public_job(job):
+    from scripts.experience_policy import sanitize_experience
+    job = {**job, 'experience':sanitize_experience(job.get('experience'))}
     return {k: v for k, v in job.items() if k in PUBLIC_FIELDS and v is not None and v != ''}
 
 
