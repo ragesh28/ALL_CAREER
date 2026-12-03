@@ -19,6 +19,7 @@ jobs:
             scripts
             tests
             workday_scraper
+            image_pipeline
             all-career-app/src/data
             all-career-app/src/utils
       - uses: actions/setup-python@v5
