@@ -13,7 +13,7 @@ Orchestrates:
 import os
 import re
 import time
-from scripts.experience_policy import extract_ocr_experience, sanitize_experience
+from scripts.experience_policy import extract_ocr_experience, experience_for_role
 from typing import Optional, List, Dict, Any, Tuple
 from .config import MIN_JOB_SIGNAL_SCORE, DUPLICATE_HASH_THRESHOLD
 from .schema.job_schema import (
@@ -214,7 +214,7 @@ class ImageToJobPipeline:
                 deterministic_result=result
             )
 
-        result.experience = sanitize_experience(result.experience) or None
+        result.experience = experience_for_role(result.experience, result.title, raw_ocr_text) or None
         return result
 
     def process_folder(self, folder_path: str) -> List[JobExtractionResult]:

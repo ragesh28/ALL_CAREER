@@ -12,7 +12,7 @@ assert.equal(matches('Fresher', 0), true);
 assert.equal(matches(undefined, 0), false);
 assert.equal(matches('Senior', 5), false);
 assert.equal(label('Fresher'), 'Fresher');
-assert.equal(label('0-2 years'), 'Fresher');
+assert.equal(label('0-2 years'), '0–2');
 assert.equal(label('1 year'), '1');
 assert.equal(label('5+'), '5+');
 assert.equal(label('6-10 years of professional experience'), '6+');

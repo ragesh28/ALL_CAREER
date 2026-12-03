@@ -42,6 +42,15 @@ the source uses months; never relabel months as years. Evidence stays verbatim.
 Maximum supported experience is 35 years (420 months). Reject larger amounts
 as unknown; never clamp them to 35 or split joined OCR digits into a guessed range.'''
 
+PROMPT += """
+Read job_title together with job_description. A senior/lead/manager role is not
+an ordinary fresher role. Never mark a senior role Fresher or zero years merely
+because no numeric requirement was found: return null without inventing years.
+A mention of senior colleagues is not seniority of the applicant. Preserve every
+explicit range including 0-5 and its qualification conditions such as a PhD;
+a range starting at zero is not a blanket Fresher statement.
+"""
+
 
 def experience_signal(description):
     """An explicit requirement, never employer history, candidate age or a title."""
@@ -93,9 +102,9 @@ def parse_keys(value):
     return list(dict.fromkeys(item.strip() for item in re.split(r'[,\r\n]+', value or '') if item.strip()))
 
 
-def validate_facts(raw, description):
+def validate_facts(raw, description, title=''):
     """A model answer without matching evidence is never published."""
-    from scripts.experience_policy import valid_experience
+    from scripts.experience_policy import valid_experience, experience_for_role, zero_experience
     result = {}
     for field in FIELDS:
         fact = raw.get(field)
@@ -104,7 +113,7 @@ def validate_facts(raw, description):
         value, evidence = fact.get('value'), fact.get('evidence')
         if not isinstance(value, str) or not isinstance(evidence, str) or not value.strip() or not evidence.strip():
             continue
-        if compact(evidence) not in compact(description):
+        if compact(evidence) not in compact(str(title)+'\n'+description):
             continue
         if len(value) > 180 or len(evidence) > 600:
             continue
@@ -120,6 +129,12 @@ def validate_facts(raw, description):
         for number, word in enumerate(('zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty')):
             numeric_evidence = re.sub(r'\b'+word+r'\b', str(number), numeric_evidence, flags=re.I)
         if any(n not in re.findall(r'\d+(?:\.\d+)?', numeric_evidence) for n in re.findall(r'\d+(?:\.\d+)?', value)):
+            continue
+        if field == 'experience' and zero_experience(value):
+            ranges = re.findall(r'(\d+)\s*(?:[-–—]|to)\s*(\d+)\s*(?:years?|months?)', evidence, re.I)
+            if any(int(high)>0 for low,high in ranges):
+                continue
+        if field == 'experience' and not experience_for_role(value, title, description):
             continue
         if field == 'experience' and not valid_experience(value):
             continue
@@ -370,7 +385,7 @@ class JobAI:
         remaining = max(1, min(30, self.deadline-time.monotonic()))
         return self.session.post(url, headers=headers, json=body, timeout=(min(5,remaining), remaining))
 
-    def extract(self, description, *, max_attempts=None, quality=False, require_experience=False):
+    def extract(self, description, *, title='', max_attempts=None, quality=False, require_experience=False):
         self.last_result = {'outcome':'deferred','calls':0}
         if not description or self.env.get('COMPANY_AI_DISABLED') == '1':
             return {}
@@ -397,7 +412,7 @@ class JobAI:
                 stat[counter] = stat.get(counter,0) + 1
                 started = time.monotonic()
                 try:
-                    response = self._call(account, model, description[:60000])
+                    response = self._call(account, model, json.dumps({'job_title':str(title)[:500], 'job_description':description[:60000]},ensure_ascii=False))
                     stat.update(http_status=response.status_code, checked_at=utcnow().isoformat())
                     try:
                         payload = response.json()
@@ -462,12 +477,12 @@ class JobAI:
                             stat['token_usage_measured'] = True
                     stat.pop('retry_at', None)
                     stat['models'][model] = 'working'
-                    facts = validate_facts(raw, description)
+                    facts = validate_facts(raw, description, title)
                     if require_experience:
                         if facts.get('experience'):
                             facts['experience_status']='mentioned'
                             self.last_result['outcome']='mentioned'
-                        elif raw.get('experience_status')=='not_mentioned' and not experience_signal(description) and len(description)<=60000:
+                        elif raw.get('experience_status')=='not_mentioned' and not experience_signal(str(title)+'\n'+description) and len(description)<=60000:
                             facts['experience_status']='not_mentioned'
                             self.last_result['outcome']='not_mentioned'
                         else:
@@ -496,13 +511,16 @@ _router = None
 
 def extract_transient(job):
     global _router
+    from scripts.experience_policy import experience_for_role
+    if job.get('experience') and not experience_for_role(job['experience'],job.get('title'),job.get('description')):
+        job.pop('experience',None)
     description = job.get('description', '')
     if not description:
         return job
     if _router is None:
         _router = JobAI(os.environ.get('COMPANY_AI_STATE_PATH', str(Path(__file__).resolve().parents[1] / 'data/company_scraper2/ai_status.json')))
     before = sum(s['successes'] for s in _router.state['accounts'].values())
-    for key, value in _router.extract(description,max_attempts=1).items():
+    for key, value in _router.extract(description,title=job.get('title') or job.get('role',''),max_attempts=1).items():
         if not job.get(key):
             job[key] = value
     if sum(s['successes'] for s in _router.state['accounts'].values()) > before:

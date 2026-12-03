@@ -1,4 +1,4 @@
-import { validExperience, MAX_EXPERIENCE_YEARS } from './experiencePolicy.ts';
+import { validExperience, safeExperience, MAX_EXPERIENCE_YEARS } from './experiencePolicy.ts';
 
 export function isWalkinJob(job: any): boolean {
   if (!job) return false;
@@ -288,7 +288,7 @@ export function catalogJobKey(job: {
 }
 
 export function parseExperience(expStr: string | undefined | null): [number | null, number | null] {
-  if (!validExperience(expStr)) return [null, null];
+  if (!safeExperience(expStr)) return [null, null];
   const s = String(expStr).toLowerCase().trim();
 
   // 1. Try to extract numbers first (HIGHEST PRIORITY)

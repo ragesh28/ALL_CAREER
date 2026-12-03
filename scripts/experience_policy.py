@@ -20,6 +20,37 @@ def sanitize_experience(value):
     return str(value).strip() if valid_experience(value) else ''
 
 
+def senior_role(title):
+    """Classify this role, never a colleague mentioned in the description."""
+    title = str(title or '')
+    if re.search(r'\b(?:intern(?:ship)?|trainee|assistant\s+to)\b', title, re.I):
+        return False
+    role = re.split(r'\b(?:supporting|reporting\s+to|working\s+with)\b', title, flags=re.I)[0]
+    return bool(re.search(r'\b(?:senior|sr\.?|principal|staff|manager|director|head|chief|vice\s+president)\b|\b(?:team|technical|tech|engineering|project)\s+lead\b|^lead\b(?!\s+generation)', role, re.I))
+
+
+def zero_experience(value):
+    value = str(value or '')
+    numbers = [float(n) for n in re.findall(r'\d+(?:\.\d+)?', value)]
+    return bool(numbers and max(numbers) == 0 or not numbers and re.search(r'\bfreshers?|entry.level|no\s+(?:prior\s+|work\s+)*experience\b', value, re.I))
+
+
+def requires_prior_experience(description):
+    """Only requirements for the applicant, not 'work with senior colleagues'."""
+    description = re.sub(r'\b(?:no|without)\s+(?:prior\s+|previous\s+|work\s+|professional\s+|industry\s+)*experience\s*(?:is\s+)?(?:required|needed|necessary)?', '', str(description or ''), flags=re.I)
+    return bool(re.search(r'\b(?:experienced\s+(?:candidates|professionals)\s+(?:only|required)|prior\s+(?:industry\s+|work\s+|professional\s+)?experience\s+(?:is\s+)?(?:required|mandatory)|demonstrated\s+(?:industry|professional|work)\s+experience)\b', description, re.I))
+
+
+def experience_for_role(value, title='', description=''):
+    value = sanitize_experience(value)
+    # A legacy extraction placeholder is not evidence of fresher eligibility.
+    if re.fullmatch(r'freshers?\s*[/|&]\s*experienced', value, re.I):
+        return ''
+    if zero_experience(value) and (senior_role(title) or requires_prior_experience(description)):
+        return ''
+    return value
+
+
 # Match the WHOLE amount, including invalid ranges, so 3-3506 cannot become 6.
 _OCR_EXPERIENCE = re.compile(
     r'(?<![\w.])(?:[-−]\s*)?\d+(?:\.\d+)?\s*'

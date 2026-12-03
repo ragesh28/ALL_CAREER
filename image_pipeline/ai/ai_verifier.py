@@ -8,6 +8,7 @@ import os
 import json
 import base64
 import requests
+from scripts.flyer_employer import employer_name_supported
 from typing import Optional, Dict, Any, List
 from ..schema.job_schema import JobExtractionResult, CompanyResult, RoleResult, LocationResult, TimeWindow, QRCodeResult
 from ..config import GEMINI_API_KEYS, MISTRAL_API_KEYS, GROQ_API_KEYS, OPENROUTER_API_KEYS
@@ -19,7 +20,10 @@ Analyze this job poster image, OCR text, and deterministic detector hints.
 RULES:
 1. Determine if this image is a genuine JOB/RECRUITMENT opportunity (walk-in interview, direct hiring, job drive).
    - If it is a training course advert, certificate, promotional flyer, or motivational quote with NO job offering, set "is_job": false.
-2. COMPANY: Identify the hiring company/organization. DO NOT GUESS. If unknown or not mentioned, return null.
+2. COMPANY: Identify the EMPLOYER from its company label, heading or legal footer. DO NOT GUESS.
+   Microsoft Teams, Google Meet, Zoom and tools/required skills are NOT employers.
+   Never choose a familiar technology brand merely because it appears in the text.
+   If the employer is unknown or not mentioned, return null.
 3. ROLES: Extract ALL job titles/roles mentioned in the flyer.
 4. LOCATION: Extract the city, state, and specific interview venue address.
 5. DATE & TIME: Extract interview dates (single date or range) and timings (e.g. 09:30 AM to 03:30 PM).
@@ -170,7 +174,10 @@ Please verify this job flyer and output the strict JSON response."""
 
             # Company verification
             co_data = ai_data.get("company", {})
-            if isinstance(co_data, dict) and co_data.get("name"):
+            if (isinstance(co_data, dict) and co_data.get("name")
+                    and employer_name_supported(co_data["name"], ocr_text)
+                    and (not deterministic_result.company.name or deterministic_result.company.confidence < .9
+                         or deterministic_result.company.name.casefold() == co_data["name"].casefold())):
                 deterministic_result.company = CompanyResult(
                     name=co_data.get("name"),
                     canonical=co_data.get("name"),

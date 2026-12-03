@@ -5,6 +5,7 @@ import { COMPANY_SITE_ICONS, getCompanyLogoData, formatAuthenticDate, formatWalk
 import { classifyJobCategory, getJobWalkinDates, isWalkinJob } from '../../utils/filterUtils';
 import { safeExperience } from '../../utils/experiencePolicy';
 import { formatCompanyExperience } from '../../utils/companyExperience';
+import { correctImageJob } from '../../utils/imageJobCorrections';
 import { companyCityLabel } from '../../utils/companyJobPresentation';
 
 interface JobCardProps {
@@ -124,7 +125,8 @@ function JobLogo({ company, job }: { company: string; job?: Job }) {
   );
 }
 
-export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany, kind }) => {
+export const JobCard = React.memo<JobCardProps>(({ job: originalJob, index, onSelectCompany, kind }) => {
+  const job = correctImageJob(originalJob);
   const companyName = job.company || 'DIRECT RECRUITER';
   const portalInfo = detectPortalInfo(job);
 
@@ -132,7 +134,7 @@ export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany, 
   const hasLoc = rawLoc && !['nan', 'none', 'null'].includes(rawLoc.toLowerCase());
   const cityLoc = kind === 'company' ? companyCityLabel(rawLoc) : hasLoc ? rawLoc.split(',')[0].trim() : 'India';
 
-  const exp = kind === 'company' ? formatCompanyExperience(job.experience) : safeExperience(job.experience);
+  const exp = kind === 'company' ? formatCompanyExperience(job.experience, job.title) : safeExperience(job.experience, job.title, job.description);
   const salaryValue = kind === 'company' ? String(job.salary || '').trim() : '';
   const salaryNumbers = salaryValue.match(/\d+(?:\.\d+)?/g);
   const salary = salaryValue && !/^(?:n\/?a|unknown|not disclosed|not mentioned)$/i.test(salaryValue)

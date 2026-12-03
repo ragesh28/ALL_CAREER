@@ -19,14 +19,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 if __package__:
-    from .experience_policy import sanitize_experience
+    from .experience_policy import experience_for_role
+    from .flyer_corrections import correct_flyer_job, CORRECTIONS_PATH
     from .job_archive_paths import archive_chunks
     from .job_retention import DAYS, age_identity, listing_day, india_today, parse_day
     from .job_collection_metrics import record_all_jobs
     from .walkin_policy import normalize_walkin, expired_interview
     from .walkin_verification import load as load_events, apply as apply_event, RELATIVE as EVENT_FILE
 else:
-    from experience_policy import sanitize_experience
+    from experience_policy import experience_for_role
+    from flyer_corrections import correct_flyer_job, CORRECTIONS_PATH
     from job_archive_paths import archive_chunks
     from job_retention import DAYS, age_identity, listing_day, india_today, parse_day
     from job_collection_metrics import record_all_jobs
@@ -36,7 +38,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES = {'bengaluru': 'bangalore', 'blr': 'bangalore', 'new delhi': 'delhi'}
 WALKIN = re.compile(r'\b(?:walk[ -]?in|walking interview|direct interview)\b', re.I)
-BUILD_VERSION = 12
+BUILD_VERSION = 13
 PORTALS = ('telegram_message', 'telegram_post', 'google_images', 'freshersworld', 'internshala', 'workindia', 'timesjobs', 'linkedin', 'naukri', 'foundit', 'glassdoor', 'shine', 'hirist', 'apna')
 PREPARED_FILTER_BUILDER = ROOT / 'scripts/build_prepared_job_filters.mjs'
 PREPARED_FILTER_INPUTS = (
@@ -45,6 +47,8 @@ PREPARED_FILTER_INPUTS = (
     ROOT / 'all-career-app/src/utils/filterUtils.ts',
     ROOT / 'all-career-app/src/utils/experiencePolicy.ts',
     ROOT / 'scripts/experience_policy.py',
+    CORRECTIONS_PATH,
+    ROOT / 'scripts/flyer_corrections.py',
 )
 
 
@@ -105,8 +109,8 @@ def city_name(value):
 
 
 def normalize(job, source_hint=''):
-    j = dict(job)
-    j['experience'] = sanitize_experience(j.get('experience'))
+    j = dict(correct_flyer_job(job))
+    j['experience'] = experience_for_role(j.get('experience'), j.get('title') or j.get('role'), j.get('description') or j.get('other_details'))
     company_info = j.get('company') if isinstance(j.get('company'), dict) else {}
     org = j.get('hiringOrganization') if isinstance(j.get('hiringOrganization'), dict) else {}
     j['company_logo'] = j.get('company_logo') or j.get('company_logo_url') or j.get('logo_url') or j.get('logo') or company_info.get('logo') or org.get('logo')

@@ -38,6 +38,7 @@ ROOT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT_DIR))
 
 from scripts.experience_policy import sanitize_experience
+from scripts.flyer_corrections import correct_flyer_job
 from image_pipeline.pipeline import ImageToJobPipeline
 from image_pipeline.ingestion.deduplicator import JobDeduplicator
 
@@ -415,7 +416,7 @@ def save_jobs(jobs: list):
     """Save accumulated extracted jobs to scraped_image_walkin_jobs.json."""
     OUTPUT_JOBS_FILE.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_JOBS_FILE, "w", encoding="utf-8") as f:
-        json.dump(jobs, f, indent=2, ensure_ascii=False)
+        json.dump([correct_flyer_job(job) for job in jobs], f, indent=2, ensure_ascii=False)
 
 
 def sync_to_walkin_index(new_jobs: list):

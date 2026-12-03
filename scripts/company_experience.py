@@ -50,9 +50,12 @@ class ExperienceRecovery:
         if not key or (key not in store.jobs and not store.should_enrich(job)):
             return False
         current = store.jobs.get(key, {})
-        if current.get('experience') or job.get('experience'):
+        from scripts.experience_policy import experience_for_role, senior_role
+        title = job.get('title') or current.get('title','')
+        if experience_for_role(current.get('experience'),title) or experience_for_role(job.get('experience'),title,job.get('description','')):
             return False
-        return self.state(job, store).get('status') not in TERMINAL
+        status = self.state(job, store).get('status')
+        return status not in TERMINAL or status=='mentioned' and senior_role(title)
 
     def save(self, record):
         record['updated_at'] = now()
@@ -65,6 +68,11 @@ class ExperienceRecovery:
         attempts when no HTTP inference was sent. A final failure stays visible.
         """
         from scripts.company_job_details import details_from_record
+        from scripts.experience_policy import experience_for_role
+        if job.get('experience'):
+            value = experience_for_role(job['experience'],job.get('title'),job.get('description'))
+            if value:job['experience'] = value
+            else:job.pop('experience',None)
         if not self.eligible(job, store):
             return job
         key = self.key(job, store)
@@ -116,6 +124,9 @@ class ExperienceRecovery:
                 record['description_failures'] = 0
             self.save(record)
         job.update({k:v for k,v in details_from_record(job).items() if v})
+        value = experience_for_role(job.get('experience'),job.get('title'),description)
+        if value:job['experience'] = value
+        else:job.pop('experience',None)
         if job.get('experience'):
             record.update(status='mentioned',reason='source_metadata')
             self.recovered += 1
@@ -137,13 +148,13 @@ class ExperienceRecovery:
             before = self.ai.calls
             record['ai_attempts'] += 1
             self.save(record)
-            facts = self.ai.extract(description,max_attempts=1,quality=attempt==3,require_experience=True)
+            facts = self.ai.extract(description,title=job.get('title') or job.get('role',''),max_attempts=1,quality=attempt==3,require_experience=True)
             sent = self.ai.calls-before
             quality = attempt==3
             if not sent and not quality and self.ai.available():
                 # If no normal model is callable, use an available quality model
                 # instead of deferring forever without spending a single call.
-                facts = self.ai.extract(description,max_attempts=1,quality=True,require_experience=True)
+                facts = self.ai.extract(description,title=job.get('title') or job.get('role',''),max_attempts=1,quality=True,require_experience=True)
                 sent = self.ai.calls-before
                 quality = True
             if not sent:

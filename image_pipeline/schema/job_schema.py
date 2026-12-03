@@ -71,7 +71,7 @@ class JobExtractionResult(BaseModel):
     apply_url: Optional[str] = None
     
     # Qualifications, Experience & Salary
-    experience: Optional[str] = "Fresher / Experienced"
+    experience: Optional[str] = None
     salary: Optional[str] = "Competitive / Best in Industry"
     
     # QR & Verification Details
