@@ -1,0 +1,27 @@
+{
+  "workflow_run_number": "1138",
+  "workflow_run_id": "47040662428",
+  "timestamp": "2026-12-03T05:20:38.647836",
+  "runtime_minutes": 3.73,
+  "messages_processed": 36,
+  "new_jobs_stored": 20,
+  "skipped_jobs_count": 5,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 15,
+  "text_messages_processed": 21,
+  "stored_locations": {
+    "Unknown": 9,
+    "Bengaluru, Hyderabad, Pune, Chennai, Mumbai, Gurugram, Coimbatore, Mysore, Ahmedabad, Noida": 1,
+    "PAN India": 1,
+    "Across India": 1,
+    "Bengaluru, Karnataka": 1,
+    "Remote, India": 1,
+    "Pune": 1,
+    "Bangalore": 2,
+    "Gurugram": 1,
+    "Hyderabad": 1,
+    "Noida": 1
+  },
+  "stored_walkins": 4,
+  "debug_failed_messages": []
+}
