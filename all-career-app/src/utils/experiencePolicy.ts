@@ -17,7 +17,15 @@ export function seniorRole(title = ''): boolean {
 
 export function requiresPriorExperience(description = ''): boolean {
   const text = description.replace(/\b(?:no|without)\s+(?:prior\s+|previous\s+|work\s+|professional\s+|industry\s+)*experience\s*(?:is\s+)?(?:required|needed|necessary)?/gi, '');
-  return /\b(?:experienced\s+(?:candidates|professionals)\s+(?:only|required)|prior\s+(?:industry\s+|work\s+|professional\s+)?experience\s+(?:is\s+)?(?:required|mandatory)|demonstrated\s+(?:industry|professional|work)\s+experience)\b/i.test(text);
+  if (/\b(?:experienced\s+(?:candidates|professionals)\s+(?:only|required)|prior\s+(?:industry\s+|work\s+|professional\s+)?experience\s+(?:is\s+)?(?:required|mandatory)|demonstrated\s+(?:industry|professional|work)\s+experience)\b/i.test(text)) return true;
+  if (/\b(?:this\s+(?:role|position)\s+is\s+(?:a\s+)?|(?:role|job\s+title|position)\s*[:=-]\s*|(?:hiring|seeking|looking\s+for)\s+(?:a\s+|an\s+)?)(?:senior|sr\.?|principal|staff|lead|manager|director)\b/i.test(text)) return true;
+  for (const match of text.matchAll(/\b(\d+(?:\.\d+)?)\s*(?:\+|[-–—]\s*\d+)?\s*years?\s*(?:of\s+)?(?:relevant\s+|professional\s+|work\s+|industry\s+)*experience\b/gi)) {
+    if (Number(match[1]) <= 0) continue;
+    const context = text.slice(Math.max(0,match.index-70),match.index+match[0].length+30);
+    if (/colleagues?|co.workers?|team\s+members?|company|founded|established|history/i.test(context)) continue;
+    if (/\b(?:required|requirements|requires?|must|minimum|at\s+least|qualifications|eligibility)\b/i.test(context)) return true;
+  }
+  return false;
 }
 
 export function safeExperience(value: unknown, title = '', description = ''): string {

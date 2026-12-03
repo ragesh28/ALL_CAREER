@@ -12,6 +12,9 @@ assert.equal(matchesCompanyExperience('0–5 years', 2, title), true);
 assert.equal(safeExperience('Fresher / Experienced'), '');
 assert.equal(safeExperience('Fresher', 'Graduate Engineer', 'Work with senior colleagues. No prior work experience required.'), 'Fresher');
 assert.equal(seniorRole('Lead Generation Executive'), false);
+assert.equal(safeExperience('Fresher','Engineer','Role: Senior Engineer'), '');
+assert.equal(safeExperience('Fresher','Engineer','Required experience: at least 5 years of work experience.'), '');
+assert.equal(safeExperience('Fresher','Graduate Engineer','Requirements: work with senior colleagues who have 5 years of experience. Freshers welcome.'), 'Fresher');
 
 const jobs = [
   { title, company:'Eli Lilly', location:'Bengaluru', experience:'0–5 years' },

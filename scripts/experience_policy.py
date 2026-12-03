@@ -38,7 +38,19 @@ def zero_experience(value):
 def requires_prior_experience(description):
     """Only requirements for the applicant, not 'work with senior colleagues'."""
     description = re.sub(r'\b(?:no|without)\s+(?:prior\s+|previous\s+|work\s+|professional\s+|industry\s+)*experience\s*(?:is\s+)?(?:required|needed|necessary)?', '', str(description or ''), flags=re.I)
-    return bool(re.search(r'\b(?:experienced\s+(?:candidates|professionals)\s+(?:only|required)|prior\s+(?:industry\s+|work\s+|professional\s+)?experience\s+(?:is\s+)?(?:required|mandatory)|demonstrated\s+(?:industry|professional|work)\s+experience)\b', description, re.I))
+    if re.search(r'\b(?:experienced\s+(?:candidates|professionals)\s+(?:only|required)|prior\s+(?:industry\s+|work\s+|professional\s+)?experience\s+(?:is\s+)?(?:required|mandatory)|demonstrated\s+(?:industry|professional|work)\s+experience)\b', description, re.I):
+        return True
+    if re.search(r'\b(?:this\s+(?:role|position)\s+is\s+(?:a\s+)?|(?:role|job\s+title|position)\s*[:=-]\s*|(?:hiring|seeking|looking\s+for)\s+(?:a\s+|an\s+)?)(?:senior|sr\.?|principal|staff|lead|manager|director)\b', description, re.I):
+        return True
+    for match in re.finditer(r'\b(\d+(?:\.\d+)?)\s*(?:\+|[-–—]\s*\d+)?\s*years?\s*(?:of\s+)?(?:relevant\s+|professional\s+|work\s+|industry\s+)*experience\b', description, re.I):
+        if float(match[1]) <= 0:
+            continue
+        context = description[max(0,match.start()-70):match.end()+30]
+        if re.search(r'colleagues?|co.workers?|team\s+members?|company|founded|established|history', context, re.I):
+            continue
+        if re.search(r'\b(?:required|requirements|requires?|must|minimum|at\s+least|qualifications|eligibility)\b', context, re.I):
+            return True
+    return False
 
 
 def experience_for_role(value, title='', description=''):

@@ -89,6 +89,13 @@ class ExperienceContextTests(unittest.TestCase):
         self.assertEqual(validate_facts({'experience':{'value':'0-5','evidence':evidence}},evidence,title)['experience'],'0-5')
         self.assertNotIn('experience',validate_facts({'experience':{'value':'Fresher','evidence':'Freshers welcome'}},'Freshers welcome',title))
 
+    def test_explicit_requirements_in_description_also_reject_a_fresher_claim(self):
+        for description in ('Role: Senior Engineer', 'This position is a senior engineering role.',
+                            'Required experience: at least 5 years of work experience.'):
+            self.assertEqual(experience_for_role('Fresher','Engineer',description),'')
+        self.assertEqual(experience_for_role('Fresher','Graduate Engineer',
+                         'Requirements: work with senior colleagues who have 5 years of experience. Freshers welcome.'),'Fresher')
+
     def test_recovery_sends_title_and_description_together(self):
         from scripts.company_ai import JobAI
         with tempfile.TemporaryDirectory() as directory:
