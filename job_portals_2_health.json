@@ -1,41 +1,41 @@
 {
-  "run_id": "46934505938",
-  "updated_at": "2026-12-02T23:38:52.536940",
+  "run_id": "46996775905",
+  "updated_at": "2026-12-03T05:33:27.906972",
   "portals": {
     "apna": {
-      "scraped_total": 7106,
-      "new_stored_total": 129,
-      "requests_total": 769,
+      "scraped_total": 8679,
+      "new_stored_total": 467,
+      "requests_total": 751,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-chennai"
+        "url": "https://apna.co/jobs/marketing-manager-jobs-in-gurgaon"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 392,
+      "requests_total": 380,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-chennai/"
+        "url": "https://www.workindia.in/marketing-manager-jobs-in-gurgaon/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 392,
+      "requests_total": 380,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-chennai"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/marketing-manager-jobs-in-gurgaon"
       }
     }
   }
