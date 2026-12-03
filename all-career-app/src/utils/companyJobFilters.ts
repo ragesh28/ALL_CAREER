@@ -1,5 +1,6 @@
 import type { Job } from '../types/jobs.ts';
 import { classifyJobCategory } from './filterUtils.ts';
+import { seniorRole, requiresPriorExperience } from './experiencePolicy.ts';
 import { companyExperienceRange } from './companyExperience.ts';
 import { companyBusinessTypes, companyCityNames, type CompanyBusinessType } from './companyJobPresentation.ts';
 
@@ -21,6 +22,7 @@ interface IndexedJob {
   roles: string[];
   types: CompanyBusinessType[];
   experience: [number, number] | null;
+  fresherEligible: boolean;
   posted: number | null;
   sortDate: string;
 }
@@ -47,7 +49,8 @@ export function indexCompanyJobs(jobs: readonly CompanyJobRecord[], cities: read
       job, search: [job.title, job.company, job.location].filter(Boolean).join(' ').toLowerCase(),
       cities: cityNames.filter(city => names.includes(city.canonical) || city.label === 'Remote' && /\bremote|work from home\b/i.test(job.location)).map(city => city.label),
       roles: roleMatchers.filter(({ patterns }) => patterns.some(pattern => typeof pattern === 'string' ? title.includes(pattern) : pattern.test(title))).map(({ role }) => role),
-      types: companyBusinessTypes(job.company), experience: companyExperienceRange(job.experience),
+      types: companyBusinessTypes(job.company), experience: companyExperienceRange(job.experience, job.title),
+      fresherEligible: !seniorRole(job.title) && !requiresPriorExperience(job.description || ''),
       posted: posted ? new Date(posted).getTime() : null,
       sortDate: job.first_seen || job.fetched_at || job.fetchedAt || job.date || '',
     };
@@ -70,6 +73,7 @@ export function filterCompanyJobs(index: CompanyIndex, filters: CompanyFilters, 
   for (const row of index.jobs) {
     if (term && !row.search.includes(term)) continue;
     if (filters.experience !== '') {
+      if (years === 0 && !row.fresherEligible) continue;
       const range = row.experience;
       if (!range || !(years >= 10 ? range[1] >= 10 : filters.exactExperience
         ? range[0] === years && range[1] === years : years >= range[0] && years <= range[1])) continue;

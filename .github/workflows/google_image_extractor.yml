@@ -33,11 +33,6 @@ jobs:
           pip install playwright rapidocr-onnxruntime opencv-python-headless aiohttp aiofiles rapidfuzz pyzbar requests pydantic pillow numpy imagehash
           playwright install --with-deps chromium
 
-      # ── 4. Reassemble MCA Company Master Database from 44MB Chunks ─────
-      - name: Reassemble Company Master Database
-        run: |
-          python scripts/split_company_db.py reassemble
-
       # ── 5. Run 20-City Google Image Scraper & OCR Pipeline ─
       - name: Run Google Image Extractor Pipeline (HasData Engine)
         env:

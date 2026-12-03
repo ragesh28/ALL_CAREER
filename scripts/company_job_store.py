@@ -70,8 +70,8 @@ def posted_day(value, today=None):
 
 
 def public_job(job):
-    from scripts.experience_policy import sanitize_experience
-    job = {**job, 'experience':sanitize_experience(job.get('experience'))}
+    from scripts.experience_policy import experience_for_role
+    job = {**job, 'experience':experience_for_role(job.get('experience'), job.get('title'), job.get('description'))}
     return {k: v for k, v in job.items() if k in PUBLIC_FIELDS and v is not None and v != ''}
 
 
@@ -240,7 +240,7 @@ class CompanyJobStore:
         if key in self.jobs:
             before = self.jobs[key].copy()
             # Missing extraction must not erase already verified metadata.
-            self.jobs[key].update(clean)
+            self.jobs[key] = public_job({**self.jobs[key], **clean})
             self.updated_count += before != self.jobs[key]
             return 'existing'
         if old:

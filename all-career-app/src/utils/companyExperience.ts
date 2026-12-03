@@ -1,9 +1,9 @@
-import { validExperience, MAX_EXPERIENCE_YEARS } from './experiencePolicy.ts';
+import { validExperience, safeExperience, seniorRole, MAX_EXPERIENCE_YEARS } from './experiencePolicy.ts';
 
 /** Match only a stated requirement; titles and seniority never supply a range. */
-export function companyExperienceRange(requirement: string | undefined): [number,number] | null {
-  if (!validExperience(requirement)) return null;
-  const value = (requirement || '').toLowerCase();
+export function companyExperienceRange(requirement: string | undefined, title = ''): [number,number] | null {
+  const value = safeExperience(requirement, title).toLowerCase();
+  if (!value) return null;
   const numbers = (value.match(/\d+(?:\.\d+)?/g) || []).map(Number);
   if (!numbers.length) {
     if (/fresher|entry.level|fresh graduate/.test(value)) return [0,0];
@@ -21,28 +21,29 @@ export function companyExperienceRange(requirement: string | undefined): [number
   return [minimum,maximum];
 }
 
-export function matchesCompanyExperience(requirement: string | undefined, years: number): boolean {
-  const range=companyExperienceRange(requirement);
+export function matchesCompanyExperience(requirement: string | undefined, years: number, title = ''): boolean {
+  if (years === 0 && seniorRole(title)) return false;
+  const range=companyExperienceRange(requirement,title);
   return Boolean(range && years>=range[0] && years<=range[1]);
 }
 
-export function matchesCompanyExperienceGroup(requirement: string | undefined, years: number, exact=false): boolean {
-  const range=companyExperienceRange(requirement);
+export function matchesCompanyExperienceGroup(requirement: string | undefined, years: number, exact=false, title = ''): boolean {
+  if (years === 0 && seniorRole(title)) return false;
+  const range=companyExperienceRange(requirement,title);
   if(!range)return false;
   if(years>=10)return range[1]>=10;
   return exact ? range[0]===years && range[1]===years : years>=range[0] && years<=range[1];
 }
 
 /** Compact badge only. Keep the original range for eligibility and its tooltip. */
-export function formatCompanyExperience(requirement: string | undefined): string {
-  const value = String(requirement || '').trim();
+export function formatCompanyExperience(requirement: string | undefined, title = ''): string {
+  const value = safeExperience(requirement, title);
   if (!validExperience(value) || /^(?:n\/?a|unknown|not (?:mentioned|specified|available))$/i.test(value)) return '';
-  if (/fresher|entry.level|fresh graduate|no\s+(?:prior\s+|work\s+)?experience/i.test(value)) return 'Fresher';
-  if (!/\d/.test(value)) return '';
+  if (!/\d/.test(value)) return /fresher|entry.level|fresh graduate|no\s+(?:prior\s+|work\s+)?experience/i.test(value) ? 'Fresher' : '';
   const range = companyExperienceRange(value);
   if (!range) return '';
   const [minimum, maximum] = range;
-  if (minimum === 0) return 'Fresher';
+  if (minimum === 0) return maximum === 0 ? 'Fresher' : /\+|minimum|at least/i.test(value) ? '0+' : '0–' + String(Number(maximum.toFixed(2)));
   const number = String(Number(minimum.toFixed(2)));
   return minimum === maximum && !/\+|minimum|at least|above|more than/i.test(value) ? number : number + '+';
 }

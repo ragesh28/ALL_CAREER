@@ -57,7 +57,7 @@ def location_text(value):
 
 def upgrade_details(existing, incoming):
     changed = False
-    for key, value in details_from_record(incoming).items():
+    for key, value in details_from_record({**incoming,'title':incoming.get('title') or existing.get('title')}).items():
         if not existing.get(key) or (key == "description" and len(value) > len(existing[key])):
             existing[key] = value
             changed = True
@@ -196,9 +196,9 @@ def details_from_record(record):
             match = re.search(r"\b(?:at least\s+|minimum\s+(?:of\s+)?)\d{1,2}\+?\s*years?\s*(?:of\s+)?(?:relevant\s+|professional\s+|work\s+)?experience\b", desc, re.I)
         if match:
             result["experience"] = match.group(0)
-    from scripts.experience_policy import sanitize_experience
+    from scripts.experience_policy import experience_for_role
     if 'experience' in result:
-        result['experience'] = sanitize_experience(result['experience'])
+        result['experience'] = experience_for_role(result['experience'], record.get('title') or record.get('jobTitle'), result.get('description'))
     return result
 
 

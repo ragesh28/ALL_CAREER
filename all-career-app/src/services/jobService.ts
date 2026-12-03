@@ -3,6 +3,7 @@ import { JOBS_PER_PAGE } from '../data/preparedJobFilters';
 import { Job, ManifestData, SidebarCounts } from '../types/jobs';
 import { catalogJobKey, isWalkinJob, parseExperience, classifyJobCategory, getJobWalkinDates, isOtherSource } from '../utils/filterUtils';
 import { fetchCatalogJson, fetchJsonWithFallback, resolveAssetUrl } from '../utils/urlHelper';
+import { correctImageJob } from '../utils/imageJobCorrections';
 import { isExpiredListing } from '../utils/jobRetention';
 
 const MAX_SEARCH_PAGES = 24;
@@ -104,7 +105,7 @@ export class JobService {
         this.ingestJobs(rows, true);
         this.preparedPages.set(pagePath, rows);
       }
-      jobs.push(...rows.filter(row => !isExpiredListing(row as Record<string, unknown>)));
+      jobs.push(...rows.map(correctImageJob).filter(row => !isExpiredListing(row as Record<string, unknown>) && matches(row)));
     }
     return { jobs, hasMore: jobs.length < query.count, error: false, total: query.count };
   }
@@ -242,7 +243,9 @@ export class JobService {
   ingestJobs(rows: Job[], hasPreparedFields = false): number {
     if (!Array.isArray(rows)) return 0;
     let added = 0;
-    for (const r of rows) {
+    for (const original of rows) {
+      if (!original) continue;
+      const r = correctImageJob(original);
       if (!r || isExpiredListing(r as Record<string, unknown>)) continue;
       const compStr = typeof r.company === 'string' ? r.company : (r.company ? String((r.company as any).name || r.company) : 'DIRECT RECRUITER');
       const titleStr = typeof r.title === 'string' ? r.title : (r.title ? String(r.title) : 'Position');
@@ -280,7 +283,7 @@ export class JobService {
         }
         r._dateDaysAgo = daysAgo;
 
-        if (!hasPreparedFields) {
+        if (!hasPreparedFields || r !== original) {
           const [minE, maxE] = parseExperience(r.experience);
           r._minExp = minE;
           r._maxExp = maxE;

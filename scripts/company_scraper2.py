@@ -130,7 +130,7 @@ def run(configs, root, max_seconds=20700, browser=True, max_jobs=None):
             elif new_candidate:
                 posting_details(job,config,allow_browser=browser)
                 if job.get('description'):
-                    for k,v in ai.extract(job['description'],max_attempts=1).items():
+                    for k,v in ai.extract(job['description'],title=job.get('title') or job.get('role',''),max_attempts=1).items():
                         if not job.get(k):job[k]=v
             if job.get('description'):
                 entry['descriptions_read'] += 1

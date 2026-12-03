@@ -344,6 +344,8 @@ def append_to_archival_chunks(new_jobs):
 
 def archive_key(job):
     from scripts.build_web_catalog import city_name
+    from scripts.flyer_corrections import correct_flyer_job
+    job = correct_flyer_job(job)
 
     company = job.get("company")
     if isinstance(company, dict):
@@ -516,12 +518,14 @@ def store_jobs_granular(jobs):
     
     grouped = defaultdict(list)
     
-    from scripts.experience_policy import sanitize_experience
+    from scripts.experience_policy import experience_for_role
+    from scripts.flyer_corrections import correct_flyer_job
     for j in jobs:
         if not is_valid_job(j):
             continue
             
-        j = {**j, "experience": sanitize_experience(j.get("experience"))}
+        j = correct_flyer_job(j)
+        j = {**j, "experience": experience_for_role(j.get("experience"), j.get("title") or j.get("role"), j.get("description"))}
         canon_url = get_job_url(j)
         if canon_url and not j.get("url"):
             j["url"] = canon_url
