@@ -1,9 +1,9 @@
 name: Company Scraper 2 Checks
 on:
   pull_request:
-    paths: ['scripts/company*', 'scripts/publish_company_catalog.py', 'tests/test_company*', 'scripts/build_web_catalog.py', 'scripts/job_retention.py', 'storage.py', 'tests/test_job*', 'tests/test_web_catalog.py', '.github/workflows/publish_web_catalog.yml', 'scrape_from_md.py', 'step3_big_company_scrape.py', 'workday_scraper/**', 'all-career-app/**', '.github/workflows/*company*']
+    paths: ['scripts/company*', 'scripts/experience_policy.py', 'extractor_utils.py', 'image_pipeline/**', 'tests/test_experience_policy.py', 'scripts/publish_company_catalog.py', 'tests/test_company*', 'scripts/build_web_catalog.py', 'scripts/job_retention.py', 'storage.py', 'tests/test_job*', 'tests/test_web_catalog.py', '.github/workflows/publish_web_catalog.yml', 'scrape_from_md.py', 'step3_big_company_scrape.py', 'workday_scraper/**', 'all-career-app/**', '.github/workflows/*company*']
   push:
-    paths: ['scripts/company*', 'scripts/publish_company_catalog.py', 'tests/test_company*', 'scripts/build_web_catalog.py', 'scripts/job_retention.py', 'storage.py', 'tests/test_job*', 'tests/test_web_catalog.py', '.github/workflows/publish_web_catalog.yml', 'scrape_from_md.py', 'step3_big_company_scrape.py', 'workday_scraper/**', 'all-career-app/**', '.github/workflows/*company*']
+    paths: ['scripts/company*', 'scripts/experience_policy.py', 'extractor_utils.py', 'image_pipeline/**', 'tests/test_experience_policy.py', 'scripts/publish_company_catalog.py', 'tests/test_company*', 'scripts/build_web_catalog.py', 'scripts/job_retention.py', 'storage.py', 'tests/test_job*', 'tests/test_web_catalog.py', '.github/workflows/publish_web_catalog.yml', 'scrape_from_md.py', 'step3_big_company_scrape.py', 'workday_scraper/**', 'all-career-app/**', '.github/workflows/*company*']
 permissions:
   contents: read
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: python -m unittest tests.test_company_experience tests.test_company_publication tests.test_company_scraper2 tests.test_company_job_details tests.test_company_recovery tests.test_company_investigation_report tests.test_company_identity tests.test_company_monitor tests.test_company_source_repair tests.test_job_retention tests.test_web_catalog tests.test_job_save_pilot tests.test_job_collection_metrics tests.test_walkin_policy -v
+      - run: python -m unittest tests.test_experience_policy tests.test_company_experience tests.test_company_publication tests.test_company_scraper2 tests.test_company_job_details tests.test_company_recovery tests.test_company_investigation_report tests.test_company_identity tests.test_company_monitor tests.test_company_source_repair tests.test_job_retention tests.test_web_catalog tests.test_job_save_pilot tests.test_job_collection_metrics tests.test_walkin_policy -v
   frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -42,6 +42,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: all-career-app
       - run: npm run build
+        working-directory: all-career-app
+      - run: node --experimental-strip-types scripts/test-experience-policy.mjs
         working-directory: all-career-app
       - run: node --experimental-strip-types scripts/test-company-experience.mjs
         working-directory: all-career-app

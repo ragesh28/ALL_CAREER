@@ -3,6 +3,7 @@ import { Banknote, BriefcaseBusiness, CalendarDays, Mail, MapPin, Phone, Route, 
 import { Job } from '../../types/jobs';
 import { COMPANY_SITE_ICONS, getCompanyLogoData, formatAuthenticDate, formatWalkinDate, detectPortalInfo } from '../../utils/companyLogos';
 import { classifyJobCategory, getJobWalkinDates, isWalkinJob } from '../../utils/filterUtils';
+import { safeExperience } from '../../utils/experiencePolicy';
 import { formatCompanyExperience } from '../../utils/companyExperience';
 import { companyCityLabel } from '../../utils/companyJobPresentation';
 
@@ -131,7 +132,7 @@ export const JobCard = React.memo<JobCardProps>(({ job, index, onSelectCompany, 
   const hasLoc = rawLoc && !['nan', 'none', 'null'].includes(rawLoc.toLowerCase());
   const cityLoc = kind === 'company' ? companyCityLabel(rawLoc) : hasLoc ? rawLoc.split(',')[0].trim() : 'India';
 
-  const exp = kind === 'company' ? formatCompanyExperience(job.experience) : job.experience;
+  const exp = kind === 'company' ? formatCompanyExperience(job.experience) : safeExperience(job.experience);
   const salaryValue = kind === 'company' ? String(job.salary || '').trim() : '';
   const salaryNumbers = salaryValue.match(/\d+(?:\.\d+)?/g);
   const salary = salaryValue && !/^(?:n\/?a|unknown|not disclosed|not mentioned)$/i.test(salaryValue)

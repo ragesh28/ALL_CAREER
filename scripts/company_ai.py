@@ -38,7 +38,9 @@ an exact year requirement, or "5+" for an explicitly stated minimum. Do not add
 "years of professional experience" or other prose. Preserve both endpoints of
 a bounded requirement as "6-10" so experience filters keep the upper limit;
 the website displays that range as "6+". Keep month units, e.g. "6 months", when
-the source uses months; never relabel months as years. Evidence stays verbatim.'''
+the source uses months; never relabel months as years. Evidence stays verbatim.
+Maximum supported experience is 35 years (420 months). Reject larger amounts
+as unknown; never clamp them to 35 or split joined OCR digits into a guessed range.'''
 
 
 def experience_signal(description):
@@ -93,6 +95,7 @@ def parse_keys(value):
 
 def validate_facts(raw, description):
     """A model answer without matching evidence is never published."""
+    from scripts.experience_policy import valid_experience
     result = {}
     for field in FIELDS:
         fact = raw.get(field)
@@ -117,6 +120,8 @@ def validate_facts(raw, description):
         for number, word in enumerate(('zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty')):
             numeric_evidence = re.sub(r'\b'+word+r'\b', str(number), numeric_evidence, flags=re.I)
         if any(n not in re.findall(r'\d+(?:\.\d+)?', numeric_evidence) for n in re.findall(r'\d+(?:\.\d+)?', value)):
+            continue
+        if field == 'experience' and not valid_experience(value):
             continue
         if field == 'experience' and not (experience_signal(evidence) or fresher_evidence):
             continue

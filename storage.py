@@ -516,10 +516,12 @@ def store_jobs_granular(jobs):
     
     grouped = defaultdict(list)
     
+    from scripts.experience_policy import sanitize_experience
     for j in jobs:
         if not is_valid_job(j):
             continue
             
+        j = {**j, "experience": sanitize_experience(j.get("experience"))}
         canon_url = get_job_url(j)
         if canon_url and not j.get("url"):
             j["url"] = canon_url

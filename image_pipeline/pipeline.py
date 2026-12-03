@@ -13,6 +13,7 @@ Orchestrates:
 import os
 import re
 import time
+from scripts.experience_policy import extract_ocr_experience, sanitize_experience
 from typing import Optional, List, Dict, Any, Tuple
 from .config import MIN_JOB_SIGNAL_SCORE, DUPLICATE_HASH_THRESHOLD
 from .schema.job_schema import (
@@ -173,8 +174,7 @@ class ImageToJobPipeline:
         title = roles[0].name if roles else ("Walk-in Opportunity" if is_walkin else "Job Vacancy")
 
         # Extract Experience
-        exp_match = re.search(r'\b(\d+\s*[-–to]+\s*\d+\s*(?:years?|yrs?)|(?:fresher|freshers)|\d+\+?\s*(?:years?|yrs?))\b', raw_ocr_text, re.IGNORECASE)
-        exp_text = exp_match.group(0) if exp_match else "Fresher / Experienced"
+        exp_text = extract_ocr_experience(raw_ocr_text)
 
         # Extract Salary
         sal_match = re.search(r'\b((?:rs\.?|inr|₹)\s*[\d,.]+\s*(?:lpa|k|pm|per month|lakhs?|[-–to]+\s*[\d,.]+\s*(?:lpa|k|lakhs?))|[\d,.]+\s*[-–to]+\s*[\d,.]+\s*lpa)\b', raw_ocr_text, re.IGNORECASE)
@@ -214,6 +214,7 @@ class ImageToJobPipeline:
                 deterministic_result=result
             )
 
+        result.experience = sanitize_experience(result.experience) or None
         return result
 
     def process_folder(self, folder_path: str) -> List[JobExtractionResult]:

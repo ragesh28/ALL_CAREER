@@ -196,6 +196,9 @@ def details_from_record(record):
             match = re.search(r"\b(?:at least\s+|minimum\s+(?:of\s+)?)\d{1,2}\+?\s*years?\s*(?:of\s+)?(?:relevant\s+|professional\s+|work\s+)?experience\b", desc, re.I)
         if match:
             result["experience"] = match.group(0)
+    from scripts.experience_policy import sanitize_experience
+    if 'experience' in result:
+        result['experience'] = sanitize_experience(result['experience'])
     return result
 
 
