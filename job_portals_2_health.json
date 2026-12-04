@@ -1,41 +1,41 @@
 {
-  "run_id": "47209778408",
-  "updated_at": "2026-12-04T03:38:49.634513",
+  "run_id": "47260883564",
+  "updated_at": "2026-12-04T09:35:22.533476",
   "portals": {
     "apna": {
-      "scraped_total": 4777,
-      "new_stored_total": 93,
-      "requests_total": 585,
+      "scraped_total": 5119,
+      "new_stored_total": 191,
+      "requests_total": 482,
       "last_probe": {
         "requests": 2,
-        "scraped": 25,
+        "scraped": 19,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/graphic-designer-jobs-in-ahmedabad"
+        "url": "https://apna.co/jobs/qa-analyst-jobs-in-kolkata"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 310,
+      "requests_total": 268,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/graphic-designer-jobs-in-ahmedabad/"
+        "url": "https://www.workindia.in/qa-analyst-jobs-in-kolkata/"
       }
     },
     "freshersworld": {
-      "scraped_total": 0,
-      "new_stored_total": 0,
-      "requests_total": 310,
+      "scraped_total": 4907,
+      "new_stored_total": 35,
+      "requests_total": 540,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "blocked",
-        "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/graphic-designer-jobs-in-ahmedabad"
+        "requests": 2,
+        "scraped": 19,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/qa-analyst-jobs-in-kolkata"
       }
     }
   }
