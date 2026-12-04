@@ -1,14 +1,14 @@
 {
-  "total_jobs": 1347904,
+  "total_jobs": 1347928,
   "sources": {
     "naukri": 405887,
     "linkedin": 354491,
-    "timesjobs": 167357,
+    "timesjobs": 167362,
     "indeed": 135596,
-    "internshala": 105942,
+    "internshala": 105955,
     "shine": 47528,
     "foundit": 47435,
-    "apna": 35251,
+    "apna": 35257,
     "hirist": 18684,
     "glassdoor": 4842,
     "freshersworld": 10176,
@@ -294,23 +294,23 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 282142,
+    "bangalore": 282144,
     "mumbai": 175135,
     "delhi": 144326,
     "chennai": 144558,
     "hyderabad": 131951,
     "pune": 110420,
     "noida": 65306,
-    "ahmedabad": 51147,
+    "ahmedabad": 51153,
     "kolkata": 47146,
     "all_india": 23217,
-    "coimbatore": 27562,
+    "coimbatore": 27563,
     "kochi": 21064,
     "remote": 12481,
-    "jaipur": 10813,
+    "jaipur": 10819,
     "maharashtra": 13694,
-    "indore": 6728,
-    "chandigarh": 6460,
+    "indore": 6732,
+    "chandigarh": 6465,
     "kerala": 5746,
     "rajasthan": 2038,
     "dl": 5041,
@@ -1544,5 +1544,5 @@
     "botad": 1,
     "bhamian_kalan": 1
   },
-  "generated_at": "2026-12-04T15:30:53.870294"
+  "generated_at": "2026-12-04T15:46:58.219869"
 }

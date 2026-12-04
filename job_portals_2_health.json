@@ -1,41 +1,41 @@
 {
-  "run_id": "47308140938",
-  "updated_at": "2026-12-04T15:30:12.221596",
+  "run_id": "47365689441",
+  "updated_at": "2026-12-04T15:46:17.975596",
   "portals": {
     "apna": {
-      "scraped_total": 9243,
-      "new_stored_total": 444,
-      "requests_total": 806,
+      "scraped_total": 189,
+      "new_stored_total": 8,
+      "requests_total": 17,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "no_job_cards",
+        "requests": 3,
+        "scraped": 31,
+        "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-delhi"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 361,
+      "requests_total": 6,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-delhi/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 361,
+      "requests_total": 6,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-delhi"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
