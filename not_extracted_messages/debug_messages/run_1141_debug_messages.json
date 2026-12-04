@@ -1,0 +1,17 @@
+{
+  "workflow_run_number": "1141",
+  "workflow_run_id": "47439352003",
+  "timestamp": "2026-12-04T22:46:11.050519",
+  "runtime_minutes": 1.84,
+  "messages_processed": 2,
+  "new_jobs_stored": 1,
+  "skipped_jobs_count": 1,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 0,
+  "text_messages_processed": 2,
+  "stored_locations": {
+    "Across India": 1
+  },
+  "stored_walkins": 0,
+  "debug_failed_messages": []
+}
