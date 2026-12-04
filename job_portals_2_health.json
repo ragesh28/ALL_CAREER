@@ -1,41 +1,41 @@
 {
-  "run_id": "47043636275",
-  "updated_at": "2026-12-03T08:16:23.177634",
+  "run_id": "47209778408",
+  "updated_at": "2026-12-04T03:38:49.634513",
   "portals": {
     "apna": {
-      "scraped_total": 3598,
-      "new_stored_total": 185,
-      "requests_total": 373,
+      "scraped_total": 4777,
+      "new_stored_total": 93,
+      "requests_total": 585,
       "last_probe": {
-        "requests": 3,
-        "scraped": 31,
+        "requests": 2,
+        "scraped": 25,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://apna.co/jobs/graphic-designer-jobs-in-ahmedabad"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 173,
+      "requests_total": 310,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/graphic-designer-jobs-in-ahmedabad/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 173,
+      "requests_total": 310,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/graphic-designer-jobs-in-ahmedabad"
       }
     }
   }
