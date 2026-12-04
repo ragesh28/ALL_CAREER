@@ -15,7 +15,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import requests
 
 from scripts.company_job_details import confirmed_india_location, enrich_jobs, public_request
-from scripts.company_recovery import HEADERS, browser_observe, jobs_from_html, jobs_from_rss, public_feeds, records_from_json, safe_url, unique_jobs
+from scripts.company_recovery import HEADERS, jobs_from_html, jobs_from_rss, records_from_json, safe_url, unique_jobs
 
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES = {
@@ -74,6 +74,13 @@ def next_page(feed, payload, count):
         page = payload['data']
         if not page.get('hasMoreData'):return None
         body['filterCri']['paginationStartNo'] = int(body['filterCri'].get('paginationStartNo', 0)) + count
+    elif parts.hostname == 'jobs.api.mercedes-benz.com':
+        criteria = json.loads(query['data'])
+        params = criteria['SearchParameters']
+        start = int(params.get('FirstItem', 1)) + count
+        if not count or start > payload.get('SearchResult', {}).get('SearchResultCountAll', 0):return None
+        params['FirstItem'] = start
+        query['data'] = json.dumps(criteria, separators=(',', ':'))
     elif parts.hostname == 'kearney.recsolu.com' and isinstance(payload.get('more_requisitions'), bool):
         if not payload['more_requisitions']:return None
         query['page_number'] = str(int(query.get('page_number', 1)) + 1)
@@ -144,9 +151,14 @@ def complete_json_feed(url, payload):
         return False
     if parts.hostname == 'career.globant.com':
         return isinstance(payload.get('jobRequisition'), list) and isinstance(payload.get('totalPages'), int) and not payload.get('error')
+    if parts.hostname == 'careers.makemytrip.com':
+        return isinstance(payload.get('allJobs'), list)
     if parts.hostname == 'public.zwayam.com':
         page = payload.get('data')
         return payload.get('code') == 200 and isinstance(page, dict) and isinstance(page.get('data'), list) and isinstance(page.get('hasMoreData'), bool)
+    if parts.hostname == 'jobs.api.mercedes-benz.com':
+        page = payload.get('SearchResult')
+        return isinstance(page, dict) and isinstance(page.get('SearchResultItems'), list) and isinstance(page.get('SearchResultCountAll'), int)
     if parts.hostname == 'kearney.recsolu.com':
         return isinstance(payload.get('more_requisitions'), bool) and isinstance(payload.get('count_on_page'), int) and isinstance(payload.get('html'), str)
     if (parts.hostname or '').endswith('greenhouse.io'):
@@ -165,6 +177,9 @@ def complete_json_feed(url, payload):
 def raw_feed_count(payload):
     if isinstance(payload, list):return len(payload)
     if not isinstance(payload, dict):return 0
+    if isinstance(payload.get('allJobs'), list):
+        return sum(row.get('post_on_careers_page') == 1 and 'makemytrip' in str(row.get('group_company','')).lower() for row in payload['allJobs'])
+    if isinstance(payload.get('SearchResult'), dict):return len(payload['SearchResult'].get('SearchResultItems', []))
     for key in ('jobs','jobPostings','content','jobRequisition'):
         if isinstance(payload.get(key), list):return len(payload[key])
     if isinstance(payload.get('data'), dict) and isinstance(payload['data'].get('data'), list):
@@ -240,7 +255,7 @@ def fetch_feed_pages(feed, limit=1000, budget=90, session=None, only_india=False
     return ordered[:limit], attempts
 
 
-def browser_listing(name, url, limit=1000):
+def browser_listing(name, url, limit=1000, search_text='India'):
     """Use a new, unauthenticated context; request further pages in that session."""
     from playwright.sync_api import sync_playwright
     jobs, feeds = [], []
@@ -276,7 +291,7 @@ def browser_listing(name, url, limit=1000):
                     search.wait_for(state='visible',timeout=10000)
                     jobs.clear()
                     feeds.clear()
-                    search.fill('India')
+                    search.fill(search_text)
                     search.press('Enter')
                 except Exception:
                     pass
@@ -341,9 +356,11 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         complete = [item for item in attempts if item.get('complete_snapshot')]
         failures = [item for item in attempts if item.get('status') in ('http_error','rate_limited','network_error','parse_error')]
         status = 'ok' if rows else 'no_india_listings' if complete and any(item.get('returned_records',0)>0 for item in complete) else 'empty_confirmed' if complete else failures[-1]['status'] if failures else 'no_usable_sample'
-        return {'jobs':rows,'status':status,'attempts':attempts,'complete_snapshot':bool(complete),
+        complete_result = bool(attempts and attempts[-1].get('complete_snapshot') and len(rows) == len(jobs)) if rows else bool(complete)
+        proof = next((item for item in reversed(attempts) if item.get('http_status') == 200),{}) if rows else complete[-1] if complete else next((item for item in reversed(attempts) if item.get('http_status')), {})
+        return {'jobs':rows,'status':status,'attempts':attempts,'complete_snapshot':complete_result,
                 'returned_records':max(len(rows),sum(item.get('returned_records',0) for item in attempts)),
-                'http_status':next((item.get('http_status') for item in reversed(attempts) if item.get('http_status')),None)}
+                'http_status':proof.get('http_status')}
     # All collection engines share the verified board adapters. A foreign-only
     # result must not suppress another India reader, nor be saved as India.
     if board and board.get('ats') != 'verified':
@@ -358,19 +375,14 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         found, evidence = fetch_feed_pages(feed, limit=limit, budget=min(60,max(1,deadline-time.monotonic())),only_india=True)
         attempts.extend(evidence)
         jobs.extend(job for job in found if confirmed_india_location(job.get('location')))
-    if not jobs and config.get("career_url") and time.monotonic()<deadline:
+    complete_check = any(item.get('complete_snapshot') for item in attempts)
+    if not jobs and not complete_check and config.get("career_url") and time.monotonic()<deadline:
         try:
             response = public_request("GET", config["career_url"], headers=HEADERS, timeout=(5,min(12,max(1,deadline-time.monotonic()))))
             attempts.append({'method':'career-page','url':safe_url(response.url),'http_status':response.status_code,
                              'status':'http_error' if response.status_code!=200 else 'no_usable_sample','complete_snapshot':False})
             if response.status_code == 200:
                 jobs = [job for job in jobs_from_html(response.text, response.url) if confirmed_india_location(job.get('location'))]
-                if not jobs:
-                    for feed in public_feeds(response.url,response.text)[:3]:
-                        if time.monotonic()>=deadline:break
-                        found, evidence = fetch_feed_pages(feed,limit=limit,budget=min(30,max(1,deadline-time.monotonic())),only_india=True)
-                        attempts.extend(evidence);jobs.extend(found)
-                        if jobs:break
         except requests.RequestException:
             pass
     browser_url = config["career_url"]
@@ -379,9 +391,10 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         parsed = urlsplit(workday["url"])
         site = parsed.path.strip("/").split("/")[3]
         browser_url = f"{parsed.scheme}://{parsed.netloc}/{site}"
-    if not jobs and allow_browser and time.monotonic()<deadline and (config.get("browser_verified") or workday):
+    if not jobs and not complete_check and allow_browser and time.monotonic()<deadline and (config.get("browser_verified") or workday):
         try:
-            jobs = browser_listing(config["company"], browser_url, limit)
+            search_text = ((workday.get('payload') or {}).get('searchText') or 'India') if workday else 'India'
+            jobs = browser_listing(config["company"], browser_url, limit, search_text=search_text)
         except Exception as error:
             print(f"    Public career browser: {type(error).__name__}")
     # Never turn a fallback failure or HTTP 200 landing page into a job.

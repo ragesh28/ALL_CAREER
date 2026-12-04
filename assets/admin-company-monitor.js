@@ -19,7 +19,7 @@
     throw new Error('The recorded report could not be loaded.');
   }
   function reconcile(report){
-    if(!Array.isArray(report.companies))throw new Error('Invalid report');
+    if(!Array.isArray(report.companies)||!Number.isFinite(Date.parse(report.generatedAt)))throw new Error('Invalid report');
     const healthy=new Set(report.companies.filter(row=>!row.stale&&['working','no_openings','no_india_listings'].includes(row.category)).map(row=>row.company));
     const recorded=report.source_failures||[];
     const source=recorded.filter(row=>!healthy.has(row.company));

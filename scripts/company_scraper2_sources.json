@@ -363,9 +363,9 @@
   {
     "company": "MakeMyTrip",
     "career_url": "https://careers.makemytrip.com/prod/jobs",
-    "ats": "custom_html",
+    "ats": "verified",
     "method": "GET",
-    "endpoint": "https://careers.makemytrip.com/prod/jobs",
+    "endpoint": "https://careers.makemytrip.com/api/jobs",
     "company_website": "https://www.makemytrip.com",
     "group": "new_35",
     "board_id": "makemytrip",

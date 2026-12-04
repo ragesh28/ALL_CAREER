@@ -39,6 +39,8 @@ def first(record, keys):
 
 def posting_url(url):
     parsed = urlsplit(url)
+    if parsed.hostname == 'careers.snap.com' and parsed.path.rstrip('/') == '/job':
+        return bool(re.fullmatch(r'[A-Za-z0-9_-]{4,40}', dict(parse_qsl(parsed.query)).get('id', '')))
     if parsed.scheme not in ("http", "https") or parsed.fragment in ("main", "content"):
         return False
     path = parsed.path.lower().strip("/")
@@ -76,6 +78,27 @@ def records_from_json(payload, source_url):
     seen = set()
     parsed = urlsplit(source_url)
     origin = f"{parsed.scheme}://{parsed.netloc}"
+    if parsed.hostname == 'careers.makemytrip.com' and isinstance(payload, dict) and isinstance(payload.get('allJobs'), list):
+        from urllib.parse import quote
+        for row in payload['allJobs']:
+            if row.get('post_on_careers_page') != 1 or 'makemytrip' not in str(row.get('group_company','')).lower():continue
+            if not row.get('job_id') or not row.get('job_title'):continue
+            title = text(row['job_title'])
+            slug = re.sub(r'[/\s]', '-', title.lower())
+            jobs.append({'title':title, 'job_id':str(row['job_id']), 'location':location_text(row.get('location')),
+                         'apply_url':f"https://careers.makemytrip.com/prod/opportunity/{row['job_id']}/{quote(slug)}"})
+        return unique_jobs(jobs)
+    if parsed.hostname == 'jobs.api.mercedes-benz.com' and isinstance(payload, dict):
+        for hit in payload.get('SearchResult', {}).get('SearchResultItems', []):
+            row = hit.get('MatchedObjectDescriptor', {})
+            if not row.get('PositionTitle') or not row.get('PositionURI') or not row.get('ID'):
+                continue
+            places = [', '.join(filter(None, [place.get('CityName'), 'India' if place.get('CountryCode') == 'IN' else place.get('CountryCode')])) for place in row.get('PositionLocation', []) if isinstance(place, dict)]
+            job = {'title':text(row['PositionTitle']), 'job_id':str(row.get('PositionID') or row['ID']),
+                   'apply_url':row['PositionURI'], 'location':'; '.join(dict.fromkeys(places))}
+            if row.get('PublicationStartDate'):job['date_posted'] = row['PublicationStartDate']
+            jobs.append(job)
+        return unique_jobs(jobs)
     if parsed.hostname == 'public.zwayam.com' and isinstance(payload, dict) and isinstance(payload.get('data'), dict):
         for hit in payload['data'].get('data', []):
             row = hit.get('_source', {}) if isinstance(hit, dict) else {}
@@ -254,6 +277,9 @@ def jobs_from_html(content, page_url):
         if urlsplit(page_url).hostname in ('www.atlassian.com','atlassian.com') and card and card.name=='tr':
             cells=card.find_all('td',recursive=False)
             loc=cells[1] if len(cells)==2 else loc
+        if urlsplit(page_url).hostname == 'careers.snap.com' and card and card.name == 'tr':
+            cells = card.find_all('td', recursive=False)
+            loc = cells[-1] if len(cells) == 4 else loc
         if not loc:
             # Avature and other HTML boards wrap title/location in a div, not
             # an article. Stop before a multi-job list or the whole page.
@@ -267,6 +293,7 @@ def jobs_from_html(content, page_url):
         location = re.sub(r'^(?:Job\s+)?Location\s*:\s*','',loc.get_text(" ", strip=True),flags=re.I) if loc else ''
         job = {"title":title,"apply_url":url,"location":location_text(re.sub(r"\s+", " ", location).strip())}
         if card and card.get('data-job-id'):job['job_id']=card['data-job-id']
+        if urlsplit(page_url).hostname == 'careers.snap.com':job['job_id'] = dict(parse_qsl(urlsplit(url).query)).get('id', '')
         jobs.append(job)
     return unique_jobs(jobs)
 

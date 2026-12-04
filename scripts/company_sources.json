@@ -275,10 +275,25 @@
   },
   {
     "company": "Blue Prism",
-    "career_url": "https://www.blueprism.com/company/careers/",
-    "feeds": [],
+    "career_url": "https://ssctech.wd1.myworkdayjobs.com/SSCTechnologies",
+    "feeds": [
+      {
+        "url": "https://ssctech.wd1.myworkdayjobs.com/wday/cxs/ssctech/SSCTechnologies/jobs",
+        "method": "POST",
+        "payload": {
+          "limit": 20,
+          "offset": 0,
+          "searchText": "Blue Prism",
+          "appliedFacets": {
+            "locationCountry": [
+              "c4f78be1a8f14da0ab49ce1162348a5e"
+            ]
+          }
+        }
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "BMW",
@@ -1640,10 +1655,15 @@
   },
   {
     "company": "Snap",
-    "career_url": "https://careers.snap.com/jobs",
-    "feeds": [],
+    "career_url": "https://careers.snap.com/jobs?lang=en-US",
+    "feeds": [
+      {
+        "url": "https://careers.snap.com/jobs?lang=en-US",
+        "format": "html"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Snowflake",
@@ -1672,10 +1692,25 @@
   },
   {
     "company": "Sony",
-    "career_url": "https://www.sonyjobs.com/",
-    "feeds": [],
+    "career_url": "https://sonyglobal.wd1.myworkdayjobs.com/SonyGlobalCareers",
+    "feeds": [
+      {
+        "url": "https://sonyglobal.wd1.myworkdayjobs.com/wday/cxs/sonyglobal/SonyGlobalCareers/jobs",
+        "method": "POST",
+        "payload": {
+          "limit": 20,
+          "offset": 0,
+          "searchText": "",
+          "appliedFacets": {
+            "locationCountry": [
+              "c4f78be1a8f14da0ab49ce1162348a5e"
+            ]
+          }
+        }
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Splunk",
@@ -2052,8 +2087,7 @@
     "feeds": [
       {
         "url": "https://careers.alvarezandmarsal.com/search/jobs?location_country=India&ns_location=India&page=1",
-        "format": "html",
-        "http_client": "browser_tls"
+        "format": "html"
       }
     ],
     "browser_verified": false,
@@ -2106,8 +2140,23 @@
   {
     "company": "Mercedes-Benz",
     "career_url": "https://jobs.mercedes-benz.com/en?PositionFormattedDescription.Content=india",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://jobs.api.mercedes-benz.com/search?data=%7B%22LanguageCode%22%3A%22EN%22%2C%22SearchParameters%22%3A%7B%22FirstItem%22%3A1%2C%22CountItem%22%3A10%2C%22Sort%22%3A%5B%7B%22Criterion%22%3A%22PublicationStartDate%22%2C%22Direction%22%3A%22DESC%22%7D%5D%2C%22MatchedObjectDescriptor%22%3A%5B%22ID%22%2C%22CareerLevel.Name%22%2C%22PositionID%22%2C%22PositionTitle%22%2C%22PositionURI%22%2C%22OrganizationName%22%2C%22PositionLocation.CityName%22%2C%22PositionLocation.DisplayName%22%2C%22PositionLocation.CountryCode%22%2C%22PositionLocation.Country%22%2C%22PositionLocation.Latitude%22%2C%22PositionSchedule.Longitude%22%2C%22ParentOrganization%22%2C%22ParentOrganizationName%22%2C%22PositionStartDate%22%2C%22PositionFormattedDescription.Content%22%2C%22UserAreaParentOrganizationIdentifier%22%2C%22PositionIndustry.Name%22%2C%22JobCategory.Name%22%2C%22CareerLevel.Name%22%2C%22PositionOfferingType.Name%22%2C%22PublicationStartDate%22%2C%22PositionSchedule.Name%22%2C%22LogoURI%22%2C%22ApplyURI%22%2C%22PositionURL.EmbedURL%22%2C%22PositionURL.URL%22%2C%22PositionURL.ChannelId%22%2C%22FurtherLocationCodes%22%2C%22FurtherLocations.Code%22%2C%22FurtherLocations.Street%22%2C%22FurtherLocations.Zip%22%2C%22FurtherLocations.City%22%2C%22FurtherLocations.DisplayName%22%2C%22FurtherLocations.Website%22%2C%22Contact%22%5D%7D%2C%22SearchCriteria%22%3A%5B%7B%22CriterionName%22%3A%22PublicationLanguage.Code%22%2C%22CriterionValue%22%3A%5B%22EN%22%5D%7D%2C%7B%22CriterionName%22%3A%22PositionFormattedDescription.Content%22%2C%22CriterionValue%22%3A%5B%22india%22%5D%7D%5D%7D"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
+  },
+  {
+    "company": "MakeMyTrip",
+    "career_url": "https://careers.makemytrip.com/prod/jobs",
+    "feeds": [
+      {
+        "url": "https://careers.makemytrip.com/api/jobs"
+      }
+    ],
+    "prefer_verified": true,
+    "browser_verified": false
   }
 ]

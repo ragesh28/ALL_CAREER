@@ -7,6 +7,43 @@ from scripts.company_sources import scrape_verified_company, fetch_feed_pages, h
 
 
 class SourceRepairTests(unittest.TestCase):
+    def test_an_empty_alternate_does_not_authorize_deletion_from_a_partial_live_feed(self):
+        config={'company':'Example','career_url':'','feeds':[{'url':'https://boards-api.greenhouse.io/v1/boards/example/jobs'},
+              {'url':'https://example.test/jobs','format':'html'}]}
+        first=Mock(status_code=200,url=config['feeds'][0]['url'],json=lambda:{'jobs':[]})
+        second=Mock(status_code=200,url='https://example.test/jobs',text='<article><h2><a href="/job/123">Engineer</a></h2><span class="location">Pune, India</span></article>')
+        with patch('scripts.company_sources.configuration',return_value=config),patch('scripts.company_sources.board_registry',return_value=[]),\
+             patch('scripts.company_sources.public_request',side_effect=[first,second]):
+            result=scrape_verified_company('Example',allow_browser=False,include_details=False,with_evidence=True)
+        self.assertEqual(result['status'],'ok');self.assertFalse(result['complete_snapshot'])
+
+    def test_confirmed_filtered_empty_board_cannot_fall_back_to_its_unfiltered_parent(self):
+        feed={'url':'https://example.wd1.myworkdayjobs.com/wday/cxs/example/External/jobs','method':'POST','payload':{'searchText':'Subsidiary','offset':0}}
+        config={'company':'Example','career_url':'https://example.wd1.myworkdayjobs.com/External','feeds':[feed]}
+        response=Mock(status_code=200,url=feed['url'],json=lambda:{'total':0,'jobPostings':[]})
+        with patch('scripts.company_sources.configuration',return_value=config),patch('scripts.company_sources.board_registry',return_value=[]),\
+             patch('scripts.company_sources.public_request',return_value=response) as request,patch('scripts.company_sources.browser_listing') as browser:
+            result=scrape_verified_company('Example',with_evidence=True)
+        self.assertEqual(result['status'],'empty_confirmed');self.assertEqual(request.call_count,1);browser.assert_not_called()
+
+    def test_mercedes_uses_publication_date_instead_of_position_start_date(self):
+        payload={'SearchResult':{'SearchResultItems':[{'MatchedObjectDescriptor':{'ID':'123','PositionID':'MER123',
+          'PositionTitle':'Engineer','PositionURI':'https://jobs.mercedes-benz.com/engineer-123-MER123',
+          'PublicationStartDate':'2026-12-03','PositionStartDate':'2026-08-03','PositionLocation':[{'CityName':'Bengaluru','CountryCode':'IN'}]}}]}}
+        job=records_from_json(payload,'https://jobs.api.mercedes-benz.com/search')[0]
+        self.assertEqual(job['date_posted'],'2026-12-03');self.assertEqual(job['job_id'],'MER123');self.assertEqual(job['location'],'Bengaluru, India')
+
+    def test_snap_query_id_links_and_table_city_are_genuine_postings(self):
+        html='<table><tr><td><a href="/job?id=R1234">Engineer</a></td><td>Engineering</td><td>Regular</td><td>Delhi</td></tr></table>'
+        job=jobs_from_html(html,'https://careers.snap.com/jobs')[0]
+        self.assertEqual(job['job_id'],'R1234');self.assertEqual(job['location'],'Delhi')
+
+    def test_makemytrip_ignores_nonpublic_and_other_group_employers(self):
+        row={'job_id':'a1234567890123','job_title':'Data Engineer','location':['Gurugram, India'],'group_company':'MakeMyTrip (India) Limited','post_on_careers_page':1}
+        jobs=records_from_json({'allJobs':[row,{**row,'job_id':'private','post_on_careers_page':0},
+                 {**row,'job_id':'other','group_company':'Another Employer'}]},'https://careers.makemytrip.com/api/jobs')
+        self.assertEqual(len(jobs),1);self.assertEqual(jobs[0]['job_id'],row['job_id'])
+
     def test_unparseable_records_do_not_clear_a_source_as_empty(self):
         url='https://boards-api.greenhouse.io/v1/boards/example/jobs'
         response=Mock(status_code=200,url=url,json=lambda:{'jobs':[{'title':'Engineer'}]})

@@ -9,6 +9,14 @@ from scripts.company_job_details import details_from_record, fetch_details, jobs
 
 
 class CompanyDetailsTests(unittest.TestCase):
+    def test_makemytrip_detail_contract_preserves_explicit_experience(self):
+        response=Mock(status_code=200,json=lambda:{'data':{'group_company':'MakeMyTrip (India) Limited',
+            'job_decription':'Build reliable data products.','experience_from':'4','experience_to':'6'}})
+        with patch('scripts.company_job_details.requests.get',return_value=response) as request:
+            details=fetch_details('https://careers.makemytrip.com/prod/opportunity/a12345/data-engineer')
+        self.assertEqual(details['experience'],'4-6 years');self.assertEqual(request.call_args.kwargs['params'],{'jobId':'a12345'})
+        self.assertIn('reliable data',details['description'])
+
     def test_ubs_description_includes_skills_and_does_not_treat_updated_date_as_posted(self):
         from html import escape
         fields=[{'VerityZone':'reqid','AnswerValue':'123'}, {'VerityZone':'jobdescription','AnswerValue':'Build reliable systems.'},

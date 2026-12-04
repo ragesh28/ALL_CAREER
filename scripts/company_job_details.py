@@ -110,7 +110,7 @@ def public_request(method, url, **kwargs):
             alternate_options = dict(kwargs)
             headers = dict(alternate_options.get('headers') or {})
             if headers.get('User-Agent') == 'Mozilla/5.0':headers.pop('User-Agent')
-            if headers:alternate_options['headers'] = headers
+            alternate_options['headers'] = headers
             alternate = browser_http.request(method, url, impersonate="chrome", **alternate_options)
             if alternate.status_code == 200:
                 alternate.career_http_client = "curl_cffi-chrome"
@@ -274,6 +274,20 @@ def _fetch_details(url):
         return {}
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json,text/html"}
     candidates = [url]
+    if parsed.hostname == 'careers.makemytrip.com' and '/opportunity/' in parsed.path:
+        identifier = parsed.path.split('/opportunity/',1)[1].split('/')[0]
+        try:
+            endpoint = 'https://careers.makemytrip.com/api/jobDetails'
+            response = requests.get(endpoint, params={'jobId':identifier}, headers={'Accept':'application/json'}, timeout=(5,15))
+            record = response.json().get('data', {}) if response.status_code == 200 else {}
+            if isinstance(record,dict) and 'makemytrip' in str(record.get('group_company','')).lower():
+                details = details_from_record({**record, 'description':record.get('job_decription','')})
+                low, high = record.get('experience_from'), record.get('experience_to')
+                if str(low).isdigit() and str(high).isdigit() and 0 <= int(low) <= int(high) <= 35:
+                    details.update(details_from_record({'minimumExperienceInYears':int(low),'maximumExperienceInYears':int(high),'title':record.get('job_title')}))
+                if details.get('description'):return {**details,'description_source':endpoint}
+        except (requests.RequestException, ValueError, TypeError):
+            pass
     if parsed.hostname == 'careers.cult.fit' and parsed.path.startswith('/cult/jobview/'):
         slug = parsed.path.rstrip('/').split('/')[-1]
         try:
