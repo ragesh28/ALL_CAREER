@@ -1,41 +1,41 @@
 {
-  "run_id": "47260883564",
-  "updated_at": "2026-12-04T09:35:22.533476",
+  "run_id": "47308140938",
+  "updated_at": "2026-12-04T15:30:12.221596",
   "portals": {
     "apna": {
-      "scraped_total": 5119,
-      "new_stored_total": 191,
-      "requests_total": 482,
+      "scraped_total": 9243,
+      "new_stored_total": 444,
+      "requests_total": 806,
       "last_probe": {
-        "requests": 2,
-        "scraped": 19,
-        "status": "ok",
+        "requests": 1,
+        "scraped": 0,
+        "status": "no_job_cards",
         "http_status": 200,
-        "url": "https://apna.co/jobs/qa-analyst-jobs-in-kolkata"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-delhi"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 268,
+      "requests_total": 361,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/qa-analyst-jobs-in-kolkata/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-delhi/"
       }
     },
     "freshersworld": {
-      "scraped_total": 4907,
-      "new_stored_total": 35,
-      "requests_total": 540,
+      "scraped_total": 0,
+      "new_stored_total": 0,
+      "requests_total": 361,
       "last_probe": {
-        "requests": 2,
-        "scraped": 19,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/qa-analyst-jobs-in-kolkata"
+        "requests": 1,
+        "scraped": 0,
+        "status": "blocked",
+        "http_status": 403,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-delhi"
       }
     }
   }
