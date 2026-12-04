@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const labels={working:'Returned jobs',no_openings:'No current openings',source_error:'Source error',needs_review:'Needs review',provider_issue:'Provider dependency',not_checked:'Not checked',verified:'Credential verified',rejected:'Credential access rejected',model_failed:'Model / endpoint unavailable',quota_exhausted:'Quota exhausted',daily_quota_exhausted:'Daily quota exhausted',rate_limited:'Rate limited',authentication_failed:'Authentication rejected',provider_access_denied:'Provider access denied',network_error:'Connection error',invalid_response:'Invalid model response'};
+  const labels={working:'Returned jobs',no_openings:'No current openings',no_india_listings:'No India listings',source_error:'Source error',needs_review:'Needs review',provider_issue:'Provider dependency',not_checked:'Not checked',verified:'Credential verified',rejected:'Credential access rejected',model_failed:'Model / endpoint unavailable',quota_exhausted:'Quota exhausted',daily_quota_exhausted:'Daily quota exhausted',rate_limited:'Rate limited',authentication_failed:'Authentication rejected',provider_access_denied:'Provider access denied',network_error:'Connection error',invalid_response:'Invalid model response'};
   const paths={building:'M3 21h18M5 21V5l7-3 7 3v16M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01',refresh:'M20 7v5h-5M4 17v-5h5M6.1 7A7 7 0 0 1 18 5l2 2M4 17l2 2a7 7 0 0 0 11.9-2',alert:'m12 3 10 18H2L12 3Zm0 6v5m0 3h.01',key:'M15 7a4 4 0 1 1-2 7l-7 7H3v-3l7-7a4 4 0 0 1 5-4Zm2 3h.01',search:'m21 21-4.4-4.4M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',shield:'m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Zm-4 9 3 3 5-6'};
   const icon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="cm-icon"><path d="${paths[name]||paths.building}"/></svg>`;
   const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -18,6 +18,14 @@
     }
     throw new Error('The recorded report could not be loaded.');
   }
+  function reconcile(report){
+    if(!Array.isArray(report.companies)||!Number.isFinite(Date.parse(report.generatedAt)))throw new Error('Invalid report');
+    const healthy=new Set(report.companies.filter(row=>!row.stale&&['working','no_openings','no_india_listings'].includes(row.category)).map(row=>row.company));
+    const recorded=report.source_failures||[];
+    const source=recorded.filter(row=>!healthy.has(row.company));
+    const alternate=[...(report.alternate_route_failures||[]),...recorded.filter(row=>healthy.has(row.company))];
+    return {...report,source_failures:source,alternate_route_failures:alternate,counts:{...report.counts,source_issues:new Set(source.map(row=>row.company)).size}};
+  }
   function issueLists(){
     const source=data.source_failures||[];
     const grouped=new Map();
@@ -26,7 +34,7 @@
     document.getElementById('cm-source-issues').innerHTML=grouped.size?[...grouped].map(([company,checks])=>`<li><strong>${escape(company)}</strong>${checks.length===1?route(checks[0]).replace(/^<li>|<\/li>$/g,''):`<details class="cm-checks" open><summary>${checks.length} collection routes need review</summary><ul>${checks.map(route).join('')}</ul></details>`}</li>`).join(''):'<li>No recent source failures were recorded. Unchecked companies are listed separately.</li>';
     const alternate=document.getElementById('cm-alternate-issues');
     const warnings=data.alternate_route_failures||[];
-    if(alternate) alternate.innerHTML=warnings.length?`<details class="cm-alternate"><summary>${new Set(warnings.map(row=>row.company)).size} companies have another verified route · view alternate-route warnings</summary><p class="cm-note">These failures remain recorded. Another recent route returned jobs or confirmed no current openings for each company.</p><ul class="cm-issue-list">${warnings.map(row=>`<li><strong>${escape(row.company)}</strong>${route(row).replace(/^<li>|<\/li>$/g,'')}</li>`).join('')}</ul></details>`:'';
+    if(alternate) alternate.innerHTML=warnings.length?`<details class="cm-alternate"><summary>${new Set(warnings.map(row=>row.company)).size} companies have another verified route · view alternate-route warnings</summary><p class="cm-note">These failures remain recorded. Another recent route returned jobs or verified a complete feed for each company.</p><ul class="cm-issue-list">${warnings.map(row=>`<li><strong>${escape(row.company)}</strong>${route(row).replace(/^<li>|<\/li>$/g,'')}</li>`).join('')}</ul></details>`:'';
     const providers=data.provider_issues||[];
     document.getElementById('cm-provider-issues').innerHTML=providers.length?providers.map(row=>`<li><strong>${escape(row.label)}</strong> ${badge(row.status)}<small>${escape(row.secret_name||'')} · ${row.http_status?'HTTP '+number(row.http_status):escape(row.reason||'Connection could not be verified')}</small><small>${row.quota_measured?number(row.remaining)+' provider credits reported remaining':'Credit balance not reported'} · ${time(data.proxy_checked_at)}</small></li>`).join(''):'<li>No provider errors recorded'+(data.proxy_checked_at?' at '+time(data.proxy_checked_at):'; run a proxy health check to measure them')+'.</li>';
   }
@@ -42,7 +50,7 @@
       const checks=row.checks||[];
       const career=link(row.career_url);
       const details=checks.length?`<details class="cm-checks"><summary>${checks.length} recorded collection ${checks.length===1?'route':'routes'}</summary><ul>${checks.map(check=>`<li>${escape(check.workflow||check.source||'Collection route')} · ${escape(labels[check.category]||check.category)}${check.stale?' · older result':''}<br>${time(check.checked_at)}${link(check.run_url)?' · <a class="cm-link" href="'+link(check.run_url)+'" target="_blank" rel="noopener noreferrer">Open run</a>':''}</li>`).join('')}</ul></details>`:'';
-      return `<tr><td><span class="cm-company-name">${escape(row.company)}</span>${career?`<a class="cm-link" href="${career}" target="_blank" rel="noopener noreferrer">Career / API source ↗</a>`:''}<span class="cm-secondary">${escape([...new Set((row.sources||[]).map(source=>source.method))].join(' · '))}</span>${details}</td><td>${badge(row.category)}<span class="cm-secondary">${escape(row.explanation)}</span></td><td class="cm-numeric">${number(row.returned_records??row.india_jobs)}${Number.isFinite(row.india_jobs)?`<span class="cm-secondary">${number(row.india_jobs)} India records</span>`:''}</td><td class="cm-numeric">${number(row.saved_jobs)}</td><td class="cm-numeric">${number(row.new_jobs)}</td><td><span class="cm-numeric">${number(row.descriptions_read)} read</span><span class="cm-secondary">${number(row.ai_enriched)} AI enriched</span></td><td>${time(row.checked_at)}</td></tr>`;
+      return `<tr><td><span class="cm-company-name">${escape(row.company)}</span>${career?`<a class="cm-link" href="${career}" target="_blank" rel="noopener noreferrer">Career / API source ↗</a>`:''}<span class="cm-secondary">${escape([...new Set((row.sources||[]).map(source=>source.method))].join(' · '))}</span>${details}</td><td>${badge(row.category)}<span class="cm-secondary">${escape(row.explanation)}</span>${row.recovered_at?`<span class="cm-recovered">Recovered ${time(row.recovered_at)}</span>`:''}</td><td class="cm-numeric">${number(row.returned_records??row.india_jobs)}${Number.isFinite(row.india_jobs)?`<span class="cm-secondary">${number(row.india_jobs)} India records</span>`:''}</td><td class="cm-numeric">${number(row.saved_jobs)}</td><td class="cm-numeric">${number(row.new_jobs)}</td><td><span class="cm-numeric">${number(row.descriptions_read)} read</span><span class="cm-secondary">${number(row.ai_enriched)} AI enriched</span></td><td>${time(row.checked_at)}</td></tr>`;
     }).join('')||'<tr><td colspan="7" class="cm-empty">No companies match these filters.</td></tr>';
   }
   function ai(){
@@ -72,14 +80,14 @@
   function render(){
     const counts=data.counts||{},sourceFailures=data.source_failures||[];
     document.getElementById('cm-stats').innerHTML=[['Tracked employers',counts.companies],['Returning jobs',counts.working||0],['Companies needing attention',counts.source_issues??new Set(sourceFailures.map(row=>row.company)).size],['Provider issues',counts.provider_issues||0]].map(([title,count])=>`<div class="cm-stat"><strong>${number(count)}</strong><span>${escape(title)}</span></div>`).join('');
-    document.getElementById('cm-updated').textContent='Report updated '+time(data.generatedAt)+' · — means the workflow did not record this metric.';
+    document.getElementById('cm-updated').textContent='Report updated '+time(data.generatedAt)+' · Automatically checked every minute. Recovered companies leave the attention list.';
     issueLists();rows();ai();recovery();retention();
   }
   async function refresh(force=false){
     if(!root())return;
     if(pending)return pending;
     if(!force&&Date.now()-lastLoad<30000)return;
-    pending=(async()=>{try{data=await read('data/company_scraper2/monitor.json');if(!Array.isArray(data.companies))throw new Error('Invalid report');lastLoad=Date.now();render();}catch{document.getElementById('cm-updated').textContent='The company report is not available yet. Open Workflow Health & Telemetry Monitor to publish it.';}finally{pending=null;}})();
+    pending=(async()=>{try{const next=reconcile(await read('data/company_scraper2/monitor.json'));if(!data||Date.parse(next.generatedAt)>=Date.parse(data.generatedAt))data=next;lastLoad=Date.now();render();}catch{document.getElementById('cm-updated').textContent='The company report is not available yet. Open Workflow Health & Telemetry Monitor to publish it.';}finally{pending=null;}})();
     return pending;
   }
   function init(){
@@ -89,6 +97,8 @@
     document.getElementById('cm-filter').addEventListener('change',rows);
     document.getElementById('cm-refresh').addEventListener('click',()=>void refresh(true));
     window.CompanyMonitor={refresh,snapshot:()=>data};
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void refresh();});
+    window.addEventListener('focus',()=>void refresh());
     void refresh();
     setInterval(()=>{if(document.visibilityState==='visible')void refresh();},60000);
   }

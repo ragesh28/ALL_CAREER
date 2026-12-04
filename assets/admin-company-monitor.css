@@ -95,3 +95,6 @@
   .section-header { flex-wrap:wrap; gap:12px; }
   .section-title-group,.section-title,.filter-tabs { min-width:0; max-width:100%; flex-wrap:wrap; }
 }
+
+.cm-status--no_india_listings,.cm-status--no_openings { color:#bddced; background:#17364b; border-color:#3c647c; }
+.cm-recovered { display:block; margin-top:5px; color:#9cdec0; font-size:.68rem; }

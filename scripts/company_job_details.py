@@ -40,7 +40,12 @@ def location_text(value):
     if isinstance(value, list):
         return "; ".join(dict.fromkeys(filter(None, (location_text(v) for v in value))))
     if not isinstance(value, dict):
-        return text(value)
+        raw = text(value)
+        codes = {'HYD':'Hyderabad','BLR':'Bengaluru','GGM':'Gurugram','GGN':'Gurugram','BOM':'Mumbai','DEL':'Delhi','PNQ':'Pune'}
+        parts = re.split(r'\s*[/,;]\s*',raw)
+        if parts and all(part.upper() in codes for part in parts):
+            return ', '.join(dict.fromkeys(codes[part.upper()] for part in parts))
+        return raw
     if isinstance(value.get("address"), dict):
         return location_text(value["address"])
     parts = []
@@ -92,17 +97,21 @@ def inline_job_data(soup):
 
 
 def public_request(method, url, **kwargs):
-    """Use the normal client first; Workday also needs a browser TLS client on CI.
+    """Use the normal client first, with one public browser TLS compatibility try.
 
-    One alternate client is attempted only for public Workday URLs, and never
+    One alternate client is attempted only for reviewed public career hosts, never
     when the server supplies Retry-After. This does not use a login or disable TLS.
     """
     response = requests.request(method, url, **kwargs)
     host = urlparse(url).hostname or ""
-    if host.endswith(".myworkdayjobs.com") and response.status_code in (403, 429) and not response.headers.get("Retry-After"):
+    if (host.endswith(".myworkdayjobs.com") or host in ("careers.blackrock.com","careers.alvarezandmarsal.com","careers.societegenerale.com")) and response.status_code in (403, 429) and not response.headers.get("Retry-After"):
         try:
             from curl_cffi import requests as browser_http
-            alternate = browser_http.request(method, url, impersonate="chrome", **kwargs)
+            alternate_options = dict(kwargs)
+            headers = dict(alternate_options.get('headers') or {})
+            if headers.get('User-Agent') == 'Mozilla/5.0':headers.pop('User-Agent')
+            alternate_options['headers'] = headers
+            alternate = browser_http.request(method, url, impersonate="chrome", **alternate_options)
             if alternate.status_code == 200:
                 alternate.career_http_client = "curl_cffi-chrome"
                 return alternate
@@ -150,7 +159,7 @@ def details_from_record(record):
         logo = logo.get('url') or logo.get('contentUrl')
     if isinstance(logo, str) and urlparse(logo).scheme in ('http', 'https'):
         result['company_logo'] = logo
-    for key in ("jobDescription", "job_description", "descriptionHtml", "descriptionPlain", "Job_Description", "content", "ExternalDescriptionStr"):
+    for key in ("jobDescription", "job_description", "descriptionHtml", "descriptionPlain", "Job_Description", "longDescription", "content", "ExternalDescriptionStr"):
         if not result.get("description") and text(record.get(key)):
             result["description"] = text(record[key])
     salary = record.get("baseSalary") or record.get("salaryRange")
@@ -265,6 +274,35 @@ def _fetch_details(url):
         return {}
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json,text/html"}
     candidates = [url]
+    if parsed.hostname == 'careers.makemytrip.com' and '/opportunity/' in parsed.path:
+        identifier = parsed.path.split('/opportunity/',1)[1].split('/')[0]
+        try:
+            endpoint = 'https://careers.makemytrip.com/api/jobDetails'
+            response = requests.get(endpoint, params={'jobId':identifier}, headers={'Accept':'application/json'}, timeout=(5,15))
+            record = response.json().get('data', {}) if response.status_code == 200 else {}
+            if isinstance(record,dict) and 'makemytrip' in str(record.get('group_company','')).lower():
+                details = details_from_record({**record, 'description':record.get('job_decription','')})
+                low, high = record.get('experience_from'), record.get('experience_to')
+                if str(low).isdigit() and str(high).isdigit() and 0 <= int(low) <= int(high) <= 35:
+                    details.update(details_from_record({'minimumExperienceInYears':int(low),'maximumExperienceInYears':int(high),'title':record.get('job_title')}))
+                if details.get('description'):return {**details,'description_source':endpoint}
+        except (requests.RequestException, ValueError, TypeError):
+            pass
+    if parsed.hostname == 'careers.cult.fit' and parsed.path.startswith('/cult/jobview/'):
+        slug = parsed.path.rstrip('/').split('/')[-1]
+        try:
+            endpoint = 'https://public.zwayam.com/jobs-service/v1/jobs/careersite'
+            response = requests.post(endpoint, headers={'Accept':'application/json','TenantGroupId':'G1'},
+                                     json={'jobUrl':slug,'externalSource':'CAREERSITE','campusUrl':'empty','companyId':'15470'}, timeout=(5,15))
+            record = response.json() if response.status_code == 200 else {}
+            if record.get('jobUrl') == slug and str(record.get('companyId')) == '15470':
+                low, high = record.get('minYrsOfExperience'), record.get('maxYrsOfExperience')
+                if all(isinstance(v,(int,float)) and not isinstance(v,bool) for v in (low,high)) and 0 <= low <= high <= 35:
+                    record = {**record,'minimumExperienceInYears':low,'maximumExperienceInYears':high}
+                details = details_from_record(record)
+                if details.get('description'):return {**details,'description_source':endpoint}
+        except (requests.RequestException, ValueError, TypeError):
+            pass
     if parsed.hostname == "higher.gs.com":
         identifier = re.search(r"/roles/(\d+)", parsed.path)
         if identifier:
@@ -342,6 +380,17 @@ def _fetch_details(url):
             soup = BeautifulSoup(response.text, "html.parser")
             final_url = response.url if isinstance(getattr(response,'url',None),str) else candidate
             page = urlparse(final_url)
+            if parsed.hostname == 'jobs.ubs.com':
+                from urllib.parse import parse_qs
+                preload = soup.select_one('input#preLoadJSON[value]')
+                record = json.loads(preload['value']).get('Jobdetails', {}) if preload else {}
+                fields = {str(q.get('VerityZone','')).lower():q.get('AnswerValue') for q in record.get('JobDetailQuestions', [])} if isinstance(record,dict) else {}
+                expected = parse_qs(parsed.query).get('jobid', [''])[0]
+                if expected and str(fields.get('reqid')) == expected:
+                    description = '\n'.join(text(fields.get(key)) for key in ('jobdescription','formtext58','formtext59') if fields.get(key))
+                    if description:
+                        details = details_from_record({'description':description,'location':', '.join(filter(None, [fields.get('formtext2'),fields.get('formtext23')]))})
+                        return {**details,'description_source':candidate}
             if parsed.hostname == "careers.zohocorp.com":
                 for records in inline_job_data(soup):
                     for row in records if isinstance(records, list) else []:
