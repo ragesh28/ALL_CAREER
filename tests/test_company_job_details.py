@@ -9,6 +9,28 @@ from scripts.company_job_details import details_from_record, fetch_details, jobs
 
 
 class CompanyDetailsTests(unittest.TestCase):
+    def test_ubs_description_includes_skills_and_does_not_treat_updated_date_as_posted(self):
+        from html import escape
+        fields=[{'VerityZone':'reqid','AnswerValue':'123'}, {'VerityZone':'jobdescription','AnswerValue':'Build reliable systems.'},
+                {'VerityZone':'formtext59','AnswerValue':'Requires at least 5 years of experience.'},
+                {'VerityZone':'formtext2','AnswerValue':'Pune'}, {'VerityZone':'formtext23','AnswerValue':'India'},
+                {'VerityZone':'lastupdated','AnswerValue':'04-Dec-2026'}]
+        preload={'Jobdetails':{'JobDetailQuestions':fields}}
+        html='<input id="preLoadJSON" value="'+escape(json.dumps(preload))+'">'
+        response=Mock(status_code=200,headers={'Content-Type':'text/html'},text=html)
+        with patch('scripts.company_job_details.requests.get',return_value=response):
+            details=fetch_details('https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?jobid=123')
+        self.assertIn('5 years',details['description']);self.assertEqual(details['location'],'Pune, India')
+        self.assertNotIn('date_posted',details)
+
+    def test_cult_details_use_the_public_job_specific_contract(self):
+        response=Mock(status_code=200,json=lambda:{'jobUrl':'trainer-55','companyId':15470,'longDescription':'Provide one-to-one fitness coaching.',
+                                                  'minYrsOfExperience':2,'maxYrsOfExperience':5})
+        with patch('scripts.company_job_details.requests.post',return_value=response) as request:
+            details=fetch_details('https://careers.cult.fit/cult/jobview/trainer-55')
+        self.assertEqual(details['description'],'Provide one-to-one fitness coaching.')
+        self.assertEqual(details['experience'],'2-5 years');self.assertEqual(request.call_args.kwargs['json']['jobUrl'],'trainer-55')
+
     def tearDown(self):
         fetch_details.cache_clear()
 

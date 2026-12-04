@@ -79,7 +79,7 @@ def records_from_json(payload, source_url):
     if parsed.hostname == 'public.zwayam.com' and isinstance(payload, dict) and isinstance(payload.get('data'), dict):
         for hit in payload['data'].get('data', []):
             row = hit.get('_source', {}) if isinstance(hit, dict) else {}
-            if not row.get('id') or not row.get('jobTitle') or not row.get('jobUrl'):
+            if str(row.get('companyId')) != '15470' or not row.get('id') or not row.get('jobTitle') or not row.get('jobUrl'):
                 continue
             locations = '; '.join(location_text(place.get('formattedLocation') or place.get('city')) for place in row.get('jobLocationRecord', []) if isinstance(place, dict))
             job = {**details_from_record(row), 'title':text(row['jobTitle']), 'job_id':str(row['id']),
