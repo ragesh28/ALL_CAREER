@@ -52,8 +52,10 @@ def posting_url(url):
         return False
     if not path or path in ("careers", "jobs", "careers/search", "job-search", "search-results", "jobs/india"):
         return False
-    if re.search(r"(?:^|/)(?:job-search|search-jobs|search-results|life-at[^/]*|culture|benefits|teams|saved-jobs)(?:/|$)", path):
+    if re.search(r"(?:^|/)(?:search|searchjobs|jobsearch|job-search|search-jobs|search-results|life-at[^/]*|culture|benefits|teams|saved-jobs)(?:/|$)", path):
         return False
+    if parsed.hostname in ('www.deshawindia.com','deshawindia.com') and re.fullmatch(r'careers/[a-z0-9-]+-\d+',path):
+        return True
     if parsed.hostname == "careers.kula.ai" and re.fullmatch(r"[^/]+/\d+-[^/]+", path):
         return True
     if parsed.hostname == "jobs.smartrecruiters.com" and re.fullmatch(r"[^/]+/\d+(?:-[^/]+)?", path):
@@ -74,6 +76,31 @@ def records_from_json(payload, source_url):
     seen = set()
     parsed = urlsplit(source_url)
     origin = f"{parsed.scheme}://{parsed.netloc}"
+    if parsed.hostname == 'public.zwayam.com' and isinstance(payload, dict) and isinstance(payload.get('data'), dict):
+        for hit in payload['data'].get('data', []):
+            row = hit.get('_source', {}) if isinstance(hit, dict) else {}
+            if not row.get('id') or not row.get('jobTitle') or not row.get('jobUrl'):
+                continue
+            locations = '; '.join(location_text(place.get('formattedLocation') or place.get('city')) for place in row.get('jobLocationRecord', []) if isinstance(place, dict))
+            job = {**details_from_record(row), 'title':text(row['jobTitle']), 'job_id':str(row['id']),
+                   'apply_url':f"https://careers.cult.fit/cult/jobview/{row['jobUrl']}",
+                   'location':locations or location_text(row.get('officeLocation'))}
+            if row.get('jobCreatedDate'):
+                from datetime import datetime, timezone
+                try:job['date_posted'] = datetime.fromtimestamp(float(row['jobCreatedDate']) / 1000, timezone.utc).isoformat()
+                except (ValueError, TypeError, OverflowError, OSError):pass
+            jobs.append(job)
+        return unique_jobs(jobs)
+    if parsed.hostname == 'career.globant.com' and isinstance(payload, dict) and isinstance(payload.get('jobRequisition'), list):
+        for row in payload['jobRequisition']:
+            if not isinstance(row, dict) or not row.get('jobReqId') or not row.get('jobTitle'):
+                continue
+            title = text(row['jobTitle'])
+            # The public site's Share control uses this exact slug and native ID.
+            slug = re.sub(r'-+', '-', re.sub(r'\s+', '-', re.sub(r'[^a-z0-9 -]', '', title.strip().lower())))
+            jobs.append({**details_from_record(row), 'title':title, 'job_id':str(row['jobReqId']),
+                         'apply_url':f"{origin}/job/{slug}/{row['jobReqId']}", 'location':location_text(row.get('location'))})
+        return unique_jobs(jobs)
 
     def visit(value):
         if isinstance(value, list):
@@ -83,8 +110,8 @@ def records_from_json(payload, source_url):
         if not isinstance(value, dict):
             return
         row = value.get("response") if isinstance(value.get("response"), dict) else value
-        title = first(row, ("title", "jobTitle", "Title", "postingTitle", "unifiedStandardTitle", "JobTitle", "Posting_Title", "Job_Opening_Name", "post_title", "name", "text"))
-        link = first(row, ("jobUrl", "jobURL", "postingUrl", "absolute_url", "absoluteUrl", "positionUrl", "canonicalPositionUrl", "careerSiteUrl", "hostedUrl", "apply_url", "apply_job_url", "url", "URL", "$url", "applyUrl", "jcrURL", "externalPath", "DetailUrl", "JobUrl", "ref"))
+        title = first(row, ("title", "jobTitle", "job_title", "jobName", "requisitionTitle", "Title", "postingTitle", "unifiedStandardTitle", "JobTitle", "Posting_Title", "Job_Opening_Name", "post_title", "name", "text"))
+        link = first(row, ("jobUrl", "jobURL", "postingUrl", "absolute_url", "absoluteUrl", "positionUrl", "canonicalPositionUrl", "careerSiteUrl", "hostedUrl", "apply_url", "apply_job_url", "job_link", "job_url", "applyLink", "url", "URL", "$url", "applyUrl", "jcrURL", "externalPath", "DetailUrl", "JobUrl", "ref"))
         identifier = first(row, ("id", "Id", "jobId", "job_id", "jobReqId", "Key", "post_id"))
         if parsed.hostname == "careers.publicissapient.com" and row.get("jobDetailUrl"):
             link = scalar(row["jobDetailUrl"])
@@ -130,7 +157,7 @@ def records_from_json(payload, source_url):
         if title and link and not NAVIGATION.search(title):
             absolute = urljoin(origin + "/", link)
             if posting_url(absolute) and absolute not in seen:
-                location = next((location_text(details_record.get(key)) for key in ("location", "locationsText", "locations", "jobLocation", "PrimaryLocation", "displayLocation", "City", "city", "post_location_name", "jobLocationShort", "sfstd_jobLocation_obj", "address") if location_text(details_record.get(key))), "")
+                location = next((location_text(details_record.get(key)) for key in ("location", "job_location", "JobLocation", "primaryLocation", "locationsText", "locations", "jobLocation", "PrimaryLocation", "displayLocation", "City", "city", "post_location_name", "jobLocationShort", "sfstd_jobLocation_obj", "address") if location_text(details_record.get(key))), "")
                 if not location and '/wday/cxs/' in parsed.path:
                     location = next((text(value) for value in row.get('bulletFields',[]) if confirmed_india_location(text(value))), '')
                 country = row.get("Country") or row.get("Country1") or row.get("country") or row.get("countryName")
@@ -154,12 +181,41 @@ def records_from_json(payload, source_url):
     return jobs
 
 
+def location_node(card):
+    if card is None:return None
+    for node in card.select('[class*="location" i],[itemprop="jobLocation"],.list-item-jobCountry'):
+        if node.name in ('i','svg'):
+            node = node.parent
+        if node and node.get_text(' ',strip=True):return node
+    for label in card.find_all(string=re.compile(r'^\s*(?:Job\s+)?Location\s*:\s*$',re.I)):
+        node = label.parent.parent if label.parent.name in ('span','label','strong','b') else label.parent
+        if node and len(re.sub(r'\s+',' ',node.get_text(' ',strip=True)))<180:return node
+    return None
+
+
 def jobs_from_html(content, page_url):
     soup = BeautifulSoup(content, "html.parser")
     base = soup.select_one("base[href]")
     if base:
         page_url = urljoin(page_url, base["href"])
     jobs = []
+    if urlsplit(page_url).hostname == 'jobs.ubs.com':
+        preload = soup.select_one('input#preLoadJSON[value]')
+        if preload:
+            try:
+                data = json.loads(preload['value'])
+                rows = data.get('searchResultsResponse', {}).get('Jobs', {}).get('Job', [])
+                for row in rows:
+                    fields = {str(q.get('QuestionName','')).lower():q.get('Value') for q in row.get('Questions', [])}
+                    identifier = str(fields.get('reqid') or '')
+                    if not identifier.isdigit() or not fields.get('jobtitle'):
+                        continue
+                    jobs.append({'title':text(fields['jobtitle']), 'job_id':identifier,
+                                 'apply_url':f'https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=JobDetails&jobid={identifier}',
+                                 'location':text(fields.get('location') or fields.get('formtext23'))})
+                if jobs:return unique_jobs(jobs)
+            except (ValueError, TypeError, AttributeError):
+                pass
     for payload in inline_job_data(soup):
         jobs.extend(records_from_json(payload, page_url))
     for script in soup.select('script[type="application/ld+json"],script[type="application/json"],script#__NEXT_DATA__'):
@@ -179,14 +235,22 @@ def jobs_from_html(content, page_url):
     for anchor in soup.select("a[href]"):
         url = urljoin(page_url, anchor.get("href", ""))
         title = anchor.get("aria-label") or anchor.get_text(" ", strip=True)
+        if (urlsplit(page_url).hostname or "").endswith("deshawindia.com"):
+            title = re.sub(r"^icon\s*", "", title)
+            title = re.split(r"\s*:\s+(?:We|You|The|This)\b",title,maxsplit=1)[0].strip()
         title = re.sub(r"^(?:Learn more about|View details for)\s*", "", title, flags=re.I)
-        if not 4 <= len(title) <= 220 or NAVIGATION.search(title) or not posting_url(url):
-            continue
-        heading = anchor.select_one("h2,h3,h4,.job-title")
+        heading = anchor.select_one("h2,h3,h4,.job-title,.title,.name")
         if heading:
             title = heading.get_text(" ", strip=True)
+        title = re.sub(r'\s+', ' ', title).strip()
+        if not 4 <= len(title) <= 220 or NAVIGATION.search(title) or not posting_url(url):
+            continue
         card = anchor.find_parent(["li", "article", "tr"]) or anchor.parent
-        loc = card.select_one('[class*="location"],[itemprop="jobLocation"]') if card else None
+        loc = location_node(card)
+        if not loc and urlsplit(page_url).hostname == 'kearney.recsolu.com':
+            parent = anchor.find_parent(class_='search-results__jobinfo')
+            if parent:
+                loc = parent.select_one('div > span:last-child')
         if urlsplit(page_url).hostname in ('www.atlassian.com','atlassian.com') and card and card.name=='tr':
             cells=card.find_all('td',recursive=False)
             loc=cells[1] if len(cells)==2 else loc
@@ -194,11 +258,38 @@ def jobs_from_html(content, page_url):
             # Avature and other HTML boards wrap title/location in a div, not
             # an article. Stop before a multi-job list or the whole page.
             for parent in list(anchor.parents)[:4]:
-                if sum(posting_url(urljoin(page_url,a.get('href',''))) for a in parent.select('a[href]'))>1:
+                if len({urljoin(page_url,a.get('href','')) for a in parent.select('a[href]') if posting_url(urljoin(page_url,a.get('href',''))) and not NAVIGATION.search(a.get_text(' ',strip=True))})>1:
                     break
-                loc=parent.select_one('[class*="location"],[itemprop="jobLocation"],.list-item-jobCountry')
-                if loc:break
-        jobs.append({"title": title, "apply_url": url, "location": loc.get_text(" ", strip=True) if loc else ""})
+                loc=location_node(parent)
+                if loc:
+                    card=parent
+                    break
+        location = re.sub(r'^(?:Job\s+)?Location\s*:\s*','',loc.get_text(" ", strip=True),flags=re.I) if loc else ''
+        job = {"title":title,"apply_url":url,"location":location_text(re.sub(r"\s+", " ", location).strip())}
+        if card and card.get('data-job-id'):job['job_id']=card['data-job-id']
+        jobs.append(job)
+    return unique_jobs(jobs)
+
+
+def jobs_from_rss(content, source_url):
+    from xml.etree import ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    try:root = ET.fromstring(content)
+    except ET.ParseError as error:raise ValueError('Invalid public jobs feed') from error
+    if root.tag.split('}')[-1] != 'rss' or root.find('channel') is None:raise ValueError('Not a public RSS job feed')
+    jobs = []
+    for item in root.iter('item'):
+        row = {child.tag.split('}')[-1]:child.text or '' for child in item}
+        if not row.get('title') or not row.get('link'):continue
+        location = row.get('location','')
+        if re.search(r',\s*IN(?:\s*,|\s*$)',location):location += ', India'
+        job = {'title':row['title'],'apply_url':urljoin(source_url,row['link']),'location':location}
+        if row.get('guid'):job['job_id']=row['guid']
+        if row.get('description'):job['description']=row['description']
+        if row.get('pubDate'):
+            try:job['date_posted']=parsedate_to_datetime(row['pubDate']).date().isoformat()
+            except (ValueError,TypeError):pass
+        jobs.append(job)
     return unique_jobs(jobs)
 
 

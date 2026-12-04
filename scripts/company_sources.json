@@ -89,8 +89,14 @@
   },
   {
     "company": "Alstom",
-    "career_url": "https://jobsearch.alstom.com/search/?q=India",
-    "feeds": [],
+    "career_url": "https://jobsearch.alstom.com/search/?q=&locationsearch=India",
+    "feeds": [
+      {
+        "url": "https://jobsearch.alstom.com/search/?q=&locationsearch=India",
+        "method": "GET",
+        "format": "html"
+      }
+    ],
     "browser_verified": false,
     "prefer_verified": false
   },
@@ -277,7 +283,13 @@
   {
     "company": "BMW",
     "career_url": "https://www.bmwgroup.jobs/en.html",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://jobs.bmwgroup.com/sitemal.xml",
+        "method": "GET",
+        "format": "rss"
+      }
+    ],
     "browser_verified": false,
     "prefer_verified": false
   },
@@ -512,17 +524,45 @@
   },
   {
     "company": "Cure.fit",
-    "career_url": "https://careers.cult.fit/",
-    "feeds": [],
+    "career_url": "https://careers.cult.fit/cult/",
+    "feeds": [
+      {
+        "url": "https://public.zwayam.com/jobs/search",
+        "method": "POST",
+        "encoding": "form",
+        "headers": {
+          "Accept": "application/json",
+          "TenantGroupId": "G1"
+        },
+        "payload": {
+          "companyId": "MTU0NzA=",
+          "domain": "careers.cult.fit",
+          "filterCri": {
+            "paginationStartNo": 0,
+            "selectedCall": "sort",
+            "sortCriteria": {
+              "name": "modifiedDate",
+              "isAscending": false
+            },
+            "anyOfTheseWords": ""
+          }
+        }
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Danfoss",
     "career_url": "https://jobs.danfoss.com/",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://jobs.danfoss.com/sitemal.xml",
+        "format": "rss"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Databricks",
@@ -691,7 +731,7 @@
     "career_url": "https://www.fortinet.com/corporate/careers",
     "feeds": [
       {
-        "url": "https://edel.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=CX_2001,limit=25,sortBy=POSTING_DATES_DESC",
+        "url": "https://edel.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=CX_2001,limit=100,sortBy=POSTING_DATES_DESC,keyword=India",
         "method": "GET"
       }
     ],
@@ -919,8 +959,18 @@
   },
   {
     "company": "John Deere",
-    "career_url": "https://jobs.deere.com/search/?q=India",
-    "feeds": [],
+    "career_url": "https://jobs.deere.com/search/?q=&locationsearch=India",
+    "feeds": [
+      {
+        "url": "https://jobs.deere.com/sitemal.xml",
+        "format": "rss"
+      },
+      {
+        "url": "https://jobs.deere.com/search/?q=&locationsearch=India",
+        "method": "GET",
+        "format": "html"
+      }
+    ],
     "browser_verified": false,
     "prefer_verified": false
   },
@@ -983,8 +1033,13 @@
   },
   {
     "company": "KPMG",
-    "career_url": "https://kpmg.com/in/en/home/careers.html",
-    "feeds": [],
+    "career_url": "https://kpmg.com/in/en/careers.html",
+    "feeds": [
+      {
+        "url": "https://ejgk.fa.em2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=CX_3,limit=25,sortBy=POSTING_DATES_DESC",
+        "method": "GET"
+      }
+    ],
     "browser_verified": false,
     "prefer_verified": false
   },
@@ -1435,7 +1490,12 @@
   {
     "company": "Riot Games",
     "career_url": "https://www.riotgames.com/en/work-with-us/jobs",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://boards-api.greenhouse.io/v1/boards/riotgames/jobs?content=true",
+        "method": "GET"
+      }
+    ],
     "browser_verified": false,
     "prefer_verified": false
   },
@@ -1599,10 +1659,16 @@
   },
   {
     "company": "Societe Generale",
-    "career_url": "https://careers.societegenerale.com/en/job-offers",
-    "feeds": [],
+    "career_url": "https://careers.societegenerale.com/en/Technical/all-job-offers",
+    "feeds": [
+      {
+        "url": "https://careers.societegenerale.com/en/Technical/all-job-offers",
+        "format": "html",
+        "http_client": "browser_tls"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Sony",
@@ -1725,10 +1791,15 @@
   },
   {
     "company": "Toyota",
-    "career_url": "https://www.toyotabharat.com/careers/",
-    "feeds": [],
+    "career_url": "https://careers.toyotabharat.com/viewalljobs/",
+    "feeds": [
+      {
+        "url": "https://careers.toyotabharat.com/sitemal.xml",
+        "format": "rss"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Turing",
@@ -1818,8 +1889,12 @@
         "payload": {
           "limit": 20,
           "offset": 0,
-          "searchText": "India",
-          "appliedFacets": {}
+          "searchText": "VMware",
+          "appliedFacets": {
+            "locationCountry": [
+              "c4f78be1a8f14da0ab49ce1162348a5e"
+            ]
+          }
         }
       }
     ],
@@ -1828,8 +1903,14 @@
   },
   {
     "company": "Volkswagen",
-    "career_url": "https://www.volkswagen-group.com/en/careers-15757",
-    "feeds": [],
+    "career_url": "https://jobs.volkswagen-group.com/",
+    "feeds": [
+      {
+        "url": "https://jobs.volkswagen-group.com/sitemal.xml",
+        "method": "GET",
+        "format": "rss"
+      }
+    ],
     "browser_verified": false,
     "prefer_verified": false
   },
@@ -1922,7 +2003,12 @@
   {
     "company": "ZS Associates",
     "career_url": "https://jobs.zs.com/",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://jobs.zs.com/api/jobs?country=India&limit=100&page=1",
+        "method": "GET"
+      }
+    ],
     "browser_verified": false,
     "prefer_verified": false
   },
@@ -1937,5 +2023,91 @@
     ],
     "browser_verified": false,
     "prefer_verified": true
+  },
+  {
+    "company": "S&P Global",
+    "career_url": "https://careers.spglobal.com/jobs",
+    "feeds": [
+      {
+        "url": "https://careers.spglobal.com/api/jobs?country=India&limit=100&page=1",
+        "method": "GET"
+      }
+    ]
+  },
+  {
+    "company": "BlackRock",
+    "career_url": "https://careers.blackrock.com/search-jobs/India/45831/2/1269750/22/79/50/2",
+    "feeds": [
+      {
+        "url": "https://careers.blackrock.com/search-jobs/India/45831/2/1269750/22/79/50/2",
+        "method": "GET",
+        "format": "html",
+        "http_client": "browser_tls"
+      }
+    ]
+  },
+  {
+    "company": "Alvarez & Marsal",
+    "career_url": "https://careers.alvarezandmarsal.com/search/jobs?location_country=India&ns_location=India&page=1",
+    "feeds": [
+      {
+        "url": "https://careers.alvarezandmarsal.com/search/jobs?location_country=India&ns_location=India&page=1",
+        "format": "html",
+        "http_client": "browser_tls"
+      }
+    ],
+    "browser_verified": false,
+    "prefer_verified": true
+  },
+  {
+    "company": "Globant",
+    "career_url": "https://career.globant.com/",
+    "feeds": [
+      {
+        "url": "https://career.globant.com/api/sap/job-requisition-v1",
+        "method": "POST",
+        "payload": {
+          "page": 1,
+          "q": "",
+          "country": [
+            "IN"
+          ],
+          "deparment": []
+        }
+      }
+    ],
+    "prefer_verified": true,
+    "browser_verified": false
+  },
+  {
+    "company": "Kearney",
+    "career_url": "https://kearney.recsolu.com/job_boards/1",
+    "feeds": [
+      {
+        "url": "https://kearney.recsolu.com/job_boards/EPd41qlA4_03IncZMnWyRQ/search?query=&filters=12213&page_number=1",
+        "format": "html_json"
+      }
+    ],
+    "prefer_verified": true,
+    "browser_verified": false
+  },
+  {
+    "company": "UBS",
+    "career_url": "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=searchResults&SearchType=linkquery&LinkID=5746",
+    "feeds": [
+      {
+        "url": "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=searchResults&SearchType=linkquery&LinkID=5746",
+        "format": "html"
+      }
+    ],
+    "prefer_verified": true,
+    "browser_verified": false
+  },
+  {
+    "company": "Mercedes-Benz",
+    "career_url": "https://jobs.mercedes-benz.com/en?PositionFormattedDescription.Content=india",
+    "feeds": [],
+    "browser_verified": false,
+    "prefer_verified": false
   }
 ]

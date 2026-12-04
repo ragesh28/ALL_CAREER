@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 import json
 from pathlib import Path
 import tempfile
@@ -10,6 +10,46 @@ from scripts.admin_company_metrics import build_metrics, report_from_log, workfl
 
 
 class CompanyMonitorTests(unittest.TestCase):
+    def test_newer_verified_success_clears_a_company_from_attention_automatically(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);self.fixture(root)
+            now=datetime.now(timezone.utc)
+            failed={'workflow_run_id':'1','workflow_file':'check_company_sources.yml','updated_at':(now-timedelta(hours=1)).isoformat(),
+                    'companies':[{'company':'Google','status':'http_error','http_status':403}]}
+            fixed={'workflow_run_id':'2','workflow_file':'check_company_sources.yml','updated_at':now.isoformat(),
+                   'companies':[{'company':'Google','status':'ok','india_jobs':3,'returned_records':3}]}
+            report=build_monitor(root,[failed,fixed])
+            google=next(row for row in report['companies'] if row['company']=='Google')
+            self.assertEqual(google['category'],'working');self.assertEqual(google['recovered_at'],now.isoformat())
+            self.assertEqual(report['source_failures'],[]);self.assertEqual(report['counts']['recovered_companies'],1)
+
+    def test_slow_old_run_cannot_override_a_newer_company_observation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);self.fixture(root)
+            now=datetime.now(timezone.utc)
+            reports=[{'workflow_run_id':str(i),'workflow_file':'check_company_sources.yml','updated_at':(now+timedelta(minutes=i)).isoformat(),
+                      'companies':[{'company':'Google','checked_at':(now-timedelta(hours=i)).isoformat(),
+                                    'status':'ok' if i==0 else 'http_error','india_jobs':2 if i==0 else 0}]} for i in (0,1)]
+            report=build_monitor(root,reports)
+            self.assertEqual(next(row for row in report['companies'] if row['company']=='Google')['category'],'working')
+            self.assertEqual(report['source_failures'],[])
+
+    def test_two_boards_for_one_company_remain_separate_routes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);self.fixture(root)
+            report=build_monitor(root,[{'workflow_run_id':'3','workflow_file':'example.yml','updated_at':datetime.now(timezone.utc).isoformat(),
+                'companies':[{'company':'Google','board_id':'one','status':'ok','india_jobs':2},
+                             {'company':'Google','board_id':'two','status':'http_error','http_status':404}]}])
+            google=next(row for row in report['companies'] if row['company']=='Google')
+            self.assertEqual(len(google['checks']),2);self.assertEqual(report['source_failures'],[])
+            self.assertEqual(len(report['alternate_route_failures']),1)
+
+    def test_no_india_or_empty_status_requires_a_complete_collection(self):
+        self.assertEqual(classify_source({'status':'no_india_listings','complete_snapshot':True})[0],'no_india_listings')
+        self.assertEqual(classify_source({'status':'no_india_listings','complete_snapshot':False})[0],'needs_review')
+        self.assertEqual(classify_source({'status':'empty_confirmed','complete_snapshot':False})[0],'needs_review')
+        self.assertEqual(classify_source({'status':'ok'})[0],'needs_review')
+
     def test_zero_deletion_runs_do_not_erase_the_days_previous_expiries(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);self.fixture(root)

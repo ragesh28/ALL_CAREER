@@ -91,11 +91,15 @@ def classify_source(row):
     if provider:
         return 'provider_issue','Collection is waiting for a proxy/provider.'
     if status in ('ok','browser_ok','working','success','collected') or status=='partial' and row.get('india_jobs',0)>0:
-        if row.get('returned_records',row.get('india_jobs')) == 0:
+        if not isinstance(row.get('india_jobs',row.get('returned_records')), (int, float)) or row.get('india_jobs',row.get('returned_records',0)) <= 0:
             return 'needs_review','The reader reported success without usable job records.'
         return 'working','The reader returned India jobs; collection is partial.' if status=='partial' else 'The reader returned jobs.'
+    if status == 'no_india_listings' and row.get('complete_snapshot'):
+        return 'no_india_listings','The complete public feed works, but advertises no India-tagged openings.'
     if status in ('empty_confirmed','no_openings'):
-        return 'no_openings','A complete collection confirmed no current openings.'
+        if row.get('complete_snapshot'):
+            return 'no_openings','A complete collection confirmed no current openings.'
+        return 'needs_review','An empty sample does not confirm that the whole board has no openings.'
     if status in ('blocked','rate_limited','http_error','endpoint_error','invalid_configuration') or row.get('http_status') in (401,403,404,410,429,500,502,503):
         return 'source_error', {'blocked':'The source reported blocking.','rate_limited':'The source rate-limited collection.',
                 'invalid_configuration':'The source configuration needs attention.'}.get(status,'The source request failed.')
@@ -195,6 +199,7 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
     reports = run_reports(root) + list(extra_reports)
     workflow_by_run = {str(w.get('runId')):w.get('workflowFile') for w in workflows if w.get('runId')}
     results = {}
+    failure_history = {}
     for report in sorted(reports,key=lambda r:r.get('updated_at') or r.get('started_at') or ''):
         run_id = str(report.get('workflow_run_id',''))
         workflow = workflow_by_run.get(run_id) or report.get('workflow_file') or ('big_company_scraper_2.yml' if not report.get('workflow') else '')
@@ -206,11 +211,16 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
                 continue
             checked = raw.get('checked_at') or report.get('updated_at') or report.get('started_at')
             category, explanation = classify_source(raw)
-            row = {k:raw[k] for k in ('status','http_status','india_jobs','returned_records','new_jobs','existing_jobs','old_jobs','descriptions_read','ai_enriched','known_ai_skipped','complete_snapshot','source') if k in raw}
+            row = {k:raw[k] for k in ('status','http_status','india_jobs','returned_records','new_jobs','existing_jobs','old_jobs','descriptions_read','ai_enriched','known_ai_skipped','complete_snapshot','source','board_id','route_id') if k in raw}
             row.update(category=category,explanation=explanation,checked_at=checked,workflow=workflow,run_id=run_id,
                        stale=not timestamp(checked) or now-timestamp(checked)>timedelta(hours=72),
                        run_url=f'https://github.com/ragesh28/ALL_CAREER/actions/runs/{run_id}' if run_id.isdigit() else '')
-            results[(key,workflow)] = row
+            route = (key,workflow,str(raw.get('board_id') or raw.get('route_id') or ''))
+            previous = results.get(route)
+            if not previous or (timestamp(checked) or datetime.min.replace(tzinfo=timezone.utc)) >= (timestamp(previous.get('checked_at')) or datetime.min.replace(tzinfo=timezone.utc)):
+                results[route] = row
+            if category in ('source_error','needs_review') and timestamp(checked):
+                failure_history.setdefault(key,[]).append(row)
     catalog = read(root/'workday_scraper/big_company_jobs.json',[])
     saved = Counter(canonical_company(row.get('company')) for row in catalog)
     overdue = 0
@@ -221,16 +231,17 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
         overdue += bool(dates and (today-min(dates)).days>=30)
         description_rows += any(k.lower() in ('description','job_description','jobdescription','descriptionhtml') for k in row)
     for key,row in registry.items():
-        checks = [check for (company,_),check in results.items() if company==key]
+        checks = [check for (company,_,_),check in results.items() if company==key]
         fresh = [check for check in checks if not check['stale']]
         effective = fresh or []
-        if any(check['category']=='working' for check in effective):
-            selected = max((check for check in effective if check['category']=='working'),key=lambda c:c.get('checked_at') or '')
+        if any(check['category'] in ('working','no_openings','no_india_listings') for check in effective):
+            selected = max((check for check in effective if check['category'] in ('working','no_openings','no_india_listings')),key=lambda c:c.get('checked_at') or '')
         elif effective:
             selected = max(effective,key=lambda c:c.get('checked_at') or '')
         else:
             selected = {'category':'not_checked','explanation':'No collection result in the last 72 hours.','checked_at':None,'status':'not_checked'}
-        row.update(selected,checks=checks,saved_jobs=saved[row['company']])
+        recovered = selected['category'] in ('working','no_openings','no_india_listings') and any(timestamp(item['checked_at']) < timestamp(selected.get('checked_at')) for item in failure_history.get(key,[]))
+        row.update(selected,checks=checks,saved_jobs=saved[row['company']],recovered_at=selected.get('checked_at') if recovered else None)
     history_entries = expired_ids = 0
     for path in (root/'data/company_job_history').glob('*.json'):
         entries = read(path,{}).get('entries',{})
@@ -242,13 +253,13 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
     counts = dict(Counter(row['category'] for row in companies))
     failures = [{'company':row['company'],**check} for row in companies for check in row['checks']
                 if not check['stale'] and check['category'] in ('source_error','needs_review')]
-    working = {row['company'] for row in companies if row['category'] in ('working','no_openings')}
+    working = {row['company'] for row in companies if row['category'] in ('working','no_openings','no_india_listings')}
     source_failures = [check for check in failures if check['company'] not in working]
     alternate_failures = [check for check in failures if check['company'] in working]
     counts.update(companies=len(companies),configured_companies=sum(bool(row.get('configured')) for row in companies),
                   catalog_only_companies=sum(not row.get('configured') for row in companies),
                   saved_jobs=len(catalog),source_issues=sum(counts.get(category,0) for category in ('source_error','needs_review')),
-                  provider_issues=len(issues),alternate_route_issues=len(alternate_failures))
+                  provider_issues=len(issues),alternate_route_issues=len(alternate_failures),recovered_companies=sum(bool(row.get('recovered_at')) for row in companies))
     return {'schema_version':2,'generatedAt':now.isoformat(),'companies':companies,'counts':counts,'source_failures':source_failures,
             'alternate_route_failures':alternate_failures,
             'ai':ai_profiles(read(root/'data/company_scraper2/ai_status.json',{})),

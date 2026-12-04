@@ -17,9 +17,11 @@ def check(companies, root='.'):
     def one(name):
         before=time.monotonic()
         try:
-            jobs=scrape_verified_company(name,50,allow_browser=False,include_details=False,budget=45)
-            row={'company':name,'status':'ok' if jobs else 'no_usable_sample','india_jobs':len(jobs),
-                 'returned_records':len(jobs),'complete_snapshot':False,'checked_at':datetime.now(timezone.utc).isoformat(),
+            result=scrape_verified_company(name,50,allow_browser=False,include_details=False,budget=45,with_evidence=True)
+            jobs=result['jobs']
+            row={'company':name,'status':result['status'],'india_jobs':len(jobs),
+                 'returned_records':result['returned_records'],'complete_snapshot':result['complete_snapshot'],
+                 'http_status':result['http_status'],'attempts':result['attempts'],'checked_at':datetime.now(timezone.utc).isoformat(),
                  'source':'Shared official public readers','seconds':round(time.monotonic()-before,1)}
         except Exception as error:
             row={'company':name,'status':'reader_error','note':type(error).__name__,

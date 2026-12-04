@@ -106,6 +106,7 @@ def run(configs, root, max_seconds=20700, browser=True, max_jobs=None):
         processed = set(checkpoint['processed_ids'])
         result = scrape_board(config,budget=min(180,max(1,max_seconds-(time.monotonic()-started)-30)),browser=browser)
         entry = {'company':config['company'], 'board_id':board_id, 'status':result.status,
+                 'checked_at':datetime.now(timezone.utc).isoformat(),
                  'http_status':result.http_status, 'returned_records':result.returned, 'india_jobs':len(result.jobs),
                  'complete_snapshot':result.complete, 'new_jobs':0,'existing_jobs':0,'old_jobs':0,
                  'descriptions_read':0,'ai_enriched':0,'locations':{},'walkins':0,'note':result.note,'known_ai_skipped':0}
