@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1352014,
+  "total_jobs": 1352747,
   "sources": {
-    "naukri": 406482,
+    "naukri": 407215,
     "linkedin": 354491,
     "timesjobs": 169057,
     "indeed": 135596,
@@ -294,19 +294,19 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 283036,
-    "mumbai": 175630,
-    "delhi": 144800,
-    "chennai": 144976,
-    "hyderabad": 132302,
-    "pune": 110836,
-    "noida": 65518,
-    "ahmedabad": 51263,
-    "kolkata": 47291,
+    "bangalore": 283228,
+    "mumbai": 175727,
+    "delhi": 144882,
+    "chennai": 145082,
+    "hyderabad": 132342,
+    "pune": 110920,
+    "noida": 65555,
+    "ahmedabad": 51287,
+    "kolkata": 47312,
     "all_india": 23242,
-    "coimbatore": 27642,
-    "kochi": 21075,
-    "remote": 12508,
+    "coimbatore": 27666,
+    "kochi": 21084,
+    "remote": 12522,
     "jaipur": 10884,
     "maharashtra": 13812,
     "indore": 6778,
@@ -331,7 +331,7 @@
     "telangana": 6051,
     "ka": 505,
     "post_bangalore": 357,
-    "panchkula": 420,
+    "panchkula": 421,
     "bhopal": 585,
     "mh": 406,
     "vadodara": 655,
@@ -558,7 +558,7 @@
     "ambernath": 1,
     "chenani": 1,
     "ernakulamkakkanad": 3,
-    "hybrid_hybrid": 17,
+    "hybrid_hybrid": 19,
     "dubai": 16,
     "ambattur": 8,
     "united_states": 3,
@@ -1553,5 +1553,5 @@
     "vikram_nagar": 1,
     "santa_inez": 1
   },
-  "generated_at": "2026-12-05T19:03:40.748149"
+  "generated_at": "2026-12-05T21:10:38.742228"
 }
