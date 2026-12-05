@@ -1,41 +1,41 @@
 {
-  "run_id": "47475059100",
-  "updated_at": "2026-12-05T09:39:59.247136",
+  "run_id": "47505484023",
+  "updated_at": "2026-12-05T15:34:57.984887",
   "portals": {
     "apna": {
-      "scraped_total": 7111,
-      "new_stored_total": 100,
-      "requests_total": 771,
+      "scraped_total": 7780,
+      "new_stored_total": 232,
+      "requests_total": 666,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-mumbai"
+        "requests": 3,
+        "scraped": 35,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/business-development-manager-jobs-in-chennai"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 394,
+      "requests_total": 343,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-mumbai/"
+        "url": "https://www.workindia.in/business-development-manager-jobs-in-chennai/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 394,
+      "requests_total": 343,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-mumbai"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/business-development-manager-jobs-in-chennai"
       }
     }
   }
