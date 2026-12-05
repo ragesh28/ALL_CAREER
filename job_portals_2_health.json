@@ -1,41 +1,41 @@
 {
-  "run_id": "47505484023",
-  "updated_at": "2026-12-05T15:34:57.984887",
+  "run_id": "47537132539",
+  "updated_at": "2026-12-05T19:03:16.976148",
   "portals": {
     "apna": {
-      "scraped_total": 7780,
-      "new_stored_total": 232,
-      "requests_total": 666,
+      "scraped_total": 4383,
+      "new_stored_total": 137,
+      "requests_total": 452,
       "last_probe": {
-        "requests": 3,
-        "scraped": 35,
+        "requests": 2,
+        "scraped": 24,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/business-development-manager-jobs-in-chennai"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 343,
+      "requests_total": 208,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/business-development-manager-jobs-in-chennai/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 343,
+      "requests_total": 208,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/business-development-manager-jobs-in-chennai"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
