@@ -1,0 +1,32 @@
+{
+  "workflow_run_number": "1142",
+  "workflow_run_id": "47478632982",
+  "timestamp": "2026-12-05T04:39:59.625169",
+  "runtime_minutes": 5.49,
+  "messages_processed": 23,
+  "new_jobs_stored": 12,
+  "skipped_jobs_count": 2,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 7,
+  "text_messages_processed": 16,
+  "stored_locations": {
+    "Unknown": 5,
+    "Noida, Hyderabad, GIFT City, Chennai": 1,
+    "Pune": 1,
+    "Remote": 1,
+    "Hyderabad": 1,
+    "Mumbai (Hybrid)": 1,
+    "Bengaluru, Karnataka, India": 1,
+    "Bangalore, India": 1
+  },
+  "stored_walkins": 2,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "freshershunt",
+      "msg_id": 31488,
+      "text": "🚀 𝗙𝗥𝗘𝗘 𝗗𝗲𝘃𝗢𝗽𝘀 𝗪𝗼𝗿𝗸𝘀𝗵𝗼𝗽 𝗯𝘆 𝗜𝗻𝗱𝘂𝘀𝘁𝗿𝘆 𝗘𝘅𝗽𝗲𝗿𝘁𝘀! ⚙️\n\n💸 𝗖𝗼𝘀𝘁: ₹0 (100% FREE!)\n\n📅 𝗗𝗮𝘁𝗲: 5th December 2026\n⏰ 𝗧𝗶𝗺𝗲: 7:00 PM\n🌐 𝗠𝗼𝗱𝗲: Online\n\n🎯 𝗘𝗹𝗶𝗴𝗶𝗯𝗶𝗹𝗶𝘁𝘆: Freshers, Graduates & Working Professionals\n\n🔗 𝗥𝗲𝗴𝗶𝘀𝘁𝗲𝗿 𝗡𝗼𝘄 (𝗙𝗥𝗘𝗘) 👇\nhttps://rebrand.ly/p6baqyq\n\n⚡ 𝗗𝗼𝗻'𝘁 𝗠𝗶𝘀𝘀 𝗧𝗵𝗶𝘀 𝗢𝗽𝗽𝗼𝗿𝘁𝘂𝗻𝗶𝘁𝘆!",
+      "timestamp": "2026-12-05T04:33:13+00:00"
+    }
+  ]
+}
