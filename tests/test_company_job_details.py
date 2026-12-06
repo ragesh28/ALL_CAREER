@@ -9,6 +9,21 @@ from scripts.company_job_details import details_from_record, fetch_details, jobs
 
 
 class CompanyDetailsTests(unittest.TestCase):
+    def test_query_based_postings_cannot_borrow_a_related_jobs_description(self):
+        records=[{'@type':'JobPosting','url':'https://careers.snap.com/job?id=OTHER','description':'Wrong related job'},
+                 {'@type':'JobPosting','url':'https://careers.snap.com/job?id=R1234','description':'Correct job description'}]
+        response=Mock(status_code=200,headers={'Content-Type':'text/html'},text='<script type="application/ld+json">'+json.dumps(records)+'</script>')
+        with patch('scripts.company_job_details.requests.get',return_value=response):
+            details=fetch_details('https://careers.snap.com/job?id=R1234&lang=en-US')
+        self.assertEqual(details['description'],'Correct job description')
+
+    def test_reviewed_html_career_details_use_the_same_compatible_transport(self):
+        url='https://careers.blackrock.com/job/1234/engineer'
+        response=Mock(status_code=200,url=url,headers={'Content-Type':'text/html'},text='<script type="application/ld+json">'+json.dumps({'@type':'JobPosting','url':url,'description':'Full duties and requirements'})+'</script>')
+        with patch('scripts.company_job_details.public_request',return_value=response) as request:
+            self.assertEqual(fetch_details(url)['description'],'Full duties and requirements')
+        request.assert_called_once()
+
     def test_makemytrip_detail_contract_preserves_explicit_experience(self):
         response=Mock(status_code=200,json=lambda:{'data':{'group_company':'MakeMyTrip (India) Limited',
             'job_decription':'Build reliable data products.','experience_from':'4','experience_to':'6'}})

@@ -183,7 +183,9 @@
     "company_website": "https://www.globallogic.com",
     "group": "new_35",
     "board_id": "globallogic",
-    "company_logo": "https://ragesh28.github.io/ALL_CAREER/logos/company-scraper2/globallogic.png"
+    "company_logo": "https://ragesh28.github.io/ALL_CAREER/logos/company-scraper2/globallogic.png",
+    "can_confirm_absence": false,
+    "coverage_note": "The legacy SmartRecruiters board does not cover the current corporate India job portal; an empty response cannot confirm no openings."
   },
   {
     "company": "AMD",

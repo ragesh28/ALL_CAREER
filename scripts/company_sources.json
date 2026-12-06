@@ -1820,9 +1820,14 @@
   {
     "company": "TotalEnergies",
     "career_url": "https://jobs.totalenergies.com/en_US/careers/SearchJobs",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://jobs.totalenergies.com/en_US/careers/SearchJobs",
+        "format": "html"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Toyota",

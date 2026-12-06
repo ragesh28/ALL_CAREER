@@ -7,6 +7,16 @@ from scripts.company_sources import scrape_verified_company, fetch_feed_pages, h
 
 
 class SourceRepairTests(unittest.TestCase):
+    def test_empty_legacy_board_does_not_prove_complete_employer_absence(self):
+        from scripts.company_boards import scrape_board
+        config={'company':'Example','ats':'smartrecruiters','endpoint':'https://api.smartrecruiters.com/v1/companies/example/postings',
+                'career_url':'https://example.test/careers','can_confirm_absence':False}
+        response=Mock(status_code=200,headers={'content-type':'application/json'},json=lambda:{'content':[],'totalFound':0})
+        with patch('scripts.company_boards.requests.Session') as session:
+            session.return_value.request.return_value=response
+            result=scrape_board(config)
+        self.assertFalse(result.complete);self.assertNotEqual(result.status,'empty_confirmed')
+
     def test_an_empty_alternate_does_not_authorize_deletion_from_a_partial_live_feed(self):
         config={'company':'Example','career_url':'','feeds':[{'url':'https://boards-api.greenhouse.io/v1/boards/example/jobs'},
               {'url':'https://example.test/jobs','format':'html'}]}
@@ -84,7 +94,7 @@ class SourceRepairTests(unittest.TestCase):
         self.assertEqual([j['location'] for j in jobs],['Chennai, India','Gurugram, India'])
 
     def test_navigation_is_not_a_job_and_posting_links_do_not_capture_neighboring_rows(self):
-        html='<a href="/search/jobs?country=India">India jobs</a><article><h2><a href="/jobs/123-engineer">Engineer</a></h2><span class="job-location">Bengaluru, India</span><a href="/jobs/123-engineer">Apply</a></article>'
+        html='<a href="/search/jobs?country=India">India jobs</a><article><h2><a href="/jobs/123-engineer">Engineer</a></h2><span class="job-location">Bengaluru, India</span><a href="/jobs/123-engineer#apply">Apply</a></article>'
         jobs=jobs_from_html(html,'https://example.test/')
         self.assertEqual(len(jobs),1);self.assertEqual(jobs[0]['title'],'Engineer')
 

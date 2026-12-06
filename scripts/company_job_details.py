@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 DETAIL_KEYS = ("description", "experience", "salary", "job_type", "work_mode",
                "employment_type", "date_posted", "description_source")
 _detail_seconds_used = 0.0
+BROWSER_TLS_HOSTS = frozenset(('careers.blackrock.com', 'careers.alvarezandmarsal.com', 'careers.societegenerale.com'))
 
 
 def is_india_location(location):
@@ -104,7 +105,7 @@ def public_request(method, url, **kwargs):
     """
     response = requests.request(method, url, **kwargs)
     host = urlparse(url).hostname or ""
-    if (host.endswith(".myworkdayjobs.com") or host in ("careers.blackrock.com","careers.alvarezandmarsal.com","careers.societegenerale.com")) and response.status_code in (403, 429) and not response.headers.get("Retry-After"):
+    if (host.endswith(".myworkdayjobs.com") or host in BROWSER_TLS_HOSTS) and response.status_code in (403, 429) and not response.headers.get("Retry-After"):
         try:
             from curl_cffi import requests as browser_http
             alternate_options = dict(kwargs)
@@ -278,7 +279,7 @@ def _fetch_details(url):
         identifier = parsed.path.split('/opportunity/',1)[1].split('/')[0]
         try:
             endpoint = 'https://careers.makemytrip.com/api/jobDetails'
-            response = requests.get(endpoint, params={'jobId':identifier}, headers={'Accept':'application/json'}, timeout=(5,15))
+            response = requests.get(endpoint, params={'jobId':identifier}, headers={**headers,'Accept':'application/json'}, timeout=(5,15))
             record = response.json().get('data', {}) if response.status_code == 200 else {}
             if isinstance(record,dict) and 'makemytrip' in str(record.get('group_company','')).lower():
                 details = details_from_record({**record, 'description':record.get('job_decription','')})
@@ -353,7 +354,8 @@ def _fetch_details(url):
             candidates.insert(0, f"https://{parsed.netloc}/wday/cxs/{tenant}/{site}/" + "/".join(parts[idx:]))
     for candidate in candidates:
         try:
-            if (urlparse(candidate).hostname or "").endswith(".myworkdayjobs.com"):
+            candidate_host = urlparse(candidate).hostname or ''
+            if candidate_host.endswith('.myworkdayjobs.com') or candidate_host in BROWSER_TLS_HOSTS:
                 response = public_request("GET", candidate, headers=headers, timeout=(5, 15))
             else:
                 response = requests.get(candidate, headers=headers, timeout=(5, 15))
@@ -425,8 +427,14 @@ def _fetch_details(url):
                 try:
                     for job in _jobpostings(json.loads(script.string or script.get_text())):
                         # Avoid borrowing a different job's description from list pages.
-                        if job.get("url") and str(job["url"]).split("?")[0].rstrip("/") not in {target.split("?")[0].rstrip("/") for target in (url,final_url)}:
-                            continue
+                        if job.get('url'):
+                            from urllib.parse import parse_qsl
+                            actual = urlparse(str(job['url']))
+                            targets = [urlparse(target) for target in (url,final_url)]
+                            identity_keys = {'id','jobid','job','reqid','requisitionid','pid','gh_jid'}
+                            def query_ids(parsed_url):return {key.lower():value for key,value in parse_qsl(parsed_url.query) if key.lower() in identity_keys}
+                            if not any(actual.netloc == target.netloc and actual.path.rstrip('/') == target.path.rstrip('/') and query_ids(actual) == query_ids(target) for target in targets):
+                                continue
                         details = details_from_record(job)
                         if details.get("description"):
                             return {**details, "description_source": candidate}

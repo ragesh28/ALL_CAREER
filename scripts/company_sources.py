@@ -357,7 +357,7 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         failures = [item for item in attempts if item.get('status') in ('http_error','rate_limited','network_error','parse_error')]
         status = 'ok' if rows else 'no_india_listings' if complete and any(item.get('returned_records',0)>0 for item in complete) else 'empty_confirmed' if complete else failures[-1]['status'] if failures else 'no_usable_sample'
         complete_result = bool(attempts and attempts[-1].get('complete_snapshot') and len(rows) == len(jobs)) if rows else bool(complete)
-        proof = next((item for item in reversed(attempts) if item.get('http_status') == 200),{}) if rows else complete[-1] if complete else next((item for item in reversed(attempts) if item.get('http_status')), {})
+        proof = next((item for item in reversed(attempts) if item.get('http_status') == 200),{}) if rows else complete[-1] if complete else failures[-1] if failures else next((item for item in reversed(attempts) if item.get('http_status')), {})
         return {'jobs':rows,'status':status,'attempts':attempts,'complete_snapshot':complete_result,
                 'returned_records':max(len(rows),sum(item.get('returned_records',0) for item in attempts)),
                 'http_status':proof.get('http_status')}

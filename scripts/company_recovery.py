@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 from scripts.company_job_details import details_from_record, fetch_details, confirmed_india_location, inline_job_data, location_text, normalize_job_links, public_request, text, wipro_details
 
 HEADERS = {"User-Agent": "Mozilla/5.0", "Accept": "application/json,text/html,*/*"}
-NAVIGATION = re.compile(r"^(?:search|guided search|view|browse|all|find|explore|join|sign|learn|skip|career|job alert|privacy|cookie|apply now|read more|current openings|open positions|my saved jobs|saved jobs|\d+ saved jobs)(?:\b|$)", re.I)
+NAVIGATION = re.compile(r"^(?:search|guided search|view|browse|all|find|explore|join|sign|learn|skip|career|job alert|privacy|cookie|apply(?: now)?|read more|current openings|open positions|my saved jobs|saved jobs|\d+ saved jobs)(?:\b|$)", re.I)
 
 
 def safe_url(url):
@@ -85,8 +85,12 @@ def records_from_json(payload, source_url):
             if not row.get('job_id') or not row.get('job_title'):continue
             title = text(row['job_title'])
             slug = re.sub(r'[/\s]', '-', title.lower())
-            jobs.append({'title':title, 'job_id':str(row['job_id']), 'location':location_text(row.get('location')),
-                         'apply_url':f"https://careers.makemytrip.com/prod/opportunity/{row['job_id']}/{quote(slug)}"})
+            job = {'title':title, 'job_id':str(row['job_id']), 'location':location_text(row.get('location')),
+                   'apply_url':f"https://careers.makemytrip.com/prod/opportunity/{row['job_id']}/{quote(slug)}"}
+            low, high = row.get('experience_from'), row.get('experience_to')
+            if str(low).isdigit() and str(high).isdigit() and 0 <= int(low) <= int(high) <= 35:
+                job.update(details_from_record({'title':title,'minimumExperienceInYears':int(low),'maximumExperienceInYears':int(high)}))
+            jobs.append(job)
         return unique_jobs(jobs)
     if parsed.hostname == 'jobs.api.mercedes-benz.com' and isinstance(payload, dict):
         for hit in payload.get('SearchResult', {}).get('SearchResultItems', []):

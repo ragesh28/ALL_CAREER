@@ -275,6 +275,9 @@ def scrape_board(config, max_pages=60, budget=180, browser=False):
             if not following:
                 # HTML and generic browser captures are never claimed to be a complete board.
                 result.complete = config['ats'] not in ('radancy_html','avature_html','trakstar_html','custom_html','brassring','taleo','tata','ramco','verified')
+                if config.get('can_confirm_absence') is False:
+                    result.complete = False
+                    result.note = config.get('coverage_note', 'This board does not establish complete employer coverage')
                 result.status = 'ok' if result.jobs else 'empty_confirmed' if result.complete and (config['ats']=='rss' or 'json' in content_type and (required or config['ats'] in ('lever','gem','rippling'))) else 'empty_or_unparsed'
                 break
             url, body = following
