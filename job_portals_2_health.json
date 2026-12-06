@@ -1,41 +1,41 @@
 {
-  "run_id": "47537132539",
-  "updated_at": "2026-12-05T19:03:16.976148",
+  "run_id": "47603155727",
+  "updated_at": "2026-12-06T09:19:02.506511",
   "portals": {
     "apna": {
-      "scraped_total": 4383,
-      "new_stored_total": 137,
-      "requests_total": 452,
+      "scraped_total": 6585,
+      "new_stored_total": 49,
+      "requests_total": 699,
       "last_probe": {
-        "requests": 2,
-        "scraped": 24,
+        "requests": 4,
+        "scraped": 100,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://apna.co/jobs/data-scientist-jobs-in-pune"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 208,
+      "requests_total": 350,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/data-scientist-jobs-in-pune/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 208,
+      "requests_total": 350,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/data-scientist-jobs-in-pune"
       }
     }
   }
