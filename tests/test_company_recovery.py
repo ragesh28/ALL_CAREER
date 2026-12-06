@@ -95,6 +95,17 @@ class CareerRecoveryTests(unittest.TestCase):
         self.assertEqual(get.call_args.args[0], "https://careers.turing.com/api/v3/job-posts/6192725004")
 
     @patch("scripts.company_job_details.requests.request")
+    def test_compatibility_client_uses_its_matching_browser_user_agent(self, request):
+        request.return_value=Mock(status_code=403,headers={})
+        alternate=Mock();alternate.request.return_value=Mock(status_code=200)
+        import types
+        with patch.dict('sys.modules',{'curl_cffi':types.SimpleNamespace(requests=alternate)}):
+            response=public_request('GET','https://acme.wd1.myworkdayjobs.com/careers',headers={'User-Agent':'Mozilla/5.0'})
+        self.assertEqual(response.status_code,200)
+        self.assertNotIn('User-Agent',alternate.request.call_args.kwargs['headers'])
+        self.assertEqual(alternate.request.call_count,1)
+
+    @patch("scripts.company_job_details.requests.request")
     def test_workday_retry_after_does_not_trigger_another_http_client(self, request):
         response = Mock(status_code=429, headers={"Retry-After": "60"})
         request.return_value = response

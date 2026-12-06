@@ -15,7 +15,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import requests
 
 from scripts.company_job_details import confirmed_india_location, enrich_jobs, public_request
-from scripts.company_recovery import HEADERS, browser_observe, jobs_from_html, public_feeds, records_from_json, safe_url, unique_jobs
+from scripts.company_recovery import HEADERS, jobs_from_html, jobs_from_rss, records_from_json, safe_url, unique_jobs
 
 ROOT = Path(__file__).resolve().parents[1]
 ALIASES = {
@@ -66,6 +66,30 @@ def next_page(feed, payload, count):
         if meta.get("page", 1) >= meta.get("pages", 1):
             return None
         query["page"] = str(int(query.get("page", 1)) + 1)
+    elif parts.hostname == 'career.globant.com' and isinstance(payload.get('jobRequisition'), list):
+        page = int(body.get('page', 1))
+        if page >= payload.get('totalPages', 0):return None
+        body['page'] = page + 1
+    elif parts.hostname == 'public.zwayam.com' and isinstance(payload.get('data'), dict):
+        page = payload['data']
+        if not page.get('hasMoreData'):return None
+        body['filterCri']['paginationStartNo'] = int(body['filterCri'].get('paginationStartNo', 0)) + count
+    elif parts.hostname == 'jobs.api.mercedes-benz.com':
+        criteria = json.loads(query['data'])
+        params = criteria['SearchParameters']
+        start = int(params.get('FirstItem', 1)) + count
+        if not count or start > payload.get('SearchResult', {}).get('SearchResultCountAll', 0):return None
+        params['FirstItem'] = start
+        query['data'] = json.dumps(criteria, separators=(',', ':'))
+    elif parts.hostname == 'kearney.recsolu.com' and isinstance(payload.get('more_requisitions'), bool):
+        if not payload['more_requisitions']:return None
+        query['page_number'] = str(int(query.get('page_number', 1)) + 1)
+    elif '/api/jobs' in parts.path and isinstance(payload.get('jobs'), list) and isinstance(payload.get('totalCount'), (int, float)):
+        page = int(query.get('page', 1))
+        size = int(query.get('limit', 20))
+        if page * size >= payload['totalCount']:
+            return None
+        query['page'] = str(page + 1)
     elif parts.hostname == "careers.wipro.com":
         if payload.get("hasNextPage") is False or not count:
             return None
@@ -96,41 +120,142 @@ def next_page(feed, payload, count):
         query["start"] = str(offset)
     else:
         return None
-    result["url"] = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), ""))
+    result["url"] = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query,safe=",;"), ""))
     return result
 
 
-def fetch_feed_pages(feed, limit=1000, budget=90, session=None):
+def html_next_page(url, content):
+    from bs4 import BeautifulSoup
+    from urllib.parse import urljoin
+    current = urlsplit(url)
+    query = dict(parse_qsl(current.query))
+    choices = []
+    for anchor in BeautifulSoup(content, 'html.parser').select('a[href]'):
+        candidate = urlsplit(urljoin(url, anchor['href']))
+        if candidate.hostname != current.hostname or not (candidate.path == current.path or any(word in candidate.path.lower() for word in ('search','jobs'))):
+            continue
+        params = dict(parse_qsl(candidate.query))
+        for name in ('startrow','jobOffset','page','p'):
+            before, after = query.get(name,'1' if name in ('page','p') else '0'), params.get(name,'')
+            if before.isdigit() and after.isdigit() and int(after)>int(before):
+                choices.append((int(after),candidate.geturl()))
+    return min(choices)[1] if choices else None
+
+
+def complete_json_feed(url, payload):
+    """Only listing contracts with verified totals or an unpaged public array."""
+    parts = urlsplit(url)
+    if isinstance(payload, list):
+        return parts.hostname in ('api.lever.co', 'api.gem.com')
+    if not isinstance(payload, dict):
+        return False
+    if parts.hostname == 'career.globant.com':
+        return isinstance(payload.get('jobRequisition'), list) and isinstance(payload.get('totalPages'), int) and not payload.get('error')
+    if parts.hostname == 'careers.makemytrip.com':
+        return isinstance(payload.get('allJobs'), list)
+    if parts.hostname == 'public.zwayam.com':
+        page = payload.get('data')
+        return payload.get('code') == 200 and isinstance(page, dict) and isinstance(page.get('data'), list) and isinstance(page.get('hasMoreData'), bool)
+    if parts.hostname == 'jobs.api.mercedes-benz.com':
+        page = payload.get('SearchResult')
+        return isinstance(page, dict) and isinstance(page.get('SearchResultItems'), list) and isinstance(page.get('SearchResultCountAll'), int)
+    if parts.hostname == 'kearney.recsolu.com':
+        return isinstance(payload.get('more_requisitions'), bool) and isinstance(payload.get('count_on_page'), int) and isinstance(payload.get('html'), str)
+    if (parts.hostname or '').endswith('greenhouse.io'):
+        return isinstance(payload.get('jobs'), list)
+    if '/wday/cxs/' in parts.path:
+        return isinstance(payload.get('jobPostings'), list) and isinstance(payload.get('total'), int)
+    if parts.hostname == 'api.smartrecruiters.com':
+        return isinstance(payload.get('content'), list) and isinstance(payload.get('totalFound'), int)
+    if 'recruitingCEJobRequisitions' in parts.path:
+        return bool(payload.get('items')) and isinstance(payload['items'][0].get('requisitionList'), list) and isinstance(payload['items'][0].get('TotalJobsCount'), (int, float))
+    if '/api/jobs' in parts.path:
+        return isinstance(payload.get('jobs'), list) and isinstance(payload.get('totalCount'), (int, float))
+    return False
+
+
+def raw_feed_count(payload):
+    if isinstance(payload, list):return len(payload)
+    if not isinstance(payload, dict):return 0
+    if isinstance(payload.get('allJobs'), list):
+        return sum(row.get('post_on_careers_page') == 1 and 'makemytrip' in str(row.get('group_company','')).lower() for row in payload['allJobs'])
+    if isinstance(payload.get('SearchResult'), dict):return len(payload['SearchResult'].get('SearchResultItems', []))
+    for key in ('jobs','jobPostings','content','jobRequisition'):
+        if isinstance(payload.get(key), list):return len(payload[key])
+    if isinstance(payload.get('data'), dict) and isinstance(payload['data'].get('data'), list):
+        return len(payload['data']['data'])
+    if isinstance(payload.get('items'), list):
+        return sum(len(item.get('requisitionList', [])) for item in payload['items'] if isinstance(item, dict))
+    return int(payload.get('count_on_page', 0))
+
+
+def fetch_feed_pages(feed, limit=1000, budget=90, session=None, only_india=False):
     jobs, attempts = [], []
     deadline = time.monotonic() + budget
     current = deepcopy(feed)
     seen = set()
-    requester = session
-    while current and time.monotonic() < deadline and len(jobs) < limit:
+    pages = 0
+    while current and time.monotonic() < deadline and len(jobs) < limit and pages < 100:
+        entry = None
         try:
-            request = requester.request if requester else public_request
-            response = request(current.get("method", "GET"), current["url"], json=current.get("payload"), headers=HEADERS, timeout=(6, min(20, max(1, deadline - time.monotonic()))))
-            entry = {"method": "verified-public-api", "url": safe_url(current["url"]), "http_status": response.status_code}
-            attempts.append(entry)
+            request = session.request if session else public_request
+            request_options = {'headers':{**HEADERS, **current.get('headers', {})}}
+            if current.get('encoding') == 'form':
+                request_options['data'] = {key:json.dumps(value) if isinstance(value, (dict, list)) else value for key,value in current.get('payload', {}).items()}
+            else:
+                request_options['json'] = current.get('payload')
+            if current.get('http_client')=='browser_tls' and not session:
+                from curl_cffi import requests as browser_http
+                def request(method, url, **options):
+                    try:return browser_http.request(method, url, **options)
+                    except browser_http.RequestsError as error:raise requests.RequestException(type(error).__name__) from error
+                request_options['headers'].pop('User-Agent', None)
+                request_options['impersonate'] = 'chrome'
+            response = request(current.get("method", "GET"), current["url"], **request_options, timeout=(6, min(20, max(1, deadline - time.monotonic()))))
+            entry = {"method": "public-html" if current.get('format')=='html' else "verified-public-api", "url": safe_url(current["url"]), "http_status": response.status_code}
+            attempts.append(entry);pages += 1
             if response.status_code != 200:
+                entry['status'] = 'rate_limited' if response.status_code==429 else 'http_error'
                 break
-            payload = response.json()
-            found = records_from_json(payload, current["url"])
-            entry["jobs"] = len(found)
+            if current.get('format')=='rss':
+                found = jobs_from_rss(response.content,response.url)
+                following = None
+                from xml.etree import ElementTree as ET
+                raw_count = len(list(ET.fromstring(response.content).iter('item')))
+                known_shape = len(found) == raw_count
+            elif current.get('format')=='html':
+                found = jobs_from_html(response.text,response.url)
+                following_url = html_next_page(response.url,response.text)
+                following = {**current,'url':following_url} if following_url else None
+                # A rendered first page does not prove an entire board was read.
+                known_shape = False
+                raw_count = len(found)
+            else:
+                payload = response.json()
+                found = jobs_from_html(payload.get('html',''),current['url']) if current.get('format')=='html_json' else records_from_json(payload, current["url"])
+                raw_count = raw_feed_count(payload)
+                following = next_page(current, payload, raw_count)
+                known_shape = complete_json_feed(current['url'], payload) and len(found) == raw_count
+            entry.update(returned_records=len(found),raw_records=raw_count,india_jobs=sum(confirmed_india_location(j.get('location')) for j in found),
+                         complete_snapshot=bool(known_shape and not following),status='ok' if found else 'empty_confirmed' if known_shape else 'parse_error')
             fresh = [job for job in found if job["apply_url"] not in seen]
             if not fresh:
+                if found:entry.update(complete_snapshot=False,status='repeated_page')
                 break
-            jobs.extend(fresh)
             seen.update(job["apply_url"] for job in fresh)
-            current = next_page(current, payload, len(found))
+            jobs.extend(job for job in fresh if not only_india or confirmed_india_location(job.get('location')))
+            if len(jobs) > limit:
+                entry['complete_snapshot'] = False
+            current = following
         except (requests.RequestException, ValueError, TypeError) as error:
-            attempts.append({"method": "verified-public-api", "url": safe_url(current["url"]), "outcome": type(error).__name__})
+            if entry is None:attempts.append({"method": "verified-public-api", "url": safe_url(current["url"]), "status":"network_error", "outcome": type(error).__name__})
+            else:entry.update(status='parse_error' if not isinstance(error,requests.RequestException) else 'network_error',complete_snapshot=False)
             break
     ordered = sorted(unique_jobs(jobs), key=lambda job: confirmed_india_location(job.get("location")), reverse=True)
     return ordered[:limit], attempts
 
 
-def browser_listing(name, url, limit=1000):
+def browser_listing(name, url, limit=1000, search_text='India'):
     """Use a new, unauthenticated context; request further pages in that session."""
     from playwright.sync_api import sync_playwright
     jobs, feeds = [], []
@@ -166,7 +291,7 @@ def browser_listing(name, url, limit=1000):
                     search.wait_for(state='visible',timeout=10000)
                     jobs.clear()
                     feeds.clear()
-                    search.fill('India')
+                    search.fill(search_text)
                     search.press('Enter')
                 except Exception:
                     pass
@@ -214,31 +339,48 @@ def browser_listing(name, url, limit=1000):
     return unique_jobs(jobs)[:limit]
 
 
-def scrape_verified_company(name, limit=1000, allow_browser=True, include_details=True, budget=180):
+def scrape_verified_company(name, limit=1000, allow_browser=True, include_details=True, budget=180, with_evidence=False):
     deadline = time.monotonic()+budget
     config = configuration(name)
     board = next((row for row in board_registry() if row['company'].casefold()==ALIASES.get(name.casefold(),name).casefold()),None)
     if not config and board:
         config = {'company':board['company'],'career_url':board['career_url'],'feeds':[]}
     if not config:
-        return []
+        return {'jobs':[],'status':'invalid_configuration','attempts':[],'complete_snapshot':False,'returned_records':0,'http_status':None} if with_evidence else []
     sample_limit = int(os.environ.get("COMPANY_SAMPLE_LIMIT", limit))
     limit = max(1, min(limit, sample_limit))
     jobs = []
+    attempts = []
+    def finish(rows):
+        if not with_evidence:return rows
+        complete = [item for item in attempts if item.get('complete_snapshot')]
+        failures = [item for item in attempts if item.get('status') in ('http_error','rate_limited','network_error','parse_error')]
+        status = 'ok' if rows else 'no_india_listings' if complete and any(item.get('returned_records',0)>0 for item in complete) else 'empty_confirmed' if complete else failures[-1]['status'] if failures else 'no_usable_sample'
+        complete_result = bool(attempts and attempts[-1].get('complete_snapshot') and len(rows) == len(jobs)) if rows else bool(complete)
+        proof = next((item for item in reversed(attempts) if item.get('http_status') == 200),{}) if rows else complete[-1] if complete else failures[-1] if failures else next((item for item in reversed(attempts) if item.get('http_status')), {})
+        return {'jobs':rows,'status':status,'attempts':attempts,'complete_snapshot':complete_result,
+                'returned_records':max(len(rows),sum(item.get('returned_records',0) for item in attempts)),
+                'http_status':proof.get('http_status')}
     # All collection engines share the verified board adapters. A foreign-only
     # result must not suppress another India reader, nor be saved as India.
-    if board:
+    if board and board.get('ats') != 'verified':
         from scripts.company_boards import scrape_board
         result = scrape_board(board,max_pages=max(2,min(60,(limit+19)//20)),budget=min(60,max(1,deadline-time.monotonic())),browser=False)
         jobs.extend(result.jobs)
+        attempts.append({'method':board.get('ats','board'),'url':safe_url(board.get('endpoint',board.get('career_url',''))),'http_status':getattr(result,'http_status',None),
+                         'status':getattr(result,'status','ok' if result.jobs else 'no_usable_sample'),'returned_records':getattr(result,'returned',len(result.jobs)),'india_jobs':len(result.jobs),'complete_snapshot':getattr(result,'complete',False)})
     for feed in config.get("feeds", []):
         if jobs or time.monotonic()>=deadline:
             break
-        found, _ = fetch_feed_pages(feed, limit=limit, budget=min(60,max(1,deadline-time.monotonic())))
+        found, evidence = fetch_feed_pages(feed, limit=limit, budget=min(60,max(1,deadline-time.monotonic())),only_india=True)
+        attempts.extend(evidence)
         jobs.extend(job for job in found if confirmed_india_location(job.get('location')))
-    if not jobs and config.get("career_url") and time.monotonic()<deadline:
+    complete_check = any(item.get('complete_snapshot') for item in attempts)
+    if not jobs and not complete_check and config.get("career_url") and time.monotonic()<deadline:
         try:
             response = public_request("GET", config["career_url"], headers=HEADERS, timeout=(5,min(12,max(1,deadline-time.monotonic()))))
+            attempts.append({'method':'career-page','url':safe_url(response.url),'http_status':response.status_code,
+                             'status':'http_error' if response.status_code!=200 else 'no_usable_sample','complete_snapshot':False})
             if response.status_code == 200:
                 jobs = [job for job in jobs_from_html(response.text, response.url) if confirmed_india_location(job.get('location'))]
         except requests.RequestException:
@@ -249,9 +391,10 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         parsed = urlsplit(workday["url"])
         site = parsed.path.strip("/").split("/")[3]
         browser_url = f"{parsed.scheme}://{parsed.netloc}/{site}"
-    if not jobs and allow_browser and time.monotonic()<deadline and (config.get("browser_verified") or workday):
+    if not jobs and not complete_check and allow_browser and time.monotonic()<deadline and (config.get("browser_verified") or workday):
         try:
-            jobs = browser_listing(config["company"], browser_url, limit)
+            search_text = ((workday.get('payload') or {}).get('searchText') or 'India') if workday else 'India'
+            jobs = browser_listing(config["company"], browser_url, limit, search_text=search_text)
         except Exception as error:
             print(f"    Public career browser: {type(error).__name__}")
     # Never turn a fallback failure or HTTP 200 landing page into a job.
@@ -260,4 +403,4 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         job.setdefault("url", job["apply_url"])
         job.setdefault("source", "company_careers")
     jobs = [job for job in unique_jobs(jobs) if confirmed_india_location(job.get('location'))]
-    return (enrich_jobs(jobs) if include_details else jobs)[:limit]
+    return finish((enrich_jobs(jobs) if include_details else jobs)[:limit])

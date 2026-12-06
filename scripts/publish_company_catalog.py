@@ -176,6 +176,9 @@ def publish(repo='.', runner_temp=None, api_client=None):
             by_company=Counter(j.get('company') for j in actual_new)
             for path,report in merged.items():
                 if path.startswith('data/company_scraper2/') and isinstance(report,dict) and str(report.get('workflow_run_id',''))==os.environ.get('GITHUB_RUN_ID',''):
+                    if report.get('evidence') == 'live_public_collection_check':
+                        report.update(publication_verified=False, report_published=True)
+                        continue  # Health probes do not publish jobs or measure daily growth.
                     report.update(new_jobs=len(actual_new),jobs_deleted=len(actual_deleted),locations=dict(Counter(j.get('location','Unknown') for j in actual_new)),catalog_total=len(merged[catalog]),walkins=sum(bool(j.get('is_walkin')) for j in actual_new),publication_verified=True)
                     for entry in report.get('companies',[]):
                         own=[j for j in actual_new if j.get('company')==entry.get('company')]

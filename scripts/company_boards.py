@@ -209,6 +209,17 @@ def html_records(html, config, url):
 
 
 def scrape_board(config, max_pages=60, budget=180, browser=False):
+    if config['ats'] == 'verified':
+        from scripts.company_sources import scrape_verified_company
+        evidence = scrape_verified_company(config['company'], limit=max_pages * 100, budget=budget,
+                                           allow_browser=browser, include_details=False, with_evidence=True)
+        jobs = evidence['jobs']
+        for job in jobs:
+            job['company'] = config['company']
+            job['company_website'] = config.get('company_website', '')
+        return BoardResult(jobs=jobs, complete=evidence['complete_snapshot'], status=evidence['status'],
+                           pages=len(evidence['attempts']), http_status=evidence['http_status'] or 0,
+                           returned=evidence['returned_records'])
     if browser and config['ats'] in ('sify','myntra'):
         return special_browser_board(config,budget)
     result = BoardResult()
@@ -264,6 +275,9 @@ def scrape_board(config, max_pages=60, budget=180, browser=False):
             if not following:
                 # HTML and generic browser captures are never claimed to be a complete board.
                 result.complete = config['ats'] not in ('radancy_html','avature_html','trakstar_html','custom_html','brassring','taleo','tata','ramco','verified')
+                if config.get('can_confirm_absence') is False:
+                    result.complete = False
+                    result.note = config.get('coverage_note', 'This board does not establish complete employer coverage')
                 result.status = 'ok' if result.jobs else 'empty_confirmed' if result.complete and (config['ats']=='rss' or 'json' in content_type and (required or config['ats'] in ('lever','gem','rippling'))) else 'empty_or_unparsed'
                 break
             url, body = following
