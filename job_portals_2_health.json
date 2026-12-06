@@ -1,41 +1,41 @@
 {
-  "run_id": "47632538648",
-  "updated_at": "2026-12-06T15:14:18.770751",
+  "run_id": "47665803450",
+  "updated_at": "2026-12-06T19:47:08.566162",
   "portals": {
     "apna": {
-      "scraped_total": 5674,
-      "new_stored_total": 96,
-      "requests_total": 576,
+      "scraped_total": 6742,
+      "new_stored_total": 118,
+      "requests_total": 608,
       "last_probe": {
         "requests": 2,
-        "scraped": 21,
+        "scraped": 23,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/hr-executive-jobs-in-chennai"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 327,
+      "requests_total": 268,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/hr-executive-jobs-in-chennai/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 327,
+      "requests_total": 268,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/hr-executive-jobs-in-chennai"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
