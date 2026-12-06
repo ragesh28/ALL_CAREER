@@ -1,0 +1,31 @@
+{
+  "workflow_run_number": "1145",
+  "workflow_run_id": "47605976305",
+  "timestamp": "2026-12-06T04:12:20.486063",
+  "runtime_minutes": 3.72,
+  "messages_processed": 17,
+  "new_jobs_stored": 17,
+  "skipped_jobs_count": 1,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 5,
+  "text_messages_processed": 12,
+  "stored_locations": {
+    "Unknown": 9,
+    "Pune": 2,
+    "Mumbai / Bengaluru": 1,
+    "Bengaluru": 2,
+    "Pune / Gurugram": 1,
+    "Mumbai": 1,
+    "Ahmedabad": 1
+  },
+  "stored_walkins": 2,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19072,
+      "text": "Begin again...\nLeaves fall,\nsnow melts,\neverything ends,\nso it can begin\nagain.",
+      "timestamp": "2026-12-06T01:45:07+00:00"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1353000,
+  "total_jobs": 1353014,
   "sources": {
     "naukri": 407215,
     "linkedin": 354491,
@@ -40,8 +40,8 @@
     "talentcom": 11,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 1888,
-    "telegram_post": 911,
+    "telegram_message": 1901,
+    "telegram_post": 912,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -294,16 +294,16 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 283289,
-    "mumbai": 175788,
+    "bangalore": 283292,
+    "mumbai": 175789,
     "delhi": 144882,
     "chennai": 145145,
     "hyderabad": 132405,
-    "pune": 110920,
+    "pune": 110923,
     "noida": 65555,
-    "ahmedabad": 51287,
+    "ahmedabad": 51288,
     "kolkata": 47312,
-    "all_india": 23247,
+    "all_india": 23253,
     "coimbatore": 27666,
     "kochi": 21084,
     "remote": 12522,
@@ -1553,5 +1553,5 @@
     "vikram_nagar": 1,
     "santa_inez": 1
   },
-  "generated_at": "2026-12-06T02:45:57.119661"
+  "generated_at": "2026-12-06T04:13:26.023251"
 }
