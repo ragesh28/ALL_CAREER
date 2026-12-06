@@ -1,0 +1,54 @@
+{
+  "workflow_run_number": "1146",
+  "workflow_run_id": "47656193421",
+  "timestamp": "2026-12-06T13:57:16.755794",
+  "runtime_minutes": 8.79,
+  "messages_processed": 78,
+  "new_jobs_stored": 49,
+  "skipped_jobs_count": 8,
+  "failed_extractions_count": 2,
+  "image_messages_processed": 22,
+  "text_messages_processed": 56,
+  "stored_locations": {
+    "Unknown": 23,
+    "Remote": 1,
+    "PAN India": 1,
+    "Remote, India": 1,
+    "Multiple Locations, India": 1,
+    "Remote (India)": 1,
+    "Sholinganallur, Chennai": 1,
+    "Bengaluru, Karnataka": 1,
+    "Thiruvallur, Tamil Nadu": 1,
+    "Hyderabad, Telangana": 1,
+    "Bengaluru": 1,
+    "India": 2,
+    "Thiruvallur (near Chennai), Tamil Nadu": 1,
+    "Chennai, India": 2,
+    "Bangalore, Gurgaon, India": 1,
+    "Israel": 1,
+    "Work From Home": 1,
+    "Bangalore": 3,
+    "Banaglore": 1,
+    "Chennai": 1,
+    "Noida": 1,
+    "Gurugram": 1,
+    "Berlin, Germany": 1
+  },
+  "stored_walkins": 1,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8527,
+      "text": "🚀 Career move for anyone eyeing an IIM\nThe CAT answer key is out!\n\nMost aspirants now know roughly which colleges they'll convert 💫\n\nWhat fewer people know: you can get into an IIM without a CAT score 😲 \n\n🏛️ IIM Mumbai - Executive PGP in Management (EPGPM) \n🎓 Admission through IMAT \n📅 IMAT: Sunday, 6 Dec ⏳ \n\nApply before Sunday\n\nIn a market shaped by AI, management skills plus an IIM brand set you apart 🚀 \n\n🔗 https://tinyurl.com/AC-IIMMePGPM\nAFTER THE CAT ANSWER KEY\nYour shortlist is ready.\nAdd an IIM to it.\nMY B-SCHOOL LIST\n01\n02\nIIM Mumbai·EPGPM\n03\n十\nAdmission via IMAT · no CAT score needed\nExecutive PGP in Management\nIMAT · Sun, 6 Dec · Apply before Sunday",
+      "timestamp": "2026-12-06T11:58:19+00:00"
+    },
+    {
+      "type": "failed_extraction",
+      "channel": "gocareers",
+      "msg_id": 11805,
+      "text": "go-careers.github.io/relocation http://go-careers.github.io/relocation",
+      "timestamp": "2026-12-06T10:55:59+00:00"
+    }
+  ]
+}
