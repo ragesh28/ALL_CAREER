@@ -15,10 +15,13 @@ on:
       companies:
         type: string
         default: ''
+      proxy_max_requests:
+        type: number
+        default: 3
 permissions:
   contents: read
 env:
-  COMPANY_PROXY_MAX_REQUESTS: ${{ inputs.proxy_max_requests || 3 }}
+  COMPANY_PROXY_MAX_REQUESTS: ${{ inputs.proxy_max_requests }}
   SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
   SCRAPERAPI_KEY_2: ${{ secrets.SCRAPERAPI_KEY_2 }}
   SCRAPERAPI_KEYS_LIST: ${{ secrets.SCRAPERAPI_KEYS_LIST }}
