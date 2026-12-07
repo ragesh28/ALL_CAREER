@@ -96,6 +96,12 @@ def classify_source(row):
         return 'working','The reader returned India jobs; collection is partial.' if status=='partial' else 'The reader returned jobs.'
     if status == 'no_india_listings' and row.get('complete_snapshot'):
         return 'no_india_listings','The complete public feed works, but advertises no India-tagged openings.'
+    if status == 'no_india_listings' and any(
+            isinstance(attempt, dict) and attempt.get('confirmed_empty_india') is True
+            and attempt.get('method') == 'public-html' and attempt.get('http_status') == 200
+            and attempt.get('status') == 'no_india_listings'
+            for attempt in (row.get('attempts') or [])):
+        return 'no_india_listings','The verified India-filtered career page explicitly reports no current openings.'
     if status in ('empty_confirmed','no_openings'):
         if row.get('complete_snapshot'):
             return 'no_openings','A complete collection confirmed no current openings.'
