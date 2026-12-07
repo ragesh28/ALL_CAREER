@@ -1,41 +1,41 @@
 {
-  "run_id": "47855801939",
-  "updated_at": "2026-12-07T21:33:24.191800",
+  "run_id": "47924508120",
+  "updated_at": "2026-12-07T22:16:37.096429",
   "portals": {
     "apna": {
-      "scraped_total": 8445,
-      "new_stored_total": 250,
-      "requests_total": 730,
+      "scraped_total": 861,
+      "new_stored_total": 17,
+      "requests_total": 67,
       "last_probe": {
         "requests": 2,
-        "scraped": 12,
+        "scraped": 21,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/customer-success-manager-jobs-in-hyderabad"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 324,
+      "requests_total": 27,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-success-manager-jobs-in-hyderabad/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 324,
+      "requests_total": 27,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-success-manager-jobs-in-hyderabad"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
