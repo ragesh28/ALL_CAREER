@@ -188,13 +188,17 @@ def main():
     args = parser.parse_args()
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    inventory = load_json(ROOT / "docs/audits/company-investigation-monitor.json", {})["companies"]
+    from scripts.company_investigation_inventory import build as current_inventory
+    inventory = current_inventory()
     if args.worker:
         company = next(item for item in inventory if item["id"] == args.worker)
         pool = ProxyPool(load_json(Path(args.health), {}) if args.health else {})
         investigate(company, output, pool)
         return
     names = {name.strip().lower() for name in args.only.split(",") if name.strip()}
+    missing = names - {company['company'].lower() for company in inventory}
+    if missing:
+        raise SystemExit('Requested companies are not configured: ' + ', '.join(sorted(missing)))
     companies = [company for index, company in enumerate(inventory) if index % args.shards == args.shard and (not names or company["company"].lower() in names)]
     unfinished = {"pending", "in_progress", "worker_error", "time_budget_reached"}
     pending = [company for company in companies if not args.resume or not (output / f"{company['id']}.json").exists() or load_json(output / f"{company['id']}.json", company).get("state") in unfinished]

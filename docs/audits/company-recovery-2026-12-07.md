@@ -51,4 +51,8 @@ These are unresolved outcomes, not claims that scraping is impossible. A landing
 
 ## Verification and publication
 
-The GitHub runner check and the final deployed monitor verification are recorded below after completion. Existing job storage, AI credential handling, 30-day expiry, and saved-ID safeguards remain in place.
+GitHub runner [47827108703](https://github.com/ragesh28/ALL_CAREER/actions/runs/47827108703) independently checked all 32 targets: **9 returned India jobs, 2 returned verified no-India results, and 21 remain unresolved**. All six repaired readers passed on the runner. The three already-working sources are included in the nine.
+
+Bounded proxy tests did not recover usable jobs from ITC Infotech or Virtusa. Provider failures are recorded separately from site results. The investigation tool was also repaired to include newer configured boards and reject unknown requested companies rather than silently skip them; Alvarez & Marsal is being checked using that corrected inventory.
+
+The full Python regression suite passed locally (219 checks before the inventory regression was added), as did both GitHub frontend and regression checks. The final deployed monitor verification follows the main-branch health run. Existing job storage, AI credential handling, 30-day expiry, and saved-ID safeguards remain in place.

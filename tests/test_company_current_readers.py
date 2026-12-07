@@ -104,3 +104,20 @@ class CurrentReaderTests(unittest.TestCase):
             jobs, evidence = fetch_feed_pages({'url': url, 'method': 'POST', 'payload': {'from': 0, 'size': 2}})
         self.assertEqual(len(jobs), 2)
         self.assertFalse(evidence[-1]['complete_snapshot'])
+
+    def test_investigation_includes_new_boards_and_prefers_the_current_career_url(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from scripts.company_investigation_inventory import build
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'scripts').mkdir()
+            (root / 'scripts/company_scraper2_sources.json').write_text(json.dumps([{'company': 'Alvarez & Marsal', 'career_url': 'https://current.test/jobs'}]), encoding='utf-8')
+            (root / 'scripts/company_sources.json').write_text(json.dumps([{'company': 'Alvarez & Marsal', 'career_url': 'https://current.test/jobs?country=India'}]), encoding='utf-8')
+            with patch('scripts.company_investigation_inventory.ROOT', root), patch('scripts.company_investigation_inventory.companies', return_value=[]):
+                rows = build()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['company'], 'Alvarez & Marsal')
+        self.assertEqual(rows[0]['career_url'], 'https://current.test/jobs?country=India')
+        self.assertEqual(len(rows[0]['sources']), 2)
