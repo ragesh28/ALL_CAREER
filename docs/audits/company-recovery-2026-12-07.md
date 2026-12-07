@@ -65,3 +65,6 @@ Production [check 47830637921](https://github.com/ragesh28/ALL_CAREER/actions/ru
 Athenahealth and Autodesk, which returned jobs in the earlier check, both returned HTTP 429 in the production check. They are intermittent rate-limit cases and remain visible. The current warning reduction is therefore **32 to 23**, not 32 to 21. The other 21 unresolved companies are listed above.
 
 The final source revision passed **220 Python regression checks**, the admin monitor regression, and frontend build/checks. Probe results update source health without being counted as new saved jobs. The source merge is `23d7cfa11c548cac50abacf667c0189409efe068`; this report-only update preserves subsequent catalog and monitor data.
+
+
+The live verification caught and fixed a status-classification gap: TotalEnergies’ explicit, verified empty India page was still marked “needs review” because it is not a complete historical snapshot. Source health now accepts that separate empty-page proof while keeping `complete_snapshot=false` for job-ID retention. The follow-up regression covers warning removal, preserved snapshot safety, and rejected HTTP-error evidence.

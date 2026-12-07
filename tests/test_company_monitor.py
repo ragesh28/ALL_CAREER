@@ -23,6 +23,24 @@ class CompanyMonitorTests(unittest.TestCase):
             self.assertEqual(google['category'],'working');self.assertEqual(google['recovered_at'],now.isoformat())
             self.assertEqual(report['source_failures'],[]);self.assertEqual(report['counts']['recovered_companies'],1)
 
+    def test_verified_empty_india_page_clears_warning_without_a_complete_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); self.fixture(root)
+            now = datetime.now(timezone.utc)
+            failed = {'workflow_run_id':'1','workflow_file':'check_company_sources.yml',
+                      'updated_at':(now-timedelta(hours=1)).isoformat(),
+                      'companies':[{'company':'Google','status':'no_usable_sample'}]}
+            proof = {'method':'public-html','http_status':200,'status':'no_india_listings','confirmed_empty_india':True}
+            row = {'company':'Google','status':'no_india_listings','complete_snapshot':False,'india_jobs':0,'attempts':[proof]}
+            healthy = {'workflow_run_id':'2','workflow_file':'check_company_sources.yml','updated_at':now.isoformat(),'companies':[row]}
+            monitor = build_monitor(root,[failed,healthy])
+            company = next(company for company in monitor['companies'] if company['company']=='Google')
+            self.assertEqual(company['category'],'no_india_listings')
+            self.assertFalse(company['complete_snapshot'])
+            self.assertFalse(monitor['source_failures'])
+            self.assertEqual(monitor['counts']['recovered_companies'],1)
+            self.assertEqual(classify_source({**row,'attempts':[{**proof,'http_status':403}]})[0],'needs_review')
+
     def test_slow_old_run_cannot_override_a_newer_company_observation(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);self.fixture(root)
