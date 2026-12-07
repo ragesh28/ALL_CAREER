@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: python -m unittest tests.test_employer_experience tests.test_experience_policy tests.test_company_experience tests.test_company_publication tests.test_company_scraper2 tests.test_company_job_details tests.test_company_recovery tests.test_company_investigation_report tests.test_company_identity tests.test_company_monitor tests.test_company_source_repair tests.test_job_retention tests.test_web_catalog tests.test_job_save_pilot tests.test_job_collection_metrics tests.test_walkin_policy -v
+      - run: python -m unittest tests.test_employer_experience tests.test_experience_policy tests.test_company_experience tests.test_company_publication tests.test_company_scraper2 tests.test_company_job_details tests.test_company_recovery tests.test_company_investigation_report tests.test_company_identity tests.test_company_monitor tests.test_company_source_repair tests.test_company_current_readers tests.test_job_retention tests.test_web_catalog tests.test_job_save_pilot tests.test_job_collection_metrics tests.test_walkin_policy -v
       - run: node tests/test_admin_company_monitor.mjs
   frontend:
     runs-on: ubuntu-latest

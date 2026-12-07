@@ -47,7 +47,19 @@ def next_page(feed, payload, count):
     parts = urlsplit(feed["url"])
     query = dict(parse_qsl(parts.query))
     body = result.get("payload", {})
-    if "/wday/cxs/" in parts.path and parts.path.endswith("/jobs"):
+    if parts.hostname == 'www-api.ibm.com' and parts.path == '/search/api/v2':
+        offset = int(body.get('from', 0)) + count
+        if not count or offset >= payload.get('hits', {}).get('total', {}).get('value', 0):return None
+        body['from'] = offset
+    elif parts.hostname == 'jobs.grundfos.com' and parts.path == '/services/recruiting/v1/jobs':
+        page = int(body.get('pageNumber', 0)) + 1
+        if not count or page * 10 >= payload.get('totalJobs', 0):return None
+        body['pageNumber'] = page
+    elif parts.hostname == 'www.bain.com' and parts.path.endswith('/api/jobsearch/keyword/get'):
+        start = int(query.get('start', 0)) + count
+        if not count or start >= payload.get('totalResults', 0):return None
+        query['start'] = str(start)
+    elif "/wday/cxs/" in parts.path and parts.path.endswith("/jobs"):
         offset = int(body.get("offset", 0)) + count
         if offset >= payload.get("total", 0):
             return None
@@ -135,6 +147,11 @@ def html_next_page(url, content):
         if candidate.hostname != current.hostname or not (candidate.path == current.path or any(word in candidate.path.lower() for word in ('search','jobs'))):
             continue
         params = dict(parse_qsl(candidate.query))
+        if current.hostname in ('www.globallogic.com','globallogic.com'):
+            before = re.search(r'/page/(\d+)/?$', current.path)
+            after = re.search(r'/page/(\d+)/?$', candidate.path)
+            if after and int(after[1]) > (int(before[1]) if before else 1):
+                choices.append((int(after[1]), candidate.geturl()))
         for name in ('startrow','jobOffset','page','p'):
             before, after = query.get(name,'1' if name in ('page','p') else '0'), params.get(name,'')
             if before.isdigit() and after.isdigit() and int(after)>int(before):
@@ -149,6 +166,15 @@ def complete_json_feed(url, payload):
         return parts.hostname in ('api.lever.co', 'api.gem.com')
     if not isinstance(payload, dict):
         return False
+    if parts.hostname == 'www-api.ibm.com' and parts.path == '/search/api/v2':
+        hits = payload.get('hits', {})
+        return isinstance(hits.get('hits'), list) and hits.get('total', {}).get('relation') == 'eq' and not payload.get('timed_out') and not payload.get('_shards', {}).get('failed')
+    if parts.hostname == 'jobs.grundfos.com' and parts.path == '/services/recruiting/v1/jobs':
+        return isinstance(payload.get('jobSearchResult'), list) and isinstance(payload.get('totalJobs'), int)
+    if parts.hostname == 'www.bain.com' and parts.path.endswith('/api/jobsearch/keyword/get'):
+        return isinstance(payload.get('results'), list) and isinstance(payload.get('totalResults'), int)
+    if parts.hostname == 'www.thoughtworks.com' and parts.path == '/rest/careersv2/jobs':
+        return isinstance(payload.get('jobs'), list) and isinstance(payload.get('countriesLocationsMap'), dict)
     if parts.hostname == 'career.globant.com':
         return isinstance(payload.get('jobRequisition'), list) and isinstance(payload.get('totalPages'), int) and not payload.get('error')
     if parts.hostname == 'careers.makemytrip.com':
@@ -177,6 +203,9 @@ def complete_json_feed(url, payload):
 def raw_feed_count(payload):
     if isinstance(payload, list):return len(payload)
     if not isinstance(payload, dict):return 0
+    if isinstance(payload.get('hits'), dict):return len(payload['hits'].get('hits', []))
+    if isinstance(payload.get('jobSearchResult'), list):return len(payload['jobSearchResult'])
+    if isinstance(payload.get('results'), list):return len(payload['results'])
     if isinstance(payload.get('allJobs'), list):
         return sum(row.get('post_on_careers_page') == 1 and 'makemytrip' in str(row.get('group_company','')).lower() for row in payload['allJobs'])
     if isinstance(payload.get('SearchResult'), dict):return len(payload['SearchResult'].get('SearchResultItems', []))
@@ -195,6 +224,7 @@ def fetch_feed_pages(feed, limit=1000, budget=90, session=None, only_india=False
     current = deepcopy(feed)
     seen = set()
     pages = 0
+    all_pages_valid = True
     while current and time.monotonic() < deadline and len(jobs) < limit and pages < 100:
         entry = None
         try:
@@ -230,14 +260,20 @@ def fetch_feed_pages(feed, limit=1000, budget=90, session=None, only_india=False
                 # A rendered first page does not prove an entire board was read.
                 known_shape = False
                 raw_count = len(found)
+                if not found:
+                    from scripts.company_public_readers import confirmed_empty_india_page
+                    entry['confirmed_empty_india'] = confirmed_empty_india_page(response.url, response.text)
             else:
                 payload = response.json()
                 found = jobs_from_html(payload.get('html',''),current['url']) if current.get('format')=='html_json' else records_from_json(payload, current["url"])
                 raw_count = raw_feed_count(payload)
                 following = next_page(current, payload, raw_count)
                 known_shape = complete_json_feed(current['url'], payload) and len(found) == raw_count
+            all_pages_valid = all_pages_valid and known_shape
             entry.update(returned_records=len(found),raw_records=raw_count,india_jobs=sum(confirmed_india_location(j.get('location')) for j in found),
-                         complete_snapshot=bool(known_shape and not following),status='ok' if found else 'empty_confirmed' if known_shape else 'parse_error')
+                         complete_snapshot=bool(all_pages_valid and not following),status='ok' if found else 'empty_confirmed' if known_shape else 'parse_error')
+            if entry.get('confirmed_empty_india'):
+                entry['status'] = 'no_india_listings'
             fresh = [job for job in found if job["apply_url"] not in seen]
             if not fresh:
                 if found:entry.update(complete_snapshot=False,status='repeated_page')
@@ -296,6 +332,23 @@ def browser_listing(name, url, limit=1000, search_text='India'):
                 except Exception:
                     pass
             page.wait_for_timeout(5000)
+            if name == 'Bain & Company':
+                # The site's own public listing API needs its anonymous browser
+                # session. Keep that context for pagination; no login is used.
+                jobs.clear()
+                feed = {'url':'https://www.bain.com/en/api/jobsearch/keyword/get?start=0&results=100&filters=&searchValue=India'}
+                deadline = time.monotonic() + 45
+                while feed and time.monotonic() < deadline:
+                    payload = page.evaluate("""async url => {
+                        const r = await fetch(url, {signal: AbortSignal.timeout(15000)});
+                        if (!r.ok) throw new Error('Public listing request failed');
+                        return await r.json();
+                    }""", feed['url'])
+                    found = records_from_json(payload, feed['url'])
+                    jobs.extend(found)
+                    if sum(confirmed_india_location(job.get('location')) for job in unique_jobs(jobs)) >= limit:
+                        break
+                    feed = next_page(feed, payload, raw_feed_count(payload))
             jobs.extend(jobs_from_html(page.content(), page.url))
             # TCS rejects bare requests: its public API works in the career session.
             if name == "TCS":
@@ -336,7 +389,7 @@ def browser_listing(name, url, limit=1000, search_text='India'):
         finally:
             context.close()
             browser.close()
-    return unique_jobs(jobs)[:limit]
+    return sorted(unique_jobs(jobs), key=lambda job: confirmed_india_location(job.get("location")), reverse=True)[:limit]
 
 
 def scrape_verified_company(name, limit=1000, allow_browser=True, include_details=True, budget=180, with_evidence=False):
@@ -355,7 +408,7 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         if not with_evidence:return rows
         complete = [item for item in attempts if item.get('complete_snapshot')]
         failures = [item for item in attempts if item.get('status') in ('http_error','rate_limited','network_error','parse_error')]
-        status = 'ok' if rows else 'no_india_listings' if complete and any(item.get('returned_records',0)>0 for item in complete) else 'empty_confirmed' if complete else failures[-1]['status'] if failures else 'no_usable_sample'
+        status = 'ok' if rows else 'no_india_listings' if any(item.get('confirmed_empty_india') for item in attempts) else 'no_india_listings' if complete and any(item.get('returned_records',0)>0 for item in complete) else 'empty_confirmed' if complete else failures[-1]['status'] if failures else 'no_usable_sample'
         complete_result = bool(attempts and attempts[-1].get('complete_snapshot') and len(rows) == len(jobs)) if rows else bool(complete)
         proof = next((item for item in reversed(attempts) if item.get('http_status') == 200),{}) if rows else complete[-1] if complete else failures[-1] if failures else next((item for item in reversed(attempts) if item.get('http_status')), {})
         return {'jobs':rows,'status':status,'attempts':attempts,'complete_snapshot':complete_result,
@@ -375,7 +428,7 @@ def scrape_verified_company(name, limit=1000, allow_browser=True, include_detail
         found, evidence = fetch_feed_pages(feed, limit=limit, budget=min(60,max(1,deadline-time.monotonic())),only_india=True)
         attempts.extend(evidence)
         jobs.extend(job for job in found if confirmed_india_location(job.get('location')))
-    complete_check = any(item.get('complete_snapshot') for item in attempts)
+    complete_check = any(item.get('complete_snapshot') or item.get('confirmed_empty_india') for item in attempts)
     if not jobs and not complete_check and config.get("career_url") and time.monotonic()<deadline:
         try:
             response = public_request("GET", config["career_url"], headers=HEADERS, timeout=(5,min(12,max(1,deadline-time.monotonic()))))

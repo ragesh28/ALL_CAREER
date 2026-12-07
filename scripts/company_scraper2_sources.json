@@ -176,16 +176,16 @@
   },
   {
     "company": "GlobalLogic",
-    "career_url": "https://careers.smartrecruiters.com/GlobalLogic4",
-    "ats": "smartrecruiters",
+    "career_url": "https://www.globallogic.com/in/career-search-page/?location%5B%5D=india",
+    "ats": "verified",
     "method": "GET",
-    "endpoint": "https://api.smartrecruiters.com/v1/companies/GlobalLogic4/postings?country=in&limit=100&offset=0",
+    "endpoint": "https://www.globallogic.com/in/career-search-page/?location%5B%5D=india",
     "company_website": "https://www.globallogic.com",
     "group": "new_35",
     "board_id": "globallogic",
     "company_logo": "https://ragesh28.github.io/ALL_CAREER/logos/company-scraper2/globallogic.png",
     "can_confirm_absence": false,
-    "coverage_note": "The legacy SmartRecruiters board does not cover the current corporate India job portal; an empty response cannot confirm no openings."
+    "coverage_note": "Official country-filtered HTML reader; partial pages never authorize removal of retained job identities."
   },
   {
     "company": "AMD",

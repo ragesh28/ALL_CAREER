@@ -142,7 +142,7 @@ class SourceRepairTests(unittest.TestCase):
              patch('scripts.check_company_sources.check') as check:
             main(['--companies','Example'])
         registry.assert_called_once_with('.')
-        check.assert_called_once_with(['Example'])
+        check.assert_called_once_with(['Example'],browser=False)
 
     def test_workday_custom_bullet_locations_are_not_discarded(self):
         rows=records_from_json({'jobPostings':[{'title':'Software Engineer','externalPath':'/job/Chennai/Engineer_R1234',
