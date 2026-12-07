@@ -1,41 +1,41 @@
 {
-  "run_id": "47792145511",
-  "updated_at": "2026-12-07T15:33:57.836088",
+  "run_id": "47855801939",
+  "updated_at": "2026-12-07T21:33:24.191800",
   "portals": {
     "apna": {
-      "scraped_total": 5256,
-      "new_stored_total": 55,
-      "requests_total": 509,
+      "scraped_total": 8445,
+      "new_stored_total": 250,
+      "requests_total": 730,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/qa-automation-engineer-jobs-in-delhi"
+        "requests": 2,
+        "scraped": 12,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/customer-success-manager-jobs-in-hyderabad"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 285,
+      "requests_total": 324,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/qa-automation-engineer-jobs-in-delhi/"
+        "url": "https://www.workindia.in/customer-success-manager-jobs-in-hyderabad/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 285,
+      "requests_total": 324,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/qa-automation-engineer-jobs-in-delhi"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-success-manager-jobs-in-hyderabad"
       }
     }
   }
