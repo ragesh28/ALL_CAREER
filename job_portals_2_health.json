@@ -1,41 +1,41 @@
 {
-  "run_id": "47665803450",
-  "updated_at": "2026-12-06T19:47:08.566162",
+  "run_id": "47744464951",
+  "updated_at": "2026-12-07T09:38:00.685294",
   "portals": {
     "apna": {
-      "scraped_total": 6742,
-      "new_stored_total": 118,
-      "requests_total": 608,
+      "scraped_total": 4650,
+      "new_stored_total": 13,
+      "requests_total": 581,
       "last_probe": {
-        "requests": 2,
-        "scraped": 23,
-        "status": "ok",
+        "requests": 1,
+        "scraped": 0,
+        "status": "no_job_cards",
         "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://apna.co/jobs/graphic-designer-jobs-in-delhi"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 268,
+      "requests_total": 309,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/graphic-designer-jobs-in-delhi/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 268,
+      "requests_total": 309,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/graphic-designer-jobs-in-delhi"
       }
     }
   }
