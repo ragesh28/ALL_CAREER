@@ -1,0 +1,53 @@
+{
+  "workflow_run_number": "1148",
+  "workflow_run_id": "47743284614",
+  "timestamp": "2026-12-07T03:45:30.080848",
+  "runtime_minutes": 3.07,
+  "messages_processed": 17,
+  "new_jobs_stored": 12,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 7,
+  "text_messages_processed": 10,
+  "stored_locations": {
+    "Unknown": 2,
+    "Bengaluru, Kolar": 1,
+    "Chennai, Hyderabad": 1,
+    "Virtual Drive": 1,
+    "Noida": 1,
+    "Chennai": 4,
+    "Jaipur": 1,
+    "Bengaluru, Karnataka": 1
+  },
+  "stored_walkins": 10,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "Internshipsworld",
+      "msg_id": 6872,
+      "text": "🚀 𝗠𝗔𝗦𝗧𝗘𝗥 𝗖𝗢𝗗𝗜𝗡𝗚 & 𝗔𝗜 𝗙𝗢𝗥 𝗙𝗥𝗘𝗘 𝗢𝗡 𝗬𝗢𝗨𝗧𝗨𝗕𝗘! 💻\n\nWhy spend thousands on courses when you can start learning tech skills for FREE? 😍\n\n🔥 Explore free YouTube learning resources to:\n\n✅ Improve Your Coding Skills\n✅ Learn Artificial Intelligence\n✅ Build Practical Technical Knowledge\n✅ Prepare for Your Tech Career\n\n🎯 Perfect for Students, Freshers & Aspiring Tech Professionals!\n\n𝗟𝗶𝗻𝗸👇:- \n\nhttps://pdlink.in/496nlcl\n\n📌 SAVE & SHARE — Help your friends learn for FREE too!\nMaster\nCoding &AI\nfor FREE on\nYouTube\nAI",
+      "timestamp": "2026-12-07T03:32:23+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "placementdriveofficial",
+      "msg_id": 13893,
+      "text": "🚀 𝗠𝗔𝗦𝗧𝗘𝗥 𝗖𝗢𝗗𝗜𝗡𝗚 & 𝗔𝗜 𝗙𝗢𝗥 𝗙𝗥𝗘𝗘 𝗢𝗡 𝗬𝗢𝗨𝗧𝗨𝗕𝗘! 💻\n\nWhy spend thousands on courses when you can start learning tech skills for FREE? 😍\n\n🔥 Explore free YouTube learning resources to:\n\n✅ Improve Your Coding Skills\n✅ Learn Artificial Intelligence\n✅ Build Practical Technical Knowledge\n✅ Prepare for Your Tech Career\n\n🎯 Perfect for Students, Freshers & Aspiring Tech Professionals!\n\n𝗟𝗶𝗻𝗸👇:- \n\nhttps://pdlink.in/496nlcl\n\n📌 SAVE & SHARE — Help your friends learn for FREE too!\nMaster\nCoding &AI\nfor FREE on\nYouTube\nAI",
+      "timestamp": "2026-12-07T03:32:23+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19074,
+      "text": "panese saying:\n• If you missed the bus,\nmaybe you avoided\nan accident.\nIf you were rejected,\nmaybe you were saved\nfrom the wrong place.\nIf they left,\nmaybe they made room\nfor the right people to arrive.\nSometimes, what feels\nlike bad luck is the universe\nprotecting you in disguise.\nTrust the detour.\nGood Morning",
+      "timestamp": "2026-12-07T01:45:07+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8530,
+      "text": "don't miss this guysss 🔥🔥 \nCwazyyy crazyyy \n\nhttps://www.instagram.com/reel/DgnZzeRT_Pp/?fqnt=bGdleTU5dnczdWg4",
+      "timestamp": "2026-12-07T03:42:35+00:00"
+    }
+  ]
+}

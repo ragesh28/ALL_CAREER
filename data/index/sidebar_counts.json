@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1357189,
+  "total_jobs": 1357201,
   "sources": {
     "naukri": 407215,
     "linkedin": 355369,
@@ -40,8 +40,8 @@
     "talentcom": 11,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 1935,
-    "telegram_post": 922,
+    "telegram_message": 1944,
+    "telegram_post": 925,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -294,20 +294,20 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 284075,
+    "bangalore": 284077,
     "mumbai": 176296,
     "delhi": 145379,
-    "chennai": 145587,
+    "chennai": 145592,
     "hyderabad": 132784,
     "pune": 111320,
-    "noida": 65725,
+    "noida": 65726,
     "ahmedabad": 51406,
     "kolkata": 47498,
-    "all_india": 23274,
+    "all_india": 23276,
     "coimbatore": 27757,
     "kochi": 21133,
     "remote": 12528,
-    "jaipur": 10939,
+    "jaipur": 10940,
     "maharashtra": 13943,
     "indore": 6813,
     "chandigarh": 6543,
@@ -389,7 +389,7 @@
     "pollachi": 67,
     "kurla": 52,
     "tcs_ion_centres": 1,
-    "pan_india": 60,
+    "pan_india": 61,
     "chennanahalli_magadi_road": 1,
     "chennanahalli": 1,
     "shivamogga": 7,
@@ -1559,5 +1559,5 @@
     "pen": 1,
     "mirajgave_nagari": 1
   },
-  "generated_at": "2026-12-07T03:01:22.960797"
+  "generated_at": "2026-12-07T03:46:31.255490"
 }
