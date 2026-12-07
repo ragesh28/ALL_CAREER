@@ -56,3 +56,12 @@ GitHub runner [47827108703](https://github.com/ragesh28/ALL_CAREER/actions/runs/
 Bounded proxy tests did not recover usable jobs from ITC Infotech or Virtusa. Provider failures are recorded separately from site results. The investigation tool was also repaired to include newer configured boards and reject unknown requested companies rather than silently skip them; A fresh [Alvarez & Marsal investigation](https://github.com/ragesh28/ALL_CAREER/actions/runs/47828591239) using the corrected inventory still returned no usable jobs after direct HTTP, browser and one configured proxy request. It remains flagged.
 
 The full Python regression suite passed locally (219 checks before the inventory regression was added). The expanded GitHub regression and frontend checks also passed, including the inventory regression. The final deployed monitor verification follows the main-branch health run. Existing job storage, AI credential handling, 30-day expiry, and saved-ID safeguards remain in place.
+
+
+## Latest main-branch verification
+
+Production [check 47830637921](https://github.com/ragesh28/ALL_CAREER/actions/runs/47830637921), after merging [PR 29](https://github.com/ragesh28/ALL_CAREER/pull/29), again confirmed all six repaired readers. This run returned India jobs from **7** targets and verified no-India results from **2** targets. **23** targets remain flagged.
+
+Athenahealth and Autodesk, which returned jobs in the earlier check, both returned HTTP 429 in the production check. They are intermittent rate-limit cases and remain visible. The current warning reduction is therefore **32 to 23**, not 32 to 21. The other 21 unresolved companies are listed above.
+
+The final source revision passed **220 Python regression checks**, the admin monitor regression, and frontend build/checks. Probe results update source health without being counted as new saved jobs. The source merge is `23d7cfa11c548cac50abacf667c0189409efe068`; this report-only update preserves subsequent catalog and monitor data.
