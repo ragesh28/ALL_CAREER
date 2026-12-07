@@ -1,41 +1,41 @@
 {
-  "run_id": "47744464951",
-  "updated_at": "2026-12-07T09:38:00.685294",
+  "run_id": "47792145511",
+  "updated_at": "2026-12-07T15:33:57.836088",
   "portals": {
     "apna": {
-      "scraped_total": 4650,
-      "new_stored_total": 13,
-      "requests_total": 581,
+      "scraped_total": 5256,
+      "new_stored_total": 55,
+      "requests_total": 509,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
-        "status": "no_job_cards",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/graphic-designer-jobs-in-delhi"
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/qa-automation-engineer-jobs-in-delhi"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 309,
+      "requests_total": 285,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/graphic-designer-jobs-in-delhi/"
+        "url": "https://www.workindia.in/qa-automation-engineer-jobs-in-delhi/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 309,
+      "requests_total": 285,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/graphic-designer-jobs-in-delhi"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/qa-automation-engineer-jobs-in-delhi"
       }
     }
   }
