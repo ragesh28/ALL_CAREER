@@ -1,14 +1,27 @@
 name: Investigate Company Career Pages
 on:
   workflow_dispatch:
+    inputs:
+      companies:
+        description: Comma-separated exact company names; blank investigates the inventory
+        type: string
+        default: ''
+      proxy_max_requests:
+        description: Maximum proxy requests per company investigation
+        type: number
+        default: 3
   workflow_call:
     inputs:
       companies:
         type: string
         default: ''
+      proxy_max_requests:
+        type: number
+        default: 3
 permissions:
   contents: read
 env:
+  COMPANY_PROXY_MAX_REQUESTS: ${{ inputs.proxy_max_requests }}
   SCRAPERAPI_KEY: ${{ secrets.SCRAPERAPI_KEY }}
   SCRAPERAPI_KEY_2: ${{ secrets.SCRAPERAPI_KEY_2 }}
   SCRAPERAPI_KEYS_LIST: ${{ secrets.SCRAPERAPI_KEYS_LIST }}
@@ -51,11 +64,12 @@ jobs:
           sparse-checkout: |
             scripts
             docs/audits
+            workday_scraper
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: |
-          pip install curl_cffi requests beautifulsoup4 playwright
+          pip install curl_cffi requests beautifulsoup4 playwright pandas python-jobspy
           playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
         with:

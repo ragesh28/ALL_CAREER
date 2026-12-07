@@ -196,7 +196,7 @@
       }
     ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Atlassian",
@@ -231,8 +231,8 @@
     "company": "Bain & Company",
     "career_url": "https://www.bain.com/careers/find-a-role/",
     "feeds": [],
-    "browser_verified": false,
-    "prefer_verified": false
+    "browser_verified": true,
+    "prefer_verified": true
   },
   {
     "company": "Baker Hughes",
@@ -605,10 +605,14 @@
   },
   {
     "company": "Dell",
-    "career_url": "https://jobs.dell.com/en/search-jobs/India",
-    "feeds": [],
+    "career_url": "https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/careers",
+    "feeds": [
+      {
+        "url": "https://enterpriseplatform.dell.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,limit=25,offset=0,locationId=300000000471053"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Deloitte",
@@ -837,9 +841,27 @@
   {
     "company": "Grundfos",
     "career_url": "https://jobs.grundfos.com/",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://jobs.grundfos.com/services/recruiting/v1/jobs",
+        "method": "POST",
+        "payload": {
+          "locale": "en_GB",
+          "pageNumber": 0,
+          "sortBy": "",
+          "keywords": "",
+          "location": "India",
+          "facetFilters": {},
+          "brand": "",
+          "skills": [],
+          "categoryId": 0,
+          "alertId": "",
+          "rcmCandidateId": ""
+        }
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "HackerRank",
@@ -910,9 +932,46 @@
   {
     "company": "IBM",
     "career_url": "https://www.ibm.com/careers/search?field_keyword_05[0]=India",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://www-api.ibm.com/search/api/v2",
+        "method": "POST",
+        "payload": {
+          "appId": "careers",
+          "scopes": [
+            "careers2"
+          ],
+          "query": {
+            "bool": {
+              "must": []
+            }
+          },
+          "post_filter": {
+            "term": {
+              "field_keyword_05": "India"
+            }
+          },
+          "size": 30,
+          "from": 0,
+          "sort": [
+            {
+              "_score": "desc"
+            },
+            {
+              "pageviews": "desc"
+            }
+          ],
+          "lang": "zz",
+          "_source": [
+            "title",
+            "url",
+            "field_keyword_19"
+          ]
+        }
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "Infosys",
@@ -1068,9 +1127,14 @@
   {
     "company": "Lenovo",
     "career_url": "https://jobs.lenovo.com/en_US/careers/SearchJobs/India",
-    "feeds": [],
+    "feeds": [
+      {
+        "url": "https://jobs.lenovo.com/en_US/careers/SearchJobs/?13036=%5B12016672%5D&listFilterMode=1",
+        "format": "html"
+      }
+    ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "LinkedIn",
@@ -1803,8 +1867,7 @@
     "career_url": "https://www.thoughtworks.com/careers/jobs",
     "feeds": [
       {
-        "url": "https://boards-api.greenhouse.io/v1/boards/thoughtworks/jobs?content=true",
-        "method": "GET"
+        "url": "https://www.thoughtworks.com/rest/careersv2/jobs"
       }
     ],
     "browser_verified": false,
@@ -1822,7 +1885,7 @@
     "career_url": "https://jobs.totalenergies.com/en_US/careers/SearchJobs",
     "feeds": [
       {
-        "url": "https://jobs.totalenergies.com/en_US/careers/SearchJobs",
+        "url": "https://jobs.totalenergies.com/en_US/careers/SearchJobs/?3834=%5B41604%5D&3834_format=3639&listFilterMode=1&jobSort=schemaField_474_17_3&jobSortDirection=DESC&jobRecordsPerPage=20&",
         "format": "html"
       }
     ],
@@ -2163,5 +2226,17 @@
     ],
     "prefer_verified": true,
     "browser_verified": false
+  },
+  {
+    "company": "GlobalLogic",
+    "career_url": "https://www.globallogic.com/in/career-search-page/?location%5B%5D=india",
+    "feeds": [
+      {
+        "url": "https://www.globallogic.com/in/career-search-page/?location%5B%5D=india",
+        "format": "html"
+      }
+    ],
+    "browser_verified": false,
+    "prefer_verified": true
   }
 ]

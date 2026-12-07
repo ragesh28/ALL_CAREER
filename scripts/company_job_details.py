@@ -337,7 +337,7 @@ def _fetch_details(url):
     greenhouse = parsed.hostname in ("job-boards.greenhouse.io", "boards.greenhouse.io") and re.match(r"/([^/]+)/jobs/(\d+)", parsed.path)
     if greenhouse:
         candidates.insert(0, f"https://boards-api.greenhouse.io/v1/boards/{greenhouse.group(1)}/jobs/{greenhouse.group(2)}?content=true")
-    oracle = parsed.hostname.endswith("oraclecloud.com") and re.search(r"/job/(\d+)", parsed.path)
+    oracle = (parsed.hostname.endswith("oraclecloud.com") or parsed.hostname == "enterpriseplatform.dell.com") and re.search(r"/job/([A-Za-z0-9_-]+)", parsed.path)
     if oracle:
         candidates.insert(0, f"https://{parsed.netloc}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?finder=ById;Id={oracle.group(1)}")
     smart = parsed.hostname == "jobs.smartrecruiters.com" and re.match(r"/([^/]+)/(\d+)", parsed.path)
@@ -423,6 +423,17 @@ def _fetch_details(url):
                 description = "\n".join(sections)
                 if len(description) >= 100:
                     return {**details_from_record({"description": description}), "description_source": candidate}
+            if parsed.hostname == 'jobs.lenovo.com':
+                for article in soup.select('article.article--details'):
+                    heading = article.select_one('.article__header__text__title')
+                    node = article.select_one('.article__content__view')
+                    if heading and node and heading.get_text(' ', strip=True) == 'Description and Requirements':
+                        return {**details_from_record({'description': node.get_text(' ', strip=True)}), 'description_source': candidate}
+                continue  # Do not use Lenovo's company introduction as a role description.
+            if parsed.hostname in ('www.globallogic.com','globallogic.com'):
+                node = soup.select_one('.career_detail_area')
+                if node and len(node.get_text(' ', strip=True)) >= 100:
+                    return {**details_from_record({'description': node.get_text(' ', strip=True)}), 'description_source': candidate}
             for script in soup.select('script[type="application/ld+json"]'):
                 try:
                     for job in _jobpostings(json.loads(script.string or script.get_text())):

@@ -12,12 +12,12 @@ from scripts.company_monitor import company_registry
 from scripts.company_sources import scrape_verified_company
 
 
-def check(companies, root='.'):
+def check(companies, root='.', browser=False):
     started=datetime.now(timezone.utc).isoformat()
     def one(name):
         before=time.monotonic()
         try:
-            result=scrape_verified_company(name,50,allow_browser=False,include_details=False,budget=45,with_evidence=True)
+            result=scrape_verified_company(name,50,allow_browser=browser,include_details=False,budget=45,with_evidence=True)
             jobs=result['jobs']
             row={'company':name,'status':result['status'],'india_jobs':len(jobs),
                  'returned_records':result['returned_records'],'complete_snapshot':result['complete_snapshot'],
@@ -33,13 +33,13 @@ def check(companies, root='.'):
     run=os.environ.get('GITHUB_RUN_ID') or 'local-'+datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')
     report={'workflow_run_id':run,'workflow_file':'check_company_sources.yml','started_at':started,
             'updated_at':datetime.now(timezone.utc).isoformat(),'status':'completed','publication_verified':False,
-            'evidence':'live_public_collection_check','companies':rows}
+            'evidence':'live_public_collection_check','browser_enabled':browser,'companies':rows}
     atomic_json(Path(root)/'data/company_scraper2/runs'/f'{run}.json',report)
     return report
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser();parser.add_argument('--companies',default='');args=parser.parse_args(argv)
+    parser=argparse.ArgumentParser();parser.add_argument('--companies',default='');parser.add_argument('--browser',action='store_true');args=parser.parse_args(argv)
     names=[name.strip() for name in args.companies.split(',') if name.strip()]
     if not names:
         from scripts.company_monitor import build_monitor
@@ -47,7 +47,7 @@ def main(argv=None):
     configured={row['company'] for row in company_registry('.') if row['configured']}
     if len(names)>100 or any(name not in configured for name in names):
         raise SystemExit('Use at most 100 configured exact company names.')
-    check(names)
+    check(names,browser=args.browser)
 
 
 if __name__=='__main__':

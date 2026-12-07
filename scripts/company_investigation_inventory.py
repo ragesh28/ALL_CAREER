@@ -223,6 +223,21 @@ def build():
                 url = public_url(url)
                 if url and url not in item["candidate_urls"]:
                     item["candidate_urls"].append(url)
+    # Include newer boards and prefer the current public route over an old
+    # static directory. A requested employer must not silently vanish from an audit.
+    for filename, engine in (('company_scraper2_sources.json', 'company_scraper2'), ('company_sources.json', 'shared')):
+        path = ROOT / 'scripts' / filename
+        for index, config in enumerate(json.loads(path.read_text(encoding='utf-8')) if path.exists() else []):
+            original = config['company']
+            name = ALIASES.get(original, original)
+            career_url = public_url(config.get('career_url', ''))
+            item = employers.setdefault(name, {'id': re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-'), 'company': name,
+                'career_url': career_url, 'sources': [], 'candidate_urls': [], 'state': 'pending', 'attempts': []})
+            if career_url:item['career_url'] = career_url
+            source_url = public_url(config.get('endpoint') or career_url)
+            item['sources'].append({'engine': engine, 'index': index, 'company_label': original, 'source_url': source_url,
+                                    'previous_status': 'unavailable', 'previous_description': False})
+            if career_url:item['candidate_urls'].append(career_url)
     result = list(employers.values())
     for item in result:
         item["candidate_urls"] = list(dict.fromkeys([item["career_url"]] + item["candidate_urls"]))

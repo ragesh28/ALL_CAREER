@@ -58,6 +58,8 @@ def posting_url(url):
         return False
     if parsed.hostname in ('www.deshawindia.com','deshawindia.com') and re.fullmatch(r'careers/[a-z0-9-]+-\d+',path):
         return True
+    if parsed.hostname in ('www.globallogic.com','globallogic.com') and re.fullmatch(r'(?:in/)?careers/[a-z0-9-]+-irc\d+', path):
+        return True
     if parsed.hostname == "careers.kula.ai" and re.fullmatch(r"[^/]+/\d+-[^/]+", path):
         return True
     if parsed.hostname == "jobs.smartrecruiters.com" and re.fullmatch(r"[^/]+/\d+(?:-[^/]+)?", path):
@@ -74,6 +76,10 @@ def posting_url(url):
 
 
 def records_from_json(payload, source_url):
+    from scripts.company_public_readers import current_api_records
+    current = current_api_records(payload, source_url)
+    if current is not None:
+        return unique_jobs(current)
     jobs = []
     seen = set()
     parsed = urlsplit(source_url)
@@ -174,7 +180,7 @@ def records_from_json(payload, source_url):
         if identifier and parsed.hostname == "api.smartrecruiters.com" and smart:
             link = f"https://jobs.smartrecruiters.com/{smart.group(1)}/{identifier}"
         if not link and identifier and "recruitingCEJobRequisition" in parsed.path:
-            match = re.search(r"siteNumber=([^,&]+)", source_url)
+            match = re.search(r"(?:^|[;,])siteNumber=([^,;&]+)", dict(parse_qsl(parsed.query)).get("finder", ""))
             if match:
                 link = f"/hcmUI/CandidateExperience/en/sites/{match.group(1)}/job/{identifier}"
         if link.startswith("/job/") and "/wday/cxs/" in parsed.path:
@@ -193,6 +199,8 @@ def records_from_json(payload, source_url):
                 if not location and isinstance(row.get("categories"), dict):
                     location = scalar(row["categories"].get("location"))
                 job = {"title": title, "apply_url": absolute, "location": location, **details_from_record(details_record)}
+                if identifier and 'recruitingCEJobRequisition' in parsed.path:
+                    job['job_id'] = identifier
                 if row.get("Job_Description"):
                     job.update(details_from_record({"description": row["Job_Description"]}))
                 posted = first(row, ("datePosted", "publishedAt", "postedDate", "PostedDate", "postedOn", "Date_Opened", "launch_at", "releasedDate"))
@@ -278,6 +286,11 @@ def jobs_from_html(content, page_url):
             parent = anchor.find_parent(class_='search-results__jobinfo')
             if parent:
                 loc = parent.select_one('div > span:last-child')
+        if urlsplit(page_url).hostname in ('www.globallogic.com','globallogic.com') and 'job_box' in anchor.get('class', []):
+            card = anchor
+            loc = anchor.select_one('.job_location')
+        if urlsplit(page_url).hostname == 'jobs.lenovo.com' and card:
+            loc = card.select_one('.article__header__text__subtitle > span')
         if urlsplit(page_url).hostname in ('www.atlassian.com','atlassian.com') and card and card.name=='tr':
             cells=card.find_all('td',recursive=False)
             loc=cells[1] if len(cells)==2 else loc
@@ -296,6 +309,16 @@ def jobs_from_html(content, page_url):
                     break
         location = re.sub(r'^(?:Job\s+)?Location\s*:\s*','',loc.get_text(" ", strip=True),flags=re.I) if loc else ''
         job = {"title":title,"apply_url":url,"location":location_text(re.sub(r"\s+", " ", location).strip())}
+        if urlsplit(page_url).hostname in ('www.globallogic.com','globallogic.com'):
+            match = re.search(r'-(irc\d+)/?$', urlsplit(url).path, re.I)
+            if match:job['job_id'] = match[1].upper()
+        if urlsplit(page_url).hostname == 'jobs.lenovo.com':
+            job['job_id'] = urlsplit(url).path.rstrip('/').split('/')[-1]
+            posted = re.search(r'Posted\s+(\d{1,2}-[A-Za-z]{3}-\d{4})', card.get_text(' ', strip=True)) if card else None
+            if posted:
+                from datetime import datetime
+                try:job['date_posted'] = datetime.strptime(posted[1], '%d-%b-%Y').date().isoformat()
+                except ValueError:pass
         if card and card.get('data-job-id'):job['job_id']=card['data-job-id']
         if urlsplit(page_url).hostname == 'careers.snap.com':job['job_id'] = dict(parse_qsl(urlsplit(url).query)).get('id', '')
         jobs.append(job)
