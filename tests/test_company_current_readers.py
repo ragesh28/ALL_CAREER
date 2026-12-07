@@ -15,6 +15,8 @@ class CurrentReaderTests(unittest.TestCase):
         self.assertEqual(jobs[0]['job_id'], '123')
         self.assertEqual(jobs[0]['location'], 'Bangalore, India')
         self.assertNotIn('description', jobs[0])
+        foreign = records_from_json({'hits': {'hits': [{'_source': {**row, 'field_keyword_19': 'Indianapolis, IN, US'}}]}}, 'https://www-api.ibm.com/search/api/v2')
+        self.assertEqual(foreign[0]['location'], 'Indianapolis, IN, US')
         self.assertFalse(records_from_json({'hits': {'hits': [{'_source': {**row, 'url': 'https://unrelated.test/job/123'}}]}}, 'https://www-api.ibm.com/search/api/v2'))
 
     def test_ibm_pagination_uses_actual_results_and_keeps_the_india_filter(self):
@@ -35,10 +37,11 @@ class CurrentReaderTests(unittest.TestCase):
         self.assertEqual(next_page(feed, payload, 10)['payload']['pageNumber'], 1)
 
     def test_lenovo_location_is_the_place_in_its_card(self):
-        html = '<article><h3><a href="/en_US/careers/JobDetail/Engineer/84697">Engineer</a></h3><div class="article__header__text__subtitle"><span>India, Karnataka, BANGALORE</span><span>Req #: WD1</span></div></article>'
+        html = '<article><h3><a href="/en_US/careers/JobDetail/Engineer/84697">Engineer</a></h3><div class="article__header__text__subtitle"><span>India, Karnataka, BANGALORE</span><span>Req #: WD1</span><span>Posted 03-Dec-2026</span></div></article>'
         job = jobs_from_html(html, 'https://jobs.lenovo.com/en_US/careers/SearchJobs/')[0]
         self.assertEqual(job['location'], 'India, Karnataka, BANGALORE')
         self.assertEqual(job['job_id'], '84697')
+        self.assertEqual(job['date_posted'], '2026-12-03')
 
     def test_lenovo_description_excludes_the_corporate_introduction(self):
         html = '<article class="article--details"><h2 class="article__header__text__title">Why Work at Lenovo</h2><div class="article__content__view">Company introduction</div></article><article class="article--details"><h2 class="article__header__text__title">Description and Requirements</h2><div class="article__content__view">Requires five years of hardware engineering.</div></article>'

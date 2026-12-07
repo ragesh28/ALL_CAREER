@@ -314,6 +314,11 @@ def jobs_from_html(content, page_url):
             if match:job['job_id'] = match[1].upper()
         if urlsplit(page_url).hostname == 'jobs.lenovo.com':
             job['job_id'] = urlsplit(url).path.rstrip('/').split('/')[-1]
+            posted = re.search(r'Posted\s+(\d{1,2}-[A-Za-z]{3}-\d{4})', card.get_text(' ', strip=True)) if card else None
+            if posted:
+                from datetime import datetime
+                try:job['date_posted'] = datetime.strptime(posted[1], '%d-%b-%Y').date().isoformat()
+                except ValueError:pass
         if card and card.get('data-job-id'):job['job_id']=card['data-job-id']
         if urlsplit(page_url).hostname == 'careers.snap.com':job['job_id'] = dict(parse_qsl(urlsplit(url).query)).get('id', '')
         jobs.append(job)

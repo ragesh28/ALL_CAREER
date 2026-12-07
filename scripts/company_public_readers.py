@@ -21,10 +21,10 @@ def current_api_records(payload, source_url):
             row = hit.get('_source', {})
             link = text(row.get('url'))
             identifier = dict(parse_qsl(urlsplit(link).query)).get('jobId')
-            if not identifier or not row.get('title') or urlsplit(link).hostname != 'careers.ibm.com':
+            if not identifier or not row.get('title') or urlsplit(link).hostname != 'careers.ibm.com' or urlsplit(link).scheme not in ('http','https'):
                 continue
             # IN is the country in IBM's location field, not a word match in a title.
-            place = re.sub(r',\s*IN\b', ', India', text(row.get('field_keyword_19')))
+            place = re.sub(r',\s*IN\s*$', ', India', text(row.get('field_keyword_19')))
             jobs.append({'job_id': identifier, 'title': text(row['title']),
                          'apply_url': link, 'location': place})
         return jobs
