@@ -1,0 +1,134 @@
+{
+  "workflow_run_number": "1149",
+  "workflow_run_id": "47856523045",
+  "timestamp": "2026-12-07T16:10:52.711909",
+  "runtime_minutes": 21.7,
+  "messages_processed": 97,
+  "new_jobs_stored": 67,
+  "skipped_jobs_count": 13,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 24,
+  "text_messages_processed": 73,
+  "stored_locations": {
+    "Unknown": 29,
+    "Noida/ Gurgaon/ Bangalore/ Mumbai": 1,
+    "Remote": 2,
+    "Gurugram, Mumbai, Bengaluru, Chennai, Hyderabad, Pune, Kolkata": 1,
+    "Bengaluru, Mumbai, Noida, Pune, Kochi, Chennai, Delhi, Bhubaneswar, Coimbatore, Jaipur, Ahmedabad, Tirupati, Vijayawada": 1,
+    "Bangalore, Hyderabad": 1,
+    "Bangalore, Mumbai, Thane, Kolkata, Ahmedabad, Kochi, Chennai, Hyderabad": 1,
+    "Bangalore, Mumbai, Hyderabad": 1,
+    "Hyderabad, Bangaluru, Kolkata, Gurgaon, Mumbai": 1,
+    "Pune": 4,
+    "Remote, India": 1,
+    "Bangalore, India": 2,
+    "Hyderabad, India": 1,
+    "PAN India": 2,
+    "India – Remote": 1,
+    "Online": 1,
+    "Noida, Uttar Pradesh": 2,
+    "Bengaluru, Karnataka": 2,
+    "Work From Home": 2,
+    "Bhiwandi, Lonar and Mumbai, Maharashtra": 1,
+    "Jammu & Kashmir and Ladakh": 1,
+    "HCLTech, Sector 126, Noida": 1,
+    "Hyderabad": 1,
+    "Bangalore": 5,
+    "Ahmedabad/Pune": 1,
+    "Bengaluru": 1
+  },
+  "stored_walkins": 7,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "Internshipsworld",
+      "msg_id": 6875,
+      "text": "𝗣𝗮𝘆 𝗔𝗳𝘁𝗲𝗿 𝗣𝗹𝗮𝗰𝗲𝗺𝗲𝗻𝘁 - 𝗚𝗲𝘁 𝗣𝗹𝗮𝗰𝗲𝗱 𝗜𝗻 𝗧𝗼𝗽 𝗧𝗲𝗰𝗵 𝗖𝗼𝗺𝗽𝗮𝗻𝗶𝗲𝘀 😍\n\nCurriculum designed and taught by alumni from IITs & leading tech companies.\n\n🏆 Placement Highlights:-\n\n💰 ₹41 LPA highest salary\n📈 ₹7.4 LPA average salary\n🎓 2,000+ students placed\n🏢 500+ partner companies\n\n🔗 𝗔𝗽𝗽𝗹𝘆 𝗡𝗼𝘄 👇:-\n\nhttps://pdlink.in/45JBuKQ\n\n⚡ Take the first step toward your dream tech career today!\nPay After Placement\nBecome a Full Stack\nDeveloper with GenAl\nCurriculum designed and taught by alumni from\nITs & leading tech companies.\nPlacement Highlights\n₹41LPA\n₹7.4 LPA\n$\nHighest Salary\nAverage Salary\n2,000+\n500+\nUS\nStudents Placed\nPartner Companies\nmongoDB\naws\nApply Now →",
+      "timestamp": "2026-12-07T11:45:01+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "placementdriveofficial",
+      "msg_id": 13896,
+      "text": "𝗣𝗮𝘆 𝗔𝗳𝘁𝗲𝗿 𝗣𝗹𝗮𝗰𝗲𝗺𝗲𝗻𝘁 - 𝗚𝗲𝘁 𝗣𝗹𝗮𝗰𝗲𝗱 𝗜𝗻 𝗧𝗼𝗽 𝗧𝗲𝗰𝗵 𝗖𝗼𝗺𝗽𝗮𝗻𝗶𝗲𝘀 😍\n\nCurriculum designed and taught by alumni from IITs & leading tech companies.\n\n🏆 Placement Highlights:-\n\n💰 ₹41 LPA highest salary\n📈 ₹7.4 LPA average salary\n🎓 2,000+ students placed\n🏢 500+ partner companies\n\n🔗 𝗔𝗽𝗽𝗹𝘆 𝗡𝗼𝘄 👇:-\n\nhttps://pdlink.in/45JBuKQ\n\n⚡ Take the first step toward your dream tech career today!\nPay After Placement\nBecome a Full Stack\nDeveloper with GenAl\nCurriculum designed and taught by alumni from\nITs & leading tech companies.\nPlacement Highlights\n₹41LPA\n₹7.4 LPA\n$\nHighest Salary\nAverage Salary\n2,000+\n500+\nUS\nStudents Placed\nPartner Companies\nmongoDB\naws\nApply Now →",
+      "timestamp": "2026-12-07T11:45:01+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31521,
+      "text": "🎓 FREE AI Certification by OpenAI\n\n🚨 Learn to Build AI Workflows Using ChatGPT Codex - FOR FREE! 🤖⚡\n\nUse AI to automate tasks, streamline your work and get more done in less time with this beginner friendly certification!\n\n👉 Start Learning FREE: https://fhlinks.in/TX1tuJ\n\nWhat you'll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Automate repetitive tasks\n✅ Master AI prompts\n✅ Create faster, smarter workflows\n\n🔥 Don't just chat with AI. Build workflows that work for you.\n\n⏰ Limited-Time FREE Offer\nOpenAl\nThe most useful\n2 hours of your life.\nand it costs you ₹0.\nMaster AI Workflows for FREE\nRegister Now →\nFree entry for first 100 users only",
+      "timestamp": "2026-12-07T06:35:11+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31526,
+      "text": "*🚀 FREE AI-POWERED FULL STACK DEVELOPMENT MASTERCLASS!*\n\n💻 Learn to build modern web apps, integrate AI features & master in-demand development skills.\n\n👥 Who Can Attend? Students, Freshers & Working Professionals.\n\n📅 9th December | ⏰ 7 PM – 9 PM\n\n🔥 Limited Seats! Register Now 👇\nhttps://rebrand.ly/fullstack2\nFree Masterclass\nLIVE\nAl Powered\nFull Stack Development\nAI\nBuild modern, scalable applications\nand master the skills companies expect\nin the Al era.\nWhat You'll Learn?\nJoin for Free\nBuild Modern\nAdd Al Features\nCreate Responsive\nSecure Coding\nWeb Apps\nApps\nHurry! Seats are Filling Up Fast\nWho Can Apply?\nRegister Now →\nStudents / Freshers | Working Professionals | Anyone Interested",
+      "timestamp": "2026-12-07T11:34:49+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "job4softwaree",
+      "msg_id": 13643,
+      "text": "🚨 Year End Deal: Get Certified from OpenAI for FREE!\n\nGot plans for the weekend? Add one more thing - a new AI skill! 🤖💻\n\nGet OpenAI Certification - FREE ✅\n\n👉 Claim Your FREE Certification 🔥:\n\nhttps://tinyurl.com/ye25k8vx\n\n🚨 ₹10,000 Certification → FREE for today!\n\nWhat you’ll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Master AI prompts for work\n\nUse your weekend to build a skill that can actually help you at work. 💯",
+      "timestamp": "2026-12-07T04:55:47+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 44866,
+      "text": "🚨 FREE AI Certification by OpenAI FREE for today🚀\n\n💸 Cost: ₹10,000 ₹0 (FREE!)\n\nToday Last Date | Don't Miss\n\nDeadline: 11:59 PM, 7th Dec 2026\n\nWhat you'll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Automate repetitive tasks\n✅ Master AI prompts\n✅ Create faster, smarter workflows\n\n👉 Enroll Now (Free): https://tinyurl.com/y3fzzyy8\n\n⏰ Limited-Time FREE Offer",
+      "timestamp": "2026-12-07T10:45:04+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19076,
+      "text": "Surround\nyourselfwith\npeople who want\nto see you win.\nSmall minds\ncompete.\nBig minds\ncollaborate.",
+      "timestamp": "2026-12-07T10:59:38+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "fresher_offcampus_drives",
+      "msg_id": 6299,
+      "text": "15 Latest Job Updates ‼️‼️\n\nKPIT Technologies : https://offcampusjobdrives.com/kpit-technologies-hiring-for-software-engineer/?utm_source=chatgpt.com\n\nAmazon : https://offcampusjobdrives.com/amazon-hiring-for-investigation-representative/?utm_source=chatgpt.com\n\nRockwell Automation : https://offcampusjobdrives.com/rockwell-automation-off-campus-hiring-for-trainee/?utm_source=chatgpt.com\n\nIBM : https://offcampusjobdrives.com/ibm-internship-2027-research-software-intern/?utm_source=chatgpt.com\n\nInfosys : https://offcampusjobdrives.com/infosys-mass-hiring-for-systems-engineer-digital-specialist-engineer-specialist-programmer/?utm_source=chatgpt.com\n\nDeloitte : https://offcampusjobdrives.com/deloitte-recruitment-for-analyst-ui-ux-design/?utm_source=chatgpt.com\n\nCisco : https://offcampusjobdrives.com/cisco-hiring-for-asic-design-and-verification-engineer/?utm_source=chatgpt.com\n\nPoshmark : https://offcampusjobdrives.com/poshmark-recruitment-for-email-support/?utm_source=chatgpt.com\n\nAmazon : https://offcampusjobdrives.com/amazon-off-campus-hiring-for-software-dev-engineer-i/?utm_source=chatgpt.com\n\nAmazon : https://offcampusjobdrives.com/amazon-recruitment-for-software-dev-engineer-i/?utm_source=chatgpt.com\n\nAON : https://offcampusjobdrives.com/aon-hiring-for-associate-software-engineer/?utm_source=chatgpt.com\n\nInfineon Technologies : https://offcampusjobdrives.com/infineon-technologies-hiring-for-young-graduate-trainee/?utm_source=chatgpt.com\n\nEaton : https://offcampusjobdrives.com/eaton-recruitment-for-apprentice-it-development-program/?utm_source=chatgpt.com\n\nConduent : https://offcampusjobdrives.com/conduent-hiring-for-accounting-services-associate-i/?utm_source=chatgpt.com\n\nSagility : https://offcampusjobdrives.com/sagility-recruitment-for-associate-data-analyst/?utm_source=chatgpt.com",
+      "timestamp": "2026-12-07T08:40:18+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "fresher_offcampus_drives",
+      "msg_id": 6301,
+      "text": "🚨 FREE AI Certification by OpenAI FREE for today🚀\n\n💸 Cost: ₹10,000 ₹0 (FREE!)\n\nToday Last Date | Don't Miss\n\nDeadline: 11:59 PM, 7th Dec 2026\n\nWhat you'll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Automate repetitive tasks\n✅ Master AI prompts\n✅ Create faster, smarter workflows\n\n👉 Enroll Now (Free) : https://tinyurl.com/y3fzzyy8\n\n⏰ Limited-Time FREE Offer",
+      "timestamp": "2026-12-07T15:55:57+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "getjobss",
+      "msg_id": 8423,
+      "text": "🚀 𝗠𝗔𝗦𝗧𝗘𝗥 𝗖𝗢𝗗𝗜𝗡𝗚 & 𝗔𝗜 𝗙𝗢𝗥 𝗙𝗥𝗘𝗘 𝗢𝗡 𝗬𝗢𝗨𝗧𝗨𝗕𝗘! 💻\n\nWhy spend thousands on courses when you can start learning tech skills for FREE? 😍\n\n🔥 Explore free YouTube learning resources to:\n\n✅ Improve Your Coding Skills\n✅ Learn Artificial Intelligence\n✅ Build Practical Technical Knowledge\n✅ Prepare for Your Tech Career\n\n🎯 Perfect for Students, Freshers & Aspiring Tech Professionals!\n\n𝗟𝗶𝗻𝗸👇:- \n\nhttps://pdlink.in/496nlcl\n\n📌 SAVE & SHARE — Help your friends learn for FREE too!\nMaster\nCoding &AI\nfor FREE on\nYouTube\nAI",
+      "timestamp": "2026-12-07T05:23:32+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8532,
+      "text": "No corporate sales pitch—just a founder fixing a problem that drove me crazy 🚀 \n\nManaging, moving, and spending crypto shouldn't be clunky or expensive. So I’m building Multipll to bring your crypto and everyday finances into one place.\n\nOur 72-hour VIP Waitlist is officially live. Early signups get:\n\n→ Priority access at launch\n→ 0% Multipll transaction fees for your first 3 days\n→ Direct input on what we build next\nTakes 10 seconds, zero spam. \n\nWould love the early support from this group 🙏\n\nCheck it out: www.multipll.app http://www.multipll.app/\n\ntry this exclusive one :)\n州\nMultipll",
+      "timestamp": "2026-12-07T06:22:57+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "web3hiring",
+      "msg_id": 16711,
+      "text": "- Rain is hiring Analytics Engineer, Finance https://hashtagweb3.com/eng767?utm_source=telegram&amp;utm_medium=social&amp;utm_campaign=web3hiring\n- Robinhood is hiring Crypto Compliance Intern https://hashtagweb3.com/cmp218?utm_source=telegram&amp;utm_medium=social&amp;utm_campaign=web3hiring\n- Douro Labs is hiring Senior Product Designer https://hashtagweb3.com/pm480?utm_source=telegram&amp;utm_medium=social&amp;utm_campaign=web3hiring\n- Lido is hiring Senior SecOps Engineer https://hashtagweb3.com/eng700?utm_source=telegram&amp;utm_medium=social&amp;utm_campaign=web3hiring\n- Stripe is hiring Product Design Manager, Treasury https://hashtagweb3.com/pm389?utm_source=telegram&amp;utm_medium=social&amp;utm_campaign=web3hiring",
+      "timestamp": "2026-12-07T03:53:41+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "dot_aware",
+      "msg_id": 15346,
+      "text": "🚀 OpenAI x GeeksforGeeks – Build with Codex! 🔥\n\n🎁 Get FREE Swags & Goodies!\n\n💻 Build real-world projects using OpenAI Codex.\n\n🏆 Win prizes worth ₹6,00,000!\n🎓 Get an OpenAI x GeeksforGeeks Co-Branded Certificate.\n🆓 Completely FREE!\n\n🔗 Apply Now: https://www.geeksforgeeks.org/build-with-codex?utm_source=infotech_solutions&utm_medium=infotech_solutions_codex&utm_campaign=infotech_solutions_publisher_40\n\n⚠️ Limited seats available. Invite-only program.",
+      "timestamp": "2026-12-07T08:24:00+00:00"
+    }
+  ]
+}
