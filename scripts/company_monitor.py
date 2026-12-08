@@ -252,7 +252,7 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
     from scripts.company_issue_history import reconcile_issues
     from scripts.company_collection_policy import collection_paused
     policy = read(root/'scripts/company_collection_policy.json', {})
-    issue_state = reconcile_issues(companies, read(root/'data/company_scraper2/source_issue_history.json', {}), policy.get('paused_companies', []), now)
+    issue_state = reconcile_issues(companies, read(root/'data/company_scraper2/source_issue_history.json', {}) or read(root/'data/company_scraper2/monitor.json', {}).get('issue_history', {}), policy.get('paused_companies', []), now)
     for row in companies:
         row['collection_paused'] = collection_paused(row['company'], root, row)
     history_entries = expired_ids = 0

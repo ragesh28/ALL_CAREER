@@ -80,6 +80,17 @@ class CompanyIssueHistoryTests(unittest.TestCase):
             self.assertEqual(monitor['source_failures'][0]['company'],'Google')
             self.assertTrue((root/'data/company_scraper2/source_issue_history.json').exists())
 
+    def test_published_monitor_restores_dates_if_standalone_history_is_missing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);self.fixture(root);now=datetime.now(timezone.utc)
+            failed={'workflow_run_id':'1','workflow_file':'example.yml','updated_at':now.isoformat(),
+                    'companies':[{'company':'Google','status':'http_error','http_status':403}]}
+            first=write_monitor(root,[failed])
+            (root/'data/company_scraper2/source_issue_history.json').unlink()
+            rebuilt=build_monitor(root)
+            self.assertEqual(rebuilt['counts']['source_issues'],1)
+            self.assertEqual(rebuilt['source_failures'][0]['first_failed_at'],first['source_failures'][0]['first_failed_at'])
+
     def test_resolved_history_suppresses_delayed_old_report_in_source_list(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);self.fixture(root);now=datetime.now(timezone.utc)
