@@ -45,8 +45,8 @@ report={generatedAt:'2026-12-11T12:00:00Z',counts:{},companies:[],source_failure
   {company:'Old Company',category:'source_error',issue_day:'2026-12-08',first_failed_at:'2026-12-08T00:00:00+05:30',tracking_baseline:true},
   {company:'Google',category:'source_error',issue_day:'2026-12-10'},
   {company:'Google',category:'needs_review',issue_day:'2026-12-10'},
-  {company:'<Microsoft>',category:'source_error',issue_day:'2026-12-11'},
-  {company:'Another Company',category:'source_error',issue_day:'2026-12-11'}]};
+  {company:'<Microsoft>',category:'source_error',issue_day:'2026-12-11',first_failed_at:'2026-12-11T06:00:00Z'},
+  {company:'Another Company',category:'source_error',issue_day:'2026-12-11',first_failed_at:'2026-12-11T10:00:00Z'}]};
 await window.CompanyMonitor.refresh(true);
 const html=element('cm-source-issues').innerHTML;
 assert.ok(html.indexOf('11/12/2026') < html.indexOf('10/12/2026'));
@@ -59,3 +59,5 @@ assert.match(html,/cm-issue-number">4</);
 assert.equal(element('cm-source-issue-count').textContent,'4');
 assert.equal(element('cm-attention-total').textContent,'4 needing attention');
 console.log('Admin issue dates: newest first, same-day grouping, unique counts and numbered companies passed.');
+
+assert.ok(html.indexOf('Another Company') < html.indexOf('&lt;Microsoft&gt;'), 'Newer same-day issues must appear first');
