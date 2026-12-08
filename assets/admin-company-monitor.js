@@ -31,7 +31,25 @@
     const grouped=new Map();
     source.forEach(row=>grouped.set(row.company,[...(grouped.get(row.company)||[]),row]));
     const route=row=>`<li>${badge(row.category)}<small>${escape(row.explanation)}${row.http_status?' · HTTP '+number(row.http_status):''}</small><small>${escape(row.workflow||row.source||'Collection route')} · ${time(row.checked_at)}${link(row.run_url)?' · <a class="cm-link" href="'+link(row.run_url)+'" target="_blank" rel="noopener noreferrer">Run evidence</a>':''}</small></li>`;
-    document.getElementById('cm-source-issues').innerHTML=grouped.size?[...grouped].map(([company,checks])=>`<li><strong>${escape(company)}</strong>${checks.length===1?route(checks[0]).replace(/^<li>|<\/li>$/g,''):`<details class="cm-checks" open><summary>${checks.length} collection routes need review</summary><ul>${checks.map(route).join('')}</ul></details>`}</li>`).join(''):'<li>No recent source failures were recorded. Unchecked companies are listed separately.</li>';
+    const opened=new Map([...document.querySelectorAll('#cm-source-issues details[data-issue-day]')].map(node=>[node.dataset.issueDay,node.open]));
+    const dayOf=row=>{
+      if (/^\d{4}-\d{2}-\d{2}$/.test(row.issue_day||'')) return row.issue_day;
+      const date=new Date(row.first_failed_at||row.checked_at);
+      return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(date):'unknown';
+    };
+    const days=new Map();
+    [...grouped].forEach(([company,checks])=>{
+      const first=checks.find(row=>row.first_failed_at)||checks[0], day=dayOf(first);
+      if(!days.has(day))days.set(day,[]);
+      days.get(day).push({company,checks,first});
+    });
+    let position=0;
+    document.getElementById('cm-source-issue-count').textContent=number(grouped.size);
+    document.getElementById('cm-attention-total').textContent=number(grouped.size)+' needing attention';
+    document.getElementById('cm-source-issues').innerHTML=days.size?[...days].sort(([a],[b])=>a==='unknown'?1:b==='unknown'?-1:b.localeCompare(a)).map(([day,items])=>{
+      const title=day==='unknown'?'Date not recorded':day.split('-').reverse().join('/');
+      return `<li class="cm-issue-date-group"><details data-issue-day="${escape(day)}" ${opened.get(day)!==false?'open':''}><summary class="cm-panel-summary"><span>${escape(title)} <span class="cm-count-badge">${number(items.length)} ${items.length===1?'company':'companies'}</span></span><span aria-hidden="true">⌄</span></summary><ol class="cm-dated-companies">${items.sort((a,b)=>a.company.localeCompare(b.company)).map(({company,checks,first})=>`<li class="cm-source-company"><div class="cm-issue-company-heading"><span class="cm-issue-number">${++position}</span><strong>${escape(company)}</strong></div><small>${first.tracking_baseline?'Tracking started':'Issue first recorded'} ${escape(title)} · India time</small>${checks.length===1?route(checks[0]).replace(/^<li>|<\/li>$/g,''):`<details class="cm-checks"><summary>${checks.length} collection routes need review</summary><ul>${checks.map(route).join('')}</ul></details>`}</li>`).join('')}</ol></details></li>`;
+    }).join(''):'<li>No unresolved company source issues. Daily checks continue.</li>';
     const alternate=document.getElementById('cm-alternate-issues');
     const warnings=data.alternate_route_failures||[];
     if(alternate) alternate.innerHTML=warnings.length?`<details class="cm-alternate"><summary>${new Set(warnings.map(row=>row.company)).size} companies have another verified route · view alternate-route warnings</summary><p class="cm-note">These failures remain recorded. Another recent route returned jobs or verified a complete feed for each company.</p><ul class="cm-issue-list">${warnings.map(row=>`<li><strong>${escape(row.company)}</strong>${route(row).replace(/^<li>|<\/li>$/g,'')}</li>`).join('')}</ul></details>`:'';
@@ -50,7 +68,7 @@
       const checks=row.checks||[];
       const career=link(row.career_url);
       const details=checks.length?`<details class="cm-checks"><summary>${checks.length} recorded collection ${checks.length===1?'route':'routes'}</summary><ul>${checks.map(check=>`<li>${escape(check.workflow||check.source||'Collection route')} · ${escape(labels[check.category]||check.category)}${check.stale?' · older result':''}<br>${time(check.checked_at)}${link(check.run_url)?' · <a class="cm-link" href="'+link(check.run_url)+'" target="_blank" rel="noopener noreferrer">Open run</a>':''}</li>`).join('')}</ul></details>`:'';
-      return `<tr><td><span class="cm-company-name">${escape(row.company)}</span>${career?`<a class="cm-link" href="${career}" target="_blank" rel="noopener noreferrer">Career / API source ↗</a>`:''}<span class="cm-secondary">${escape([...new Set((row.sources||[]).map(source=>source.method))].join(' · '))}</span>${details}</td><td>${badge(row.category)}<span class="cm-secondary">${escape(row.explanation)}</span>${row.recovered_at?`<span class="cm-recovered">Recovered ${time(row.recovered_at)}</span>`:''}</td><td class="cm-numeric">${number(row.returned_records??row.india_jobs)}${Number.isFinite(row.india_jobs)?`<span class="cm-secondary">${number(row.india_jobs)} India records</span>`:''}</td><td class="cm-numeric">${number(row.saved_jobs)}</td><td class="cm-numeric">${number(row.new_jobs)}</td><td><span class="cm-numeric">${number(row.descriptions_read)} read</span><span class="cm-secondary">${number(row.ai_enriched)} AI enriched</span></td><td>${time(row.checked_at)}</td></tr>`;
+      return `<tr><td><span class="cm-company-name">${escape(row.company)}</span>${career?`<a class="cm-link" href="${career}" target="_blank" rel="noopener noreferrer">Career / API source ↗</a>`:''}<span class="cm-secondary">${escape([...new Set((row.sources||[]).map(source=>source.method))].join(' · '))}</span>${details}</td><td>${badge(row.category)}<span class="cm-secondary">${escape(row.explanation)}</span>${row.collection_paused?'<span class="cm-paused">Collection paused · daily recovery check continues</span>':''}${row.recovered_at?`<span class="cm-recovered">Recovered ${time(row.recovered_at)}</span>`:''}</td><td class="cm-numeric">${number(row.returned_records??row.india_jobs)}${Number.isFinite(row.india_jobs)?`<span class="cm-secondary">${number(row.india_jobs)} India records</span>`:''}</td><td class="cm-numeric">${number(row.saved_jobs)}</td><td class="cm-numeric">${number(row.new_jobs)}</td><td><span class="cm-numeric">${number(row.descriptions_read)} read</span><span class="cm-secondary">${number(row.ai_enriched)} AI enriched</span></td><td>${time(row.checked_at)}</td></tr>`;
     }).join('')||'<tr><td colspan="7" class="cm-empty">No companies match these filters.</td></tr>';
   }
   function ai(){

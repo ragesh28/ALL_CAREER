@@ -1,0 +1,29 @@
+{
+  "paused_since": "2026-12-08T00:00:00+05:30",
+  "paused_companies": [
+    "Alvarez & Marsal",
+    "Athenahealth",
+    "Autodesk",
+    "BigBasket",
+    "Confluent",
+    "Crossover",
+    "Flipkart",
+    "GE",
+    "ITC Infotech",
+    "Intellect Design",
+    "McKinsey",
+    "Mu Sigma",
+    "Netflix",
+    "Nykaa",
+    "Ola",
+    "Splunk",
+    "Subex",
+    "Tally Solutions",
+    "Tech Mahindra",
+    "Twitter",
+    "Virtusa",
+    "Zepto",
+    "Zomato"
+  ],
+  "resume_policy": "Resume after a fresh verified India-job result; daily source probes bypass production pauses."
+}

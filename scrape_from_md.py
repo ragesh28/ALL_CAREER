@@ -667,6 +667,8 @@ def jobspy_fallback_result(company_name):
 # ---------------------------------------------------------------------------
 
 def scrape_with_browser(info):
+    from scripts.company_collection_policy import collection_paused
+    if collection_paused(info['name']):return {'status':'PAUSED','total':0,'all_jobs':[],'sample_jobs':[]}
     from scripts.company_sources import configuration, scrape_verified_company
     from scripts.company_recovery import posting_url
     config = configuration(info["name"]) or {}
@@ -1089,6 +1091,8 @@ def scrape_publicis(info):
 # ---------------------------------------------------------------------------
 
 def dispatch_api(info):
+    from scripts.company_collection_policy import collection_paused
+    if collection_paused(info['name']):return {'status':'PAUSED','total':0,'all_jobs':[],'sample_jobs':[]}
     from scripts.company_sources import configuration, scrape_verified_company
     from scripts.company_recovery import posting_url
     config = configuration(info["name"]) or {}
