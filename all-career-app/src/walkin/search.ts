@@ -142,17 +142,15 @@ function quoted(value: string): string {
   return `"${cleanRole(value)}"`;
 }
 
-export function buildQuery(filters: SearchFilters, now = new Date()): string {
+export function buildQuery(filters: SearchFilters): string {
   const role = cleanRole(filters.role);
   const city = CITIES.find(item => item.name === filters.city);
   const location = city ? (city.aliases?.length ? `(${[city.name, ...city.aliases].map(quoted).join(' OR ')})` : city.name) : 'India';
   const sources = SOURCES.filter(source => source.domain && filters.sources.includes(source.id));
   const sites = sources.map(source => `site:${source.domain}`);
   const siteQuery = sites.length > 1 ? `(${sites.join(' OR ')})` : sites[0] || '';
-  const since = filters.date === 'custom'
-    ? validDate(filters.from) ? filters.from : ''
-    : previousDay(todayInIndia(now), { day: 1, week: 7, month: 30 }[filters.date]);
-  // The visible query and Google's Images time control agree on the requested period.
+  // Recent presets use Google's rolling time control, rather than a calendar-day cutoff.
+  const since = filters.date === 'custom' && validDate(filters.from) ? filters.from : '';
   return ['walk-in jobs', role ? ROLE_QUERIES[role] || quoted(role) : '', `in ${location}`, siteQuery,
     since ? `after:${since}` : '', filters.date === 'custom' && validDate(filters.to) && filters.to !== '9999-12-31' ? `before:${previousDay(filters.to, -1)}` : '']
     .filter(Boolean).join(' ');

@@ -149,7 +149,7 @@ export function WalkinSearch() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const animation = queryInput.current?.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' });
     return () => animation?.cancel();
-  }, [generated]);
+  }, [generated, filters.date, filters.from, filters.to]);
 
   const update = (changes: Partial<SearchFilters>) => {
     setFilters(previous => ({ ...previous, ...changes })); setManualQuery(null); setNotice('');
@@ -186,7 +186,7 @@ export function WalkinSearch() {
 
       <form className="wf-search-form" role="search" aria-label="Search walk-in job images" action="https://www.google.com/search" method="get" target="_blank" rel="noopener noreferrer"
         onSubmit={event => { if (error || !query.trim()) { event.preventDefault(); return; } setPanel(null); }}>
-        <div className="wf-query-label"><label htmlFor="walkin-query">Your search query</label><span>GOOGLE IMAGES</span></div>
+        <div className="wf-query-label"><label htmlFor="walkin-query">Your search query</label><span>GOOGLE IMAGES · {dateLabel(filters)}</span></div>
         <div className="wf-query-shell">
           <Search className="wf-query-icon" size={24} strokeWidth={1.7} aria-hidden="true" />
           <input id="walkin-query" name="q" ref={queryInput} type="search" aria-label="Search query" spellCheck={false} autoComplete="off" maxLength={1000} value={query} onChange={e => setManualQuery(e.target.value)} required />
