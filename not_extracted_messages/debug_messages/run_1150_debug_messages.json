@@ -1,0 +1,28 @@
+{
+  "workflow_run_number": "1150",
+  "workflow_run_id": "47991770033",
+  "timestamp": "2026-12-08T05:23:32.436448",
+  "runtime_minutes": 8.46,
+  "messages_processed": 35,
+  "new_jobs_stored": 26,
+  "skipped_jobs_count": 5,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 11,
+  "text_messages_processed": 24,
+  "stored_locations": {
+    "Unknown": 14,
+    "Pan India": 1,
+    "PAN India": 1,
+    "Across India": 1,
+    "Chennai": 1,
+    "Noida": 1,
+    "Bhiwandi": 1,
+    "Shantigram, Ahmedabad, Gujarat": 1,
+    "Pune": 1,
+    "India": 2,
+    "Bengaluru, Karnataka": 1,
+    "Chennai; Pune, India": 1
+  },
+  "stored_walkins": 4,
+  "debug_failed_messages": []
+}
