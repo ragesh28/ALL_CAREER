@@ -84,8 +84,8 @@ svg { flex-shrink: 0; }
 .wf-filter-trigger:active { transform: translateY(1px); }
 .wf-filter-icon { display: flex; color: #7fae96; }
 .wf-filter-copy { flex: 1; min-width: 0; }
-.wf-filter-label { display: block; color: var(--wf-muted); font-size: 10px; margin-bottom: 5px; letter-spacing: .035em; }
-.wf-filter-value { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e7f3ec; font-size: 13px; font-weight: 500; }
+.wf-filter-label { display: block; color: var(--wf-muted); font-size: 12px; margin-bottom: 5px; letter-spacing: .035em; }
+.wf-filter-value { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #e7f3ec; font-size: 15px; font-weight: 500; }
 .wf-chevron { color: #8ba89a; transition: transform 200ms var(--wf-ease); }
 .wf-filter.is-open .wf-chevron { transform: rotate(180deg); }
 .wf-feedback { min-height: 47px; padding: 13px 10px 8px; color: #99b1a5; font-size: 12px; }
@@ -102,48 +102,48 @@ svg { flex-shrink: 0; }
 .wf-footer > :last-child { text-align: right; max-width: 430px; }
 
 .wf-popup { position: fixed; z-index: 20; padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #527560 #14211f; background: #14231f; color: #edf6f0; border: 1px solid #365244; border-radius: 18px; box-shadow: 0 18px 64px rgba(3, 19, 11, .38), inset 0 1px 0 rgba(189, 231, 205, .06); }
-.wf-popup-heading { position: sticky; top: -8px; z-index: 1; margin: 0 -1px; padding: 7px 8px 10px; background: #14231f; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+.wf-popup-heading { position: sticky; top: -8px; z-index: 1; margin: 0 -1px; padding: 7px 8px 10px; background: #14231f; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 16px; }
 .wf-popup-note { margin: 0; padding: 3px 9px 10px; color: #abc3b5; font-size: 12px; line-height: 1.55; }
 .wf-popup-footnote { padding-top: 13px; margin-top: 7px; border-top: 1px solid var(--wf-line); }
 .wf-icon-button { display: inline-grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border: 0; border-radius: 8px; color: #b3cdbd; background: transparent; transition: background 200ms var(--wf-ease); }
 .wf-icon-button:hover { background: #2d4738; }
 .wf-icon-button:disabled { opacity: .4; }
-.wf-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; margin: 2px 0; padding: 10px; border: 0; border-radius: 9px; background: transparent; color: #deede3; text-align: left; font-size: 13px; font-weight: 400; transition: background 180ms var(--wf-ease); }
+.wf-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; margin: 2px 0; padding: 10px; border: 0; border-radius: 9px; background: transparent; color: #deede3; text-align: left; font-size: 15px; font-weight: 400; transition: background 180ms var(--wf-ease); }
 .wf-option > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .wf-option:hover { background: #223b2e; }
 .wf-option.is-selected { background: #254535; color: #c5f7d7; }
 .wf-option-check { display: grid; flex-shrink: 0; place-items: center; width: 19px; height: 19px; color: #b0efc8; }
-.wf-option small { display: block; color: #b0c6b8; font-size: 10px; font-weight: 400; margin-top: 3px; }
+.wf-option small { display: block; color: #b0c6b8; font-size: 12px; font-weight: 400; margin-top: 3px; }
 .wf-source-option { cursor: pointer; min-height: 48px; }
 .wf-source-option strong { font-weight: 500; }
 .wf-source-option input { width: 17px; height: 17px; flex-shrink: 0; accent-color: var(--wf-accent); cursor: pointer; }
 .wf-popup-search { display: flex; align-items: center; gap: 9px; margin: 0 5px 7px; padding: 10px; border: 1px solid #3a5748; border-radius: 9px; color: #a4c4af; background: #102019; }
-.wf-popup-search input { min-width: 0; width: 100%; background: transparent; border: 0; padding: 0; font-size: 12px; color: #e6f4eb; outline: 0; }
+.wf-popup-search input { min-width: 0; width: 100%; background: transparent; border: 0; padding: 0; font-size: 14px; color: #e6f4eb; outline: 0; }
 .wf-popup-search input::placeholder { color: #a2b9aa; }
 .wf-popup-search:focus-within { border-color: var(--wf-accent); }
-.wf-add-role { width: calc(100% - 10px); margin: 0 5px 8px; display: flex; gap: 6px; align-items: center; text-align: left; border: 0; border-radius: 8px; padding: 9px; background: #203f2d; color: #c7ebd4; font-size: 12px; overflow-wrap: anywhere; }
-.wf-add-role small { font-size: 9px; color: #a6c6b2; margin-left: auto; white-space: nowrap; }
+.wf-add-role { width: calc(100% - 10px); margin: 0 5px 8px; display: flex; gap: 6px; align-items: center; text-align: left; border: 0; border-radius: 8px; padding: 9px; background: #203f2d; color: #c7ebd4; font-size: 14px; overflow-wrap: anywhere; }
+.wf-add-role small { font-size: 11px; color: #a6c6b2; margin-left: auto; white-space: nowrap; }
 .wf-add-role:disabled { background: #1a3025; color: #9fb7a8; }
 .wf-role-group { border-top: 1px solid var(--wf-line); margin-top: 9px; padding-top: 5px; }
-.wf-role-group h2 { color: #aac7b5; font-size: 10px; font-weight: 500; margin: 8px 10px 7px; letter-spacing: .05em; }
+.wf-role-group h2 { color: #aac7b5; font-size: 12px; font-weight: 500; margin: 8px 10px 7px; letter-spacing: .05em; }
 .wf-custom-row { display: flex; align-items: center; }
 .wf-custom-row .wf-option { flex: 1; }
 .wf-date-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 4px; }
-.wf-date-presets .wf-option { font-size: 12px; padding: 9px; }
+.wf-date-presets .wf-option { font-size: 16px; padding: 9px; }
 .wf-calendar { border-top: 1px solid var(--wf-line); padding: 14px 5px 3px; margin-top: 10px; }
 .wf-date-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.wf-date-fields label { padding: 8px; border: 1px solid #3a5445; border-radius: 9px; color: #c1d5c7; font-size: 10px; }
+.wf-date-fields label { padding: 8px; border: 1px solid #3a5445; border-radius: 9px; color: #c1d5c7; font-size: 12px; }
 .wf-date-fields label.is-active { border-color: var(--wf-accent); }
-.wf-date-fields label > span { color: #a5bdad; font-size: 9px; }
-.wf-date-fields input { width: 100%; margin-top: 6px; padding: 0; background: transparent; border: 0; color: #edf7f0; font-size: 12px; min-width: 0; }
+.wf-date-fields label > span { color: #a5bdad; font-size: 11px; }
+.wf-date-fields input { width: 100%; margin-top: 6px; padding: 0; background: transparent; border: 0; color: #edf7f0; font-size: 14px; min-width: 0; }
 .wf-calendar-hint { font-size: 10px; color: #aac1b1; margin: 10px 2px; line-height: 1.5; }
 .wf-month-controls { display: flex; gap: 4px; align-items: center; margin: 4px 0 8px; }
-.wf-month-controls select, .wf-month-controls input { min-width: 0; padding: 5px; border: 1px solid #37513f; border-radius: 6px; background: #14271c; color: #e3f3e8; font-size: 12px; }
+.wf-month-controls select, .wf-month-controls input { min-width: 0; padding: 5px; border: 1px solid #37513f; border-radius: 6px; background: #14271c; color: #e3f3e8; font-size: 14px; }
 .wf-month-controls select { flex: 1; }
 .wf-month-controls input { width: 68px; }
 .wf-calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .wf-weekday { text-align: center; color: #a2c0ad; font-size: 10px; padding: 7px 0; }
-.wf-day { height: 30px; border-radius: 7px; border: 0; background: transparent; color: #deede2; font-size: 12px; }
+.wf-day { height: 30px; border-radius: 7px; border: 0; background: transparent; color: #deede2; font-size: 14px; }
 .wf-day:hover { background: #2b4835; }
 .wf-day.is-between { background: #22402e; }
 .wf-day.is-selected { background: var(--wf-accent); color: #183c27; font-weight: 600; }
@@ -179,7 +179,7 @@ svg { flex-shrink: 0; }
   .wf-toolbar-heading { margin-top: 21px; }
   .wf-filters { grid-template-columns: 1fr 1fr; gap: 8px; }
   .wf-filter-trigger { min-height: 70px; padding: 12px 14px; }
-  .wf-filter-value { font-size: 12px; }
+  .wf-filter-value { font-size: 14px; }
   .wf-feedback { font-size: 11px; min-height: 47px; line-height: 1.55; }
   .wf-see-jobs { min-height: 54px; font-size: 16px; gap: 40px; }
   .wf-button-icon { width: 38px; height: 38px; }
