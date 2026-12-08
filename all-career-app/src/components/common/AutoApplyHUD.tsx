@@ -11,7 +11,6 @@ import {
   ExternalLink, 
   Trash2, 
   Search,
-  Sparkles,
   Building2,
   Workflow
 } from 'lucide-react';
@@ -21,6 +20,12 @@ export const AutoApplyHUD: React.FC = () => {
   const [historyFilter, setHistoryFilter] = useState<'all' | 'applied' | 'failed'>('all');
   const [historySearch, setHistorySearch] = useState('');
   const [minimized, setMinimized] = useState(false);
+  const [extensionChecking, setExtensionChecking] = useState(false);
+  const [extensionMessage, setExtensionMessage] = useState('');
+
+  useEffect(() => {
+    if (state.showHelperModal) setExtensionMessage('');
+  }, [state.showHelperModal]);
 
   useEffect(() => {
     const unsubscribe = bridgeService.subscribe((newState) => {
@@ -404,11 +409,12 @@ export const AutoApplyHUD: React.FC = () => {
                   <Puzzle size={22} />
                 </div>
                 <div>
-                  <h3 id="helper-dialog-title" className="font-heading font-bold text-lg text-white">Auto-Fill-V5 Extension Required</h3>
-                  <p className="text-xs text-sky-400 font-semibold">Chrome Browser Extension Not Detected</p>
+                  <h3 id="helper-dialog-title" className="font-heading font-bold text-lg text-white">Autofill extension required</h3>
+                  <p className="text-xs text-sky-400 font-semibold">Extension not connected</p>
                 </div>
               </div>
               <button
+                aria-label="Close extension notice"
                 onClick={() => bridgeService.closeHelperModal()}
                 className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/5 transition"
               >
@@ -418,35 +424,12 @@ export const AutoApplyHUD: React.FC = () => {
 
             <div className="py-4 space-y-3.5 text-sm">
               <p className="text-slate-300 leading-relaxed">
-                To perform automated batch applications, your browser needs the <strong className="text-white">Auto-Fill-V5</strong> extension installed and active.
+                Auto Apply needs the <strong className="text-white">Autofill extension</strong> installed and enabled in this browser.
               </p>
-
-              <div className="bg-slate-950/80 border border-white/10 rounded-xl p-4 space-y-2.5 text-xs">
-                <div className="font-bold text-sky-300 flex items-center gap-1.5 mb-1">
-                  <Sparkles size={14} />
-                  <span>How to activate Auto-Fill-V5 in 10 seconds:</span>
-                </div>
-                <div className="flex items-start gap-2 text-slate-300">
-                  <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold shrink-0">1</span>
-                  <span>Open <code className="bg-white/10 text-sky-300 px-1.5 py-0.5 rounded">chrome://extensions</code> in a new browser tab.</span>
-                </div>
-                <div className="flex items-start gap-2 text-slate-300">
-                  <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold shrink-0">2</span>
-                  <span>Turn on the <strong>Developer mode</strong> toggle in the top-right corner.</span>
-                </div>
-                <div className="flex items-start gap-2 text-slate-300">
-                  <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold shrink-0">3</span>
-                  <span>Click <strong>Load unpacked</strong> and select the directory:
-                    <div className="mt-1 p-2 bg-slate-900 border border-white/5 rounded font-mono text-[11px] text-emerald-400 break-all select-all">
-                      c:\Users\lrage\OneDrive\Documents\VS_CODE\ALL_CAREER_3\Auto-Fill-V5
-                    </div>
-                  </span>
-                </div>
-                <div className="flex items-start gap-2 text-slate-300">
-                  <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center font-bold shrink-0">4</span>
-                  <span>Return here and click <strong>Auto Apply</strong> again!</span>
-                </div>
-              </div>
+              <p className="text-slate-400 leading-relaxed">
+                An installation link will be available here after the extension is published.
+              </p>
+              {extensionMessage && <p role="status" className="text-sky-300 leading-relaxed">{extensionMessage}</p>}
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
@@ -457,18 +440,22 @@ export const AutoApplyHUD: React.FC = () => {
                 Close
               </button>
               <button
+                disabled={extensionChecking}
                 onClick={async () => {
-                  const alive = await bridgeService.pingExtension(1000);
-                  if (alive) {
-                    bridgeService.closeHelperModal();
-                    alert('Extension connected successfully! You can now start Auto Apply.');
-                  } else {
-                    alert('Extension still not detected. Please make sure Auto-Fill-V5 is loaded and enabled in chrome://extensions.');
+                  if (extensionChecking) return;
+                  setExtensionChecking(true);
+                  setExtensionMessage('');
+                  try {
+                    const alive = await bridgeService.pingExtension(1000);
+                    if (alive) bridgeService.closeHelperModal();
+                    else setExtensionMessage('Extension not detected. Enable it in your browser, then check again.');
+                  } finally {
+                    setExtensionChecking(false);
                   }
                 }}
                 className="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-bold shadow-lg shadow-sky-500/20 transition"
               >
-                Check Connection
+                {extensionChecking ? 'Checking…' : 'Check Connection'}
               </button>
             </div>
           </div>
