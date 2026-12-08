@@ -1,41 +1,41 @@
 {
-  "run_id": "48073225844",
-  "updated_at": "2026-12-08T19:37:00.839794",
+  "run_id": "48144421782",
+  "updated_at": "2026-12-08T22:06:01.556076",
   "portals": {
     "apna": {
-      "scraped_total": 8827,
-      "new_stored_total": 237,
-      "requests_total": 763,
+      "scraped_total": 3509,
+      "new_stored_total": 121,
+      "requests_total": 351,
       "last_probe": {
-        "requests": 3,
-        "scraped": 32,
+        "requests": 2,
+        "scraped": 24,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/digital-marketer-jobs-in-mumbai"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 379,
+      "requests_total": 161,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/digital-marketer-jobs-in-mumbai/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 379,
+      "requests_total": 161,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/digital-marketer-jobs-in-mumbai"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
