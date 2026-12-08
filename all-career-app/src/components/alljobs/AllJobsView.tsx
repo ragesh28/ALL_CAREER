@@ -712,8 +712,8 @@ export const AllJobsView: React.FC<AllJobsViewProps> = ({ onGoHub }) => {
     setCurrentPage(1);
   };
 
-  const applyDialog = useRef<HTMLDialogElement>(null);
-  const [applicationBatch, setApplicationBatch] = useState<Job[]>([]);
+  const autoApplyStarting = useRef(false);
+  const [autoApplyConnecting, setAutoApplyConnecting] = useState(false);
   const applicationCandidates = useMemo(() => filteredJobs.filter(job =>
     /^https?:\/\//i.test(String(job.apply_url || job.url || '').trim())
   ).slice(0, 30), [filteredJobs]);
@@ -723,14 +723,20 @@ export const AllJobsView: React.FC<AllJobsViewProps> = ({ onGoHub }) => {
     selectedSkills !== deferredSkills || selectedCompanies !== deferredCompanies ||
     walkinOnly !== deferredWalkinOnly || selectedWalkinDates !== deferredWalkinDates ||
     selectedCategory !== deferredCategory || sortBy !== deferredSortBy;
-  const handleAutoApply = () => {
+  const handleAutoApply = async () => {
     if (bridgeService.getState().running) {
       bridgeService.stopBatchAutoApply();
       return;
     }
-    if (filtersUpdating || applicationCandidates.length === 0) return;
-    setApplicationBatch(applicationCandidates);
-    applyDialog.current?.showModal();
+    if (autoApplyStarting.current || filtersUpdating || applicationCandidates.length === 0) return;
+    autoApplyStarting.current = true;
+    setAutoApplyConnecting(true);
+    try {
+      await bridgeService.startBatchAutoApply(applicationCandidates);
+    } finally {
+      autoApplyStarting.current = false;
+      setAutoApplyConnecting(false);
+    }
   };
 
   return (
@@ -744,28 +750,11 @@ export const AllJobsView: React.FC<AllJobsViewProps> = ({ onGoHub }) => {
         categoryCounts={categoryCounts}
         onGoHub={onGoHub}
         onAutoApply={handleAutoApply}
-        autoApplyDisabled={filtersUpdating || applicationCandidates.length === 0}
+        autoApplyConnecting={autoApplyConnecting}
+        autoApplyDisabled={autoApplyConnecting || filtersUpdating || applicationCandidates.length === 0}
         onClearAll={clearAllFilters}
         hasActiveFilters={hasActiveFilters}
       />
-
-      <dialog ref={applyDialog} className="application-review" aria-labelledby="application-review-title">
-        <h2 id="application-review-title">Review {applicationBatch.length} jobs</h2>
-        <ol>
-          {applicationBatch.map((job, index) => (
-            <li key={index}>{job.title || job.role || 'Job Opening'} · {job.company || 'Company'} · {job.location || 'India'}</li>
-          ))}
-        </ol>
-        <div className="application-review-actions">
-          <button type="button" className="page-btn" onClick={() => applyDialog.current?.close()}>Cancel</button>
-          <button type="button" className="auto-apply-nav-btn" onClick={() => {
-            applyDialog.current?.close();
-            if (applicationBatch.length && !bridgeService.getState().running) {
-              void bridgeService.startBatchAutoApply(applicationBatch);
-            }
-          }}>Start Auto Apply</button>
-        </div>
-      </dialog>
 
       {/* Main Layout: Sidebar + Grid */}
       <div className="alljobs-layout">

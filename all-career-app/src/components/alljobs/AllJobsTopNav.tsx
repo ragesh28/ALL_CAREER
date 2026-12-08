@@ -12,6 +12,7 @@ interface AllJobsTopNavProps {
   onGoHub: () => void;
   onAutoApply: () => void;
   autoApplyDisabled?: boolean;
+  autoApplyConnecting?: boolean;
   onClearAll?: () => void;
   hasActiveFilters?: boolean;
 }
@@ -25,6 +26,7 @@ export const AllJobsTopNav: React.FC<AllJobsTopNavProps> = ({
   onGoHub,
   onAutoApply,
   autoApplyDisabled = false,
+  autoApplyConnecting = false,
   onClearAll,
   hasActiveFilters
 }) => {
@@ -85,7 +87,7 @@ export const AllJobsTopNav: React.FC<AllJobsTopNavProps> = ({
           className={`auto-apply-nav-btn ${batchState.running ? 'running ring-2 ring-emerald-400 bg-rose-600/30' : ''}`}
           onClick={onAutoApply}
           disabled={autoApplyDisabled && !batchState.running}
-          title={batchState.running ? 'Click to Stop Auto Apply' : autoApplyDisabled ? 'No matching jobs available' : 'Review jobs for Auto Apply'}
+          title={batchState.running ? 'Click to Stop Auto Apply' : autoApplyConnecting ? 'Checking the Autofill extension' : autoApplyDisabled ? 'No matching jobs available' : 'Start Auto Apply with the Autofill extension'}
         >
           {batchState.running ? (
             <>
@@ -95,7 +97,7 @@ export const AllJobsTopNav: React.FC<AllJobsTopNavProps> = ({
           ) : (
             <>
               <Send size={15} strokeWidth={2.1} aria-hidden="true" />
-              <span>Auto Apply</span>
+              <span>{autoApplyConnecting ? 'Checking…' : 'Auto Apply'}</span>
             </>
           )}
         </button>
