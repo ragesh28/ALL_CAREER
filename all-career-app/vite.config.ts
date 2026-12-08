@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         index: path.resolve(__dirname, 'index.html'),
         about: path.resolve(__dirname, 'about.html'),
+        walkinSearch: path.resolve(__dirname, 'walkin-search.html'),
       },
     },
   },

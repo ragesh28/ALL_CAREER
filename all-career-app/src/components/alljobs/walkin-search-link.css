@@ -1,0 +1,19 @@
+.walkin-search-link {
+  display: grid;
+  gap: 9px;
+  margin: 20px 14px 24px;
+  padding: 20px 17px 18px;
+  border: 1px solid rgba(86, 207, 150, .32);
+  border-radius: 17px;
+  color: #ecfff4;
+  background: linear-gradient(140deg, #15372d, #101f28);
+  text-decoration: none;
+  transition: background 220ms cubic-bezier(.22,1,.36,1), border-color 220ms cubic-bezier(.22,1,.36,1);
+}
+.walkin-search-link:hover { border-color: #77dfac; background: #193e32; }
+.walkin-search-link:focus-visible { outline: 2px solid #8fe6b5; outline-offset: 4px; }
+.walkin-search-link-icon { display: inline-flex; color: #8fe6b5; margin-bottom: 2px; }
+.walkin-search-link-title { font-family: 'Outfit', sans-serif; font-size: 1.13rem; font-weight: 600; line-height: 1.3; }
+.walkin-search-link-copy { color: #bdd9ca; font-size: .78rem; line-height: 1.65; }
+.walkin-search-link-action { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #9bf0c0; font-size: .82rem; font-weight: 600; margin-top: 5px; }
+@media (prefers-reduced-motion: reduce) { .walkin-search-link { transition: none; } }
