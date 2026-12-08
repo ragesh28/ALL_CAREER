@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1362776,
+  "total_jobs": 1362831,
   "sources": {
     "naukri": 407367,
     "linkedin": 356563,
@@ -40,8 +40,8 @@
     "talentcom": 11,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 1998,
-    "telegram_post": 938,
+    "telegram_message": 2040,
+    "telegram_post": 951,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -294,19 +294,19 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 285187,
-    "mumbai": 176816,
-    "delhi": 145872,
-    "chennai": 146084,
-    "hyderabad": 133238,
-    "pune": 111804,
+    "bangalore": 285194,
+    "mumbai": 176818,
+    "delhi": 145873,
+    "chennai": 146090,
+    "hyderabad": 133241,
+    "pune": 111808,
     "noida": 65944,
     "ahmedabad": 51589,
     "kolkata": 47717,
-    "all_india": 23307,
+    "all_india": 23337,
     "coimbatore": 27912,
     "kochi": 21227,
-    "remote": 12588,
+    "remote": 12589,
     "jaipur": 11017,
     "maharashtra": 14183,
     "indore": 6858,
@@ -704,7 +704,7 @@
     "gwalior": 22,
     "jamshedpur": 9,
     "sunguvarchatram": 1,
-    "online": 10,
+    "online": 11,
     "indrakaran": 1,
     "ambala_cantt": 6,
     "virar": 14,
@@ -1571,5 +1571,5 @@
     "sultanpet": 1,
     "mithapur": 1
   },
-  "generated_at": "2026-12-08T13:43:09.606373"
+  "generated_at": "2026-12-08T17:25:48.106539"
 }
