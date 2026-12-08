@@ -129,7 +129,7 @@ svg { flex-shrink: 0; }
 .wf-custom-row { display: flex; align-items: center; }
 .wf-custom-row .wf-option { flex: 1; }
 .wf-date-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 4px; }
-.wf-date-presets .wf-option { font-size: 16px; padding: 9px; }
+.wf-date-presets .wf-option { font-size: 14px; padding: 9px; }
 .wf-calendar { border-top: 1px solid var(--wf-line); padding: 14px 5px 3px; margin-top: 10px; }
 .wf-date-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .wf-date-fields label { padding: 8px; border: 1px solid #3a5445; border-radius: 9px; color: #c1d5c7; font-size: 12px; }
