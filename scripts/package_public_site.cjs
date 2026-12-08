@@ -7,7 +7,7 @@ const { gunzipSync } = require('node:zlib');
 // Source shards and older immutable catalogs stay in Git. The website exports
 // only the current catalog; existing clients can use their raw-GitHub fallback.
 const PUBLIC_PATHS = [
-  'index.html', 'about.html', 'string_theory.html', 'all_jobs.html',
+  'index.html', 'walkin-search.html', 'about.html', 'string_theory.html', 'all_jobs.html',
   'big_company_jobs.html', 'career_explorer.html', 'practice.html',
   'all_questions.html', 'granular_jobs.html', 'top_companys.html',
   'top_companys.js', 'String_Theory.png', 'assets', 'logos',
@@ -80,7 +80,7 @@ function packageSite(root, output, { maxBytes = 950 * 1024 * 1024 } = {}) {
     const relative = 'data/web/' + name;
     if (fs.existsSync(path.join(root, relative))) catalog(relative);
   }
-  for (const required of ['index.html', 'about.html', 'data/web/summary.json', 'data/web/latest.json']) {
+  for (const required of ['index.html', 'walkin-search.html', 'about.html', 'data/web/summary.json', 'data/web/latest.json']) {
     if (!copied.has(required)) throw new Error('Missing required public asset: ' + required);
   }
   return { files: copied.size, catalogFiles: visited.size, bytes, mib: Math.round(bytes / 1048576) };

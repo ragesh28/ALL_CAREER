@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { postedDateOptions, skillOptions, sourceOptions } from './jobFilterOptions';
-import { BriefcaseBusiness, CalendarDays, ChevronDown, Globe2, MapPin, Route, Search, SlidersHorizontal, Tag } from 'lucide-react';
+import { ArrowUpRight, Images, BriefcaseBusiness, CalendarDays, ChevronDown, Globe2, MapPin, Route, Search, SlidersHorizontal, Tag } from 'lucide-react';
 import { formatWalkinDate } from '../../utils/companyLogos';
 import { resolveAssetUrl } from '../../utils/urlHelper';
 import { SidebarCounts } from '../../types/jobs';
+import './walkin-search-link.css';
 
 interface AllJobsSidebarProps {
   // Source
@@ -700,6 +701,12 @@ export const AllJobsSidebar: React.FC<AllJobsSidebarProps> = ({
           </div>
         </div>
       </div>
+      <a className="walkin-search-link" href={resolveAssetUrl('walkin-search.html')} target="_blank" rel="noopener noreferrer" aria-label="More walk-in jobs: open the Walk-in Finder in a new tab">
+        <span className="walkin-search-link-icon"><Images size={21} strokeWidth={1.6} aria-hidden="true" /></span>
+        <span className="walkin-search-link-title">More walk-in jobs</span>
+        <span className="walkin-search-link-copy">Explore recent hiring posters by city, role and date.</span>
+        <span className="walkin-search-link-action">Click here to search <ArrowUpRight size={17} aria-hidden="true" /></span>
+      </a>
     </aside>
   );
 };

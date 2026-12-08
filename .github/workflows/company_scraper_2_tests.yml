@@ -60,3 +60,5 @@ jobs:
         working-directory: all-career-app
       - run: node --experimental-strip-types scripts/test-company-walkin-presentation.mjs
         working-directory: all-career-app
+      - run: node --experimental-strip-types scripts/test-walkin-search.mjs
+        working-directory: all-career-app
