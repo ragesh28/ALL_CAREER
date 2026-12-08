@@ -1,11 +1,17 @@
 name: Check Company Sources
 on:
+  schedule:
+    - cron: '30 20 * * *' # Daily at 02:00 Asia/Kolkata
   workflow_dispatch:
     inputs:
       companies:
         description: Comma-separated exact company names; blank checks companies needing attention
         type: string
         default: ''
+      all_companies:
+        description: Check every configured company, including paused sources
+        type: boolean
+        default: false
       browser:
         description: Include reviewed anonymous browser readers when direct APIs are unavailable
         type: boolean
@@ -18,7 +24,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       COMPANY_AI_DISABLED: '1'
     steps:
@@ -32,14 +38,16 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests beautifulsoup4 curl_cffi playwright
-      - if: inputs.browser == true
+      - if: inputs.browser == true || github.event_name == 'schedule'
         run: playwright install --with-deps chromium
       - name: Test current public readers without changing jobs
         env:
           COMPANIES: ${{ inputs.companies }}
-          CHECK_BROWSER: ${{ inputs.browser }}
+          CHECK_BROWSER: ${{ inputs.browser || github.event_name == 'schedule' }}
+          DAILY_CHECK: ${{ github.event_name == 'schedule' || inputs.all_companies }}
         run: |
           flags=()
+          if [ "$DAILY_CHECK" = "true" ]; then flags+=(--all); fi
           if [ "$CHECK_BROWSER" = "true" ]; then flags+=(--browser); fi
           python -m scripts.check_company_sources --companies "$COMPANIES" "${flags[@]}"
       - name: Publish measured source status

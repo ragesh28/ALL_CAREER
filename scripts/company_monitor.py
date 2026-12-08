@@ -212,6 +212,7 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
         if workflow=='recover_company_experience.yml':
             continue  # Metadata recovery is not evidence that listing collection works.
         for raw in report.get('companies',[]):
+            if raw.get('status') == 'collection_paused':continue
             key = employer_key(canonical_company(raw.get('company')))
             if key not in registry:
                 continue
@@ -248,6 +249,12 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
             selected = {'category':'not_checked','explanation':'No collection result in the last 72 hours.','checked_at':None,'status':'not_checked'}
         recovered = selected['category'] in ('working','no_openings','no_india_listings') and any(timestamp(item['checked_at']) < timestamp(selected.get('checked_at')) for item in failure_history.get(key,[]))
         row.update(selected,checks=checks,saved_jobs=saved[row['company']],recovered_at=selected.get('checked_at') if recovered else None)
+    from scripts.company_issue_history import reconcile_issues
+    from scripts.company_collection_policy import collection_paused
+    policy = read(root/'scripts/company_collection_policy.json', {})
+    issue_state = reconcile_issues(companies, read(root/'data/company_scraper2/source_issue_history.json', {}), policy.get('paused_companies', []), now)
+    for row in companies:
+        row['collection_paused'] = collection_paused(row['company'], root, row)
     history_entries = expired_ids = 0
     for path in (root/'data/company_job_history').glob('*.json'):
         entries = read(path,{}).get('entries',{})
@@ -260,14 +267,22 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
     failures = [{'company':row['company'],**check} for row in companies for check in row['checks']
                 if not check['stale'] and check['category'] in ('source_error','needs_review')]
     working = {row['company'] for row in companies if row['category'] in ('working','no_openings','no_india_listings')}
-    source_failures = [check for check in failures if check['company'] not in working]
+    unresolved = {row['company'] for row in companies if row['category'] in ('source_error','needs_review')}
+    source_failures = [check for check in failures if check['company'] in unresolved]
     alternate_failures = [check for check in failures if check['company'] in working]
+    by_company = {row['company']:row for row in companies}
+    for check in source_failures:
+        row = by_company[check['company']]
+        check.update({key:row[key] for key in ('first_failed_at','issue_day','tracking_baseline') if key in row})
+    for row in companies:
+        if row.get('first_failed_at') and row['company'] not in {check['company'] for check in source_failures}:
+            source_failures.append({key:row.get(key) for key in ('company','category','status','explanation','checked_at','first_failed_at','issue_day','tracking_baseline','stale')})
     counts.update(companies=len(companies),configured_companies=sum(bool(row.get('configured')) for row in companies),
                   catalog_only_companies=sum(not row.get('configured') for row in companies),
                   saved_jobs=len(catalog),source_issues=sum(counts.get(category,0) for category in ('source_error','needs_review')),
                   provider_issues=len(issues),alternate_route_issues=len(alternate_failures),recovered_companies=sum(bool(row.get('recovered_at')) for row in companies))
     return {'schema_version':2,'generatedAt':now.isoformat(),'companies':companies,'counts':counts,'source_failures':source_failures,
-            'alternate_route_failures':alternate_failures,
+            'alternate_route_failures':alternate_failures,'issue_history':issue_state,
             'ai':ai_profiles(read(root/'data/company_scraper2/ai_status.json',{})),
             'experience_recovery':recovery_summary(root,{identity(job) for job in catalog},{identity(job) for job in catalog if job.get('experience')}),
             'proxy_profiles':proxy_profiles,'proxy_checked_at':proxy.get('checked_at'),'provider_issues':issues,
@@ -280,5 +295,6 @@ def build_monitor(root='.', extra_reports=(), workflows=()):
 def write_monitor(root='.', extra_reports=(), workflows=()):
     record_catalog_retention(root)
     value = build_monitor(root,extra_reports,workflows)
+    atomic_json(Path(root)/'data/company_scraper2/source_issue_history.json',value['issue_history'])
     atomic_json(Path(root)/'data/company_scraper2/monitor.json',value)
     return value

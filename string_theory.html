@@ -696,8 +696,8 @@
     .company2-state--working { background:#a7f3d0; color:#064e3b; }
     @media(max-width:640px) { .company2-monitor { padding:16px; } .company2-monitor .section-header { flex-wrap:wrap; gap:12px; } }
   </style>
-  <link rel="stylesheet" href="assets/admin-company-monitor.css?v=collection-v2">
-  <script src="assets/admin-company-monitor.js?v=source-recovery-v3" defer></script>
+  <link rel="stylesheet" href="assets/admin-company-monitor.css?history-v1&v=collection-v2">
+  <script src="assets/admin-company-monitor.js?history-v1&v=source-recovery-v3" defer></script>
   <link rel="stylesheet" href="assets/admin-job-volume.css?v=1">
   <script src="assets/admin-job-volume.js?v=1" defer></script>
 </head>
@@ -807,13 +807,14 @@
     <section class="jv-dashboard" id="job-volume-dashboard" aria-label="Separate All Jobs and Big Company Jobs collection history"><p class="cm-loading">Loading recorded daily collection…</p></section>
 
     <!-- SECTION 2: WORKFLOW EXECUTION ENGINE (SINGLE BOX TABLE GRID) -->
-    <div class="bezel-outer">
-      <div class="bezel-inner">
-        <div class="section-header">
-          <div class="section-title-group">
+    <details class="bezel-outer admin-disclosure" id="admin-workflows">
+      <summary class="admin-disclosure-summary"><div class="section-title-group">
             <h2 class="section-title">⚙️ Workflow Execution Engine</h2>
             <span class="section-tag" id="wfCountTag">—</span>
-          </div>
+          </div><svg class="admin-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="bezel-inner">
+        <div class="section-header">
+
 
           <div class="filter-tabs">
             <button class="filter-tab active" onclick="filterWorkflows('all', this)">All Workflows</button>
@@ -843,36 +844,38 @@
           </table>
         </div>
       </div>
-    </div>
+    </details>
 
-    <section class="section-container company-monitor" id="company-monitor" aria-labelledby="company-monitor-heading">
-      <div class="cm-heading"><div><h2 id="company-monitor-heading">Big company collection</h2><p>All configured companies, recorded source health, and publishing results.</p></div>
+    <details class="section-container company-monitor admin-disclosure" id="company-monitor" aria-labelledby="company-monitor-heading">
+      <summary class="admin-disclosure-summary"><div><h2 id="company-monitor-heading">Big company progress</h2><p>Daily source checks, collection results, and recovery history.</p></div><span class="cm-count-badge" id="cm-attention-total">Loading…</span><svg class="admin-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cm-heading">
         <div class="cm-heading-actions"><button type="button" class="cm-button" id="cm-refresh"><span data-cm-icon="refresh"></span>Refresh report</button><a class="cm-button" href="https://github.com/ragesh28/ALL_CAREER/actions" target="_blank" rel="noopener noreferrer">Open workflows ↗</a></div></div>
       <div class="cm-stats" id="cm-stats"><p class="cm-loading">Loading company evidence…</p></div>
-      <div class="cm-panels"><section class="cm-panel cm-panel--source" aria-labelledby="cm-source-heading"><h3 id="cm-source-heading"><span data-cm-icon="alert"></span>Company sources needing attention</h3><p class="cm-note">Companies without a working recent route. Alternate-route warnings and provider limits are listed separately.</p><ul class="cm-issue-list" id="cm-source-issues"><li>Loading recorded results…</li></ul></section><section class="cm-panel cm-panel--provider" aria-labelledby="cm-provider-heading"><h3 id="cm-provider-heading"><span data-cm-icon="key"></span>Proxy / provider issues</h3><p class="cm-note">Credit, account and connection problems are tracked separately from company website failures.</p><ul class="cm-issue-list" id="cm-provider-issues"><li>No provider check loaded.</li></ul><a class="cm-link" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/check_api_credits.yml" target="_blank" rel="noopener noreferrer">Run a provider check in GitHub ↗</a></section></div>
+      <div class="cm-panels"><details open class="cm-panel cm-panel--source" aria-labelledby="cm-source-heading"><summary class="cm-panel-summary"><h3 id="cm-source-heading"><span data-cm-icon="alert"></span>Company sources needing attention <span class="cm-count-badge" id="cm-source-issue-count">—</span></h3><svg class="admin-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p class="cm-note">Unresolved company website issues, newest first. The recorded date stays until recovery. Daily checks include paused sources; alternate-route warnings and provider limits are separate.</p><ul class="cm-issue-list" id="cm-source-issues"><li>Loading recorded results…</li></ul></details><details class="cm-panel cm-panel--provider" aria-labelledby="cm-provider-heading"><summary class="cm-panel-summary"><h3 id="cm-provider-heading"><span data-cm-icon="key"></span>Proxy / provider issues</h3><svg class="admin-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p class="cm-note">Credit, account and connection problems are tracked separately from company website failures.</p><ul class="cm-issue-list" id="cm-provider-issues"><li>No provider check loaded.</li></ul><a class="cm-link" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/check_api_credits.yml" target="_blank" rel="noopener noreferrer">Run a provider check in GitHub ↗</a></details></div>
       <div id="cm-alternate-issues"></div>
       <div class="cm-toolbar"><label class="cm-search"><span data-cm-icon="search"></span><input id="cm-search" type="search" aria-label="Search company collection" placeholder="Search companies or readers…"></label><select class="cm-filter" id="cm-filter" aria-label="Company collection status"><option value="all">All configured companies</option><option value="working">Returning jobs</option><option value="issues">Source checks needing attention</option><option value="provider_issue">Provider dependency</option><option value="no_openings">Confirmed no openings</option><option value="no_india_listings">No India listings in complete feed</option><option value="not_checked">Not recently checked</option></select><span class="cm-count" id="cm-count" role="status">Loading…</span></div>
       <div class="cm-table-scroll" tabindex="0" role="region" aria-label="Company collection results"><table class="cm-table"><thead><tr><th>Company / reader</th><th>Recorded status</th><th>Last returned</th><th>Saved jobs</th><th>New in run</th><th>Descriptions / AI</th><th>Last check</th></tr></thead><tbody id="cm-companies"><tr><td colspan="7" class="cm-empty">No report loaded.</td></tr></tbody></table></div>
       <p class="cm-updated" id="cm-updated" role="status">Waiting for the published monitor report.</p>
-      <div class="cm-ai-header"><h3 class="cm-subtitle"><span data-cm-icon="key"></span>AI profiles · measured activity</h3><a class="cm-button" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/check_company_ai.yml" target="_blank" rel="noopener noreferrer">Run AI health check in GitHub ↗</a></div>
+      <details class="cm-subsection"><summary class="cm-panel-summary"><h3 class="cm-subtitle"><span data-cm-icon="key"></span>AI profiles · measured activity</h3><svg class="admin-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cm-ai-header"><a class="cm-button" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/check_company_ai.yml" target="_blank" rel="noopener noreferrer">Run AI health check in GitHub ↗</a></div>
       <p class="cm-note" id="cm-ai-note">Waiting for the recorded AI profile inventory.</p><div class="cm-ai-providers" id="cm-ai-providers"></div>
-      <section class="cm-recovery" aria-labelledby="cm-recovery-heading">
-        <div class="cm-ai-header"><h3 class="cm-subtitle" id="cm-recovery-heading"><span data-cm-icon="refresh"></span>Experience recovery</h3><a class="cm-button" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/recover_company_experience.yml" target="_blank" rel="noopener noreferrer">Open recovery workflow ↗</a></div>
+      </details>
+      <details class="cm-recovery cm-subsection" aria-labelledby="cm-recovery-heading">
+        <summary class="cm-panel-summary"><h3 class="cm-subtitle" id="cm-recovery-heading"><span data-cm-icon="refresh"></span>Experience recovery</h3><svg class="admin-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cm-ai-header"><a class="cm-button" href="https://github.com/ragesh28/ALL_CAREER/actions/workflows/recover_company_experience.yml" target="_blank" rel="noopener noreferrer">Open recovery workflow ↗</a></div>
         <p class="cm-note">Only missing experience is retried. Explicit “not mentioned” results are complete; failed description reads and unknown AI results are reported separately.</p>
         <div id="cm-recovery-summary" class="cm-recovery-summary" aria-live="polite"></div>
         <ul id="cm-recovery-issues" class="cm-issue-list cm-recovery-issues"><li>Waiting for recorded recovery results.</li></ul>
-      </section>
+      </details>
       <div class="cm-retention" id="cm-retention"></div>
-    </section>
+    </details>
 
     <!-- SECTION 3: AI & PROXY API KEY CREDITS MONITOR -->
-    <div class="bezel-outer">
-      <div class="bezel-inner">
-        <div class="section-header">
-          <div class="section-title-group">
+    <details class="bezel-outer admin-disclosure" id="admin-credits">
+      <summary class="admin-disclosure-summary"><div class="section-title-group">
             <h2 class="section-title">🔑 AI & Proxy API Key Credits Monitor</h2>
             <span class="section-tag">Active GitHub Secrets Pool</span>
-          </div>
+          </div><svg class="admin-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="bezel-inner">
+        <div class="section-header">
+
 
           <div style="font-size:0.78rem; color:var(--text-dim);">
             Daily verified quotas • Telegram keys excluded
@@ -899,16 +902,17 @@
           </table>
         </div>
       </div>
-    </div>
+    </details>
 
     <!-- SECTION 4: MULTI-PORTAL CORPUS DISTRIBUTION (SINGLE BOX TABLE GRID) -->
-    <div class="bezel-outer">
-      <div class="bezel-inner">
-        <div class="section-header">
-          <div class="section-title-group">
+    <details class="bezel-outer admin-disclosure" id="admin-corpus">
+      <summary class="admin-disclosure-summary"><div class="section-title-group">
             <h2 class="section-title">🌐 Multi-Portal Corpus Distribution</h2>
             <span class="section-tag">Published source distribution</span>
-          </div>
+          </div><svg class="admin-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="bezel-inner">
+        <div class="section-header">
+
 
           <div style="font-size:0.78rem; color:var(--text-dim);">
             Today vs Yesterday Ingestion Breakdown
@@ -934,7 +938,7 @@
           </table>
         </div>
       </div>
-    </div>
+    </details>
 
   </main>
 
@@ -1383,6 +1387,15 @@
 
       await refreshMetrics(false);
       initAutoRefresh(savedCadence);
+    });
+  </script>
+<script>
+    document.querySelectorAll('.admin-disclosure').forEach(section => {
+      const key = 'all-career-admin-section:' + section.id;
+      try { section.open = localStorage.getItem(key) === 'open'; } catch {}
+      section.addEventListener('toggle', () => {
+        try { localStorage.setItem(key, section.open ? 'open' : 'closed'); } catch {}
+      });
     });
   </script>
 </body>

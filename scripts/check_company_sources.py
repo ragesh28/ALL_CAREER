@@ -39,14 +39,16 @@ def check(companies, root='.', browser=False):
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser();parser.add_argument('--companies',default='');parser.add_argument('--browser',action='store_true');args=parser.parse_args(argv)
+    parser=argparse.ArgumentParser();parser.add_argument('--companies',default='');parser.add_argument('--browser',action='store_true');parser.add_argument('--all',action='store_true');args=parser.parse_args(argv)
     names=[name.strip() for name in args.companies.split(',') if name.strip()]
+    if args.all:
+        names=sorted({row['company'] for row in company_registry('.') if row['configured']})
     if not names:
         from scripts.company_monitor import build_monitor
         names=sorted({row['company'] for row in build_monitor()['source_failures']})
     configured={row['company'] for row in company_registry('.') if row['configured']}
-    if len(names)>100 or any(name not in configured for name in names):
-        raise SystemExit('Use at most 100 configured exact company names.')
+    if len(names)>350 or any(name not in configured for name in names):
+        raise SystemExit('Use at most 350 configured exact company names.')
     check(names,browser=args.browser)
 
 

@@ -77,6 +77,8 @@ def record_batch(root, store, outcomes, descriptions_read=0, enriched=0):
 def record_source_result(root, company, status, returned=0, source='company_careers', http_status=None, note=''):
     report = load_report(root)
     row = company_entry(report, company)
+    from scripts.company_collection_policy import collection_paused
+    if not returned and collection_paused(company, root):status = 'collection_paused'
     row.update(status=status,returned_records=returned,source=source,checked_at=timestamp())
     if http_status is not None:
         row['http_status'] = int(http_status)

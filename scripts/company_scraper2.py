@@ -101,6 +101,12 @@ def run(configs, root, max_seconds=20700, browser=True, max_jobs=None):
         if STOP or time.monotonic()-started >= max_seconds-60:
             break
         board_id = config['board_id']
+        from scripts.company_collection_policy import collection_paused
+        if collection_paused(config['company'], root):
+            report['companies'].append({'company':config['company'],'board_id':board_id,'status':'collection_paused','complete_snapshot':False,'india_jobs':0,'new_jobs':0,'descriptions_read':0})
+            checkpoint['completed_boards'].append(board_id)
+            save()
+            continue
         if checkpoint['active_board'] != board_id:
             checkpoint.update(active_board=board_id,processed_ids=[])
         processed = set(checkpoint['processed_ids'])

@@ -1621,6 +1621,8 @@ def scrape_goldmansachs(url, limit=2):
 # ============================================================================
 
 def detect_and_scrape(company_name, ats_type, url, limit=2):
+    from scripts.company_collection_policy import collection_paused
+    if collection_paused(company_name):return []
     from scripts.company_sources import configuration, scrape_verified_company
     from scripts.company_recovery import posting_url
     config = configuration(company_name) or {}
