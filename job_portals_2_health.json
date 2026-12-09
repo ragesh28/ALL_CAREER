@@ -1,41 +1,41 @@
 {
-  "run_id": "48306674675",
-  "updated_at": "2026-12-09T18:50:39.431389",
+  "run_id": "48378944889",
+  "updated_at": "2026-12-09T21:55:47.911320",
   "portals": {
     "apna": {
-      "scraped_total": 8385,
-      "new_stored_total": 327,
-      "requests_total": 708,
+      "scraped_total": 4099,
+      "new_stored_total": 294,
+      "requests_total": 426,
       "last_probe": {
         "requests": 2,
-        "scraped": 10,
+        "scraped": 25,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/pre-sales-consultant-jobs-in-bengaluru"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 358,
+      "requests_total": 194,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/pre-sales-consultant-jobs-in-bengaluru/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 358,
+      "requests_total": 194,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/pre-sales-consultant-jobs-in-bangalore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
