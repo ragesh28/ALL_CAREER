@@ -1,41 +1,41 @@
 {
-  "run_id": "48527702522",
-  "updated_at": "2026-12-10T16:37:22.218205",
+  "run_id": "48595195396",
+  "updated_at": "2026-12-10T22:33:01.002554",
   "portals": {
     "apna": {
-      "scraped_total": 7259,
-      "new_stored_total": 1008,
-      "requests_total": 728,
+      "scraped_total": 8320,
+      "new_stored_total": 1319,
+      "requests_total": 721,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/data-scientist-jobs-in-gurgaon"
+        "requests": 4,
+        "scraped": 100,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/sales-executive-jobs-in-pune"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 352,
+      "requests_total": 373,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/data-scientist-jobs-in-gurgaon/"
+        "url": "https://www.workindia.in/sales-executive-jobs-in-pune/"
       }
     },
     "freshersworld": {
-      "scraped_total": 7577,
-      "new_stored_total": 145,
-      "requests_total": 755,
+      "scraped_total": 0,
+      "new_stored_total": 0,
+      "requests_total": 373,
       "last_probe": {
-        "requests": 2,
-        "scraped": 1,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/data-scientist-jobs-in-gurgaon"
+        "requests": 1,
+        "scraped": 0,
+        "status": "blocked",
+        "http_status": 403,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/sales-executive-jobs-in-pune"
       }
     }
   }
