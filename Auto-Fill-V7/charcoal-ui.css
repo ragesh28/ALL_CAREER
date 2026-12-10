@@ -1,0 +1,54 @@
+/* Shared charcoal theme for the extension's Studio and popup surfaces. */
+:root {
+  color-scheme:dark;
+  --bg-page:#181818; --bg-panel:#222; --bg-darker:#1b1b1b; --bg-input:#2c2c2c;
+  --border-color:#454545; --border-focus:#aaa; --text-main:#f0f0f0; --text-muted:#bdbdbd; --text-dim:#aaa;
+  --bg-primary:#181818; --bg-secondary:#222; --bg-tertiary:#2c2c2c; --text-primary:#f0f0f0; --text-secondary:#bdbdbd;
+  --ui-ink:#181818; --ui-surface:#222; --ui-surface-raised:#2c2c2c; --ui-line:#454545; --ui-text:#f0f0f0; --ui-muted:#bdbdbd;
+  --accent-clay:#c0c0c0; --accent-clay-hover:#e2e2e2; --accent-clay-soft:#353535; --ui-cyan:#ccc;
+}
+html,body { background:#181818 !important; color:#f0f0f0 !important; }
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible { outline:2px solid #ddd !important; outline-offset:2px; }
+.options-header,.tabs-nav,.tab-card,.wf-sidebar,.wf-inspector,.wf-center-main,.properties-bar,.manual-bar,.bottom-bar,.prop-buttons-row,
+.qa-entry,.resume-item-card,.provider-box,.key-card,.profile-card,.tool-btn-featured,.mcp-bridge-card,.ai-fill-card,.ai-fill-source-box {
+  background:#242424 !important; color:#ededed !important; border-color:#454545 !important; box-shadow:none !important;
+}
+.studio-workspace { background:#1c1c1c !important; border-color:#424242 !important; }
+.dot-canvas,.workflow-canvas { background-color:#1b1b1b !important; background-image:radial-gradient(#4a4a4a 1px,transparent 1px) !important; }
+.wf-node-block,.wf-step-node { background:#2a2a2a !important; color:#f0f0f0 !important; border-color:#555 !important; box-shadow:none !important; }
+.wf-item-btn,.tab-btn,.node-card-del-btn { color:#ccc !important; }
+.wf-item-btn.active,.tab-btn.active { background:#3c3c3c !important; color:#fff !important; border-color:#666 !important; }
+.wf-item-btn:hover,.tab-btn:hover { background:#333 !important; }
+.dark-input,.dark-select,.dark-textarea,.wf-search-input,.url-row input,.provider-bar-select { background:#303030 !important; color:#f0f0f0 !important; border-color:#555 !important; }
+.dark-select option,.provider-bar-select option { background:#303030 !important; color:#f0f0f0 !important; }
+.title-box h3,.brand-title h1,.manual-title,.wf-node-title,.wf-item-name,.inspector-title,.profile-name,.logo-text,.tool-btn-featured .btn-title,.studio-nav-brand { color:#f0f0f0 !important; -webkit-text-fill-color:#f0f0f0 !important; }
+.title-box p,.brand-title p,.wf-node-sub,.wf-item-meta,.profile-meta,.btn-desc,.form-group label { color:#bdbdbd !important; }
+.manual-bar::before,.heading-row::after,.ai-fill-card::before { content:none !important; }
+.manual-title::before { color:#bbb !important; }
+.btn-primary-blue,.btn-success-green,.btn-ai-teal,.btn-fill-main,.btn-go,.btn-colorful-choose-small,.btn-colorful-extract,.rec-btn-orange,.rec-btn-green { background:#dedede !important; color:#1b1b1b !important; border-color:#dedede !important; box-shadow:none !important; }
+.btn-secondary-gray,.tool-btn,.btn-tab-toggle { background:#303030 !important; color:#eee !important; border-color:#555 !important; }
+.options-container [style*="background: #0"],.options-container [style*="background: #1"],.options-container [style*="background-color: #0"],.options-container [style*="background-color: #1"] { background:#292929 !important; }
+.options-container [style*="color: #94a3b8"],.options-container [style*="color: #64748b"] { color:#bdbdbd !important; }
+.popup-container,.popup-header { background:#1d1d1d !important; }
+.mcp-meta-row,.mcp-status-label { color:#ccc !important; }
+.status-banner,.mcp-bridge-card { border-color:#555 !important; }
+.ai-fill-card h4,.ai-source-label { color:#f0f0f0 !important; }
+.provider-dropdown-bar,.provider-box-compact,.custom-dropdown-trigger,.custom-dropdown-menu,.provider-select,.compact-select { background:#292929 !important; color:#eee !important; border-color:#555 !important; box-shadow:none !important; }
+.btn-mcp-save-colorful,.btn-mcp-reconnect-colorful { background:#dedede !important; color:#1c1c1c !important; box-shadow:none !important; text-shadow:none !important; }
+body:has(.head) { --bg-header:#222; --bg-input:#2c2c2c; --text-main:#eee; --text-muted:#bbb; --text-label:#bbb; --btn-secondary:#303030; --btn-secondary-border:#555; }
+.head { background:#222 !important; border-color:#454545 !important; box-shadow:none !important; }
+.icon-toggle,.secondary { background:#303030 !important; color:#eee !important; border-color:#555 !important; }
+body:has(.head) label,.wait-option { color:#ccc !important; }
+body:has(.head) .status-banner,#wf-status { background:#303030 !important; border-color:#555 !important; color:#ddd !important; }
+body:has(.head) .btn-pick,body:has(.head) .btn-add,body:has(.head) .finish { background:#dedede !important; color:#202020 !important; }
+body:has(.head) .step-item,body:has(.head) .ai-panel,body:has(.head) .fill-editor { background:#2c2c2c !important; border-color:#555 !important; }
+body:has(#popup-control-mode) .browser-access,body:has(#popup-control-mode) .profile-card { background:#262626 !important; color:#eee !important; border-color:#454545 !important; box-shadow:none !important; }
+body:has(#popup-control-mode) select,body:has(#popup-control-mode) input { background:#303030 !important; color:#eee !important; border-color:#555 !important; }
+body:has(#popup-control-mode) .access-actions button,body:has(#popup-control-mode) #review-browser-control,body:has(#popup-control-mode) .quick-actions button { background:#303030 !important; color:#eee !important; border-color:#555 !important; }
+body:has(#popup-control-mode) .fill,body:has(#popup-control-mode) #open-url { background:#dedede !important; color:#1c1c1c !important; box-shadow:none !important; }
+body:has(#popup-control-mode) .form-label,body:has(#popup-control-mode) .brand span,body:has(#popup-control-mode) .settings-link,body:has(#popup-control-mode) .profile-card small { color:#bbb !important; }
+body:has(#save-profile) .panel,body:has(#save-profile) .card { background:#242424 !important; color:#eee !important; border-color:#454545 !important; box-shadow:none !important; }
+body:has(#save-profile) h1,body:has(#save-profile) h2,body:has(#save-profile) label { color:#eee !important; }
+body:has(#save-profile) input,body:has(#save-profile) textarea,body:has(#save-profile) select { background:#303030 !important; color:#eee !important; border-color:#555 !important; }
+body:has(#save-profile) .primary { background:#dedede !important; color:#1c1c1c !important; box-shadow:none !important; }
+body:has(#save-profile) nav button { color:#bbb !important; } body:has(#save-profile) nav button.active { color:#fff !important; border-color:#ddd !important; }

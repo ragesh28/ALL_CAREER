@@ -1,0 +1,7 @@
+AI provider logos from https://github.com/lobehub/lobe-icons
+MIT license. Brand marks belong to their respective owners.
+Pinned revision: 8b7bbc433d38437fa2b0cca58ae896917162b812
+
+OmniRoute favicon from https://github.com/cheaper-inference/OmniRoute/blob/release/v3.8.55/public/favicon.svg
+Git blob: 21e935ac9c7952ba100842f91a0dfb30364b2fff
+MIT license: LICENSE-omniroute.txt
