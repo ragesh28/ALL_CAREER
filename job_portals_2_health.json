@@ -1,41 +1,41 @@
 {
-  "run_id": "48378944889",
-  "updated_at": "2026-12-09T21:55:47.911320",
+  "run_id": "48527702522",
+  "updated_at": "2026-12-10T16:37:22.218205",
   "portals": {
     "apna": {
-      "scraped_total": 4099,
-      "new_stored_total": 294,
-      "requests_total": 426,
+      "scraped_total": 7259,
+      "new_stored_total": 1008,
+      "requests_total": 728,
       "last_probe": {
-        "requests": 2,
-        "scraped": 25,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/data-scientist-jobs-in-gurgaon"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 194,
+      "requests_total": 352,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/data-scientist-jobs-in-gurgaon/"
       }
     },
     "freshersworld": {
-      "scraped_total": 0,
-      "new_stored_total": 0,
-      "requests_total": 194,
+      "scraped_total": 7577,
+      "new_stored_total": 145,
+      "requests_total": 755,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "blocked",
-        "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "requests": 2,
+        "scraped": 1,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/data-scientist-jobs-in-gurgaon"
       }
     }
   }
