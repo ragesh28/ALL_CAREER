@@ -1,0 +1,131 @@
+/* AutoFill's light, typography-led interface. */
+:root {
+  color-scheme: light !important;
+  --bg-primary:#faf9f6; --bg-secondary:#fffefa; --bg-tertiary:#f1eee8;
+  --bg-page:#faf9f6; --bg-panel:#fffefa; --bg-darker:#f5f3ee; --bg-input:#fffefa;
+  --border-color:#dedbd3; --border-focus:#a6543e; --chat-line:#dedbd3;
+  --text-primary:#272723; --text-secondary:#625f59; --text-muted:#716d64;
+  --text-main:#272723; --text-dim:#716d64; --chat-muted:#625f59;
+  --accent-clay:#b45f46; --accent-clay-hover:#984d38; --accent-clay-soft:#f5e9e3;
+  --accent-blue:#426879; --accent-green:#39735e; --ui-ink:#272723;
+  --ui-surface:#fffefa; --ui-surface-raised:#f4f1eb; --ui-line:#dedbd3;
+  --ui-text:#272723; --ui-muted:#625f59; --ui-cyan:#a6543e;
+  --chat-focus:#96513e; --font-family:'Segoe UI',Arial,sans-serif;
+}
+html,body { color-scheme:light !important; background:#faf9f6 !important; color:#272723 !important; }
+* { scrollbar-color:#c7c1b5 transparent; }
+button,input,select,textarea { font-family:'Segoe UI',Arial,sans-serif; }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid #96513e !important; outline-offset:2px; }
+button:disabled { opacity:.5; }
+/* Chat */
+.app-container,.chat-thread { background:#faf9f6 !important; color:#272723; }
+.app-header,.app-footer { background:#faf9f6 !important; border-color:#e6e1d8 !important; box-shadow:none !important; }
+.app-header { padding:14px 16px; }
+.brand-text { color:#272723; font-size:14px; }
+.brand-mark { filter:none; }
+.model-picker-button { background:#fffefa !important; border-color:#ddd8cf !important; color:#272723 !important; }
+.model-picker-button strong { color:#443d37 !important; }
+.provider-logo { background:#fffefa; }
+.icon-button svg { stroke:#625f59 !important; }
+.chat-toolbar { padding:10px 14px; border-bottom:1px solid #e8e3db; }
+.chat-icon-button { color:#655f57; }
+.chat-icon-button:hover { color:#272723; background:#f2eee8; border-color:#dedbd3; }
+.chat-toolbar .chat-icon-button:first-child { border-color:transparent; }
+#current-chat-title { color:#625f59; font-weight:500; }
+.chat-welcome { max-width:100%; width:100%; justify-content:flex-start; margin:0; padding:44px 12px; }
+.chat-welcome > svg { color:#b45f46; width:28px;height:28px; margin-bottom:22px; }
+.chat-welcome h1 { color:#28251f; font-family:Georgia,'Times New Roman',serif; font-size:32px; font-weight:400; line-height:1.2; letter-spacing:-.5px; }
+.chat-welcome p,.chat-welcome > span { color:#6b665e; font-size:13px; line-height:1.6; }
+.chat-thread { padding:18px 16px; }
+.msg-avatar { background:#f4f0e9 !important; border-color:#e3dcd1 !important; color:#98604c !important; }
+.msg-bubble,.assistant-msg .msg-bubble,.step-bubble { background:#fffefa !important; color:#302d28 !important; border:1px solid #e6e1d8 !important; box-shadow:none !important; }
+.user-msg .msg-bubble { background:#f2eee7 !important; color:#302d28 !important; }
+.msg-meta { color:#777168 !important; }
+.input-container { background:#fffefa !important; border:1px solid #d9d4ca !important; box-shadow:none !important; }
+.input-container:focus-within { border-color:#a6543e !important; box-shadow:0 0 0 1px #a6543e !important; }
+#prompt-input { background:transparent !important; color:#272723 !important; }
+#prompt-input::placeholder { color:#817a70; }
+.send-button,.primary-btn { background:#b45f46 !important; color:#fff !important; border:0 !important; }
+.send-icon::after { border-color:#fff !important; }
+.agent-access-label select,#agent-ask-human { background:#faf8f4; color:#514a42; border-color:#d9d3c9; }
+#agent-ask-human[aria-pressed=true] { background:#f5e7df; color:#8e4735; border-color:#c9917d; }
+#agent-question { background:#fffefa; color:#302d28; border-color:#d9d3c9; }
+#agent-question small { color:#6e675d; }
+.agent-answer,.agent-choices label { background:#faf8f4; color:#302d28; border-color:#d9d3c9; }
+.agent-question-actions button { background:#f4f0e9; color:#3d3832; border-color:#d9d3c9; }
+.agent-question-actions button[type=submit] { background:#b45f46; color:#fff; }
+.chat-sheet-backdrop,#settings-modal,.modal-backdrop { background:rgba(43,39,34,.35) !important; backdrop-filter:none !important; }
+.chat-sheet,.modal-card,.rec-card { background:#fffefa !important; color:#272723 !important; border-color:#dedbd3 !important; box-shadow:none !important; }
+.chat-sheet-heading h2,.modal-header h3 { color:#302d28; }
+.chat-search { background:#faf8f4; border-color:#d9d3c9; color:#625f59; }
+.chat-search input { color:#272723; }
+.chat-search input::placeholder { color:#776f65; }
+.model-option strong { color:#51433a !important; }
+.model-option small,.history-open small,.chat-sheet-note,.chat-empty,.browser-tab-option small { color:#6c655c !important; }
+.model-option:hover,.browser-tab-option:hover,.history-row:hover { background:#f5f1ea; }
+.model-option[aria-pressed=true],.history-row.selected { background:#f4ece5; border-color:#d4b2a4; }
+.history-open,.browser-tab-option { color:#302d28; }
+.chat-new-button { background:#f6eee8; color:#784637; border-color:#dcc7ba; }
+.close-btn { color:#625f59; }
+.modal-header { border-color:#e6e1d8; }
+.custom-select,.rec-input,.rec-select { background:#fffefa !important;color:#272723 !important;border-color:#d9d3c9 !important; }
+/* Studio and workflow surfaces */
+.options-header,.tabs-nav,.tab-card,.wf-sidebar,.wf-inspector,.wf-center-main,.properties-bar,.manual-bar,.bottom-bar,
+.qa-entry,.resume-item-card,.provider-box,.key-card,.popup-container,.popup-header,.profile-card,.tool-btn-featured {
+  background:#fffefa !important; color:#302d28 !important; border-color:#e4dfd6 !important; box-shadow:none !important;
+}
+.dot-canvas { background-color:#faf9f6 !important; background-image:radial-gradient(#dcd6cc 1px,transparent 1px) !important; }
+.wf-node-block { background:#fffefa !important; color:#302d28 !important; border-color:#d9d3c9 !important; box-shadow:none !important; }
+.wf-item-btn,.tab-btn,.node-card-del-btn { color:#625f59 !important; }
+.wf-item-btn.active,.tab-btn.active { background:#f5e9e3 !important; color:#8e4937 !important; border-color:#dec3b7 !important; }
+.tab-btn:hover,.wf-item-btn:hover { background:#f4f1eb !important; }
+.dark-input,.dark-select,.dark-textarea,.wf-search-input,.url-row input,.provider-bar-select { background:#fffefa !important; color:#272723 !important; border-color:#d9d3c9 !important; }
+.dark-select option,.provider-bar-select option { background:#fffefa !important; color:#272723 !important; }
+.title-box h3,.brand-title h1,.manual-title,.wf-node-title,.inspector-title,.profile-name,.logo-text,.tool-btn-featured .btn-title { color:#302d28 !important; -webkit-text-fill-color:#302d28 !important; }
+.title-box p,.brand-title p,.wf-node-sub,.wf-item-meta,.profile-meta,.btn-desc,.form-group label { color:#6c655c !important; }
+.btn-primary-blue,.btn-success-green,.btn-ai-teal,.btn-fill-main,.btn-go,.rec-btn-orange,.rec-btn-green { background:#b45f46 !important; color:#fff !important; border-color:#b45f46 !important; box-shadow:none !important; }
+.btn-secondary-gray,.tool-btn,.btn-tab-toggle { background:#faf8f4 !important;color:#514a42 !important;border-color:#d9d3c9 !important; }
+/* Override legacy inline dark card and light-text colors in Studio. */
+.options-container [style*="background: #0"],.options-container [style*="background: #1"],.options-container [style*="background-color: #0"],.options-container [style*="background-color: #1"] { background:#f7f5f0 !important; }
+.options-container [style*="color: #fff"],.options-container [style*="color: #f8fafc"],.options-container [style*="color: #f1f5f9"] { color:#302d28 !important; }
+.popup-container { background:#faf9f6 !important; }
+.badge { color:#8e4937 !important; background:#f5e9e3 !important; border-color:#dfc4b8 !important; }
+.studio-nav-brand { color:#302d28 !important; background:#fffefa !important; }
+.studio-nav-brand img { filter:none !important; }
+.studio-workspace { background:#f5f2ec !important; border-color:#e5dfd5 !important; }
+.manual-bar::before,.heading-row::after,.ai-fill-card::before { content:none !important; }
+.manual-title::before { color:#8e4937 !important; }
+.wf-item-name,.wf-item-btn.active .wf-item-name { color:#40382f !important; }
+.properties-bar,.bottom-bar { background:#faf8f4 !important; }
+.prop-buttons-row { background:#f5f2ec !important; border-color:#e5dfd5 !important; }
+.wf-inspector label,.wf-inspector .toggle-row { color:#625f59 !important; }
+.ai-fill-card,.ai-fill-source-box { background:#faf8f4 !important; border-color:#e4dfd6 !important; box-shadow:none !important; }
+.ai-fill-card h4,.ai-source-label { color:#302d28 !important; }
+.ai-fill-card p,.ai-fill-card .chosen-filename-label { color:#6c655c !important; }
+.btn-colorful-choose-small,.btn-colorful-extract { background:#b45f46 !important; color:white !important; border-color:#b45f46 !important; box-shadow:none !important; }
+.mcp-bridge-card { background:#fffefa !important; border-color:#dedbd3 !important; box-shadow:none !important; color:#514a42 !important; }
+.mcp-meta-row,.mcp-status-label { color:#625f59 !important; }
+.mcp-manage-link,.mcp-tab-approve-btn { color:#8e4937 !important; }
+.modal-card .form-group strong { color:#302d28 !important; }
+#side-resume-status { color:#6c5143 !important; background:#f8f3eb !important; border-color:#dfd0bb !important; }
+body:has(.head) { --bg-header:#fffefa; --bg-input:#fffefa; --text-main:#302d28; --text-muted:#6c655c; --text-label:#625f59; --btn-secondary:#f5f1ea; --btn-secondary-border:#d9d3c9; }
+.head { background:#fffefa !important; border-color:#e4dfd6 !important; box-shadow:none !important; }
+.head .title,.step-title { color:#302d28 !important; }
+.icon-toggle,.secondary { background:#f5f1ea !important; color:#514a42 !important; border-color:#d9d3c9 !important; }
+body:has(.head) label,.wait-option { color:#625f59 !important; }
+body:has(.head) .status-banner,#wf-status { background:#f4f1eb !important; border-color:#dedbd3 !important; color:#514a42 !important; }
+#btn-refresh-conn { color:#8e4937 !important; }
+body:has(.head) .btn-pick,body:has(.head) .btn-add,body:has(.head) .finish { background:#b45f46 !important; color:#fff !important; }
+body:has(.head) .step-item,body:has(.head) .ai-panel,body:has(.head) .fill-editor { background:#fffefa !important; border-color:#dedbd3 !important; }
+body:has(#popup-control-mode) .browser-access { background:#fffefa !important; color:#302d28 !important; border-color:#dedbd3 !important; box-shadow:none !important; }
+body:has(#popup-control-mode) .browser-access label,body:has(#popup-control-mode) .form-label,body:has(#popup-control-mode) .brand span,body:has(#popup-control-mode) .settings-link { color:#625f59 !important; }
+body:has(#popup-control-mode) select,body:has(#popup-control-mode) input { background:#fffefa !important; color:#302d28 !important; border-color:#d9d3c9 !important; }
+body:has(#popup-control-mode) .access-actions button,body:has(#popup-control-mode) #review-browser-control,body:has(#popup-control-mode) .quick-actions button { background:#faf8f4 !important; color:#514a42 !important; border-color:#d9d3c9 !important; }
+body:has(#popup-control-mode) .fill,body:has(#popup-control-mode) #open-url { background:#b45f46 !important; color:#fff !important; box-shadow:none !important; }
+body:has(#popup-control-mode) .profile-card small { color:#6c655c !important; }
+body:has(#save-profile) .panel,body:has(#save-profile) .card { background:#fffefa !important; color:#302d28 !important; border-color:#e4dfd6 !important; box-shadow:none !important; }
+body:has(#save-profile) h1,body:has(#save-profile) h2,body:has(#save-profile) label { color:#302d28 !important; }
+body:has(#save-profile) input,body:has(#save-profile) textarea,body:has(#save-profile) select { background:#fffefa !important; color:#302d28 !important; border-color:#d9d3c9 !important; }
+body:has(#save-profile) .primary { background:#b45f46 !important; color:#fff !important; box-shadow:none !important; }
+body:has(#save-profile) nav button.active { color:#8e4937 !important; border-color:#b45f46 !important; }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
