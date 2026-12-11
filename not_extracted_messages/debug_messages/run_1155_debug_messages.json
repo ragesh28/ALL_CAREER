@@ -1,0 +1,19 @@
+{
+  "workflow_run_number": "1155",
+  "workflow_run_id": "48680435036",
+  "timestamp": "2026-12-11T00:28:12.714303",
+  "runtime_minutes": 1.59,
+  "messages_processed": 4,
+  "new_jobs_stored": 7,
+  "skipped_jobs_count": 1,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 0,
+  "text_messages_processed": 4,
+  "stored_locations": {
+    "Across India": 1,
+    "Bangalore, India": 1,
+    "Unknown": 5
+  },
+  "stored_walkins": 0,
+  "debug_failed_messages": []
+}
