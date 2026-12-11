@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1382081,
+  "total_jobs": 1382701,
   "sources": {
-    "naukri": 408195,
+    "naukri": 408815,
     "linkedin": 360222,
     "timesjobs": 174626,
     "indeed": 141331,
@@ -294,19 +294,19 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 288914,
-    "mumbai": 178852,
-    "delhi": 147659,
-    "chennai": 147771,
-    "hyderabad": 135038,
-    "pune": 113716,
-    "noida": 66738,
-    "ahmedabad": 52343,
-    "kolkata": 48268,
+    "bangalore": 289059,
+    "mumbai": 178920,
+    "delhi": 147711,
+    "chennai": 147855,
+    "hyderabad": 135084,
+    "pune": 113779,
+    "noida": 66786,
+    "ahmedabad": 52380,
+    "kolkata": 48292,
     "all_india": 23449,
-    "coimbatore": 28420,
-    "kochi": 21572,
-    "remote": 12751,
+    "coimbatore": 28446,
+    "kochi": 21592,
+    "remote": 12758,
     "jaipur": 11188,
     "maharashtra": 14719,
     "indore": 6995,
@@ -1605,5 +1605,5 @@
     "jakarta": 1,
     "amherst": 1
   },
-  "generated_at": "2026-12-11T17:04:42.462274"
+  "generated_at": "2026-12-11T17:14:54.745631"
 }
