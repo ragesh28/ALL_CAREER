@@ -1,41 +1,41 @@
 {
-  "run_id": "48663796386",
-  "updated_at": "2026-12-11T02:11:42.310964",
+  "run_id": "48775795395",
+  "updated_at": "2026-12-11T17:38:00.947796",
   "portals": {
     "apna": {
-      "scraped_total": 5593,
-      "new_stored_total": 531,
-      "requests_total": 503,
+      "scraped_total": 6689,
+      "new_stored_total": 367,
+      "requests_total": 773,
       "last_probe": {
-        "requests": 2,
-        "scraped": 22,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-hyderabad"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 220,
+      "requests_total": 393,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-hyderabad/"
       }
     },
     "freshersworld": {
-      "scraped_total": 5019,
-      "new_stored_total": 27,
-      "requests_total": 496,
+      "scraped_total": 0,
+      "new_stored_total": 0,
+      "requests_total": 393,
       "last_probe": {
-        "requests": 2,
-        "scraped": 19,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "blocked",
+        "http_status": 403,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-hyderabad"
       }
     }
   }
