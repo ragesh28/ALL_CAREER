@@ -1,41 +1,41 @@
 {
-  "run_id": "48775795395",
-  "updated_at": "2026-12-11T17:38:00.947796",
+  "run_id": "48838691677",
+  "updated_at": "2026-12-11T23:33:40.959099",
   "portals": {
     "apna": {
-      "scraped_total": 6689,
-      "new_stored_total": 367,
-      "requests_total": 773,
+      "scraped_total": 8167,
+      "new_stored_total": 833,
+      "requests_total": 714,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-hyderabad"
+        "requests": 2,
+        "scraped": 6,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/pre-sales-consultant-jobs-in-mumbai"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 393,
+      "requests_total": 361,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-hyderabad/"
+        "url": "https://www.workindia.in/pre-sales-consultant-jobs-in-mumbai/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 393,
+      "requests_total": 361,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-hyderabad"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/pre-sales-consultant-jobs-in-mumbai"
       }
     }
   }
