@@ -1,0 +1,175 @@
+{
+  "workflow_run_number": "1156",
+  "workflow_run_id": "48825621499",
+  "timestamp": "2026-12-11T17:03:37.445360",
+  "runtime_minutes": 25.23,
+  "messages_processed": 137,
+  "new_jobs_stored": 105,
+  "skipped_jobs_count": 15,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 32,
+  "text_messages_processed": 105,
+  "stored_locations": {
+    "Unknown": 38,
+    "Bengaluru, Hyderabad, Pune, Chennai, Mumbai, Gurugram, Coimbatore, Mysore, Ahmedabad & Noida": 1,
+    "Bangalore, Hyderabad, Mumbai, Coimbatore, Pune, Chennai": 1,
+    "Remote": 3,
+    "Bengaluru, Mumbai, Thane, Delhi": 1,
+    "Ahmedabad, Bangalore, Chennai, Gurgaon, Hyderabad, Kolkata, Mumbai, Noida, Pune": 1,
+    "Hybrid (Hyderabad)": 1,
+    "Bengaluru, Gandhinagar, Hyderabad": 1,
+    "Noida, Gurugram, Bangalore, Chennai, Pune, Ahmedabad, Kolkata, Mumbai": 1,
+    "Pan India": 2,
+    "Pune, Manesar": 1,
+    "Chennai, Bengaluru": 1,
+    "Ahmedabad": 1,
+    "Bangalore": 2,
+    "India": 7,
+    "Hyderabad (Madhapur, Hitech City)": 1,
+    "Work From Home (Hyderabad)": 1,
+    "Chennai": 1,
+    "Bengaluru (Bellandur)": 1,
+    "Bengaluru, India": 1,
+    "Pune, Maharashtra": 1,
+    "Pune, India": 2,
+    "Remote (Across India)": 1,
+    "PAN India": 1,
+    "Noida": 2,
+    "Gurugram, India": 1,
+    "Kirandul Complex, Dantewada, Chhattisgarh": 2,
+    "Chennai, Tamil Nadu": 1,
+    "Noida, Uttar Pradesh": 1,
+    "Hyderabad, Telangana (Bahadurpally)": 1,
+    "Pune": 1,
+    "Hyderabad": 1,
+    "Bengaluru, Karnataka": 1,
+    "Across India": 2,
+    "Jammu & Kashmir": 1,
+    "Hyderabad, Pune, India": 1,
+    "Bengaluru": 1,
+    "San Francisco": 2,
+    "Virtual / Remote": 1,
+    "Brussels, Belgium": 1,
+    "Karāchi, Sindh, Pakistan": 1,
+    "Germany": 1,
+    "Warsaw, Mazowieckie, Poland": 1,
+    "Saint-Herblain, Pays de la Loire, France": 1,
+    "Hanoi Capital Region": 1,
+    "Lagos, Lagos State, Nigeria": 1,
+    "Hong Kong, Hong Kong SAR": 1,
+    "Milan, Lombardy, Italy (Hybrid)": 1,
+    "Thane, Maharashtra, India": 1,
+    "Jakarta, Indonesia (Hybrid)": 1,
+    "Amherst, NY": 1,
+    "Canada": 1,
+    "Remote (Bangalore / Hyderabad / Pune)": 1
+  },
+  "stored_walkins": 7,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "Internshipsworld",
+      "msg_id": 6912,
+      "text": "🚀 𝗧𝗼𝗽 𝗖𝗲𝗿𝘁𝗶𝗳𝗶𝗰𝗮𝘁𝗶𝗼𝗻𝘀 𝘁𝗼 𝗟𝗮𝗻𝗱 𝗛𝗶𝗴𝗵-𝗣𝗮𝘆𝗶𝗻𝗴 𝗝𝗼𝗯𝘀 𝗶𝗻 𝟮𝟬𝟮𝟳😍\n\n💰 Highest Salary: ₹41 LPA\n📈 Average Salary: ₹7.4 LPA\n🎓 2,000+ Students Placed\n🏢 500+ Hiring Partners\n\n📊 𝗗𝗮𝘁𝗮 𝗔𝗻𝗮𝗹𝘆𝘁𝗶𝗰𝘀 :- https://pdlink.in/4iYCrGu\n\n💫 𝗙𝘂𝗹𝗹𝘀𝘁𝗮𝗰𝗸  :- https://pdlink.in/45JBuKQ\n\n☁️ 𝗗𝗮𝘁𝗮 𝗦𝗰𝗶𝗲𝗻𝗰𝗲 :-  :- https://pdlink.in/4jdg4gE\n\n🛡️ 𝗔𝗜 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿𝗶𝗻𝗴 :-  :- https://pdlink.in/4gfvoH5\n\n🔥 Take the first step towards your high-paying tech career in 2027!\nTop Certifications to\nLand High-Paying\nJobs in 2026\nFull Stack\nData Analytics\nAl Engineering\n₹41LPA\n₹7.4 LPA\n2,000+\n500+\nHighest Salary\nAverage Salary\nStudents Placed\nHiring Partners\nTake the first step towards your high-paying tech career in 2027!",
+      "timestamp": "2026-12-11T06:50:09+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "placementdriveofficial",
+      "msg_id": 13934,
+      "text": "🚀 𝗧𝗼𝗽 𝗖𝗲𝗿𝘁𝗶𝗳𝗶𝗰𝗮𝘁𝗶𝗼𝗻𝘀 𝘁𝗼 𝗟𝗮𝗻𝗱 𝗛𝗶𝗴𝗵-𝗣𝗮𝘆𝗶𝗻𝗴 𝗝𝗼𝗯𝘀 𝗶𝗻 𝟮𝟬𝟮𝟳😍\n\n💰 Highest Salary: ₹41 LPA\n📈 Average Salary: ₹7.4 LPA\n🎓 2,000+ Students Placed\n🏢 500+ Hiring Partners\n\n📊 𝗗𝗮𝘁𝗮 𝗔𝗻𝗮𝗹𝘆𝘁𝗶𝗰𝘀 :- https://pdlink.in/4iYCrGu\n\n💫 𝗙𝘂𝗹𝗹𝘀𝘁𝗮𝗰𝗸  :- https://pdlink.in/45JBuKQ\n\n☁️ 𝗗𝗮𝘁𝗮 𝗦𝗰𝗶𝗲𝗻𝗰𝗲 :-  :- https://pdlink.in/4jdg4gE\n\n🛡️ 𝗔𝗜 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿𝗶𝗻𝗴 :-  :- https://pdlink.in/4gfvoH5\n\n🔥 Take the first step towards your high-paying tech career in 2027!\nTop Certifications to\nLand High-Paying\nJobs in 2026\nFull Stack\nData Analytics\nAl Engineering\n₹41LPA\n₹7.4 LPA\n2,000+\n500+\nHighest Salary\nAverage Salary\nStudents Placed\nHiring Partners\nTake the first step towards your high-paying tech career in 2027!",
+      "timestamp": "2026-12-11T06:50:09+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31594,
+      "text": "🤖 Learn Real-World AI with Claude by Anthropic — ENROLL FOR FREE!\n\nDiscover how to use Claude AI to solve everyday challenges, save time, and work smarter.\n\n🚀 What You'll Learn:\n✅ Use Claude to simplify daily tasks and boost productivity\n✅ Apply AI to real-world scenarios across work, learning, and everyday life\n✅ Build practical AI skills to create smarter workflows\n\n🎓 Earn an Official Certificate from Anthropic!\n\n🎯 Ideal for students, freshers, and working professionals.\n\n👉 Enroll for FREE: https://fhlinks.in/AI-with-Claude-wa",
+      "timestamp": "2026-12-11T06:32:28+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31596,
+      "text": "🏆 Get Certified by the Tata Group!\n\nTake the Tata Crucible Business Quiz and earn a certificate from one of India's most trusted business groups.\n\n🎯 Open to anyone aged 18+ (except full-time students).\n\n🎁 Win exciting prizes, including a chance to attend a programme at London Business School!\n\nTake the Quiz Now: https://tinyurl.com/55jfj2zn",
+      "timestamp": "2026-12-11T08:34:23+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31598,
+      "text": "🚨️DEAR 2027 GOVT ASPIRANTS\n\nPLEASE COMPARE ANY BOOKS BEFORE PURCHASING \n\nTHIS APP SHOWS WHERE THE BOOK IS AT LOW COST AT ONE PLACE‼️\n\nAVAILABALE ON APP STORE & PLAYSTORE\n\nJOIN & DOWNLOAD FAST\n\nhttps://t.me/+PrxaFJfV7fozMWU1\nhttps://t.me/+PrxaFJfV7fozMWU1\n\n#ad\nAmazon\nEDUQUITY\nk.ai\nPATTERN READY\nSSC Reasoning Chapterwise & Typewise PYQs\nSSC2027\nEduquity Pattern Ready With Latest Approach\nExplanations PYQs + SSC All Time Hit & Test...\nREASONING\n4.5★★★☆ 49\nCHAPTERWISE & TYPEWISE\n362\n2595\nSOLVED PAPERS\n39% OFF\nAPRIL2026\nShare on\nTricky Solutions\nwith Betalled & Best Appreach\n7500+\n\nodary leve (s) Ti \nObjective Questions\nBuy on Amazon\nMTS\ne Constable, Head Eoestable\nAi Enubled Hybrid Book\nWith Sectional Timing\nPYQs +\nSSC All Time\n+\nTest\nHit Questions\nYourself\nCompare 4 Available Prices\nFlipkart\n251\nFree delivery\n31% Cheaper\na\nAmazon\n362\nFree delivery\nMeesho\n554\nFree delivery\n53% Higher",
+      "timestamp": "2026-12-11T11:33:54+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31599,
+      "text": "Freshershunt - Off Campus Drive Updates https://t.me/freshershunt pinned a photo",
+      "timestamp": "2026-12-11T11:47:47+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 44952,
+      "text": "🚨Crack career opportunities with official ChatGPT certification!\n\nOpenAI is organising FREE 2 hour AI workshop today! Participants receive certification from OpenAI on submitting the project.\n\nDeadline: 11th December 2026, 11:59 PM\n\nRegister Now: https://tinyurl.com/y3fzzyy8\n\nWhat you'll learn: \n\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Master AI prompts for work\n\n3 hours. Zero payment. Zero prior knowledge needed.\n\nSeats are limited!",
+      "timestamp": "2026-12-11T05:25:05+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 44966,
+      "text": "🏆 Get Certified by the Tata Group!\n\nTake the Tata Crucible Business Quiz and earn a certificate from one of India's most trusted business groups.\n\n🎯 Open to anyone aged 18+ (except full-time students).\n\n🎁 Win exciting prizes, including a chance to attend a programme at London Business School!\n\nTake the Quiz Now: https://tinyurl.com/yrxw5465",
+      "timestamp": "2026-12-11T15:55:04+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19088,
+      "text": "NOTICE HOW\nA PENCIL\nHAS TO BE\nSHARPENED\nBEFORE IT CAN\nWRITE ITS BEST WORK.\nTHE PROCESS\nLOOKS LIKE DAMAGE...\nBUT IT'S\nACTUALLY PREPARATION.\nTHAT'S LIFE.",
+      "timestamp": "2026-12-11T09:14:52+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "getjobss",
+      "msg_id": 8436,
+      "text": "🚀 𝗧𝗼𝗽 𝗖𝗲𝗿𝘁𝗶𝗳𝗶𝗰𝗮𝘁𝗶𝗼𝗻𝘀 𝘁𝗼 𝗟𝗮𝗻𝗱 𝗛𝗶𝗴𝗵-𝗣𝗮𝘆𝗶𝗻𝗴 𝗝𝗼𝗯𝘀 𝗶𝗻 𝟮𝟬𝟮𝟳😍\n\n💰 Highest Salary: ₹41 LPA\n📈 Average Salary: ₹7.4 LPA\n🎓 2,000+ Students Placed\n🏢 500+ Hiring Partners\n\n💻 Full Stack :- https://pdlink.in/3SuUeuD\n\n📊 Data Analytics :- https://pdlink.in/45vk5ph\n\n💫AI Engineering :- https://pdlink.in/4fWJVID\n\n🔥 Take the first step towards your high-paying tech career in 2027!\nTop Certifications to\nLand High-Paying\nJobs in 2026\nFull Stack\nData Analytics\nAl Engineering\n₹41LPA\n₹7.4 LPA\n2,000+\n500+\nHighest Salary\nAverage Salary\nStudents Placed\nHiring Partners\nTake the first step towards your high-paying tech career in 2027!",
+      "timestamp": "2026-12-11T07:29:53+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8545,
+      "text": "Register for BUILD WITH CODEX and attend the workshop for a chance to win an exciting PS5 + GTA VI! 🏆\n\n> 💰 ₹6,00,000 Cash Prize Pool + 1 Month Free ChatGPT Plus for every registered candidate.\n\n📅 Giveaway Closes: 10 December\n🏆 PS5 + GTA VI Winner Announcement: 25 December\n\n> 📩 Workshop link will be sent to your registered email according to your selected slot.\n\n⚡️ Don't miss out! Register Now!\nhttps://shorturl.at/WGxVb\n\nBuild with codex 🚀\nOpenAI\nge\nORIGIN\nPOINT\nBUILD WITH\nCODEX\nWorkshop • Build • Win\nBPSS\nWin a\nROCKSTAR GAMES\ngrand\nPS5\ntheft\n600000\n1 Months\nCertificate\nCash Prize\nFree ChatGPT Plus\nForm Open Al and GFC\nRegistration Now",
+      "timestamp": "2026-12-11T10:22:51+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8546,
+      "text": "All batches 2025 or before are eligible for above contest!",
+      "timestamp": "2026-12-11T10:23:41+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8548,
+      "text": "free courses \n\nDsa, lld, system design and AI courses \n\nhttps://resources.criodo.com/?utm_source=Influencer&utm_campaign=influencer_arunchauhan_11dec26&utm_content=arunchauhan_video_11dec26&tab=courses&track=backend",
+      "timestamp": "2026-12-11T11:49:50+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "web3hiring",
+      "msg_id": 16728,
+      "text": "Web3 research is scattered: VC letters, regulator PDFs, papers you open once and lose. So here's 100,000+ reports and papers in one searchable index... by topic and type: https://veda.ng/web3lib",
+      "timestamp": "2026-12-11T07:56:38+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "goyalarsh",
+      "msg_id": 6469,
+      "text": "The technology i am most fascinated about future?\n\nAI wearables - do you have one?\n\nhttps://www.linkedin.com/posts/arshgoyal_ai-wearables-tech-ugcPost-7537095542728847360-resZ/",
+      "timestamp": "2026-12-11T10:12:01+00:00"
+    }
+  ]
+}
