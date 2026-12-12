@@ -1,41 +1,41 @@
 {
-  "run_id": "48899101911",
-  "updated_at": "2026-12-12T02:38:07.477209",
+  "run_id": "48971304437",
+  "updated_at": "2026-12-12T17:49:18.789632",
   "portals": {
     "apna": {
-      "scraped_total": 4026,
-      "new_stored_total": 166,
-      "requests_total": 410,
+      "scraped_total": 2941,
+      "new_stored_total": 99,
+      "requests_total": 698,
       "last_probe": {
-        "requests": 2,
-        "scraped": 25,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-pune"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 191,
+      "requests_total": 410,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/nlp-engineer-jobs-in-pune/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 191,
+      "requests_total": 410,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-pune"
       }
     }
   }
