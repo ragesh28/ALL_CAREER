@@ -1,41 +1,41 @@
 {
-  "run_id": "48971304437",
-  "updated_at": "2026-12-12T17:49:18.789632",
+  "run_id": "49006219548",
+  "updated_at": "2026-12-12T23:45:19.538105",
   "portals": {
     "apna": {
-      "scraped_total": 2941,
-      "new_stored_total": 99,
-      "requests_total": 698,
+      "scraped_total": 5358,
+      "new_stored_total": 577,
+      "requests_total": 661,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-pune"
+        "requests": 2,
+        "scraped": 12,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/marketing-manager-jobs-in-indore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 410,
+      "requests_total": 368,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/nlp-engineer-jobs-in-pune/"
+        "url": "https://www.workindia.in/marketing-manager-jobs-in-indore/"
       }
     },
     "freshersworld": {
-      "scraped_total": 0,
-      "new_stored_total": 0,
-      "requests_total": 410,
+      "scraped_total": 8022,
+      "new_stored_total": 15,
+      "requests_total": 805,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "blocked",
-        "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-pune"
+        "requests": 2,
+        "scraped": 19,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/marketing-manager-jobs-in-indore"
       }
     }
   }
