@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1391586,
+  "total_jobs": 1391837,
   "sources": {
     "naukri": 408815,
     "linkedin": 362499,
@@ -7,7 +7,7 @@
     "indeed": 143737,
     "internshala": 112131,
     "shine": 47528,
-    "foundit": 48506,
+    "foundit": 48757,
     "apna": 41825,
     "hirist": 19584,
     "glassdoor": 4842,
@@ -294,11 +294,11 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 290722,
-    "mumbai": 179710,
+    "bangalore": 290785,
+    "mumbai": 179773,
     "delhi": 148599,
-    "chennai": 148554,
-    "hyderabad": 135999,
+    "chennai": 148617,
+    "hyderabad": 136061,
     "pune": 114570,
     "noida": 67158,
     "ahmedabad": 52733,
@@ -1612,5 +1612,5 @@
     "talala": 1,
     "badmal": 1
   },
-  "generated_at": "2026-12-12T09:02:45.087522"
+  "generated_at": "2026-12-12T11:32:10.771855"
 }
