@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1391550,
+  "total_jobs": 1391586,
   "sources": {
     "naukri": 408815,
     "linkedin": 362499,
@@ -40,8 +40,8 @@
     "talentcom": 11,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2220,
-    "telegram_post": 991,
+    "telegram_message": 2250,
+    "telegram_post": 997,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -294,16 +294,16 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 290713,
-    "mumbai": 179709,
+    "bangalore": 290722,
+    "mumbai": 179710,
     "delhi": 148599,
-    "chennai": 148549,
-    "hyderabad": 135998,
+    "chennai": 148554,
+    "hyderabad": 135999,
     "pune": 114570,
     "noida": 67158,
     "ahmedabad": 52733,
     "kolkata": 48574,
-    "all_india": 23449,
+    "all_india": 23467,
     "coimbatore": 28650,
     "kochi": 21717,
     "remote": 12850,
@@ -879,7 +879,7 @@
     "kalyani": 3,
     "kanchipuramsriperumbudur": 1,
     "paonta_sahib": 2,
-    "pithampur": 6,
+    "pithampur": 7,
     "ponda": 2,
     "kadi": 3,
     "mundra": 1,
@@ -1609,7 +1609,8 @@
     "banswara": 1,
     "ponnaiyapet": 1,
     "thodupuzha": 1,
-    "talala": 1
+    "talala": 1,
+    "badmal": 1
   },
-  "generated_at": "2026-12-12T06:12:52.863597"
+  "generated_at": "2026-12-12T09:02:45.087522"
 }

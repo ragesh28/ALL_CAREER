@@ -1,0 +1,88 @@
+{
+  "workflow_run_number": "1157",
+  "workflow_run_id": "48954196945",
+  "timestamp": "2026-12-12T09:01:38.279888",
+  "runtime_minutes": 6.5,
+  "messages_processed": 65,
+  "new_jobs_stored": 47,
+  "skipped_jobs_count": 7,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 12,
+  "text_messages_processed": 53,
+  "stored_locations": {
+    "Unknown": 20,
+    "Noida, Pune, Kolkata, Hyderabad, Bangalore, Chennai, Mumbai": 1,
+    "Noida, Bangalore, Hyderabad, Mumbai, Pune": 1,
+    "Bangalore, Gurgaon, Mumbai": 1,
+    "Bengaluru": 3,
+    "Bengaluru, Hyderabad, Chennai": 1,
+    "Mumbai": 1,
+    "Noida / Bengaluru": 1,
+    "Across India": 1,
+    "Remote": 1,
+    "Online": 1,
+    "Chennai": 1,
+    "Hyderabad": 1,
+    "Chennai, Tamil Nadu": 2,
+    "Badmal": 1,
+    "Pithampur": 1,
+    "Bengaluru, Karnataka": 2,
+    "Bangalore": 1,
+    "India": 2,
+    "Bangalore, India": 2,
+    "Bangalore/ Chennai": 1,
+    "Pan India": 1
+  },
+  "stored_walkins": 4,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31604,
+      "text": "𝗙𝗼𝗹𝗹𝗼𝘄 𝗨𝘀 𝗼𝗻 𝗢𝘂𝗿 𝗦𝗼𝗰𝗶𝗮𝗹 𝗠𝗲𝗱𝗶𝗮 𝗛𝗮𝗻𝗱𝗹𝗲𝘀 \n\n𝗝𝗼𝗶𝗻 𝗢𝘂𝗿 𝗜𝗻𝘀𝘁𝗮𝗴𝗿𝗮𝗺 𝗕𝗿𝗼𝗮𝗱𝗰𝗮𝘀𝘁: https://www.instagram.com/channel/AbaM1FRuQQsdx6kV/\n\n𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱 𝘁𝗵𝗲 𝗔𝗽𝗽: https://fhlinks.in/freshershunt-app\n\n𝗙𝗼𝗹𝗹𝗼𝘄 𝘂𝘀 𝗼𝗻 𝗜𝗻𝘁𝘀𝗮: https://www.instagram.com/kareerpath.in\n\n𝗝𝗼𝗶𝗻 𝗢𝘂𝗿 𝗪𝗵𝗮𝘁𝘀𝗔𝗽𝗽: https://freshershunt.in/WhatsApp\n\n𝗝𝗼𝗶𝗻 𝗧𝗲𝗹𝗲𝗴𝗿𝗮𝗺:  https://telegram.me/freshershunt\n\n𝗝𝗼𝗶𝗻 𝗢𝘂𝗿 𝗬𝗼𝘂𝘁𝘂𝗯𝗲: https://yt.openinapp.co/svsuh",
+      "timestamp": "2026-12-11T18:31:29+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31612,
+      "text": "Add FREE Tata Group Certificate to Your Resume!\n\nAnswer 15 MCQs to earn your certificate via Tata Crucible Quiz.\n\n🎯 Open to anyone aged 18+ (except full-time students).\n\n🎁 Win exciting prizes, including a chance to attend a programme at London Business School!\n\nMCQ Link (Register & Attempt):  https://tinyurl.com/55jfj2zn",
+      "timestamp": "2026-12-12T06:32:39+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 44975,
+      "text": "🚨 FREE AI Certification by OpenAI FREE for today🚀\n\n💸 Cost: ₹10,000 ₹0 (FREE!)\n\nToday Last Date | Don't Miss\n\nDeadline: 11:59 PM, 12th Dec 2026\n\nWhat you'll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Automate repetitive tasks\n✅ Master AI prompts\n✅ Create faster, smarter workflows\n\n👉 Enroll Now (Free): https://tinyurl.com/y3fzzyy8\n\n⏰ Limited-Time FREE Offer",
+      "timestamp": "2026-12-12T05:25:04+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19090,
+      "text": "Today is the Period Of\nStruggle,\nTomorrow will be the period Of\nSuccess.!!\nGood Morning",
+      "timestamp": "2026-12-12T01:47:55+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8550,
+      "text": "school4geeks.com http://school4geeks.com/\n\nall tools you need 🔥",
+      "timestamp": "2026-12-12T08:43:00+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "dot_aware",
+      "msg_id": 15404,
+      "text": "Skip Amazon’s resume screening in 4 days. 👇\n\nWinter Hacks (WeMakeDevs × AWS | Dec 17–20 | Online)\n• Top 10 students (’27 & ’28): Fast-track Amazon interview\n• Top 8 teams: ₹10 Lakh AWS credits ($3K 1st, $1K ×7)\n• All submitters: Certificate + $579 AWS student rewards\n\nNo travel. No credit card needed.\n1️⃣ Verify student ID: https://bit.ly/4u1ixih\n2️⃣ Check in: https://bit.ly/4u1ixih",
+      "timestamp": "2026-12-12T04:25:50+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "dot_aware",
+      "msg_id": 15405,
+      "text": "This Quiz will take you to London!\n\nThe Tata Group has launched Tata Crucible Business Quiz\n\nEligibility: Freshers & Working Professionals\n\nRegister Now: https://internshala.com/tata-crucible-business-quiz?utm_source=ScoutIt&utm_medium=ScoutIt_7\n\nWhat could your quiz journey unlock?\n\n- *London Business School* : An immersive on-campus executive programme at one of the world’s leading business schools+\n- *₹2.5 Lakhs: Cash prize for the National Finals Winner\n- ₹1 Lakh: Taj Holidays voucher for an unforgettable getaway\n- ₹35,000 & ₹18,000: Cash prizes for the Cluster Finals Winner and Runner-up, respectively* \n- Learning Beyond the Quiz: Access to a certification course for all Cluster Finalists",
+      "timestamp": "2026-12-12T04:25:50+00:00"
+    }
+  ]
+}
