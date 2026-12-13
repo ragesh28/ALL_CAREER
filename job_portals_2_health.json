@@ -1,41 +1,41 @@
 {
-  "run_id": "49094323296",
-  "updated_at": "2026-12-13T15:39:09.334080",
+  "run_id": "49129092916",
+  "updated_at": "2026-12-13T21:33:12.273147",
   "portals": {
     "apna": {
-      "scraped_total": 6113,
-      "new_stored_total": 426,
-      "requests_total": 752,
+      "scraped_total": 7924,
+      "new_stored_total": 797,
+      "requests_total": 701,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/machine-learning-engineer-jobs-in-kolkata"
+        "requests": 2,
+        "scraped": 2,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/business-development-manager-jobs-in-chandigarh"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 383,
+      "requests_total": 364,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/machine-learning-engineer-jobs-in-kolkata/"
+        "url": "https://www.workindia.in/business-development-manager-jobs-in-chandigarh/"
       }
     },
     "freshersworld": {
-      "scraped_total": 8042,
-      "new_stored_total": 9,
-      "requests_total": 816,
+      "scraped_total": 7371,
+      "new_stored_total": 0,
+      "requests_total": 768,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "no_job_cards",
+        "requests": 2,
+        "scraped": 19,
+        "status": "ok",
         "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/machine-learning-engineer-jobs-in-kolkata"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/business-development-manager-jobs-in-chandigarh"
       }
     }
   }
