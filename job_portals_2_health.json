@@ -1,41 +1,41 @@
 {
-  "run_id": "49041989124",
-  "updated_at": "2026-12-13T02:20:50.875651",
+  "run_id": "49094323296",
+  "updated_at": "2026-12-13T15:39:09.334080",
   "portals": {
     "apna": {
-      "scraped_total": 2805,
-      "new_stored_total": 112,
-      "requests_total": 343,
+      "scraped_total": 6113,
+      "new_stored_total": 426,
+      "requests_total": 752,
       "last_probe": {
-        "requests": 3,
-        "scraped": 27,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/machine-learning-engineer-jobs-in-kolkata"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 167,
+      "requests_total": 383,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/machine-learning-engineer-jobs-in-kolkata/"
       }
     },
     "freshersworld": {
-      "scraped_total": 0,
-      "new_stored_total": 0,
-      "requests_total": 167,
+      "scraped_total": 8042,
+      "new_stored_total": 9,
+      "requests_total": 816,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
-        "status": "blocked",
-        "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "status": "no_job_cards",
+        "http_status": 200,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/machine-learning-engineer-jobs-in-kolkata"
       }
     }
   }
