@@ -1,0 +1,101 @@
+{
+  "workflow_run_number": "1159",
+  "workflow_run_id": "49122078252",
+  "timestamp": "2026-12-13T14:49:47.814646",
+  "runtime_minutes": 8.5,
+  "messages_processed": 108,
+  "new_jobs_stored": 85,
+  "skipped_jobs_count": 7,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 16,
+  "text_messages_processed": 92,
+  "stored_locations": {
+    "Unknown": 28,
+    "Gandhinagar, Ahmedabad, Pune, Noida, Bangalore, Hyderabad, Mumbai, Kolkata": 1,
+    "Noida, Pune, Kolkata, Hyderabad, Bangalore, Chennai, Mumbai": 1,
+    "Bengaluru, Coimbatore, Chennai": 1,
+    "Hybrid- Gurugram, Bengaluru": 1,
+    "Pan India": 2,
+    "Bangalore": 9,
+    "India": 4,
+    "Chennai": 4,
+    "Bangalore, India": 2,
+    "Remote": 2,
+    "Gurugram": 2,
+    "Kirandul": 1,
+    "Coimbatore": 1,
+    "Bangalore, Karnataka": 1,
+    "Bengaluru, Karnataka": 2,
+    "Kerala": 1,
+    "Gurgaon (Gurugram), Haryana": 1,
+    "Gurgaon": 1,
+    "Ameerpet, Hyderabad": 1,
+    "Nanakramguda, Hyderabad": 1,
+    "Bengaluru, Hyderabad and Pune": 1,
+    "Noida": 2,
+    "Mumbai": 3,
+    "Hyderabad": 1,
+    "Mumbai / Chennai / Hyderabad / Madhapur": 1,
+    "Mumbai, Maharashtra": 1,
+    "Uttarakhand": 1,
+    "Virtual": 1,
+    "Chennai, India": 1,
+    "Hyderabad, India": 1,
+    "Pune": 2,
+    "EMEA": 1,
+    "Singapore and Paris": 1,
+    "London and Stockholm": 1
+  },
+  "stored_walkins": 7,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31630,
+      "text": "🤖 Learn Real-World AI with Claude by Anthropic — ENROLL FOR FREE!\n\nDiscover how to use Claude AI to solve everyday challenges, save time, and work smarter.\n\n🚀 What You'll Learn:\n✅ Use Claude to simplify daily tasks and boost productivity\n✅ Apply AI to real-world scenarios across work, learning, and everyday life\n✅ Build practical AI skills to create smarter workflows\n\n🎓 Earn an Official Certificate from Anthropic!\n\n🎯 Ideal for students, freshers, and working professionals.\n\n👉 Enroll for FREE: https://imp.i384100.net/3kxO1v",
+      "timestamp": "2026-12-13T10:36:00+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "job4softwaree",
+      "msg_id": 13670,
+      "text": "🎓 FREE AI Certification by OpenAI\n\n🚨 Learn to Build AI Workflows Using ChatGPT Codex - FOR FREE! 🤖⚡️\n\nUse AI to automate tasks, streamline your work and get more done in less time with this beginner friendly certification!\n\n👉 Start Learning FREE: https://tinyurl.com/ye25k8vx\n\nWhat you'll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Automate repetitive tasks\n✅ Master AI prompts\n✅ Create faster, smarter workflows\n\n🔥 Don't just chat with AI. Build workflows that work for you.\n\n⏰ Limited-Time FREE Offer",
+      "timestamp": "2026-12-13T11:38:20+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 44999,
+      "text": "🚨 FREE AI Certification by OpenAI FREE for today🚀\n\n💸 Cost: ₹10,000 ₹0 (FREE!)\n\nToday Last Date | Don't Miss\n\nDeadline: 11:59 PM, 13th Dec 2026\n\nWhat you'll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Automate repetitive tasks\n✅ Master AI prompts\n✅ Create faster, smarter workflows\n\n👉 Enroll Now (Free): https://tinyurl.com/y3fzzyy8\n\n⏰ Limited-Time FREE Offer",
+      "timestamp": "2026-12-13T05:25:04+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 45004,
+      "text": "🚨 STOP APPLYING WITH A WEAK RESUME! 👀🔥\n\n100+ Resume Templates (ATS Resume Kit) & 100+ Remote Job Collections (Verified)\n\n💼 Your All-in-One Career Toolkit! ❤️\n\n✨ What’s inside?\n\n📄 100 Resume Templates\n🏢  Top IT Company Resume Formats\n🎓 Special Templates for Freshers\n✉️   Cover Letter & Recruiter Email Templates\n\n🌍 100+ Remote Job Collections (Verified From Official Sources)\n\n🔥 One toolkit. Better resumes. More opportunities.\n\n✅Get Now: https://tinyurl.com/ymj5e226\n\nLimited Offer! Price will Increase Soon! Don't Miss",
+      "timestamp": "2026-12-13T09:26:35+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19095,
+      "text": "CONTROL YOUR 7'M\nMind, Mouth, Moves,\nMorning, Meal, Money, and\nMood.",
+      "timestamp": "2026-12-13T01:45:07+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "web3hiring",
+      "msg_id": 16735,
+      "text": "CBDC Tracker: hashtagweb3.com/cbdcs/tg http://hashtagweb3.com/cbdcs/tg tracks Central Bank Digital Currencies from 181 countries/jurisdictions",
+      "timestamp": "2026-12-13T04:22:09+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "web3hiring",
+      "msg_id": 16737,
+      "text": "We post new jobs everyday on our Facebook page with 25k followers: https://www.facebook.com/hashtagweb3",
+      "timestamp": "2026-12-13T06:32:00+00:00"
+    }
+  ]
+}
