@@ -1,0 +1,19 @@
+{
+  "workflow_run_number": "1158",
+  "workflow_run_id": "49050129102",
+  "timestamp": "2026-12-13T01:24:56.407729",
+  "runtime_minutes": 1.18,
+  "messages_processed": 4,
+  "new_jobs_stored": 7,
+  "skipped_jobs_count": 1,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 0,
+  "text_messages_processed": 4,
+  "stored_locations": {
+    "Pan India": 1,
+    "India": 1,
+    "Unknown": 5
+  },
+  "stored_walkins": 0,
+  "debug_failed_messages": []
+}

@@ -1,8 +1,8 @@
 {
-  "workflow_run_number": "1155",
-  "workflow_run_id": "48680435036",
-  "timestamp": "2026-12-11T00:28:12.714303",
-  "runtime_minutes": 1.59,
+  "workflow_run_number": "1158",
+  "workflow_run_id": "49050129102",
+  "timestamp": "2026-12-13T01:24:56.407729",
+  "runtime_minutes": 1.18,
   "messages_processed": 4,
   "new_jobs_stored": 7,
   "skipped_jobs_count": 1,
@@ -10,8 +10,8 @@
   "image_messages_processed": 0,
   "text_messages_processed": 4,
   "stored_locations": {
-    "Across India": 1,
-    "Bangalore, India": 1,
+    "Pan India": 1,
+    "India": 1,
     "Unknown": 5
   },
   "stored_walkins": 0,
@@ -19,9 +19,9 @@
     {
       "type": "non_job_skipped",
       "channel": "freshershunt",
-      "msg_id": 31587,
+      "msg_id": 31619,
       "text": "𝗙𝗼𝗹𝗹𝗼𝘄 𝗨𝘀 𝗼𝗻 𝗢𝘂𝗿 𝗦𝗼𝗰𝗶𝗮𝗹 𝗠𝗲𝗱𝗶𝗮 𝗛𝗮𝗻𝗱𝗹𝗲𝘀 \n\n𝗝𝗼𝗶𝗻 𝗢𝘂𝗿 𝗜𝗻𝘀𝘁𝗮𝗴𝗿𝗮𝗺 𝗕𝗿𝗼𝗮𝗱𝗰𝗮𝘀𝘁: https://www.instagram.com/channel/AbaM1FRuQQsdx6kV/\n\n𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱 𝘁𝗵𝗲 𝗔𝗽𝗽: https://fhlinks.in/freshershunt-app\n\n𝗙𝗼𝗹𝗹𝗼𝘄 𝘂𝘀 𝗼𝗻 𝗜𝗻𝘁𝘀𝗮: https://www.instagram.com/kareerpath.in\n\n𝗝𝗼𝗶𝗻 𝗢𝘂𝗿 𝗪𝗵𝗮𝘁𝘀𝗔𝗽𝗽: https://freshershunt.in/WhatsApp\n\n𝗝𝗼𝗶𝗻 𝗧𝗲𝗹𝗲𝗴𝗿𝗮𝗺:  https://telegram.me/freshershunt\n\n𝗝𝗼𝗶𝗻 𝗢𝘂𝗿 𝗬𝗼𝘂𝘁𝘂𝗯𝗲: https://yt.openinapp.co/svsuh",
-      "timestamp": "2026-12-10T18:31:31+00:00"
+      "timestamp": "2026-12-12T18:35:05+00:00"
     }
   ]
 }
