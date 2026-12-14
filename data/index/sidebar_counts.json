@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1402833,
+  "total_jobs": 1402861,
   "sources": {
     "naukri": 408815,
     "linkedin": 364570,
@@ -40,8 +40,8 @@
     "talentcom": 11,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2314,
-    "telegram_post": 1004,
+    "telegram_message": 2340,
+    "telegram_post": 1006,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -294,19 +294,19 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 293213,
+    "bangalore": 293218,
     "mumbai": 180876,
     "delhi": 149748,
     "chennai": 149544,
-    "hyderabad": 137116,
-    "pune": 115484,
-    "noida": 67591,
+    "hyderabad": 137117,
+    "pune": 115486,
+    "noida": 67594,
     "ahmedabad": 53130,
     "kolkata": 48960,
-    "all_india": 23496,
+    "all_india": 23509,
     "coimbatore": 28980,
     "kochi": 21824,
-    "remote": 12879,
+    "remote": 12881,
     "jaipur": 11335,
     "maharashtra": 15655,
     "indore": 7127,
@@ -403,7 +403,7 @@
     "sweden": 2,
     "andhra_pradesh": 57,
     "tirupur": 69,
-    "nashik": 54,
+    "nashik": 55,
     "mysore": 152,
     "karunagappally": 1,
     "palakkad": 24,
@@ -837,7 +837,7 @@
     "us_ca": 1,
     "mahadevapura": 1,
     "mangalagiri": 2,
-    "uk": 2,
+    "uk": 3,
     "moodbidre": 1,
     "chikhli": 4,
     "bardoli": 4,
@@ -1648,5 +1648,5 @@
     "edappal": 1,
     "purna": 1
   },
-  "generated_at": "2026-12-14T04:06:53.074161"
+  "generated_at": "2026-12-14T05:55:58.455748"
 }
