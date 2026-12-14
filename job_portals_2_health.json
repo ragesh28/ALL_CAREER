@@ -1,41 +1,41 @@
 {
-  "run_id": "49166857912",
-  "updated_at": "2026-12-14T00:58:47.831596",
+  "run_id": "49261825434",
+  "updated_at": "2026-12-14T16:02:29.222623",
   "portals": {
     "apna": {
-      "scraped_total": 4063,
-      "new_stored_total": 112,
-      "requests_total": 425,
+      "scraped_total": 6417,
+      "new_stored_total": 51,
+      "requests_total": 748,
       "last_probe": {
-        "requests": 3,
-        "scraped": 27,
+        "requests": 2,
+        "scraped": 6,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://apna.co/jobs/ai-engineer-jobs-in-jaipur"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 198,
+      "requests_total": 374,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/ai-engineer-jobs-in-jaipur/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 198,
+      "requests_total": 374,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/ai-engineer-jobs-in-jaipur"
       }
     }
   }
