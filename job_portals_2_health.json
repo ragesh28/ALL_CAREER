@@ -1,41 +1,41 @@
 {
-  "run_id": "49261825434",
-  "updated_at": "2026-12-14T16:02:29.222623",
+  "run_id": "49329819258",
+  "updated_at": "2026-12-14T21:59:03.499674",
   "portals": {
     "apna": {
-      "scraped_total": 6417,
-      "new_stored_total": 51,
-      "requests_total": 748,
+      "scraped_total": 7987,
+      "new_stored_total": 260,
+      "requests_total": 725,
       "last_probe": {
         "requests": 2,
-        "scraped": 6,
+        "scraped": 2,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/ai-engineer-jobs-in-jaipur"
+        "url": "https://apna.co/jobs/pre-sales-consultant-jobs-in-hyderabad"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 374,
+      "requests_total": 379,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/ai-engineer-jobs-in-jaipur/"
+        "url": "https://www.workindia.in/pre-sales-consultant-jobs-in-hyderabad/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 374,
+      "requests_total": 379,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/ai-engineer-jobs-in-jaipur"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/pre-sales-consultant-jobs-in-hyderabad"
       }
     }
   }
