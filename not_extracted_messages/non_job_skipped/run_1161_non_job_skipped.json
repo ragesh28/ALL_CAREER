@@ -1,0 +1,57 @@
+{
+  "workflow_run_number": "1161",
+  "workflow_run_id": "49443655733",
+  "timestamp": "2026-12-15T02:16:47.547265",
+  "runtime_minutes": 3.57,
+  "messages_processed": 19,
+  "new_jobs_stored": 23,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 4,
+  "text_messages_processed": 15,
+  "stored_locations": {
+    "Unknown": 7,
+    "Uttar Pradesh, India": 2,
+    "India": 2,
+    "Uttarakhand, India": 1,
+    "Bihar, India": 1,
+    "Khamaria, India": 1,
+    "Delhi, India": 1,
+    "Hyderabad": 2,
+    "Across India": 1,
+    "Remote": 1,
+    "Chennai": 3,
+    "Airoli, Navi Mumbai": 1
+  },
+  "stored_walkins": 5,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31656,
+      "text": "𝗙𝗼𝗹𝗹𝗼𝘄 𝗨𝘀 𝗼𝗻 𝗢𝘂𝗿 𝗦𝗼𝗰𝗶𝗮𝗹 𝗠𝗲𝗱𝗶𝗮 𝗛𝗮𝗻𝗱𝗹𝗲𝘀 \n\n𝗝𝗼𝗶𝗻 𝗢𝘂𝗿 𝗜𝗻𝘀𝘁𝗮𝗴𝗿𝗮𝗺 𝗕𝗿𝗼𝗮𝗱𝗰𝗮𝘀𝘁: https://www.instagram.com/channel/AbaM1FRuQQsdx6kV/\n\n𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱 𝘁𝗵𝗲 𝗔𝗽𝗽: https://fhlinks.in/freshershunt-app\n\n𝗙𝗼𝗹𝗹𝗼𝘄 𝘂𝘀 𝗼𝗻 𝗜𝗻𝘁𝘀𝗮: https://www.instagram.com/kareerpath.in\n\n𝗝𝗼𝗶𝗻 𝗢𝘂𝗿 𝗪𝗵𝗮𝘁𝘀𝗔𝗽𝗽: https://freshershunt.in/WhatsApp\n\n𝗝𝗼𝗶𝗻 𝗧𝗲𝗹𝗲𝗴𝗿𝗮𝗺:  https://telegram.me/freshershunt\n\n𝗝𝗼𝗶𝗻 𝗢𝘂𝗿 𝗬𝗼𝘂𝘁𝘂𝗯𝗲: https://yt.openinapp.co/svsuh",
+      "timestamp": "2026-12-14T18:32:30+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19100,
+      "text": "IF YOU BELIEVE\nIN YOURSELF\nANYTHING IS\nPOSSIBLE.",
+      "timestamp": "2026-12-15T01:45:05+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8555,
+      "text": "Guys",
+      "timestamp": "2026-12-14T18:50:00+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8559,
+      "text": "My support network and I'm always there for you guys...I started this community in 2020 and if things allow me I'll be there for your every job switch support and will be there for freshers and college grads 🚀 \n\nif any questions anytime...ask me anywhere LinkedIn, Instagram, X, email anything...love you all  🩷",
+      "timestamp": "2026-12-14T19:00:40+00:00"
+    }
+  ]
+}

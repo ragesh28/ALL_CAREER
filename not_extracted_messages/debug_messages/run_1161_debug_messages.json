@@ -1,0 +1,36 @@
+{
+  "workflow_run_number": "1161",
+  "workflow_run_id": "49443655733",
+  "timestamp": "2026-12-15T02:16:47.547265",
+  "runtime_minutes": 3.57,
+  "messages_processed": 19,
+  "new_jobs_stored": 23,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 4,
+  "text_messages_processed": 15,
+  "stored_locations": {
+    "Unknown": 7,
+    "Uttar Pradesh, India": 2,
+    "India": 2,
+    "Uttarakhand, India": 1,
+    "Bihar, India": 1,
+    "Khamaria, India": 1,
+    "Delhi, India": 1,
+    "Hyderabad": 2,
+    "Across India": 1,
+    "Remote": 1,
+    "Chennai": 3,
+    "Airoli, Navi Mumbai": 1
+  },
+  "stored_walkins": 5,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8558,
+      "text": "Anyone wanna work me for \n\njobsinternshipswale.com http://jobsinternshipswale.com/\n\nPing me on 👇 \n\ninstagram.com/jobsinternshipswale http://instagram.com/jobsinternshipswale",
+      "timestamp": "2026-12-14T18:58:56+00:00"
+    }
+  ]
+}
