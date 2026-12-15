@@ -1,44 +1,38 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpDown, BriefcaseBusiness, Code2, Eye, EyeOff, Layers3, RotateCcw, Search, Star, X } from 'lucide-react';
-import { CustomDropdown } from '../common/CustomDropdown';
+import { BriefcaseBusiness, Eye, EyeOff, Layers3, LockKeyhole, RotateCcw, Search, Star, X } from 'lucide-react';
 import { CompanyLogo } from '../common/CompanyLogo';
+import { PracticeToolbar } from './PracticeToolbar';
 import { getPracticeCompanyBrand } from '../../data/practiceCompanyBranding';
 import { top150Data, top150Source } from '../../data/top150Data';
-import { matchesPracticeLanguage, practiceLanguageGroups } from '../../data/practiceLanguages';
+import { practiceLanguageGroups } from '../../data/practiceLanguages';
+import { isPremiumProblem } from '../../data/practicePremium';
 import { loadPracticeCompany, loadPracticeMaster } from '../../services/practiceData';
-import { filterPracticeProblems, mergePracticeProblems, metricScore, togglePracticeTopic,
-  topicStudyLevel, type PracticeProblem, type TopicLevel } from '../../utils/practiceFilters';
+import { defaultPracticeFilters, filterPracticeProblems, mergePracticeProblems, metricScore, practiceSortOptions, togglePracticeTopic,
+  topicStudyLevel, type PracticeFilters, type PracticeProblem, type TopicLevel } from '../../utils/practiceFilters';
 
 export type LeetCodeMasterProblem = PracticeProblem;
 interface Props {
   selectedMode: string;
   selectedCompany: string;
   companyAliases: string[];
+  companies: { name: string }[];
+  onSelectCompany: (name: string) => void;
   onNavigateToJobs?: (company: string) => void;
   onCompanyCountUpdate?: (company: string, count: number) => void;
   onClearScope: () => void;
   onReset: () => void;
 }
 const PAGE_SIZE = 100;
-const languageGroups = practiceLanguageGroups.map(({ label, tone, options }) => ({
-  label, tone, options: options.map(([value, label]) => ({ value, label })),
-}));
 const levelNotes: Record<TopicLevel, string> = {
   All: 'Select several topics to match any of them. Click a selected topic again to remove it.',
   Beginner: 'Arrays, strings, hashing and core fundamentals.',
   Intermediate: 'Linked lists, trees, searching and common problem-solving patterns.',
   Advanced: 'Dynamic programming, graphs and more advanced algorithms.',
 };
-function topicTone(topic: string) {
-  const name = topic.toLowerCase();
-  return name.includes('dynamic') || name.includes('backtracking') ? 'tone-rose' : name.includes('graph') || name.includes('tree') ? 'tone-violet'
-    : name.includes('array') || name.includes('hash') ? 'tone-emerald' : name.includes('string') || name.includes('sliding') ? 'tone-cyan'
-      : name.includes('math') || name.includes('bit') ? 'tone-amber' : 'tone-slate';
-}
 function ProblemTopics({ topics = [] }: { topics?: string[] }) {
   const [expanded, setExpanded] = useState(false);
   return <div className="problem-topic-list">{!topics.length && <span className="problem-topic-empty">N/A</span>}
-    {(expanded ? topics : topics.slice(0,3)).map(topic => <span key={topic} className={`topic-tag ${topicTone(topic)}`}>{topic}</span>)}
+    {(expanded ? topics : topics.slice(0,3)).map(topic => <span key={topic} className="topic-tag">{topic}</span>)}
     {topics.length > 3 && <button type="button" className="problem-topic-toggle" aria-expanded={expanded}
       onClick={() => setExpanded(value => !value)}>{expanded ? 'Less' : `+${topics.length-3} topics`}</button>}
   </div>;
@@ -51,7 +45,16 @@ function ProblemMetric({ value, kind }: { value: unknown; kind: 'acceptance' | '
       <span className="problem-metric-fill" style={{ width: `${score}%` }} /></span>}
   </div>;
 }
-export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany, companyAliases,
+function openProblemRow(event: React.MouseEvent<HTMLTableRowElement>, url: string) {
+  if (!url || event.defaultPrevented || (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0)) return;
+  if ((event.target as HTMLElement).closest('a,button,input,select,textarea,summary')) return;
+  const selection = window.getSelection();
+  if (selection && !selection.isCollapsed && event.currentTarget.contains(selection.anchorNode)) return;
+  event.preventDefault();
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany, companyAliases, companies, onSelectCompany,
   onNavigateToJobs, onCompanyCountUpdate, onClearScope, onReset }) => {
   const [master, setMaster] = useState<PracticeProblem[]>([]);
   const [companyRows, setCompanyRows] = useState<PracticeProblem[]>([]);
@@ -60,12 +63,9 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
   const [masterError, setMasterError] = useState('');
   const [companyError, setCompanyError] = useState('');
   const [retry, setRetry] = useState(0);
-  const [query, setQuery] = useState('');
-  const [difficulty, setDifficulty] = useState('All');
-  const [topics, setTopics] = useState<string[]>([]);
-  const [level, setLevel] = useState<TopicLevel>('All');
-  const [sort, setSort] = useState('recommended');
-  const [language, setLanguage] = useState('all');
+  const [filters, setFilters] = useState<PracticeFilters>(defaultPracticeFilters);
+  const { query, difficulty, topics, level, sort, language, access, excludedTopics, ranges, match } = filters;
+  const changeFilters = (patch: Partial<PracticeFilters>) => setFilters(previous => ({ ...previous, ...patch }));
   const [topicSearch, setTopicSearch] = useState('');
   const [topicsExpanded, setTopicsExpanded] = useState(false);
   const [topicsHidden, setTopicsHidden] = useState(() => {
@@ -99,12 +99,12 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
 
   const source = useMemo(() => selectedMode === 'company' ? mergePracticeProblems(companyRows, master)
     : selectedMode === 'top150' ? mergePracticeProblems(top150Data, master) : master, [selectedMode, companyRows, master]);
-  const languageSource = useMemo(() => source.filter(problem => matchesPracticeLanguage(problem, language)), [source, language]);
   const resolvedSort = sort === 'recommended' ? selectedMode === 'company' ? 'freq' : selectedMode === 'top150' ? 'study' : 'id' : sort;
-  const filtered = useMemo(() => filterPracticeProblems(languageSource, { query, difficulty, topics, level, sort: resolvedSort }),
-    [languageSource, query, difficulty, topics, level, resolvedSort]);
-  const topicBase = useMemo(() => filterPracticeProblems(languageSource, { query, difficulty, topics: [], level, sort: 'study' }),
-    [languageSource, query, difficulty, level]);
+  const filtered = useMemo(() => filterPracticeProblems(source, { ...filters, sort: resolvedSort }),
+    [source, filters, resolvedSort]);
+  const topicBase = useMemo(() => filterPracticeProblems(source, { ...filters, topics: [], excludedTopics: [], sort: 'study' }),
+    [source, filters]);
+  const allTopicNames = useMemo(() => [...new Set(source.flatMap(problem => problem.topics || []))].sort((a,b) => a.localeCompare(b)), [source]);
   const topicOptions = useMemo(() => {
     const counts = new Map<string, number>();
     for (const problem of topicBase) for (const topic of problem.topics || []) {
@@ -114,7 +114,7 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
   }, [topicBase, level]);
   const topicQuery = topicSearch.trim().toLowerCase().replace(/\b2\s*pointers?\b/g, 'two pointers').replace(/[-–_]+/g, ' ');
   const visibleTopics = topicOptions.filter(([topic]) => topic.toLowerCase().replace(/[-–_]+/g, ' ').includes(topicQuery));
-  useEffect(() => { setPage(1); }, [selectedMode, selectedCompany, query, difficulty, topics, level, sort, language]);
+  useEffect(() => { setPage(1); }, [selectedMode, selectedCompany, filters]);
   const pageCount = Math.max(1, Math.ceil(filtered.length/PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
   const start = (currentPage-1)*PAGE_SIZE;
@@ -122,25 +122,27 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
   const loading = selectedMode === 'company' ? companyLoading : selectedMode === 'top150' ? false : masterLoading;
   const error = selectedMode === 'company' ? companyError : selectedMode === 'top150' ? '' : masterError;
   const title = selectedMode === 'company' ? selectedCompany : selectedMode === 'top150' ? 'Top Interview 150' : 'All questions';
-  const reset = () => { setQuery(''); setDifficulty('All'); setTopics([]); setLevel('All'); setSort('recommended');
-    setLanguage('all'); setTopicSearch(''); setTopicsExpanded(false); setPage(1); onReset(); };
+  const reset = () => { setFilters(defaultPracticeFilters); setTopicSearch(''); setTopicsExpanded(false); setPage(1); onReset(); };
   const chips: { key: string; label: string; remove: () => void }[] = [];
   if (selectedMode !== 'all_questions') chips.push({ key: 'scope', label: title, remove: onClearScope });
-  if (query) chips.push({ key: 'query', label: `Search: ${query}`, remove: () => setQuery('') });
-  if (difficulty !== 'All') chips.push({ key: 'difficulty', label: difficulty, remove: () => setDifficulty('All') });
-  if (level !== 'All') chips.push({ key: 'level', label: `Topic level: ${level}`, remove: () => setLevel('All') });
-  for (const topic of topics) chips.push({ key: 'topic-'+topic, label: topic, remove: () => setTopics(previous => previous.filter(value => value !== topic)) });
-  if (language !== 'all') chips.push({ key: 'language', label: practiceLanguageGroups.flatMap(group => [...group.options]).find(([value]) => value === language)?.[1] || language, remove: () => setLanguage('all') });
-  if (sort !== 'recommended') chips.push({ key: 'sort', label: `Sort: ${sort === 'freq' ? 'Frequency' : sort === 'accept' ? 'Acceptance' : 'ID'}`, remove: () => setSort('recommended') });
+  if (query) chips.push({ key: 'query', label: `Search: ${query}`, remove: () => changeFilters({ query: '' }) });
+  if (difficulty !== 'All') chips.push({ key: 'difficulty', label: difficulty, remove: () => changeFilters({ difficulty: 'All' }) });
+  if (level !== 'All') chips.push({ key: 'level', label: `Topic level: ${level}`, remove: () => changeFilters({ level: 'All' }) });
+  for (const topic of topics) chips.push({ key: 'topic-'+topic, label: topic, remove: () => changeFilters({ topics: topics.filter(value => value !== topic) }) });
+  for (const topic of excludedTopics || []) chips.push({ key: 'exclude-'+topic, label: `Exclude: ${topic}`, remove: () => changeFilters({ excludedTopics: excludedTopics.filter(value => value !== topic) }) });
+  if (language !== 'all') chips.push({ key: 'language', label: practiceLanguageGroups.flatMap(group => [...group.options]).find(([value]) => value === language)?.[1] || language, remove: () => changeFilters({ language: 'all' }) });
+  if (access !== 'all') chips.push({ key: 'access', label: access === 'premium' ? 'Premium' : 'Free', remove: () => changeFilters({ access: 'all' }) });
+  for (const [field, range] of Object.entries(ranges || {})) {
+    if (range.min === undefined && range.max === undefined) continue;
+    chips.push({ key: 'range-'+field, label: `${field === 'id' ? 'Question ID' : field === 'acceptance' ? 'Acceptance' : 'Frequency'}: ${range.min ?? 'Any'}–${range.max ?? 'Any'}`,
+      remove: () => changeFilters({ ranges: { ...ranges, [field]: {} } }) });
+  }
+  if (match === 'any') chips.push({ key: 'match', label: 'Match any filter', remove: () => changeFilters({ match: 'all' }) });
+  if (sort !== 'recommended') chips.push({ key: 'sort', label: `Sort: ${practiceSortOptions.find(option => option.value === sort)?.label}`, remove: () => changeFilters({ sort: 'recommended' }) });
   if (topicSearch) chips.push({ key: 'topic-search', label: `Find topic: ${topicSearch}`, remove: () => setTopicSearch('') });
   const pages = [...new Set([1, currentPage-1, currentPage, currentPage+1, pageCount])].filter(value => value > 0 && value <= pageCount).sort((a,b) => a-b);
   const scrollBehavior = (): ScrollBehavior => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   const changePage = (value: number) => { setPage(value); content.current?.scrollTo({ top: 0, behavior: scrollBehavior() }); };
-  const selectLevel = (value: TopicLevel) => {
-    const next = level === value ? 'All' : value;
-    setLevel(next);
-    if (next !== 'All') setTopics(previous => previous.filter(topic => topicStudyLevel(topic) === next));
-  };
   const topicVisibilityToggle = (placement: string) => <button type="button" className={`practice-problem-topics-toggle ${placement}`}
     aria-label={topicsHidden ? 'Show problem topics' : 'Hide problem topics'} aria-expanded={!topicsHidden}
     aria-controls="practice-problem-results" onClick={()=>setTopicsHidden(value=>!value)}>
@@ -156,6 +158,10 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
       </div>
       {selectedMode === 'company' && onNavigateToJobs && <button className="practice-open-jobs" type="button" onClick={() => onNavigateToJobs(selectedCompany)}><BriefcaseBusiness size={15} aria-hidden="true" /> View company jobs</button>}
     </section>
+    <PracticeToolbar filters={filters} onChange={changeFilters} companies={companies}
+      selectedCompany={selectedMode === 'company' ? selectedCompany : ''}
+      onCompanyChange={name => name ? onSelectCompany(name) : onClearScope()}
+      availableTopics={allTopicNames} resultCount={filtered.length} />
     {!!chips.length && <section className="practice-active-filters" aria-label="Active practice filters">
       <button type="button" className="practice-reset" onClick={reset}><RotateCcw size={15} aria-hidden="true" /> Reset filters <span>{chips.length}</span></button>
       {chips.map(chip => <button type="button" key={chip.key} className="practice-filter-chip" aria-label={`Remove ${chip.label} filter`} onClick={chip.remove}>{chip.label}<X size={13} aria-hidden="true" /></button>)}
@@ -173,30 +179,13 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
         {topicSearch && <button className="practice-search-clear" type="button" aria-label="Clear topic search" onClick={()=>setTopicSearch('')}><X size={13} aria-hidden="true"/></button>}
       </div>
       <div className={`topic-grid ${topicsExpanded ? 'expanded' : ''}`} id="practice-topic-list" ref={grid} tabIndex={0} role="region" aria-label="Available topics">
-        <button type="button" className={`topic-btn ${topics.length ? '' : 'active'}`} aria-pressed={!topics.length} onClick={()=>setTopics([])}><span>All Topics</span></button>
+        <button type="button" className={`topic-btn ${topics.length ? '' : 'active'}`} aria-pressed={!topics.length} onClick={()=>changeFilters({ topics: [] })}><span>All Topics</span></button>
         {visibleTopics.map(([topic,count])=><button type="button" className={`topic-btn ${topics.includes(topic) ? 'active' : ''}`} key={topic}
-          aria-pressed={topics.includes(topic)} onClick={()=>setTopics(previous=>togglePracticeTopic(previous,topic))}>
+          aria-pressed={topics.includes(topic)} onClick={()=>changeFilters({ topics: togglePracticeTopic(topics,topic) })}>
           <span>{topic}</span><span className="topic-count">{count.toLocaleString()}</span></button>)}
         {!loading && !visibleTopics.length && <p className="topic-search-empty" role="status">No matching topics.</p>}
       </div>
       <p className="practice-topic-scroll-hint">Scroll to see all topics.</p>
-    </section>
-    <section className="practice-controls" aria-label="Question filters">
-      <div className="practice-control-group practice-problem-search"><label htmlFor="practice-problem-search">Find a problem</label>
-        <div className="practice-search-input-wrapper"><Search size={16} aria-hidden="true" /><input id="practice-problem-search" className="practice-search-input" aria-label="Search problems" placeholder="Search ID or name…" value={query} onChange={event => setQuery(event.target.value)} />
-        {query && <button type="button" className="practice-search-clear" aria-label="Clear problem search" onClick={() => setQuery('')}><X size={13}/></button>}</div></div>
-      <div className="practice-control-group practice-difficulty-field"><span>Problem difficulty</span><div className="difficulty-filter-set" role="group" aria-label="Problem difficulty">
-        {['All','Easy','Medium','Hard'].map(value => <button type="button" key={value} aria-pressed={difficulty === value} className={`difficulty-filter difficulty-${value.toLowerCase()} ${difficulty === value ? 'active' : ''}`}
-          onClick={() => setDifficulty(difficulty === value ? 'All' : value)}>{value}</button>)}</div></div>
-      <div className="practice-control-group practice-level-field"><span>Topic level</span><div className="difficulty-filter-set topic-level-set" role="group" aria-label="Topic level" title="Curated study groups, separate from problem difficulty">
-        {(['All','Beginner','Intermediate','Advanced'] as TopicLevel[]).map(value => <button type="button" key={value} aria-pressed={level === value} className={`difficulty-filter level-${value.toLowerCase()} ${level === value ? 'active' : ''}`}
-          onClick={() => selectLevel(value)}>{value}</button>)}</div></div>
-      <div className="practice-control-group practice-sort-field"><span>Sort by</span><CustomDropdown id="practice-sort-all" value={sort} onChange={setSort} options={[
-        { value: 'recommended', label: selectedMode === 'top150' ? 'Study plan order' : selectedMode === 'company' ? 'Company frequency' : 'Problem ID' },
-        { value: 'id', label: 'Problem ID' }, { value: 'freq', label: 'Highest frequency' }, { value: 'accept', label: 'Highest acceptance' }]}
-        icon={<ArrowUpDown size={15} aria-hidden="true" />} ariaLabel="Sort practice problems" className="practice-sort-custom" /></div>
-      <div className="practice-control-group practice-language-field"><span>Language</span><CustomDropdown id="practice-language-all" value={language} onChange={setLanguage} options={[{ value: 'all', label: 'All languages' }]} groups={languageGroups}
-        icon={<Code2 size={16} aria-hidden="true" />} ariaLabel="Language" className="practice-language-control" /></div>
     </section>
     <div className={`practice-results-toolbar ${loading || error || !items.length ? 'results-no-table' : ''}`} role="group" aria-label="Problem results">
       <p className="practice-result-summary" role="status">{loading ? 'Loading questions…' : `Showing ${filtered.length ? `${start+1}–${Math.min(start+PAGE_SIZE,filtered.length)}` : '0'} of ${filtered.length.toLocaleString()} problems`}
@@ -209,8 +198,12 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
           : !items.length ? <div className="practice-empty"><h3>No matching problems</h3><p>Remove a filter or reset to explore all questions.</p><button type="button" onClick={reset}>Reset filters</button></div>
             : <table className="problem-table practice-metrics-table"><colgroup><col className="practice-col-id"/><col/><col className="practice-col-topics"/><col className="practice-col-metric"/><col className="practice-col-difficulty"/><col className="practice-col-metric"/></colgroup>
               <thead><tr><th scope="col">ID</th><th scope="col">Problem name</th><th scope="col"><div className="problem-topics-heading"><span>Topics</span>{topicVisibilityToggle('table-topic-visibility')}</div></th><th scope="col">Acceptance</th><th scope="col">Difficulty</th><th scope="col">Frequency</th></tr></thead>
-              <tbody>{items.map(problem => <tr key={problem.id}>
-                <td className="problem-id">#{problem.id}</td><td className="problem-name"><a className="problem-link" href={problem.url} target="_blank" rel="noopener noreferrer">{problem.title}</a></td>
+              <tbody>{items.map(problem => <tr key={problem.id} className="practice-problem-row"
+                onClick={event => openProblemRow(event, problem.url)} onAuxClick={event => openProblemRow(event, problem.url)}>
+                <td className="problem-id">#{problem.id}</td><td className="problem-name"><div className="practice-problem-title">
+                  <a className="problem-link" href={problem.url} target="_blank" rel="noopener noreferrer">{problem.title}</a>
+                  {isPremiumProblem(problem) && <span className="practice-premium-marker" title="LeetCode Premium required" aria-label="LeetCode Premium required">
+                    <LockKeyhole size={16} aria-hidden="true" /></span>}</div></td>
                 <td className="problem-topics">{topicsHidden ? <span className="problem-topics-concealed" aria-label="Topics hidden">—</span> : <ProblemTopics topics={problem.topics}/>}</td>
                 <td data-label="Acceptance"><ProblemMetric value={problem.acceptance} kind="acceptance"/></td><td data-label="Difficulty"><span className={`diff-tag diff-${problem.difficulty}`}>{problem.difficulty || 'N/A'}</span></td>
                 <td data-label="Frequency"><ProblemMetric value={problem.frequency} kind="frequency"/></td></tr>)}</tbody>

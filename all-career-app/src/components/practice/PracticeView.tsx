@@ -41,6 +41,7 @@ export const PracticeView: React.FC<Props> = ({ onGoHub, onNavigateToJobs }) => 
       <MobileFilters><PracticeSidebar selectedMode={selectedMode} onSelectMode={selectMode}
         selectedCompany={selectedCompany} onSelectCompany={selectCompany} companiesList={companies} resetKey={resetKey} /></MobileFilters>
       <PracticeContent selectedMode={selectedMode} selectedCompany={selectedCompany}
+        companies={companies} onSelectCompany={selectCompany}
         companyAliases={selected?.canonical ? [selected.name] : selected?.aliases || [selectedCompany]}
         onNavigateToJobs={onNavigateToJobs} onCompanyCountUpdate={updateCount}
         onClearScope={() => selectMode('all_questions')}
