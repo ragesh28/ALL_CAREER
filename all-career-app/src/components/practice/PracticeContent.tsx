@@ -7,7 +7,7 @@ import { top150Data, top150Source } from '../../data/top150Data';
 import { practiceLanguageGroups } from '../../data/practiceLanguages';
 import { isPremiumProblem } from '../../data/practicePremium';
 import { loadPracticeCompany, loadPracticeMaster } from '../../services/practiceData';
-import { defaultPracticeFilters, filterPracticeProblems, mergePracticeProblems, metricScore, practiceSortOptions, togglePracticeTopic,
+import { filterPracticeProblems, mergePracticeProblems, metricScore, practiceSortOptions, togglePracticeTopic,
   topicStudyLevel, type PracticeFilters, type PracticeProblem, type TopicLevel } from '../../utils/practiceFilters';
 
 export type LeetCodeMasterProblem = PracticeProblem;
@@ -17,6 +17,8 @@ interface Props {
   companyAliases: string[];
   companies: { name: string }[];
   onSelectCompany: (name: string) => void;
+  filters: PracticeFilters;
+  onChangeFilters: (patch: Partial<PracticeFilters>) => void;
   onNavigateToJobs?: (company: string) => void;
   onCompanyCountUpdate?: (company: string, count: number) => void;
   onClearScope: () => void;
@@ -54,7 +56,7 @@ function openProblemRow(event: React.MouseEvent<HTMLTableRowElement>, url: strin
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
-export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany, companyAliases, companies, onSelectCompany,
+export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany, companyAliases, companies, onSelectCompany, filters, onChangeFilters: changeFilters,
   onNavigateToJobs, onCompanyCountUpdate, onClearScope, onReset }) => {
   const [master, setMaster] = useState<PracticeProblem[]>([]);
   const [companyRows, setCompanyRows] = useState<PracticeProblem[]>([]);
@@ -63,9 +65,7 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
   const [masterError, setMasterError] = useState('');
   const [companyError, setCompanyError] = useState('');
   const [retry, setRetry] = useState(0);
-  const [filters, setFilters] = useState<PracticeFilters>(defaultPracticeFilters);
   const { query, difficulty, topics, level, sort, language, access, excludedTopics, ranges, match } = filters;
-  const changeFilters = (patch: Partial<PracticeFilters>) => setFilters(previous => ({ ...previous, ...patch }));
   const [topicSearch, setTopicSearch] = useState('');
   const [topicsExpanded, setTopicsExpanded] = useState(false);
   const [topicsHidden, setTopicsHidden] = useState(() => {
@@ -122,7 +122,7 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
   const loading = selectedMode === 'company' ? companyLoading : selectedMode === 'top150' ? false : masterLoading;
   const error = selectedMode === 'company' ? companyError : selectedMode === 'top150' ? '' : masterError;
   const title = selectedMode === 'company' ? selectedCompany : selectedMode === 'top150' ? 'Top Interview 150' : 'All questions';
-  const reset = () => { setFilters(defaultPracticeFilters); setTopicSearch(''); setTopicsExpanded(false); setPage(1); onReset(); };
+  const reset = () => { setTopicSearch(''); setTopicsExpanded(false); setPage(1); onReset(); };
   const chips: { key: string; label: string; remove: () => void }[] = [];
   if (selectedMode !== 'all_questions') chips.push({ key: 'scope', label: title, remove: onClearScope });
   if (query) chips.push({ key: 'query', label: `Search: ${query}`, remove: () => changeFilters({ query: '' }) });
@@ -158,14 +158,6 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
       </div>
       {selectedMode === 'company' && onNavigateToJobs && <button className="practice-open-jobs" type="button" onClick={() => onNavigateToJobs(selectedCompany)}><BriefcaseBusiness size={15} aria-hidden="true" /> View company jobs</button>}
     </section>
-    <PracticeToolbar filters={filters} onChange={changeFilters} companies={companies}
-      selectedCompany={selectedMode === 'company' ? selectedCompany : ''}
-      onCompanyChange={name => name ? onSelectCompany(name) : onClearScope()}
-      availableTopics={allTopicNames} resultCount={filtered.length} />
-    {!!chips.length && <section className="practice-active-filters" aria-label="Active practice filters">
-      <button type="button" className="practice-reset" onClick={reset}><RotateCcw size={15} aria-hidden="true" /> Reset filters <span>{chips.length}</span></button>
-      {chips.map(chip => <button type="button" key={chip.key} className="practice-filter-chip" aria-label={`Remove ${chip.label} filter`} onClick={chip.remove}>{chip.label}<X size={13} aria-hidden="true" /></button>)}
-    </section>}
     <section className="topic-wrapper practice-topics" aria-labelledby="practice-topic-label" aria-busy={loading}>
       <div className="topic-header-row">
         <span className="topic-label" id="practice-topic-label"><Layers3 size={16} aria-hidden="true"/> Topics <span className="practice-section-count">{topicOptions.length}</span></span>
@@ -187,6 +179,14 @@ export const PracticeContent: React.FC<Props> = ({ selectedMode, selectedCompany
       </div>
       <p className="practice-topic-scroll-hint">Scroll to see all topics.</p>
     </section>
+    <PracticeToolbar filters={filters} onChange={changeFilters} onReset={reset} companies={companies}
+      selectedCompany={selectedMode === 'company' ? selectedCompany : ''}
+      onCompanyChange={name => name ? onSelectCompany(name) : onClearScope()}
+      availableTopics={allTopicNames} resultCount={filtered.length} />
+    {!!chips.length && <section className="practice-active-filters" aria-label="Active practice filters">
+      <button type="button" className="practice-reset" onClick={reset}><RotateCcw size={15} aria-hidden="true" /> Reset filters <span>{chips.length}</span></button>
+      {chips.map(chip => <button type="button" key={chip.key} className="practice-filter-chip" aria-label={`Remove ${chip.label} filter`} onClick={chip.remove}>{chip.label}<X size={13} aria-hidden="true" /></button>)}
+    </section>}
     <div className={`practice-results-toolbar ${loading || error || !items.length ? 'results-no-table' : ''}`} role="group" aria-label="Problem results">
       <p className="practice-result-summary" role="status">{loading ? 'Loading questions…' : `Showing ${filtered.length ? `${start+1}–${Math.min(start+PAGE_SIZE,filtered.length)}` : '0'} of ${filtered.length.toLocaleString()} problems`}
         {topics.length > 1 && <span> · Matching any selected topic</span>}{selectedMode === 'top150' && masterLoading && <span> · Updating metrics…</span>}</p>

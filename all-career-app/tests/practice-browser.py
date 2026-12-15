@@ -11,7 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = Path(gettempdir()) / 'all-career-practice-premium-review'
+OUTPUT = Path(gettempdir()) / 'all-career-practice-visible-review'
 OUTPUT.mkdir(exist_ok=True)
 PROBLEMS = [
     {'id': 1, 'title': 'Two Sum', 'difficulty': 'Easy', 'topics': ['Array','Hash Table','Sorting','Matrix'], 'acceptance':'57.96%', 'frequency':100},
@@ -91,9 +91,15 @@ try:
             expect(dialog).to_be_visible()
             return dialog
 
+        visible = page.locator('.practice-visible-filters')
+        expect(visible.get_by_role('group', name='Problem difficulty', exact=True)).to_be_visible()
+        assert page.locator('.practice-topics').bounding_box()['y'] < visible.bounding_box()['y']
+        visible.get_by_role('group', name='Problem difficulty', exact=True).get_by_role('button', name='Medium', exact=True).click()
         dialog = open_filters()
+        expect(dialog.get_by_role('group', name='Problem difficulty', exact=True)).to_have_count(0)
+        expect(dialog.get_by_role('group', name='Topic level', exact=True)).to_have_count(0)
+        expect(dialog.get_by_role('button', name='Language', exact=True)).to_have_count(0)
         dialog.get_by_role('button', name='Premium', exact=True).click()
-        dialog.get_by_role('group', name='Problem difficulty', exact=True).get_by_role('button', name='Medium', exact=True).click()
         expect(dialog.get_by_text('1 matching problems', exact=True)).to_be_visible()
         dialog.get_by_role('button', name='Done', exact=True).click()
         expect(rows).to_have_count(1)
@@ -108,8 +114,8 @@ try:
         page.get_by_role('button', name='Remove Acceptance: 60–Any filter', exact=True).click()
         expect(rows).to_have_count(3)
 
+        visible.get_by_role('group', name='Problem difficulty', exact=True).get_by_role('button', name='Easy', exact=True).click()
         dialog = open_filters()
-        dialog.get_by_role('group', name='Problem difficulty', exact=True).get_by_role('button', name='Easy', exact=True).click()
         dialog.get_by_role('button', name='Match filters', exact=True).click()
         dialog.get_by_role('option', name='Any', exact=True).click()
         expect(dialog.get_by_text('4 matching problems', exact=True)).to_be_visible()
@@ -121,10 +127,11 @@ try:
         page.get_by_role('button', name='Remove Exclude: String filter', exact=True).click()
         expect(rows).to_have_count(5)
 
+        visible.get_by_role('button', name='Language', exact=True).click()
+        page.get_by_role('option', name='Bash', exact=True).click()
+        expect(rows).to_have_count(0)
+        assert 'language=bash' in page.url
         dialog = open_filters()
-        dialog.get_by_role('button', name='Language', exact=True).click()
-        dialog.get_by_role('option', name='Bash', exact=True).click()
-        expect(dialog.get_by_text('0 matching problems', exact=True)).to_be_visible()
         dialog.get_by_role('button', name='Reset', exact=True).click()
         dialog.get_by_role('button', name='Company collection', exact=True).click()
         dialog.get_by_role('option', name='Google', exact=True).click()
@@ -134,9 +141,27 @@ try:
         expect(page.get_by_role('heading', name='Google', exact=True)).to_be_visible()
         expect(rows).to_have_count(1)
         expect(page.get_by_label('LeetCode Premium required', exact=True)).to_have_count(1)
-        page.get_by_role('button', name=re.compile('^Reset filters')).click()
+        assert 'company=Google' in page.url and 'access=premium' in page.url
+        shared_url = page.url
+        page.reload()
+        expect(page.get_by_role('heading', name='Google', exact=True)).to_be_visible()
+        expect(rows).to_have_count(1)
+        copied = context.new_page()
+        copied.goto(shared_url)
+        expect(copied.get_by_role('heading', name='Google', exact=True)).to_be_visible()
+        expect(copied.locator('tbody tr')).to_have_count(1)
+        expect(copied.get_by_label('LeetCode Premium required', exact=True)).to_have_count(1)
+        copied.close()
+        visible.get_by_role('group', name='Problem difficulty', exact=True).get_by_role('button', name='Hard', exact=True).click()
+        expect(rows).to_have_count(0)
+        page.go_back()
+        expect(rows).to_have_count(1)
+        page.go_forward()
+        expect(rows).to_have_count(0)
+        page.locator('.practice-reset').click()
         expect(rows).to_have_count(5)
 
+        assert page.url.endswith('#practice'), page.url
         page.screenshot(path=str(OUTPUT / 'desktop.png'))
         for width in [390, 768, 1536]:
             page.set_viewport_size({'width':width,'height':900})
@@ -153,6 +178,9 @@ try:
 
         page.get_by_role('button', name=re.compile('Top Interview 150')).click()
         expect(page.get_by_role('heading', name='Top Interview 150', exact=True)).to_be_visible()
+        expect(rows).to_have_count(100)
+        assert 'mode=top150' in page.url
+        page.reload()
         expect(rows).to_have_count(100)
         colors = page.locator('.problem-topic-list .topic-tag').evaluate_all(
             '(tags) => [...new Set(tags.map(tag => getComputedStyle(tag).backgroundColor))]')

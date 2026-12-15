@@ -300,3 +300,19 @@
 @media (prefers-reduced-motion: reduce) {
   .practice-page *, .practice-page *::before, .practice-page *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Keep the everyday controls visible, directly beneath the topic picker. */
+.practice-visible-filters { display: grid; grid-template-columns: minmax(190px,1fr) minmax(270px,1.4fr) minmax(160px,1fr); align-items: end; gap: 14px; margin-bottom: 14px; }
+.practice-visible-filters .practice-filter-field { display: flex; flex-direction: column; align-items: stretch; gap: 7px; }
+.practice-visible-filters .practice-filter-field > span { color: #b6d0e4; font-size: .76rem; font-weight: 700; }
+.practice-visible-filters .custom-dropdown-trigger { min-height: 44px; background: #11283d; border-color: #34546d; }
+.practice-visible-filters .difficulty-filter { font-size: .78rem; }
+.practice-filter-controls .practice-query-toolbar > .practice-search-input-wrapper { max-width: none; }
+@media (max-width: 1200px) {
+  .practice-visible-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .practice-visible-filters > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .practice-visible-filters { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .practice-visible-filters > :last-child { grid-column: auto; }
+}

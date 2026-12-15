@@ -27,7 +27,7 @@ jobs:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
         working-directory: all-career-app
-      - run: node --experimental-strip-types --test scripts/test-practice.mjs
+      - run: node --experimental-strip-types --test scripts/test-practice.mjs tests/practice-url.test.mjs
         working-directory: all-career-app
       - run: npm run build
         working-directory: all-career-app

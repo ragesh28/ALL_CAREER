@@ -8,6 +8,7 @@ import { practiceFilterCount, practiceSortOptions, togglePracticeTopic,
 interface Props {
   filters: PracticeFilters;
   onChange: (patch: Partial<PracticeFilters>) => void;
+  onReset: () => void;
   companies: { name: string }[];
   selectedCompany: string;
   onCompanyChange: (name: string) => void;
@@ -42,7 +43,7 @@ function TopicPicker({ label, topics, selected, onChange }: {
   </details>;
 }
 
-export function PracticeToolbar({ filters, onChange, companies, selectedCompany, onCompanyChange,
+export function PracticeToolbar({ filters, onChange, onReset, companies, selectedCompany, onCompanyChange,
   availableTopics, resultCount }: Props) {
   const [sortOpen, setSortOpen] = useState(false);
   const [companyQuery, setCompanyQuery] = useState('');
@@ -76,12 +77,22 @@ export function PracticeToolbar({ filters, onChange, companies, selectedCompany,
       : (index + (event.key === 'ArrowUp' ? -1 : 1) + options.length) % options.length;
     options[next]?.focus();
   };
-  const resetFilters = () => onChange({
-    difficulty: 'All', level: 'All', topics: [], excludedTopics: [],
-    language: 'all', access: 'all', match: 'all', ranges: {},
-  });
 
-  return <section className="practice-query-toolbar" aria-label="Question search and filters">
+
+  return <section className="practice-filter-controls" aria-label="Question search and filters">
+    <div className="practice-visible-filters">        <div className="practice-filter-field"><span>Problem difficulty</span><div className="difficulty-filter-set" role="group" aria-label="Problem difficulty">
+          {['All','Easy','Medium','Hard'].map(value => <button type="button" key={value}
+            aria-pressed={filters.difficulty === value} className={'difficulty-filter difficulty-' + value.toLowerCase() + (filters.difficulty === value ? ' active' : '')}
+            onClick={() => onChange({ difficulty: filters.difficulty === value ? 'All' : value })}>{value}</button>)}</div></div>
+        <div className="practice-filter-field"><span>Topic level</span><div className="difficulty-filter-set" role="group" aria-label="Topic level">
+          {(['All','Beginner','Intermediate','Advanced'] as TopicLevel[]).map(value => <button type="button" key={value}
+            aria-pressed={filters.level === value} className={'difficulty-filter level-' + value.toLowerCase() + ' ' + (filters.level === value ? 'active' : '')}
+            onClick={() => onChange({ level: filters.level === value ? 'All' : value })}>{value}</button>)}</div></div>
+        <div className="practice-filter-field"><span>Language</span><CustomDropdown value={filters.language || 'all'}
+          onChange={language => onChange({ language })} options={[{ value: 'all', label: 'All languages' }]}
+          groups={languageGroups} ariaLabel="Language" /></div>
+    </div>
+    <div className="practice-query-toolbar">
     <div className="practice-search-input-wrapper">
       <Search size={18} aria-hidden="true" />
       <input className="practice-search-input" aria-label="Search problems" placeholder="Search ID or problem name…"
@@ -111,6 +122,7 @@ export function PracticeToolbar({ filters, onChange, companies, selectedCompany,
       aria-haspopup="dialog" onClick={() => { setSortOpen(false); filterDialog.current?.showModal(); }}>
       <ListFilter size={21} aria-hidden="true" />{filterCount > 0 && <span>{filterCount}</span>}
     </button>
+    </div>
     <dialog className="practice-filter-dialog" ref={filterDialog} aria-labelledby="practice-filter-title"
       onClose={() => filterTrigger.current?.focus()} onClick={event => {
         if (event.target !== filterDialog.current) return;
@@ -139,21 +151,10 @@ export function PracticeToolbar({ filters, onChange, companies, selectedCompany,
               aria-pressed={filters.access === option.value} onClick={() => onChange({ access: option.value })}>
               {option.value === 'premium' && <LockKeyhole size={14} aria-hidden="true" />}{option.label}</button>)}
         </div></div>
-        <div className="practice-filter-field"><span>Difficulty</span><div className="difficulty-filter-set" role="group" aria-label="Problem difficulty">
-          {['All','Easy','Medium','Hard'].map(value => <button type="button" key={value}
-            aria-pressed={filters.difficulty === value} className={'difficulty-filter difficulty-' + value.toLowerCase() + (filters.difficulty === value ? ' active' : '')}
-            onClick={() => onChange({ difficulty: filters.difficulty === value ? 'All' : value })}>{value}</button>)}</div></div>
-        <div className="practice-filter-field"><span>Topic level</span><div className="difficulty-filter-set" role="group" aria-label="Topic level">
-          {(['All','Beginner','Intermediate','Advanced'] as TopicLevel[]).map(value => <button type="button" key={value}
-            aria-pressed={filters.level === value} className={'difficulty-filter ' + (filters.level === value ? 'active' : '')}
-            onClick={() => onChange({ level: filters.level === value ? 'All' : value })}>{value}</button>)}</div></div>
         <div className="practice-filter-field"><span>Topics</span>
           <TopicPicker label="Include topics" topics={availableTopics} selected={filters.topics} onChange={topics => onChange({ topics })} />
           <TopicPicker label="Exclude topics" topics={availableTopics} selected={filters.excludedTopics || []} onChange={excludedTopics => onChange({ excludedTopics })} />
         </div>
-        <div className="practice-filter-field"><span>Language</span><CustomDropdown value={filters.language || 'all'}
-          onChange={language => onChange({ language })} options={[{ value: 'all', label: 'All languages' }]}
-          groups={languageGroups} ariaLabel="Language" /></div>
         {(['id','acceptance','frequency'] as PracticeRangeField[]).map(field => {
           const range = filters.ranges?.[field] || {};
           const invalid = range.min !== undefined && range.max !== undefined && range.min > range.max;
@@ -169,7 +170,7 @@ export function PracticeToolbar({ filters, onChange, companies, selectedCompany,
         })}
       </div>
       <footer><span role="status">{resultCount.toLocaleString()} matching problems</span><div>
-        <button type="button" className="practice-filter-reset" onClick={() => { resetFilters(); onCompanyChange(''); }}>
+        <button type="button" className="practice-filter-reset" onClick={onReset}>
           <RotateCcw size={14} aria-hidden="true" />Reset</button>
         <button type="button" className="practice-filter-done" onClick={() => filterDialog.current?.close()}>Done</button>
       </div></footer>
