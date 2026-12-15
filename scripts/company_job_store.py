@@ -79,6 +79,8 @@ class CompanyJobStore:
     def __init__(self, root='.', today=None):
         self.root = Path(root)
         self.today = today or india_today()
+        from scripts.company_availability_rules import CLOSURES_PATH, ClosedJobs
+        self.closed = ClosedJobs(load_json(self.root / CLOSURES_PATH, {}))
         self.directory = self.root / 'data/company_job_history'
         self.file = self.root / 'workday_scraper/big_company_jobs.json'
         self.jobs = {}
@@ -102,6 +104,8 @@ class CompanyJobStore:
             if not accepted_company_job(job):
                 continue
             job = {**job,'company':canonical_company(job.get('company',''))}
+            if self.closed.contains(job):
+                continue
             key = identity(job)
             if not key:
                 continue
@@ -133,6 +137,8 @@ class CompanyJobStore:
             for path in self.history_paths.get(slug, [target]):
                 history = load_json(path, {'entries':{}})
                 for original_key, item in history.get('entries',{}).items():
+                    if self.closed.contains({'company': company, **item}):
+                        continue
                     key = identity({'company':company,'job_id':item.get('job_id'),'apply_url':item.get('url')}) or original_key
                     previous = combined['entries'].get(key)
                     entry = dict(item)
@@ -161,6 +167,8 @@ class CompanyJobStore:
                          and not (jid and entry.get('job_id') and jid != str(entry['job_id'])))), None)
 
     def is_known(self, job):
+        if self.closed.contains(job):
+            return True
         if identity(job) in self.jobs or self.history_key(job) is not None:
             return True
         return self.legacy_known(job)
@@ -183,6 +191,8 @@ class CompanyJobStore:
         return len(self.retention_deleted_keys | self.closed_deleted_keys)
 
     def upsert(self, job):
+        if self.closed.contains(job):
+            return 'closed'
         if not accepted_company_job(job):
             return 'invalid'
         job = {**job,'company':canonical_company(job.get('company',''))}
