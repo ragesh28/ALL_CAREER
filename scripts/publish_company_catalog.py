@@ -13,6 +13,7 @@ from collections import Counter
 from scripts.company_ai import atomic_json
 from scripts.company_job_store import canonical_url, identity, posted_day, without_descriptions, india_today
 from scripts.company_identity import accepted_company_job, canonical_company
+from scripts.company_availability_rules import CLOSURES_PATH, ClosedJobs
 from datetime import datetime, timezone
 
 ALLOWED = ('data/company_job_history/', 'data/company_scraper2/', 'data/job_archives/', 'jobs_by_role/')
@@ -129,12 +130,17 @@ def publish(repo='.', runner_temp=None, api_client=None):
         print('No generated data changes to publish');return
     if any(not p.endswith('.json') or not (p in FILES or p.startswith(ALLOWED)) for p in paths):
         raise RuntimeError('Only approved generated JSON may be published')
+    staged = set(paths)
+    # Read current closure receipts even for a collector which started before
+    # the checker. A sparse checkout must not delete this read-only merge input.
+    if CLOSURES_PATH not in paths:
+        paths.append(CLOSURES_PATH)
     if api_client is None and os.environ.get('COMPANY_PUBLISH_GITHUB_API')=='1':
         from scripts.company_github_publication import GitHubPublication
         api_client=GitHubPublication.from_environment()
     print(f'Reading baseline for {len(paths)} generated JSON paths',flush=True)
     base={p:at(repo,'HEAD',p) for p in paths}
-    ours={p:json.loads((repo/p).read_text(encoding='utf-8')) if (repo/p).exists() else MISSING for p in paths}
+    ours={p:(json.loads((repo/p).read_text(encoding='utf-8')) if (repo/p).exists() else MISSING) if p in staged else base[p] for p in paths}
     baseline_hashes={}
     if api_client:
         for row in git(repo,'ls-tree','-r','HEAD','--',*paths).decode().splitlines():
@@ -149,6 +155,8 @@ def publish(repo='.', runner_temp=None, api_client=None):
             latest=git(repo,'rev-parse','origin/main').decode().strip()
             remote={p:at(repo,latest,p) for p in paths}
         merged={p:merge_json(base[p],ours[p],remote[p],p) for p in paths}
+        manifest = merged.get(CLOSURES_PATH)
+        closed = ClosedJobs(manifest if isinstance(manifest, dict) else {})
         for p in ('data/big_company_jobs.json','workday_scraper/big_company_jobs.json'):
             rows=merged.get(p)
             if isinstance(rows,list):
@@ -158,8 +166,19 @@ def publish(repo='.', runner_temp=None, api_client=None):
                     first=posted_day(row.get('first_seen') or row.get('fetched_at'),today)
                     return (today-min(published or today,first or today)).days < 30
                 merged[p]=sorted([{**j,'company':canonical_company(j.get('company',''))} for j in rows
-                                  if recent(j) and accepted_company_job(j)],
+                                  if recent(j) and accepted_company_job(j) and not closed.contains(j)],
                                  key=lambda j:j.get('first_seen') or j.get('fetched_at') or '',reverse=True)
+        for path, value in merged.items():
+            if path.startswith('data/company_job_history/') and isinstance(value, dict):
+                value['entries'] = {key: entry for key, entry in value.get('entries', {}).items()
+                                    if not closed.contains({'company': value.get('company', ''), **entry})}
+        legacy = merged.get('seen_job_ids.json')
+        if isinstance(legacy, dict):
+            for company, values in legacy.items():
+                if isinstance(values, list):
+                    legacy[company] = [value for value in values if not closed.contains({'company': company,
+                        'url': str(value) if str(value).startswith(('http://', 'https://')) else '',
+                        'job_id': '' if str(value).startswith(('http://', 'https://')) else str(value)})]
         catalog='workday_scraper/big_company_jobs.json'
         if isinstance(ours.get(catalog),list):
             def index(snapshot):

@@ -1,0 +1,200 @@
+company,saved_jobs,explicit_job_id_field,canonical_url_identity,detected_provider_types,sample_observed_id_or_url
+3M,11,0,11,workday,R01174981
+ABB,200,0,200,career_site; workday,https://abb.wd3.myworkdayjobs.com/External_Career_Page/job/Bangalore-Karnataka-India/Accounting---Reporting-Analyst---Accounts-Payable_JR00054150-1
+AMD,105,105,0,career_site,107743
+Accenture,9,0,9,workday,R00339312
+Adobe,31,0,31,career_site; workday,R171734
+Agoda,4,4,0,greenhouse,8475884
+Airbnb,1,1,0,career_site,8418573
+Akamai,36,0,36,oracle_hcm,4752
+Alstom,161,0,161,career_site,https://jobsearch.alstom.com/job/Bangalore-Senior-Process-Engineer/1452746533/
+Amadeus,25,0,25,workday,R39257-1
+Amazon,1038,0,1038,career_site,https://www.amazon.jobs/en/jobs/10624127/software-development-engineer
+American Express,167,0,167,oracle_hcm,26016984
+Anthropic,5,0,5,greenhouse,5486776008
+Appian,16,0,16,career_site; greenhouse,8280913
+Apple,1,0,1,career_site,https://jsv3.recruitics.com/redirect?rx_cid=3427&rx_jobId=200696735-0321-en-US&rx_url=https%3A%2F%2Fjobs.apple.com%2Fen-us%2Fdetails%2F200696735-0321%3Fboard_id%3DJB001%26rx_a%3D0%26rx_c%3D%26rx_ch%3Djobp4p%26rx_group%3D122365%26rx_id%3D46d03020-efbd-11f1-aad4-55ee2b403ee4%26rx_job%3D200696735-0321-en-US%26rx_medium%3Dcpc%26rx_product%3Dprogrammatic-ppc%252Ccore%26rx_r%3Dnone%26rx_source%3Dindeed%26rx_ts%3D20261207T100407Z%26rx_vp%3Dcpc
+Applied Materials,61,0,61,career_site,https://jobs.appliedmaterials.com/job/bengaluru/project-status-manager/95/104508753776
+Arcesium,5,0,5,greenhouse,5309047007
+Athenahealth,13,0,13,workday,R15630
+Atlassian,3,0,3,career_site,https://careers-apac-atlassian.icims.com/jobs/30936/job?utm_source=indeed_integration&iis=Job%20Board&iisn=Indeed&indeed-apply-token=73a2d2b2a8d6d5c0a62696875eaebd669103652d3f0c2cd5445d3e66b1592b0f
+Automation Anywhere,4,0,4,workday,https://automationanywhere.wd5.myworkdayjobs.com/en-US/AutomationAnywhereJobs/job/IN-Bengaluru-Remote/Senior-Data-Scientist_JR1557
+BMW TechWorks India,16,0,16,career_site,"https://careers-bmwtechworks.peoplestrong.com/api/cp/rest/altone/cp/job/1936779/v2?part=basic,organisational,descriprion,qualification,skills&isReqId=true"
+BNY,37,37,0,oracle_hcm,82076
+Bain & Company,3,0,3,career_site,https://www.bain.com/careers/find-a-role/position/?jobid=111054
+Baker Hughes,43,0,43,career_site; workday,https://careers.bakerhughes.com/global/en/job/BAHUGLOBALR173798EXTERNALENGLOBAL/Engineer-1-Customer-Order-Engineering-Electrical?utm_source=indeed&utm_medium=phenom-feeds
+Bank of America,41,37,4,career_site,26044555
+Barclays,98,0,98,career_site,https://search.jobs.barclays/job/pune/ppcr-sfmc-tech-lead/13015/98454872112
+BlackRock,57,25,32,career_site; workday,https://careers.blackrock.com/job/gurgaon/technology-intern-blackrock/45831/104433269184
+Bloomberg,18,0,18,career_site,https://bloomberg.avature.net/careers/JobDetail/Senior-Recruiter-Engineering-Pune/46516
+Blue Prism,2,0,2,workday,R46246
+Booking Holdings COE,19,19,0,career_site,30751
+Bosch,421,0,421,smartrecruiters,744000165700990
+Boston Consulting Group,4,0,4,career_site,https://experiencedtalent.bcg.com/careerhub/explore/jobs/790319691610?post_onboarding_pid=790319691610&show_apply=1&profile_type=candidate&customredirect=1&utm_source=Phenom
+Brillio,49,0,49,career_site,https://www.linkedin.com/jobs/view/4495481504
+Broadcom,29,0,29,workday,R028125
+BrowserStack,16,0,16,workday,https://browserstack.wd3.myworkdayjobs.com/en-US/External/job/India-Remote/Lead-Engineer---Customer-Engineering---Automation-Testing---Selenium----Pre-sales---Post-sales_JR103811
+CRED,11,0,11,lever,69a07ab2-3bf1-4b67-9e90-07bd0b47ae2d
+Cadence Design Systems,8,0,8,workday,R56629
+Capgemini,1432,0,1432,career_site; workable,https://careers.capgemini.com/job/Bangalore-V&V-Engineer-LRU-Legacy-Software-Verification-Engineer/1464416333/?feedId=388633&utm_source=CareerSite&tcsource=apply
+Caterpillar,45,0,45,career_site,https://careers.caterpillar.com/en/jobs/r0000407233/it-analyst-applications/
+Celonis,23,0,23,greenhouse,8198070003
+Chargebee,8,0,8,career_site,https://www.linkedin.com/jobs/view/4499309273
+Cisco,66,0,66,career_site,https://careers.cisco.com/global/en/job/2032521
+Citi,227,0,227,career_site,https://jobs.citi.com/job/chennai/senior-ai-applications-developer-assistant-vice-president/287/104355806064
+Cloudera,1,0,1,workday,https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/India--Mumbai--Remote/Presales-Solutions-Engineer_261525
+Cloudflare,10,10,0,greenhouse,8466366
+Cognizant,213,0,213,career_site,https://careers.cognizant.com/global-en/jobs/20000210208/executive-support-engineer/
+Cohesity,11,0,11,career_site,https://www.linkedin.com/jobs/view/4498185067
+Comcast,92,46,46,career_site,https://jobs.comcast.com/job/chennai/development-engineer-2/45483/104334201328
+Continental,18,6,12,career_site; smartrecruiters,https://jobs.continental.com/en/detail-page/job-detail/REF101072K-p-7b80ef0564379cc82af588baf096a544/senior-sap-authorization-consultant/
+CrowdStrike,30,0,30,workday,R31148
+Cummins,16,0,16,career_site,https://cummins.jobs/B8EC0E030CCF4A88B509E8D913D6CC91/job/
+Cure.fit,3,3,0,career_site,1215506
+D. E. Shaw,73,73,0,career_site,6938
+Danfoss,40,19,21,career_site,1378896457
+Databricks,51,0,51,career_site,8407895002
+Datadog,10,0,10,career_site,8435670
+Dell,20,0,20,career_site,https://enterpriseplatform.dell.com:443/hcmUI/CandidateExperience/en/job/303474
+Deloitte,455,0,455,career_site,https://southasiacareers.deloitte.com/job/Bengaluru-Analyst-UI-UX-Bengaluru-Marketing-&-Commerce/62132644/
+Deutsche Bank,55,0,55,workday,R0459845
+Dream11,3,0,3,career_site,https://dream11.hire.trakstar.com/jobs/fk0holz/
+EA Sports,9,0,9,career_site,https://jobs.ea.com/en_US/careers/JobDetail/Senior-Customer-Support-Engineer-I-12-months-Contract/216765
+EPAM Systems,267,267,0,career_site,blt5ijjykvljmgtw968
+EY,291,0,291,career_site,https://careers.ey.com/ey/job/Bengaluru-ServiceNow-ServiceNow-Developer-Staff-KA-560016/1463665633/
+Eaton,41,0,41,career_site,79274
+Elastic,18,0,18,career_site,8435432
+Eli Lilly,48,44,4,workday,R-115714
+Emerson,48,0,48,oracle_hcm,https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/26014868?utm_medium=jobboard&utm_source=indeed
+Ericsson,170,0,170,career_site,https://jobs.ericsson.com/careers/job/563121777677043
+Eurofins IT,45,35,10,smartrecruiters,744000165215520
+Expedia Group,27,18,9,workday,R-110203
+Fidelity Investments,9,0,9,workday,https://fmr.wd1.myworkdayjobs.com/en-US/FidelityCareers/job/Bangalore-Karnataka/Lead-Business-Analyst---Readiness-Reimbursement-Account_2137098-2
+Ford,11,0,11,career_site,https://www.careers.ford.com/en/job/chennai/connected-vehicle-data-privacy-analyst/48560/104177674208
+Fortinet,2,0,2,oracle_hcm,https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_xx/requisitions/preview/24818
+Fractal Analytics,17,0,17,workday,https://fractal.wd1.myworkdayjobs.com/en-US/Careers/job/Bengaluru/Golang-Developer_SR-38461
+Freshworks,14,0,14,smartrecruiters,744000164960599
+GE,1,0,1,career_site,https://careers.gevernova.com/research-engineer-inspection-technologies/job/R5050441
+GE Aerospace,1,0,1,career_site,https://careers.geaerospace.com/global/en/job/R5043616/Assistant-Engineer?utm_source=indeed&utm_medium=phenom-feeds
+GE Healthcare,24,0,24,career_site; workday,R4050247-1
+GE Vernova,46,0,46,career_site,https://careers.gevernova.com/itr-generator-requisitions-engineer/job/R5059770
+GlobalLogic,108,108,0,career_site,IRC308672
+Globant,38,38,0,career_site,77895
+Goldman Sachs,163,0,163,career_site,https://higher.gs.com/roles/190516
+Google,392,0,392,career_site,https://www.google.com/about/careers/applications/jobs/results/74636955224023750-senior-staff-software-engineer-google-cloud
+Groww,6,0,6,greenhouse,5052631101
+Grundfos,7,0,7,career_site,https://www.linkedin.com/jobs/view/4497697499
+HCLTech,710,0,710,career_site,https://www.linkedin.com/jobs/view/4499829793
+HP,17,0,17,workday,https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite/job/Chennai-Tamil-Nadu-India/Senior-Data-Quality-Engineer_3165936-1
+HPE,3,0,3,career_site,https://in.indeed.com/viewjob?jk=65d2815e7ac07dd2
+HSBC,118,0,118,career_site,https://portal.careers.hsbc.com/careers/job/563774612738890
+HackerRank,4,0,4,greenhouse,8392237
+Halliburton,30,0,30,career_site,https://jobs.halliburton.com/job/Mumbai-Consultant-Sr_-Consultant-Principal-Consultant-Reservoir-Simulation-MH-400093/1451666700/
+Hexaware,106,0,106,oracle_hcm,689791
+Honeywell,272,149,123,oracle_hcm,https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/159841
+IBM,59,0,59,career_site,https://www.linkedin.com/jobs/view/4492645053
+ITC Infotech,50,0,50,career_site,https://www.linkedin.com/jobs/view/4497528504
+InMobi,44,0,44,career_site; greenhouse,8416702
+Infosys,140,0,140,career_site,https://career.infosys.com/jobdesc?jobReferenceCode=INFSYS-INDEED1-253295-2&sourceId=4010
+Intel,21,0,21,workday,https://intel.wd1.myworkdayjobs.com/en-US/External/job/India-Bangalore/College-Graduate-Engineer_JR0278171
+Intuit,25,0,25,career_site,https://jobs.intuit.com/job/bengaluru/staff-software-engineer-ml-engineering/27595/104343900592
+JPMorgan Chase,391,0,391,career_site; oracle_hcm,210803733
+John Deere,2,2,0,career_site,1455069300
+Johnson Controls,57,0,57,career_site,https://click.appcast.io/t/meQ1gSArEplEwibXl9DPZEKgfg1p2ewBZAomXSnVuYg=
+Juniper Networks,5,0,5,workday,https://hpe.wd5.myworkdayjobs.com/en-US/Jobsathpe/job/Bengaluru-Karntaka-India/Senior-System-Software-Engineer_1206248-2
+KPIT Technologies,4,4,0,career_site,85631
+KPMG,50,0,50,oracle_hcm,30046982
+LTIMindtree,2,2,0,career_site,870365101
+LatentView Analytics,1,0,1,career_site,https://www.linkedin.com/jobs/view/4491204850
+Lenovo,7,0,7,career_site,https://jobs.lenovo.com/en_US/careers/JobDetail/Advisory-Hardware-Engineer/84697
+LinkedIn,53,53,0,smartrecruiters,744000166883889
+Lowe's India,26,26,0,workday,LOWEUSJR02726105EXTERNALENIN
+Maersk,186,144,42,workday,R206273
+MakeMyTrip,57,57,0,career_site,a6b1f7f9f414c4
+Marvell,19,0,19,workday,https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers/job/Bangalore/Senior-Principal-Engineer--Physical-Design_2605422
+Mastercard,102,0,102,career_site; workday,https://www.linkedin.com/jobs/view/4496144052
+McKinsey,3,0,3,career_site,https://www.mckinsey.com/careers/search-jobs/jobs/servicedeliverylead-payablesqualityassurance-115155
+Meesho,56,0,56,lever,9e5eca47-258b-4b3e-83a6-938ae51792fc
+Mercedes-Benz,5,0,5,career_site,https://jobs.mercedes-benz.com/sr-program-manager---data-center-exit---modernization-migration-248914-MER00049JH
+Meta,5,0,5,career_site,https://www.linkedin.com/jobs/view/4498862811
+Micron Technology,84,79,5,career_site,45887731
+Microsoft,63,0,63,career_site,https://apply.careers.microsoft.com/careers/job/1970393557113347
+MongoDB,61,0,61,career_site,8168865
+Morgan Stanley,32,0,32,career_site,https://morganstanley.eightfold.ai/careers/job?domain=morganstanley.com&pid=549801388318
+Myntra,28,24,4,career_site,r_93c0d8785f38364c83bab1e2d6db8f9e
+NVIDIA,22,0,22,career_site; workday,https://jobs.nvidia.com/careers/job/893396408283
+Nagarro,35,35,0,smartrecruiters,744000166783049
+NatWest Group,197,0,197,career_site,https://www.linkedin.com/jobs/view/4498510888
+New Relic,10,0,10,greenhouse,5500081008
+Nokia,131,0,131,oracle_hcm,42052
+Novartis,119,113,6,workday,REQ-10089734
+Nutanix,29,0,29,career_site,https://app.jobvite.com/CompanyJobs/Job.aspx?j=oAo9Bfws&s=Indeed
+Okta,58,0,58,career_site,7626222
+OpenAI,13,0,13,career_site,https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a
+Optum,127,0,127,career_site,https://careers.unitedhealthgroup.com/job/bengaluru/lead-ai-ml-engineer/34088/104576273664
+Oracle,144,0,144,oracle_hcm,352882
+Palo Alto Networks,49,0,49,career_site; workday,https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---India---Bangalore-Bagmane-Tech-Park/Manager--Tax_JR-025444
+PayPal,36,0,36,career_site,https://paypal.eightfold.ai/careers/job/274923701423
+Paytm,56,0,56,lever,c42f8700-4d2f-4278-9046-328c1a5ae923
+Persistent Systems,57,0,57,career_site,https://careers.persistent.com/jobview/architect-india-pune-2026120315542984
+Philips,27,0,27,workday,https://philips.wd3.myworkdayjobs.com/en-US/jobs-and-careers/job/Bangalore/Senior-Test-Architect_586906-1
+PhonePe,78,0,78,career_site; smartrecruiters,1000000000008144
+Postman,7,0,7,workday,https://postman.wd108.myworkdayjobs.com/en-US/careers/job/Bangalore-India/Billing-Support-Specialist_JR1000140
+Publicis Sapient,9,0,9,career_site,https://careers.publicissapient.com/job-details/2026-170913-senior-associate-technology-l1-endur-gurgaon
+PwC,39,0,39,workday,https://pwc.wd3.myworkdayjobs.com/en-US/Global_Experienced_Careers/job/Bengaluru-Millenia/IN-Associate-CSV-ITRA-Advisory-Hyderabad_744081WD-1
+Qualcomm,172,0,172,career_site,https://careers.qualcomm.com/careers/job/446722324004
+Ramco Systems,7,0,7,career_site,https://www.ramco.com/careers/jobs-by-locations/sa
+Razorpay,43,0,43,greenhouse,4761648005
+Rippling,120,120,0,career_site,c7b3e68d-0808-426d-a1e8-2ee7afeb064f
+Rocketlane,4,0,4,career_site,https://careers.kula.ai/rocketlane/70183-staff-product-marketing-manager
+Rubrik,53,0,53,career_site,https://www.rubrik.com/company/careers/departments/job.8405589.1929?reqId=INSW11870
+S&P Global,53,34,19,career_site; workday,333053
+SAP,46,45,1,career_site; smartrecruiters,1406435933
+Sabre,18,0,18,workday,https://sabre.wd1.myworkdayjobs.com/en-US/SabreJobs/job/Bengaluru-Karnataka-India/Senior-Software-Engineer_JR109059
+Salesforce,22,0,22,workday,https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/India---Bangalore/Business-Development-Representative_JR370485
+Samsung,2,0,2,workday,R122517
+Sarvam AI,16,15,1,career_site,032660c9-26bc-4889-baa1-9bbcee1c23fc
+Schlumberger,41,36,5,career_site,563499734901221
+Schneider Electric,72,0,72,career_site,https://careers.se.com/jobs/135090/job?utm_source=indeed_integration&iis=Job%20Board&iisn=Indeed&indeed-apply-token=73a2d2b2a8d6d5c0a62696875eaebd669103652d3f0c2cd5445d3e66b1592b0f
+ServiceNow,111,0,111,career_site; smartrecruiters,6032
+Shell,22,0,22,workday,R208550
+Siemens,139,0,139,career_site,https://jobs.siemens.com/externaljobs/JobDetail/531206?source=Indeed
+Siemens Healthineers,3,0,3,workday,R-32068
+Sify Tech,15,15,0,career_site,21827
+Snap,2,2,0,career_site,R0047223
+Snowflake,7,0,7,career_site,https://careers.snowflake.com/us/en/job/SNCOUSAB29BD8592754D088A16B90884AD4978EXTERNALENUSFB9BB236860D460A8305FCCD0658E21A
+Societe Generale,185,0,185,career_site,https://careers.societegenerale.com/en/job-offers/manager-feature-engineering-dotnet-core-26000J08-en
+Spotify,1,0,1,lever,9057bb9b-3aa2-49ba-9fd0-a9395018d0ea
+Sprinklr,5,2,3,workday,https://sprinklr.wd1.myworkdayjobs.com/en-US/careers/job/India---Haryana---Gurgaon/Support-Platform-Administrator_113324-JOB?q=India
+Standard Chartered,105,0,105,career_site,https://jobs.standardchartered.com/job/Manager-Walkme-Developer/65841-en_GB
+Stripe,15,15,0,career_site,8352145
+Swiggy,74,0,74,smartrecruiters,6000000001637127
+Synopsys,68,0,68,career_site,https://careers.synopsys.com/job/bengaluru/senior-staff-engineer-rtl-zebu-emulation-soc-integration/44408/104586207312
+TCS,42,0,42,career_site,https://ibegin.tcsapps.com/candidate/next/en-IN/jobs/437705J
+Tally Solutions,5,0,5,career_site,https://www.linkedin.com/jobs/view/4495600947
+Target,52,0,52,career_site,https://indiajobs.target.com/job/bengaluru/principal-engineer/34386/72509617504
+Tata Elxsi,61,0,61,career_site,https://www.tataelxsi.com/careers/job-openings/autosar-cybersecurity-engineer-1
+Tesco Bengaluru,109,0,109,career_site,https://careers.tesco.com/en_GB/careers/JobDetail/Senior-Associate-Instructional-Designer/222899
+Texas Instruments,7,7,0,career_site,25020752
+Thoughtworks,1,0,1,career_site,https://in.indeed.com/viewjob?jk=076b856d3ffb901a
+Tower Research Capital,3,3,0,career_site,8441554
+Turing,5,0,5,career_site,https://careers.turing.com/job/6192725004
+Twilio,5,0,5,career_site,https://jobs.twilio.com/careers/job/1099557495121
+UBS,48,48,0,career_site,351865
+Uber,44,0,44,career_site,https://www.linkedin.com/jobs/view/4499897866
+Ubisoft,4,4,0,smartrecruiters,744000165679613
+UiPath,10,0,10,career_site,https://jobs.ashbyhq.com/uipath/f03db39a-2d09-4131-8fb1-661a5e76f207
+Unity,3,1,2,workday,https://unitytech.wd1.myworkdayjobs.com/en-US/Unity/job/Bengaluru-India/Travel-Specialist_JOBREQ-2616748?q=India
+VMware,2,0,2,workday,R027245
+Visa,74,0,74,workday,REF090635W
+Volkswagen,2,2,0,career_site,1463699633
+Walmart,186,160,26,career_site; workday,R-2732514
+Wells Fargo,141,0,141,career_site,https://www.linkedin.com/jobs/view/4483769412
+Wipro,3860,3098,762,career_site,https://careers.wipro.com/job/ACCOUNT-DELIVERY-HEAD-%28ADH%29-L2/224199-en_US
+Workday,6,0,6,workday,https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/INDPune/XMLNAME--GW--Associate-Accounts-Payable-Analyst_JR-0111903
+WorldQuant,1,1,0,greenhouse,4730267006
+ZS Associates,65,0,65,career_site,https://incareers-zs.icims.com/jobs/68247/login
+Zerodha,2,2,0,career_site,legal-manager-peakst8
+Zeta Suite,32,0,32,lever,4dfd3df1-9520-4e20-9b9b-3a1fa80ad323
+Zoho,2,0,2,career_site,https://careers.zohocorp.com/jobs/Careers/193779000024445975/Technical-Support-Engineers?source=CareerSite
+Zscaler,70,0,70,career_site; greenhouse,5269096007

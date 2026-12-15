@@ -411,13 +411,12 @@ export const BigCompanyJobsView: React.FC<BigCompanyJobsViewProps> = ({ onGoHub 
                 <div className="exp-slider-labels"><span>Everything</span><span>10+ years</span></div>
                 {experience!=='' && experience!=='10' && <label className="company-exact-experience"><input type="checkbox" checked={exactExperience} onChange={event=>{setExactExperience(event.target.checked);setCurrentPage(1);}}/>Exactly {experience} {experience==='1'?'year':'years'} only</label>}
               </div>
-              <p>Matches the stated experience requirement. Unknown requirements stay out of a selected experience filter.</p>
             </div>}
           </section>
 
           <section className={`filter-section ${openSections.companyType?'open':''}`}>
             <button type="button" className="filter-section-header company-experience-header" onClick={()=>toggleSection('companyType')} aria-expanded={openSections.companyType}><span className="filter-section-label"><BriefcaseBusiness size={14} aria-hidden="true"/>Company type{companyTypes.size>0&&<span className="filter-count show">{companyTypes.size}</span>}</span><span aria-hidden="true">{openSections.companyType?'−':'+'}</span></button>
-            {openSections.companyType&&<div className="company-type-options">{(['product','services'] as CompanyBusinessType[]).map(type=><label className="company-type-option" key={type}><input type="checkbox" checked={companyTypes.has(type)} onChange={()=>{setCompanyTypes(previous=>{const next=new Set(previous);next.has(type)?next.delete(type):next.add(type);return next;});setCurrentPage(1);}}/><span>{COMPANY_BUSINESS_LABELS[type]}</span><span className="source-count">{dynamicCounts.typeCounts[type].toLocaleString()}</span></label>)}<p>Grouped by the employer’s main business. Hybrid employers can appear in both groups.</p></div>}
+            {openSections.companyType&&<div className="company-type-options">{(['product','services'] as CompanyBusinessType[]).map(type=><label className="company-type-option" key={type}><input type="checkbox" checked={companyTypes.has(type)} onChange={()=>{setCompanyTypes(previous=>{const next=new Set(previous);next.has(type)?next.delete(type):next.add(type);return next;});setCurrentPage(1);}}/><span>{COMPANY_BUSINESS_LABELS[type]}</span><span className="source-count">{dynamicCounts.typeCounts[type].toLocaleString()}</span></label>)}</div>}
           </section>
 
           {/* 2. Location */}

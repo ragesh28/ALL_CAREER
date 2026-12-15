@@ -1,0 +1,102 @@
+name: Daily Company Job Availability
+on:
+  schedule:
+    - cron: '15 22 * * *' # 03:45 IST daily; scheduled execution can be delayed.
+  workflow_dispatch:
+    inputs:
+      companies:
+        description: Optional comma-separated employers; empty checks all retained IDs
+        type: string
+        default: ''
+      continuation:
+        description: Continuation counter; leave at zero for a fresh dispatch
+        type: string
+        default: '0'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: company-job-availability
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /step3_big_company_scrape.py
+            /workday_scraper/companies_links.json
+            /workday_scraper/big_company_jobs.json
+            /data/big_company_jobs.json
+            /data/company_job_history/
+            /data/company_scraper2/
+            /seen_job_ids.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4
+      - name: Check current jobs and retained identities
+        id: check
+        env:
+          COMPANIES: ${{ inputs.companies }}
+        run: python -m scripts.company_availability --companies "$COMPANIES" --max-seconds 19500
+        timeout-minutes: 330
+      - name: Publish verified cleanup and checkpoint
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPANY_PUBLISH_GITHUB_API: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in data/big_company_jobs.json workday_scraper/big_company_jobs.json data/company_job_history data/company_scraper2/availability seen_job_ids.json; do
+            if [ -e "$path" ] || git ls-files --error-unmatch "$path" >/dev/null 2>&1; then
+              git add -A -- "$path"
+            fi
+          done
+          python -m scripts.publish_company_catalog
+      - name: Keep availability evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: company-availability-${{ github.run_id }}
+          retention-days: 7
+          path: data/company_scraper2/availability/
+          if-no-files-found: ignore
+      - name: Summarize results
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path('data/company_scraper2/availability/latest.json')
+          if path.exists():
+              report = json.loads(path.read_text())
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+                  out.write('## Company availability\n\n')
+                  for key in ('checked', 'remaining', 'closed_jobs_removed', 'retired_history_ids', 'expired_jobs_removed', 'results'):
+                      out.write(f'- {key}: {report.get(key)}\n')
+          PY
+      - name: Resume unfinished checks within a bounded continuation budget
+        if: success() && steps.check.outputs.needs_resume == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPANIES: ${{ inputs.companies }}
+          CONTINUATION: ${{ inputs.continuation || '0' }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          count = int(os.environ['CONTINUATION'])
+          if count < 2:
+              subprocess.run(['gh', 'workflow', 'run', 'company_job_availability.yml', '--ref', 'main',
+                              '--field', 'companies='+os.environ.get('COMPANIES',''),
+                              '--field', 'continuation='+str(count+1)], check=True)
+          else:
+              print('Saved pending checks; the next daily run resumes oldest unchecked IDs first.')
+          PY
