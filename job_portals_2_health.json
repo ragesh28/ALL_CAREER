@@ -1,41 +1,41 @@
 {
-  "run_id": "49329819258",
-  "updated_at": "2026-12-14T21:59:03.499674",
+  "run_id": "49403407374",
+  "updated_at": "2026-12-15T01:01:09.902394",
   "portals": {
     "apna": {
-      "scraped_total": 7987,
-      "new_stored_total": 260,
-      "requests_total": 725,
+      "scraped_total": 4043,
+      "new_stored_total": 143,
+      "requests_total": 413,
       "last_probe": {
-        "requests": 2,
-        "scraped": 2,
+        "requests": 3,
+        "scraped": 27,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/pre-sales-consultant-jobs-in-hyderabad"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 379,
+      "requests_total": 192,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/pre-sales-consultant-jobs-in-hyderabad/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 379,
+      "requests_total": 192,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/pre-sales-consultant-jobs-in-hyderabad"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
