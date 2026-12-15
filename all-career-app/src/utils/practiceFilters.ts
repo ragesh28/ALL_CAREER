@@ -1,3 +1,6 @@
+import { matchesPracticeLanguage } from '../data/practiceLanguages.ts';
+import { isPremiumProblem } from '../data/practicePremium.ts';
+
 export interface PracticeProblem {
   id: number;
   title: string;
@@ -67,15 +70,87 @@ export function mergePracticeProblems(rows: any[], master: PracticeProblem[] = [
   }
   return [...unique.values()];
 }
-export interface PracticeFilters { query: string; difficulty: string; topics: string[]; level: TopicLevel; sort: string }
+export type PracticeRangeField = 'id' | 'acceptance' | 'frequency';
+export interface PracticeRange { min?: number; max?: number }
+export interface PracticeFilters {
+  query: string;
+  difficulty: string;
+  topics: string[];
+  level: TopicLevel;
+  sort: string;
+  language?: string;
+  access?: 'all' | 'free' | 'premium';
+  match?: 'all' | 'any';
+  excludedTopics?: string[];
+  ranges?: Partial<Record<PracticeRangeField, PracticeRange>>;
+}
+
+export const defaultPracticeFilters: PracticeFilters = {
+  query: '', difficulty: 'All', topics: [], level: 'All', sort: 'recommended',
+  language: 'all', access: 'all', match: 'all', excludedTopics: [], ranges: {},
+};
+
+export const practiceSortOptions = [
+  { value: 'recommended', label: 'Custom' },
+  { value: 'id', label: 'Question ID · low to high' },
+  { value: 'id-desc', label: 'Question ID · high to low' },
+  { value: 'difficulty', label: 'Difficulty · easy to hard' },
+  { value: 'difficulty-desc', label: 'Difficulty · hard to easy' },
+  { value: 'freq', label: 'Frequency · high to low' },
+  { value: 'freq-low', label: 'Frequency · low to high' },
+  { value: 'accept', label: 'Acceptance · high to low' },
+  { value: 'accept-low', label: 'Acceptance · low to high' },
+];
+
+export function practiceFilterCount(filters: PracticeFilters): number {
+  return Number(filters.difficulty !== 'All') + Number(filters.level !== 'All') +
+    Number(!!filters.topics.length) + Number(!!filters.excludedTopics?.length) +
+    Number(!!filters.language && filters.language !== 'all') +
+    Number(!!filters.access && filters.access !== 'all') +
+    Object.values(filters.ranges || {}).filter(range => range?.min !== undefined || range?.max !== undefined).length;
+}
+
 export function filterPracticeProblems(problems: PracticeProblem[], filters: PracticeFilters): PracticeProblem[] {
   const query = filters.query.trim().toLowerCase();
-  const rows = problems.filter(problem => (!query || problem.title.toLowerCase().includes(query) || String(problem.id).includes(query))
-    && (filters.difficulty === 'All' || problem.difficulty === filters.difficulty)
-    && (filters.level === 'All' || problemStudyLevel(problem) === filters.level)
-    && (!filters.topics.length || filters.topics.some(topic => problem.topics?.includes(topic))));
-  if (filters.sort === 'id') rows.sort((a,b) => a.id-b.id);
-  if (filters.sort === 'freq') rows.sort((a,b) => (b.frequency ?? -1)-(a.frequency ?? -1) || a.id-b.id);
-  if (filters.sort === 'accept') rows.sort((a,b) => (metricScore(b.acceptance,'acceptance') ?? -1)-(metricScore(a.acceptance,'acceptance') ?? -1) || a.id-b.id);
+  const rows = problems.filter(problem => {
+    if (query && !problem.title.toLowerCase().includes(query) && !String(problem.id).includes(query)) return false;
+    const checks: boolean[] = [];
+    if (filters.difficulty !== 'All') checks.push(problem.difficulty === filters.difficulty);
+    if (filters.level !== 'All') checks.push(problemStudyLevel(problem) === filters.level);
+    if (filters.topics.length) checks.push(filters.topics.some(topic => problem.topics?.includes(topic)));
+    if (filters.excludedTopics?.length) checks.push(!filters.excludedTopics.some(topic => problem.topics?.includes(topic)));
+    if (filters.language && filters.language !== 'all') checks.push(matchesPracticeLanguage(problem, filters.language));
+    if (filters.access && filters.access !== 'all') checks.push(isPremiumProblem(problem) === (filters.access === 'premium'));
+    for (const field of ['id', 'acceptance', 'frequency'] as PracticeRangeField[]) {
+      const range = filters.ranges?.[field];
+      if (range?.min === undefined && range?.max === undefined) continue;
+      const value = field === 'id' ? problem.id : metricScore(problem[field], field);
+      checks.push(value !== null && (range.min === undefined || value >= range.min) &&
+        (range.max === undefined || value <= range.max));
+    }
+    return !checks.length || (filters.match === 'any' ? checks.some(Boolean) : checks.every(Boolean));
+  });
+  const direction = filters.sort.endsWith('-low') || filters.sort === 'difficulty' || filters.sort === 'id' ? 1 : -1;
+  if (filters.sort === 'id' || filters.sort === 'id-desc') rows.sort((a,b) => direction * (a.id-b.id));
+  if (filters.sort.startsWith('difficulty')) {
+    const difficulty = { Easy: 0, Medium: 1, Hard: 2 };
+    rows.sort((a,b) => {
+      const left = difficulty[a.difficulty];
+      const right = difficulty[b.difficulty];
+      if (left === undefined) return right === undefined ? a.id-b.id : 1;
+      if (right === undefined) return -1;
+      return direction * (left-right) || a.id-b.id;
+    });
+  }
+  if (filters.sort.startsWith('freq') || filters.sort.startsWith('accept')) {
+    const field = filters.sort.startsWith('freq') ? 'frequency' : 'acceptance';
+    rows.sort((a,b) => {
+      const left = metricScore(a[field], field);
+      const right = metricScore(b[field], field);
+      if (left === null) return right === null ? a.id-b.id : 1;
+      if (right === null) return -1;
+      return direction * (left-right) || a.id-b.id;
+    });
+  }
   return rows;
 }
