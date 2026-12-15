@@ -1,4 +1,4 @@
-import premiumProblems from './leetcodePremiumIds.json';
+import premiumProblems from './leetcodePremiumIds.json' with { type: 'json' };
 
 const premiumIds = new Set<number>(premiumProblems.ids);
 

@@ -1,5 +1,5 @@
-import { matchesPracticeLanguage } from '../data/practiceLanguages';
-import { isPremiumProblem } from '../data/practicePremium';
+import { matchesPracticeLanguage } from '../data/practiceLanguages.ts';
+import { isPremiumProblem } from '../data/practicePremium.ts';
 
 export interface PracticeProblem {
   id: number;

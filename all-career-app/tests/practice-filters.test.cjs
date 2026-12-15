@@ -50,5 +50,8 @@ const esbuild = require('esbuild');
   assert.ok(premium.ids.every(id => Number.isInteger(id) && id > 0));
   assert.ok(!premium.ids.includes(1992), 'The daily challenge must remain outside the supplied Premium list.');
   assert.ok(premium.ids.includes(156) && premium.ids.includes(4138));
+  const direct = await import('../src/utils/practiceFilters.ts');
+  assert.deepEqual(direct.filterPracticeProblems(problems, { ...defaults, access:'premium', sort:'id' })
+    .map(problem => problem.id), [156,157,158]);
   console.log('PASS: supplied premium IDs, combined filters, numeric boundaries, missing metrics, stable sorting, and daily challenge exclusion');
 })().catch(error => { console.error(error); process.exit(1); });
