@@ -1,41 +1,41 @@
 {
-  "run_id": "49585710726",
-  "updated_at": "2026-12-15T22:05:52.511895",
+  "run_id": "49659353495",
+  "updated_at": "2026-12-16T04:01:42.427613",
   "portals": {
     "apna": {
-      "scraped_total": 6338,
-      "new_stored_total": 133,
-      "requests_total": 766,
+      "scraped_total": 8461,
+      "new_stored_total": 612,
+      "requests_total": 761,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-chennai"
+        "requests": 2,
+        "scraped": 12,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/marketing-manager-jobs-in-indore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 392,
+      "requests_total": 386,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-chennai/"
+        "url": "https://www.workindia.in/marketing-manager-jobs-in-indore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 392,
+      "requests_total": 386,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-chennai"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/marketing-manager-jobs-in-indore"
       }
     }
   }
