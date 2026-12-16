@@ -112,6 +112,11 @@ def parse_payload(data, config):
             jobs.append(normalized(r, config, config['job_url_template'].format(id=r['Id']), title=r.get('Title'), location=r.get('PrimaryLocation'), job_id=r['Id'], posted=r.get('PostedDate')))
         return jobs
     if ats == 'eightfold':
+        if p.hostname == 'jobs.autodesk.com':
+            from scripts.company_public_readers import current_api_records
+            return [{**row, 'company': config['company'], 'source': 'company_careers',
+                     **{key: config[key] for key in ('company_website', 'company_logo') if config.get(key)}}
+                    for row in current_api_records(data, endpoint) or []]
         jobs = []
         for r in (data.get('data') or data).get('positions', []):
             jid = r.get('id')
@@ -246,7 +251,8 @@ def scrape_board(config, max_pages=60, budget=180, browser=False):
             if time.monotonic() >= deadline:
                 result.note = 'Per-company time budget reached';break
             requester = public_request if (urlsplit(url).hostname or '').endswith('myworkdayjobs.com') else session.request
-            response = requester(method,url,json=body,headers=headers,timeout=(5,min(20,max(1,deadline-time.monotonic()))))
+            response = requester(method,url,json=body,headers=headers,timeout=(5,min(20,max(1,deadline-time.monotonic()))),
+                                 **({'career_deadline':deadline} if requester is public_request else {}))
             result.http_status = response.status_code
             result.pages += 1
             if response.status_code != 200:
@@ -388,10 +394,11 @@ _browser_detail_count = 0
 def posting_details(job, config, allow_browser=False):
     if job.get('description'):
         return job
+    original_date = job.get('date_posted') if urlsplit(config.get('endpoint', '')).hostname == 'jobs.autodesk.com' else None
     ats = config['ats']
     try:
         if ats in ('workable','kpit','eightfold','oracle_hcm'):
-            identifier = job['job_id']
+            identifier = job.get('_position_id') or job['job_id']
             if ats=='workable':url=f'https://apply.workable.com/api/v2/accounts/tiger-analytics/jobs/{identifier}'
             elif ats=='kpit':url=f'https://talentojo.kpit.com/service/jobs/{identifier}'
             elif ats=='eightfold':
@@ -421,6 +428,13 @@ def posting_details(job, config, allow_browser=False):
         if _browser_detail_count < int(os.environ.get('COMPANY_BROWSER_DETAILS_MAX','120')):
             _browser_detail_count += 1
             job.update(browser_posting_details(job))
+    if original_date:
+        # The detail feed may expose a later repost timestamp. Preserve the
+        # original public creation date used by the existing expiry safeguard.
+        from scripts.company_job_store import posted_day
+        dates = [day for value in (original_date, job.get('date_posted')) if (day := posted_day(value))]
+        if dates:
+            job['date_posted'] = min(dates).isoformat()
     return job
 
 

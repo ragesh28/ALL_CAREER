@@ -9,13 +9,17 @@
         "payload": {
           "limit": 20,
           "offset": 0,
-          "searchText": "India",
-          "appliedFacets": {}
+          "searchText": "",
+          "appliedFacets": {
+            "Location_Country": [
+              "c4f78be1a8f14da0ab49ce1162348a5e"
+            ]
+          }
         }
       }
     ],
     "browser_verified": false,
-    "prefer_verified": false
+    "prefer_verified": true
   },
   {
     "company": "ABB",
@@ -101,6 +105,18 @@
     "prefer_verified": false
   },
   {
+    "company": "Alvarez & Marsal",
+    "career_url": "https://careers.alvarezandmarsal.com/search/jobs?location_country=India&ns_location=India&page=1",
+    "feeds": [
+      {
+        "url": "https://careers.alvarezandmarsal.com/search/jobs?location_country=India&ns_location=India&page=1",
+        "format": "html"
+      }
+    ],
+    "browser_verified": false,
+    "prefer_verified": true
+  },
+  {
     "company": "Amadeus",
     "career_url": "https://amadeus.wd502.myworkdayjobs.com/jobs",
     "feeds": [
@@ -182,7 +198,7 @@
   },
   {
     "company": "Athenahealth",
-    "career_url": "https://careers.athenahealth.com/",
+    "career_url": "https://athenahealth.wd1.myworkdayjobs.com/External",
     "feeds": [
       {
         "url": "https://athenahealth.wd1.myworkdayjobs.com/wday/cxs/athenahealth/External/jobs",
@@ -190,8 +206,12 @@
         "payload": {
           "limit": 20,
           "offset": 0,
-          "searchText": "India",
-          "appliedFacets": {}
+          "searchText": "",
+          "appliedFacets": {
+            "locationCountry": [
+              "c4f78be1a8f14da0ab49ce1162348a5e"
+            ]
+          }
         }
       }
     ],
@@ -204,6 +224,18 @@
     "feeds": [],
     "browser_verified": false,
     "prefer_verified": false
+  },
+  {
+    "company": "Autodesk",
+    "career_url": "https://jobs.autodesk.com/careers",
+    "prefer_verified": true,
+    "browser_verified": false,
+    "feeds": [
+      {
+        "url": "https://jobs.autodesk.com/api/pcsx/search?domain=autodesk.com&query=&location=India&num=20&start=0",
+        "method": "GET"
+      }
+    ]
   },
   {
     "company": "Automation Anywhere",
@@ -272,6 +304,18 @@
     "feeds": [],
     "browser_verified": false,
     "prefer_verified": false
+  },
+  {
+    "company": "BlackRock",
+    "career_url": "https://careers.blackrock.com/search-jobs/India/45831/2/1269750/22/79/50/2",
+    "feeds": [
+      {
+        "url": "https://careers.blackrock.com/search-jobs/India/45831/2/1269750/22/79/50/2",
+        "method": "GET",
+        "format": "html",
+        "http_client": "browser_tls"
+      }
+    ]
   },
   {
     "company": "Blue Prism",
@@ -813,6 +857,38 @@
     "prefer_verified": false
   },
   {
+    "company": "GlobalLogic",
+    "career_url": "https://www.globallogic.com/in/career-search-page/?location%5B%5D=india",
+    "feeds": [
+      {
+        "url": "https://www.globallogic.com/in/career-search-page/?location%5B%5D=india",
+        "format": "html"
+      }
+    ],
+    "browser_verified": false,
+    "prefer_verified": true
+  },
+  {
+    "company": "Globant",
+    "career_url": "https://career.globant.com/",
+    "feeds": [
+      {
+        "url": "https://career.globant.com/api/sap/job-requisition-v1",
+        "method": "POST",
+        "payload": {
+          "page": 1,
+          "q": "",
+          "country": [
+            "IN"
+          ],
+          "deparment": []
+        }
+      }
+    ],
+    "prefer_verified": true,
+    "browser_verified": false
+  },
+  {
     "company": "Goldman Sachs",
     "career_url": "https://higher.gs.com/results?COUNTRY=India",
     "feeds": [],
@@ -1099,6 +1175,18 @@
     "prefer_verified": false
   },
   {
+    "company": "Kearney",
+    "career_url": "https://kearney.recsolu.com/job_boards/1",
+    "feeds": [
+      {
+        "url": "https://kearney.recsolu.com/job_boards/EPd41qlA4_03IncZMnWyRQ/search?query=&filters=12213&page_number=1",
+        "format": "html_json"
+      }
+    ],
+    "prefer_verified": true,
+    "browser_verified": false
+  },
+  {
     "company": "KPIT Technologies",
     "career_url": "https://www.kpit.com/careers/",
     "feeds": [],
@@ -1156,6 +1244,17 @@
     "feeds": [],
     "browser_verified": false,
     "prefer_verified": false
+  },
+  {
+    "company": "MakeMyTrip",
+    "career_url": "https://careers.makemytrip.com/prod/jobs",
+    "feeds": [
+      {
+        "url": "https://careers.makemytrip.com/api/jobs"
+      }
+    ],
+    "prefer_verified": true,
+    "browser_verified": false
   },
   {
     "company": "Marvell",
@@ -1226,6 +1325,17 @@
     "feeds": [],
     "browser_verified": false,
     "prefer_verified": false
+  },
+  {
+    "company": "Mercedes-Benz",
+    "career_url": "https://jobs.mercedes-benz.com/en?PositionFormattedDescription.Content=india",
+    "feeds": [
+      {
+        "url": "https://jobs.api.mercedes-benz.com/search?data=%7B%22LanguageCode%22%3A%22EN%22%2C%22SearchParameters%22%3A%7B%22FirstItem%22%3A1%2C%22CountItem%22%3A10%2C%22Sort%22%3A%5B%7B%22Criterion%22%3A%22PublicationStartDate%22%2C%22Direction%22%3A%22DESC%22%7D%5D%2C%22MatchedObjectDescriptor%22%3A%5B%22ID%22%2C%22CareerLevel.Name%22%2C%22PositionID%22%2C%22PositionTitle%22%2C%22PositionURI%22%2C%22OrganizationName%22%2C%22PositionLocation.CityName%22%2C%22PositionLocation.DisplayName%22%2C%22PositionLocation.CountryCode%22%2C%22PositionLocation.Country%22%2C%22PositionLocation.Latitude%22%2C%22PositionSchedule.Longitude%22%2C%22ParentOrganization%22%2C%22ParentOrganizationName%22%2C%22PositionStartDate%22%2C%22PositionFormattedDescription.Content%22%2C%22UserAreaParentOrganizationIdentifier%22%2C%22PositionIndustry.Name%22%2C%22JobCategory.Name%22%2C%22CareerLevel.Name%22%2C%22PositionOfferingType.Name%22%2C%22PublicationStartDate%22%2C%22PositionSchedule.Name%22%2C%22LogoURI%22%2C%22ApplyURI%22%2C%22PositionURL.EmbedURL%22%2C%22PositionURL.URL%22%2C%22PositionURL.ChannelId%22%2C%22FurtherLocationCodes%22%2C%22FurtherLocations.Code%22%2C%22FurtherLocations.Street%22%2C%22FurtherLocations.Zip%22%2C%22FurtherLocations.City%22%2C%22FurtherLocations.DisplayName%22%2C%22FurtherLocations.Website%22%2C%22Contact%22%5D%7D%2C%22SearchCriteria%22%3A%5B%7B%22CriterionName%22%3A%22PublicationLanguage.Code%22%2C%22CriterionValue%22%3A%5B%22EN%22%5D%7D%2C%7B%22CriterionName%22%3A%22PositionFormattedDescription.Content%22%2C%22CriterionValue%22%3A%5B%22india%22%5D%7D%5D%7D"
+      }
+    ],
+    "browser_verified": false,
+    "prefer_verified": true
   },
   {
     "company": "Meta",
@@ -1603,6 +1713,16 @@
     "prefer_verified": false
   },
   {
+    "company": "S&P Global",
+    "career_url": "https://careers.spglobal.com/jobs",
+    "feeds": [
+      {
+        "url": "https://careers.spglobal.com/api/jobs?country=India&limit=100&page=1",
+        "method": "GET"
+      }
+    ]
+  },
+  {
     "company": "Sabre",
     "career_url": "https://sabre.wd1.myworkdayjobs.com/SabreJobs",
     "feeds": [
@@ -1950,6 +2070,18 @@
     "prefer_verified": false
   },
   {
+    "company": "UBS",
+    "career_url": "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=searchResults&SearchType=linkquery&LinkID=5746",
+    "feeds": [
+      {
+        "url": "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=searchResults&SearchType=linkquery&LinkID=5746",
+        "format": "html"
+      }
+    ],
+    "prefer_verified": true,
+    "browser_verified": false
+  },
+  {
     "company": "UiPath",
     "career_url": "https://careers.uipath.com/careers/jobs",
     "feeds": [
@@ -2122,118 +2254,6 @@
       {
         "url": "https://boards-api.greenhouse.io/v1/boards/zscaler/jobs?content=true",
         "method": "GET"
-      }
-    ],
-    "browser_verified": false,
-    "prefer_verified": true
-  },
-  {
-    "company": "S&P Global",
-    "career_url": "https://careers.spglobal.com/jobs",
-    "feeds": [
-      {
-        "url": "https://careers.spglobal.com/api/jobs?country=India&limit=100&page=1",
-        "method": "GET"
-      }
-    ]
-  },
-  {
-    "company": "BlackRock",
-    "career_url": "https://careers.blackrock.com/search-jobs/India/45831/2/1269750/22/79/50/2",
-    "feeds": [
-      {
-        "url": "https://careers.blackrock.com/search-jobs/India/45831/2/1269750/22/79/50/2",
-        "method": "GET",
-        "format": "html",
-        "http_client": "browser_tls"
-      }
-    ]
-  },
-  {
-    "company": "Alvarez & Marsal",
-    "career_url": "https://careers.alvarezandmarsal.com/search/jobs?location_country=India&ns_location=India&page=1",
-    "feeds": [
-      {
-        "url": "https://careers.alvarezandmarsal.com/search/jobs?location_country=India&ns_location=India&page=1",
-        "format": "html"
-      }
-    ],
-    "browser_verified": false,
-    "prefer_verified": true
-  },
-  {
-    "company": "Globant",
-    "career_url": "https://career.globant.com/",
-    "feeds": [
-      {
-        "url": "https://career.globant.com/api/sap/job-requisition-v1",
-        "method": "POST",
-        "payload": {
-          "page": 1,
-          "q": "",
-          "country": [
-            "IN"
-          ],
-          "deparment": []
-        }
-      }
-    ],
-    "prefer_verified": true,
-    "browser_verified": false
-  },
-  {
-    "company": "Kearney",
-    "career_url": "https://kearney.recsolu.com/job_boards/1",
-    "feeds": [
-      {
-        "url": "https://kearney.recsolu.com/job_boards/EPd41qlA4_03IncZMnWyRQ/search?query=&filters=12213&page_number=1",
-        "format": "html_json"
-      }
-    ],
-    "prefer_verified": true,
-    "browser_verified": false
-  },
-  {
-    "company": "UBS",
-    "career_url": "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=searchResults&SearchType=linkquery&LinkID=5746",
-    "feeds": [
-      {
-        "url": "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=searchResults&SearchType=linkquery&LinkID=5746",
-        "format": "html"
-      }
-    ],
-    "prefer_verified": true,
-    "browser_verified": false
-  },
-  {
-    "company": "Mercedes-Benz",
-    "career_url": "https://jobs.mercedes-benz.com/en?PositionFormattedDescription.Content=india",
-    "feeds": [
-      {
-        "url": "https://jobs.api.mercedes-benz.com/search?data=%7B%22LanguageCode%22%3A%22EN%22%2C%22SearchParameters%22%3A%7B%22FirstItem%22%3A1%2C%22CountItem%22%3A10%2C%22Sort%22%3A%5B%7B%22Criterion%22%3A%22PublicationStartDate%22%2C%22Direction%22%3A%22DESC%22%7D%5D%2C%22MatchedObjectDescriptor%22%3A%5B%22ID%22%2C%22CareerLevel.Name%22%2C%22PositionID%22%2C%22PositionTitle%22%2C%22PositionURI%22%2C%22OrganizationName%22%2C%22PositionLocation.CityName%22%2C%22PositionLocation.DisplayName%22%2C%22PositionLocation.CountryCode%22%2C%22PositionLocation.Country%22%2C%22PositionLocation.Latitude%22%2C%22PositionSchedule.Longitude%22%2C%22ParentOrganization%22%2C%22ParentOrganizationName%22%2C%22PositionStartDate%22%2C%22PositionFormattedDescription.Content%22%2C%22UserAreaParentOrganizationIdentifier%22%2C%22PositionIndustry.Name%22%2C%22JobCategory.Name%22%2C%22CareerLevel.Name%22%2C%22PositionOfferingType.Name%22%2C%22PublicationStartDate%22%2C%22PositionSchedule.Name%22%2C%22LogoURI%22%2C%22ApplyURI%22%2C%22PositionURL.EmbedURL%22%2C%22PositionURL.URL%22%2C%22PositionURL.ChannelId%22%2C%22FurtherLocationCodes%22%2C%22FurtherLocations.Code%22%2C%22FurtherLocations.Street%22%2C%22FurtherLocations.Zip%22%2C%22FurtherLocations.City%22%2C%22FurtherLocations.DisplayName%22%2C%22FurtherLocations.Website%22%2C%22Contact%22%5D%7D%2C%22SearchCriteria%22%3A%5B%7B%22CriterionName%22%3A%22PublicationLanguage.Code%22%2C%22CriterionValue%22%3A%5B%22EN%22%5D%7D%2C%7B%22CriterionName%22%3A%22PositionFormattedDescription.Content%22%2C%22CriterionValue%22%3A%5B%22india%22%5D%7D%5D%7D"
-      }
-    ],
-    "browser_verified": false,
-    "prefer_verified": true
-  },
-  {
-    "company": "MakeMyTrip",
-    "career_url": "https://careers.makemytrip.com/prod/jobs",
-    "feeds": [
-      {
-        "url": "https://careers.makemytrip.com/api/jobs"
-      }
-    ],
-    "prefer_verified": true,
-    "browser_verified": false
-  },
-  {
-    "company": "GlobalLogic",
-    "career_url": "https://www.globallogic.com/in/career-search-page/?location%5B%5D=india",
-    "feeds": [
-      {
-        "url": "https://www.globallogic.com/in/career-search-page/?location%5B%5D=india",
-        "format": "html"
       }
     ],
     "browser_verified": false,

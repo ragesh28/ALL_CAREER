@@ -4,7 +4,7 @@ Only public posting fields are returned. Search ranking, tracking, recruiter and
 candidate data are deliberately not copied into the job pipeline.
 """
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from urllib.parse import parse_qsl, quote, urljoin, urlsplit
 
 from scripts.company_job_details import details_from_record, location_text, text
@@ -16,6 +16,26 @@ def current_api_records(payload, source_url):
     if not isinstance(payload, dict):
         return None
     jobs = []
+    if host == 'jobs.autodesk.com' and path == '/api/pcsx/search':
+        data = payload.get('data', {})
+        for row in data.get('positions', []) if isinstance(data, dict) else []:
+            position = str(row.get('id') or '')
+            link = urljoin('https://jobs.autodesk.com', str(row.get('positionUrl') or ''))
+            if not position.isdigit() or not row.get('name') or urlsplit(link).hostname != host or urlsplit(link).path != '/careers/job/' + position:
+                continue
+            job = {'job_id': str(row.get('atsJobId') or row.get('displayJobId') or position),
+                   '_position_id': position, 'title': text(row['name']), 'apply_url': link,
+                   'location': location_text(row.get('locations') or row.get('standardizedLocations'))}
+            # The original creation date, rather than a recent search-index or
+            # repost update, preserves the existing 30-day age rule.
+            stamp = row.get('creationTs') or row.get('postedTs')
+            if isinstance(stamp, (int, float)) and not isinstance(stamp, bool):
+                try:
+                    job['date_posted'] = datetime.fromtimestamp(stamp / 1000 if stamp > 1e11 else stamp, timezone.utc).date().isoformat()
+                except (ValueError, OverflowError, OSError):
+                    pass
+            jobs.append(job)
+        return jobs
     if host == 'www-api.ibm.com' and path == '/search/api/v2':
         for hit in payload.get('hits', {}).get('hits', []):
             row = hit.get('_source', {})

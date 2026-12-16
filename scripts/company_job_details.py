@@ -97,13 +97,29 @@ def inline_job_data(soup):
                 continue
 
 
-def public_request(method, url, **kwargs):
+def public_request(method, url, career_deadline=None, **kwargs):
     """Use the normal client first, with one public browser TLS compatibility try.
 
     One alternate client is attempted only for reviewed public career hosts, never
     when the server supplies Retry-After. This does not use a login or disable TLS.
     """
     response = requests.request(method, url, **kwargs)
+    retry_after = response.headers.get('Retry-After')
+    if response.status_code == 429 and retry_after and career_deadline is not None:
+        # Honor a short server-requested wait once, within the caller's existing
+        # deadline. Long limits remain visible; no new IP/account is substituted.
+        try:
+            from email.utils import parsedate_to_datetime
+            delay = float(retry_after) if str(retry_after).isdigit() else parsedate_to_datetime(retry_after).timestamp() - time.time()
+            delay = max(0, delay)
+            if delay <= 8 and time.monotonic() + delay + 1 < career_deadline:
+                time.sleep(delay)
+                remaining = max(1, career_deadline - time.monotonic())
+                options = dict(kwargs)
+                options['timeout'] = (min(5, remaining), min(15, remaining))
+                response = requests.request(method, url, **options)
+        except (ValueError, TypeError, OverflowError):
+            pass
     host = urlparse(url).hostname or ""
     if (host.endswith(".myworkdayjobs.com") or host in BROWSER_TLS_HOSTS) and response.status_code in (403, 429) and not response.headers.get("Retry-After"):
         try:

@@ -166,6 +166,9 @@ def complete_json_feed(url, payload):
         return parts.hostname in ('api.lever.co', 'api.gem.com')
     if not isinstance(payload, dict):
         return False
+    if parts.hostname == 'jobs.autodesk.com' and parts.path == '/api/pcsx/search':
+        data = payload.get('data')
+        return not payload.get('error') and isinstance(data, dict) and isinstance(data.get('positions'), list) and isinstance(data.get('count'), int)
     if parts.hostname == 'www-api.ibm.com' and parts.path == '/search/api/v2':
         hits = payload.get('hits', {})
         return isinstance(hits.get('hits'), list) and hits.get('total', {}).get('relation') == 'eq' and not payload.get('timed_out') and not payload.get('_shards', {}).get('failed')
@@ -203,6 +206,8 @@ def complete_json_feed(url, payload):
 def raw_feed_count(payload):
     if isinstance(payload, list):return len(payload)
     if not isinstance(payload, dict):return 0
+    if isinstance(payload.get('data'), dict) and isinstance(payload['data'].get('positions'), list):
+        return len(payload['data']['positions'])
     if isinstance(payload.get('hits'), dict):return len(payload['hits'].get('hits', []))
     if isinstance(payload.get('jobSearchResult'), list):return len(payload['jobSearchResult'])
     if isinstance(payload.get('results'), list):return len(payload['results'])
@@ -241,6 +246,8 @@ def fetch_feed_pages(feed, limit=1000, budget=90, session=None, only_india=False
                     except browser_http.RequestsError as error:raise requests.RequestException(type(error).__name__) from error
                 request_options['headers'].pop('User-Agent', None)
                 request_options['impersonate'] = 'chrome'
+            if request is public_request:
+                request_options['career_deadline'] = deadline
             response = request(current.get("method", "GET"), current["url"], **request_options, timeout=(6, min(20, max(1, deadline - time.monotonic()))))
             entry = {"method": "public-html" if current.get('format')=='html' else "verified-public-api", "url": safe_url(current["url"]), "http_status": response.status_code}
             attempts.append(entry);pages += 1
@@ -272,6 +279,12 @@ def fetch_feed_pages(feed, limit=1000, budget=90, session=None, only_india=False
             all_pages_valid = all_pages_valid and known_shape
             entry.update(returned_records=len(found),raw_records=raw_count,india_jobs=sum(confirmed_india_location(j.get('location')) for j in found),
                          complete_snapshot=bool(all_pages_valid and not following),status='ok' if found else 'empty_confirmed' if known_shape else 'parse_error')
+            facets = (current.get('payload') or {}).get('appliedFacets', {})
+            india_country = any(key.casefold().replace('_', '') in ('locationcountry', 'country')
+                                and isinstance(values, list) and values == ['c4f78be1a8f14da0ab49ce1162348a5e']
+                                for key, values in facets.items()) if isinstance(facets, dict) else False
+            if known_shape and not found and '/wday/cxs/' in urlsplit(current['url']).path and india_country:
+                entry.update(confirmed_empty_india=True, status='no_india_listings')
             if entry.get('confirmed_empty_india'):
                 entry['status'] = 'no_india_listings'
             fresh = [job for job in found if job["apply_url"] not in seen]
