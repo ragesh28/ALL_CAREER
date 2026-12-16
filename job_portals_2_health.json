@@ -1,41 +1,41 @@
 {
-  "run_id": "49769290109",
-  "updated_at": "2026-12-16T15:49:28.206491",
+  "run_id": "49837946339",
+  "updated_at": "2026-12-16T21:43:59.725497",
   "portals": {
     "apna": {
-      "scraped_total": 6282,
-      "new_stored_total": 120,
-      "requests_total": 786,
+      "scraped_total": 8533,
+      "new_stored_total": 227,
+      "requests_total": 761,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-ahmedabad"
+        "url": "https://apna.co/jobs/digital-marketer-jobs-in-gurgaon"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 415,
+      "requests_total": 372,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/nlp-engineer-jobs-in-ahmedabad/"
+        "url": "https://www.workindia.in/digital-marketer-jobs-in-gurgaon/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 415,
+      "requests_total": 372,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-ahmedabad"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/digital-marketer-jobs-in-gurgaon"
       }
     }
   }
