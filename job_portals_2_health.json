@@ -1,41 +1,41 @@
 {
-  "run_id": "49659353495",
-  "updated_at": "2026-12-16T04:01:42.427613",
+  "run_id": "49715069007",
+  "updated_at": "2026-12-16T06:33:38.150434",
   "portals": {
     "apna": {
-      "scraped_total": 8461,
-      "new_stored_total": 612,
-      "requests_total": 761,
+      "scraped_total": 3711,
+      "new_stored_total": 166,
+      "requests_total": 362,
       "last_probe": {
-        "requests": 2,
-        "scraped": 12,
+        "requests": 3,
+        "scraped": 29,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/marketing-manager-jobs-in-indore"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 386,
+      "requests_total": 167,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/marketing-manager-jobs-in-indore/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 386,
+      "requests_total": 167,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/marketing-manager-jobs-in-indore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
