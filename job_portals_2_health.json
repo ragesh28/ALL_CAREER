@@ -1,41 +1,41 @@
 {
-  "run_id": "49961650730",
-  "updated_at": "2026-12-17T08:36:52.360006",
+  "run_id": "50012043571",
+  "updated_at": "2026-12-17T14:32:59.717947",
   "portals": {
     "apna": {
-      "scraped_total": 6387,
-      "new_stored_total": 131,
-      "requests_total": 788,
+      "scraped_total": 8697,
+      "new_stored_total": 328,
+      "requests_total": 786,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-kolkata"
+        "requests": 2,
+        "scraped": 3,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/seo-specialist-jobs-in-mumbai"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 413,
+      "requests_total": 386,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/nlp-engineer-jobs-in-kolkata/"
+        "url": "https://www.workindia.in/seo-specialist-jobs-in-mumbai/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 413,
+      "requests_total": 386,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-kolkata"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/seo-specialist-jobs-in-mumbai"
       }
     }
   }
