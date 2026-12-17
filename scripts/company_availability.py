@@ -1,7 +1,7 @@
 """Daily, restartable availability checks for live company jobs AND retained IDs.
 
-Only verified closures delete records. An HTTP 200 shell, redirect, blocked page,
-timeout, or incomplete list is never evidence that a vacancy was removed.
+Only verified closures delete records. A shell, redirect, block, timeout, or
+incomplete list alone cannot establish that a vacancy was removed.
 """
 import argparse
 from collections import Counter
@@ -16,15 +16,18 @@ import re
 import signal
 import threading
 import time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 import requests
 
 from scripts.company_ai import atomic_json, load_json
 from scripts.company_identity import canonical_company
-from scripts.company_job_store import CompanyJobStore, canonical_url, identity, india_today, native_id
-from scripts.company_availability_rules import CLOSURES_PATH, ClosedJobs
+from scripts.company_job_store import CompanyJobStore, india_today, native_id
+from scripts.company_availability_rules import (
+    CLOSURES_PATH, DELOITTE_USI_HOST, SPGLOBAL_CAREERS_HOST, ClosedJobs,
+    availability_url, official_posting,
+)
 
 DIRECTORY = 'data/company_scraper2/availability'
 STOP = threading.Event()
@@ -43,6 +46,9 @@ def locator(url, supplied_id=''):
     host = (parsed.hostname or '').lower()
     parts = [part for part in parsed.path.split('/') if part]
     query = parse_qs(parsed.query)
+    provider, posting = official_posting(url)
+    if provider:
+        return provider, host, posting
     if host in ('job-boards.greenhouse.io', 'boards.greenhouse.io', 'job-boards.eu.greenhouse.io'):
         if len(parts) >= 3 and parts[1] == 'jobs' and parts[2].isdigit():
             return 'greenhouse', parts[0], parts[2]
@@ -85,6 +91,28 @@ def public_url(url):
         return False
 
 
+def deloitte_usi_error_url(url):
+    target = urlsplit(url)
+    return target.hostname == DELOITTE_USI_HOST and target.path.rstrip('/').lower() == '/en_us/careersusi/error'
+
+
+def deloitte_usi_missing(response):
+    """Deloitte USI redirects a retired detail URL to a branded missing-page response."""
+    page = BeautifulSoup(response.text, 'html.parser')
+    return (page.title is not None and page.title.get_text(' ', strip=True).startswith('Error | Deloitte |')
+            and any(node.get_text(' ', strip=True).casefold() == 'page not found' for node in page.select('p')))
+
+
+def spglobal_missing(response, requested_url):
+    """Check the current, job-specific careers page for the official closure message."""
+    if response.status_code != 404 or availability_url(response.url) != availability_url(requested_url):
+        return False
+    page = BeautifulSoup(response.text, 'html.parser')
+    return (page.title is not None and page.title.get_text(' ', strip=True) == 'S&P Global Apply'
+            and any('job may be no longer available or does not exist' in node.get_text(' ', strip=True).casefold()
+                    for node in page.select('p')))
+
+
 class AvailabilityClient:
     def __init__(self, deadline=None):
         self.deadline = deadline or time.monotonic() + 3600
@@ -97,6 +125,7 @@ class AvailabilityClient:
     def get(self, url):
         if STOP.is_set() or time.monotonic() >= self.deadline or not public_url(url):
             return None
+        original_url = url
         host = urlsplit(url).netloc.lower()
         with self.lock:
             if host in self.paused_hosts:
@@ -118,27 +147,32 @@ class AvailabilityClient:
                         headers={'User-Agent': 'AllCareer-Availability/1.0', 'Accept': 'application/json,text/html'},
                         allow_redirects=False, stream=True)
                     if response.status_code in (301, 302, 303, 307, 308):
-                        from urllib.parse import urljoin
                         following = urljoin(url, response.headers.get('Location', ''))
                         response.close()
                         if following == url:
                             return None
                         url = following
                         continue
-                    if response.status_code in (401, 403, 429):
-                        with self.lock:
-                            self.paused_hosts.add(host)
                     chunks, size = [], 0
                     for chunk in response.iter_content(65536):
                         size += len(chunk)
                         if size > 2 * 1024 * 1024 or time.monotonic() >= self.deadline:
-                            response.close()
-                            return None
+                            break
                         chunks.append(chunk)
-                    response._content = b''.join(chunks)
-                    response._content_consumed = True
+                    complete = size <= 2 * 1024 * 1024 and time.monotonic() < self.deadline
+                    if complete:
+                        response._content = b''.join(chunks)
+                        response._content_consumed = True
                     response.close()
-                    return response
+                    if response.status_code in (401, 403, 429):
+                        verified_missing = (complete and response.status_code == 403
+                                            and deloitte_usi_error_url(response.url)
+                                            and official_posting(original_url)[0] == 'deloitte_usi'
+                                            and deloitte_usi_missing(response))
+                        if not verified_missing:
+                            with self.lock:
+                                self.paused_hosts.add(host)
+                    return response if complete else None
             except requests.RequestException:
                 return None
         return None
@@ -192,6 +226,11 @@ class AvailabilityClient:
             url = 'https://' + domain + '/v0/postings/' + board + '/' + jid + '?mode=json'
         elif provider == 'smartrecruiters':
             url = 'https://api.smartrecruiters.com/v1/companies/' + board + '/postings/' + jid
+        elif provider == 'spglobal_careers':
+            # The current official board uses the Workday requisition number
+            # without the posting suffix. Its detail page exposes job status.
+            requisition = jid.split('-', 1)[0]
+            url = f'https://{SPGLOBAL_CAREERS_HOST}/jobs/{requisition}?lang=en-us'
         elif any(part in (urlsplit(url).hostname or '') for part in ('linkedin.com', 'indeed.com')):
             return Observation('unknown', 'aggregator_link_needs_original_career_url')
         response = self.get(url)
@@ -199,6 +238,14 @@ class AvailabilityClient:
             if STOP.is_set() or time.monotonic() >= self.deadline:
                 return Observation('deferred', 'time_budget')
             return Observation('unknown', 'network_limit_or_time_budget')
+        if provider == 'deloitte_usi' and deloitte_usi_error_url(response.url):
+            if response.status_code in (200, 403, 404) and deloitte_usi_missing(response):
+                return Observation('closed', 'deloitte_usi_detail_redirected_to_page_not_found', True)
+            return Observation('unknown', 'deloitte_usi_error_unconfirmed')
+        if provider == 'spglobal_careers' and response.status_code == 404:
+            if spglobal_missing(response, url):
+                return Observation('closed', 'spglobal_careers_requisition_no_longer_available', True)
+            return Observation('unknown', 'spglobal_requisition_absence_unconfirmed')
         if response.status_code in (401, 403, 429) or response.status_code >= 500:
             return Observation('unknown', 'blocked_rate_limited_or_server_error')
         body = response.text
@@ -215,6 +262,12 @@ class AvailabilityClient:
         except ValueError:
             pass
         soup = BeautifulSoup(body, 'html.parser')
+        if provider == 'deloitte_usi' and availability_url(response.url) == availability_url(url):
+            for link in soup.select('a[href*="jobId="]'):
+                apply = urlsplit(urljoin(url, link['href']))
+                if (apply.hostname == DELOITTE_USI_HOST and apply.path == '/en_US/careersUSI/Login'
+                        and parse_qs(apply.query).get('jobId') == [jid]):
+                    return Observation('active', 'deloitte_usi_matching_application_link', True)
         # A closed-job message in the main heading is evidence; a matching phrase
         # somewhere in an unrelated footer/other vacancy is not.
         headings = ' '.join(node.get_text(' ', strip=True) for node in soup.select('title, h1, main > h2, [data-automation-id="jobPostingNotFoundError"]'))
@@ -222,6 +275,8 @@ class AvailabilityClient:
             return Observation('closed', 'explicit_closed_job_heading')
         # Only recognize an active generic page when it contains a matching
         # JobPosting. An HTTP 200 SPA shell or redirect stays unknown.
+        posting_url = url if provider == 'spglobal_careers' else (job.get('url') or job.get('apply_url') or '')
+        expected = availability_url(posting_url)
         for node in soup.find_all('script', type='application/ld+json'):
             try:
                 data = json.loads(node.string or node.get_text())
@@ -236,7 +291,7 @@ class AvailabilityClient:
                 types = item.get('@type', [])
                 if 'JobPosting' not in (types if isinstance(types, list) else [types]):
                     continue
-                if canonical_url(item.get('url') or '') != canonical_url(job.get('url') or job.get('apply_url') or ''):
+                if availability_url(item.get('url') or '') != expected:
                     continue
                 valid = item.get('validThrough')
                 if valid:
@@ -284,7 +339,7 @@ def prune_closed(store, manifest, root):
     return retired
 
 
-def run(root='.', companies=None, max_seconds=19500, workers=8, limit=None, force=False, client=None):
+def run(root='.', companies=None, max_seconds=19500, workers=8, limit=None, force=False, client=None, job_urls=None):
     root = Path(root)
     STOP.clear()
     now = datetime.now(timezone.utc)
@@ -298,9 +353,16 @@ def run(root='.', companies=None, max_seconds=19500, workers=8, limit=None, forc
     # posting to be collected again once the official source confirms it.
     for key, record in manifest['entries'].items():
         records.setdefault(key, record)
+    all_keys = set(records)
     wanted = {canonical_company(company).casefold() for company in companies or []}
     if wanted:
         records = {key: value for key, value in records.items() if canonical_company(value['company']).casefold() in wanted}
+    if job_urls:
+        urls = {availability_url(url) for url in job_urls if public_url(url)}
+        records = {key: record for key, record in records.items()
+                   if availability_url(record.get('url', '')) in urls}
+        if not records:
+            raise ValueError('The supplied URLs did not match any saved company job or retained ID.')
     checks = state.setdefault('checks', {})
     candidates = [(key, record) for key, record in records.items()
                   if force or checks.get(key, {}).get('checked_day') != today]
@@ -395,7 +457,7 @@ def run(root='.', companies=None, max_seconds=19500, workers=8, limit=None, forc
         # Remove obsolete check receipts, never the retained ID ledger itself.
         cutoff = (now-timedelta(days=8)).isoformat()
         state['checks'] = {key: value for key, value in checks.items()
-                           if key in records or value.get('checked_at', '') >= cutoff}
+                           if key in all_keys or value.get('checked_at', '') >= cutoff}
         report['status'] = 'completed' if sum(counts.values()) >= total_due else 'checkpointed'
         save()
     return report
@@ -405,6 +467,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', default='.')
     parser.add_argument('--companies', default='')
+    parser.add_argument('--job-urls', default='', help='Check only these saved URLs, one per line')
     parser.add_argument('--max-seconds', type=int, default=19500)
     parser.add_argument('--workers', type=int, default=8)
     parser.add_argument('--limit', type=int)
@@ -412,8 +475,11 @@ def main():
     args = parser.parse_args()
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, lambda *_: STOP.set())
+    job_urls = [line.strip() for line in args.job_urls.splitlines() if line.strip()]
+    if args.job_urls and not job_urls:
+        parser.error('--job-urls needs at least one saved job URL')
     report = run(args.root, args.companies.split(',') if args.companies else None,
-                 args.max_seconds, args.workers, args.limit, args.force)
+                 args.max_seconds, args.workers, args.limit, args.force, job_urls=job_urls)
     print(json.dumps(report, ensure_ascii=True), flush=True)
     output = os.environ.get('GITHUB_OUTPUT')
     if output:

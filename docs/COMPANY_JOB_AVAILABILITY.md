@@ -1,6 +1,6 @@
 # Company job availability and identity
 
-The **Daily Company Job Availability** workflow is scheduled at **03:45 IST**. GitHub may delay scheduled runs. A manual run can select employers or check all saved company jobs and retained history, including listings already hidden by the 30-day rule.
+The **Daily Company Job Availability** workflow is scheduled at **03:45 IST**. GitHub may delay scheduled runs. A manual run can select employers or check all saved company jobs and retained history, including listings already hidden by the 30-day rule. To recheck specific saved listings on the same day, enter their URLs one per line in the **job_urls** input.
 
 ## Identity and age
 
@@ -15,6 +15,7 @@ The **Daily Company Job Availability** workflow is scheduled at **03:45 IST**. G
 | Result | Action |
 | --- | --- |
 | Greenhouse ID is absent from a validated, complete, unfiltered official list **and** its job API says `404: Job not found` | Remove the listing and retained ID immediately |
+| A Deloitte USI detail URL redirects to Deloitte's own “Page not found” screen, or S&P Global's current careers page identifies the matching requisition as unavailable | Remove the listing and retained ID immediately |
 | A specific job endpoint returns 404/410 or its main heading explicitly says that job is closed | Confirm on two distinct checking dates before removal; same-day reruns do not count twice |
 | Matching official API record or matching JobPosting structured data | Keep the ID; do not republish an already expired listing |
 | Redirect, HTTP 200 shell, timeout, 401/403/429/5xx, malformed/partial board, challenge, or undecidable page | Keep the listing and ID; report an unknown result |
@@ -22,7 +23,7 @@ The **Daily Company Job Availability** workflow is scheduled at **03:45 IST**. G
 
 Every employer is covered by the daily inventory. A site that hides its status behind JavaScript or a block can remain **unknown** until a reliable reader is available. Unknown does not mean active, closed, or successfully verified. The checker does not use AI or save descriptions.
 
-Greenhouse lists are cached once per board per run. Other links use specific job endpoints with up to eight workers and two simultaneous requests per host. Rate-limited/blocked hosts are paused for the rest of that run.
+Greenhouse lists are cached once per board per run. The S&P Global checker looks up requisition numbers from legacy Workday links on the company's current careers site. Query variants of the same posting share closure evidence. Other links use specific job endpoints with up to eight workers and two simultaneous requests per host. Rate-limited or blocked hosts are paused for the rest of that run.
 
 ## Persistence and publication
 

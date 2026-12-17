@@ -12,6 +12,15 @@ from scripts.company_job_store import CompanyJobStore, identity, india_today
 from scripts.company_ai import atomic_json, load_json
 
 URL = 'https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4761165005'
+DELOITTE_BASE = 'https://usijobs.deloitte.com/en_US/careersUSI'
+DELOITTE_JOB = DELOITTE_BASE + '/JobDetail/Payroll-Hyderabad/376700'
+DELOITTE_ERROR = DELOITTE_BASE + '/Error'
+DELOITTE_NOT_FOUND = '<title>Error | Deloitte | India Offices of the US</title><p>Page not found</p>'
+SPGLOBAL_WORKDAY = ('https://spgi.wd5.myworkdayjobs.com/en-US/SPGI_Careers/job/Gurugram-Haryana/'
+                    'Associate--Corporate-Actions_333095-2')
+SPGLOBAL_CURRENT = 'https://careers.spglobal.com/jobs/333095?lang=en-us'
+SPGLOBAL_NOT_FOUND = ('<title>S&amp;P Global Apply</title>'
+                     '<p>It looks like this job may be no longer available or does not exist.</p>')
 
 
 def job(jid='4761165005', url=URL, age=0):
@@ -19,9 +28,10 @@ def job(jid='4761165005', url=URL, age=0):
             'apply_url': url, 'first_seen': (india_today()-timedelta(days=age)).isoformat()}
 
 
-def response(status=200, data=None, body=''):
-    result = Mock(status_code=status, text=body)
+def response(status=200, data=None, body='', url=''):
+    result = Mock(status_code=status, text=body, url=url)
     result.json.return_value = data
+    result.iter_content.return_value = iter([body.encode('utf-8')])
     return result
 
 
@@ -32,6 +42,56 @@ def closure(row):
 
 
 class ReaderTests(unittest.TestCase):
+    def test_deloitte_branded_403_after_detail_redirect_does_not_pause_live_jobs(self):
+        redirect = response(302, url=DELOITTE_JOB)
+        redirect.headers = {'Location': DELOITTE_ERROR}
+        missing = response(403, body=DELOITTE_NOT_FOUND, url=DELOITTE_ERROR)
+        active_url = DELOITTE_BASE + '/JobDetail/Consultant/378629'
+        active = response(body='<a href="/en_US/careersUSI/Login?jobId=378629">Apply Now</a>', url=active_url)
+        client = AvailabilityClient()
+        client.local.session = Mock()
+        client.local.session.get.side_effect = [redirect, missing, active]
+        self.assertEqual(client.check(job('', DELOITTE_JOB)),
+                         Observation('closed', 'deloitte_usi_detail_redirected_to_page_not_found', True))
+        self.assertEqual(client.check(job('', active_url)),
+                         Observation('active', 'deloitte_usi_matching_application_link', True))
+        self.assertEqual([call.args[0] for call in client.local.session.get.call_args_list],
+                         [DELOITTE_JOB, DELOITTE_ERROR, active_url])
+
+    def test_deloitte_does_not_remove_unbranded_error_or_rate_limited_page(self):
+        client = AvailabilityClient()
+        for result in (response(404, body='<p>Page not found</p>', url=DELOITTE_ERROR),
+                       response(429, body=DELOITTE_NOT_FOUND, url=DELOITTE_ERROR),
+                       response(403, body=DELOITTE_NOT_FOUND, url='https://other.example.test/Error')):
+            client.get = Mock(return_value=result)
+            self.assertEqual(client.check(job('', DELOITTE_JOB)).status, 'unknown')
+
+    def test_spglobal_uses_current_official_requisition_for_legacy_workday_url(self):
+        client = AvailabilityClient()
+        client.get = Mock(return_value=response(404, body=SPGLOBAL_NOT_FOUND, url=SPGLOBAL_CURRENT))
+        self.assertEqual(client.check(job('', SPGLOBAL_WORKDAY + '?q=India')),
+                         Observation('closed', 'spglobal_careers_requisition_no_longer_available', True))
+        client.get.assert_called_once_with(SPGLOBAL_CURRENT)
+        active_url = SPGLOBAL_CURRENT.replace('333095', '332156')
+        active_old_url = SPGLOBAL_WORKDAY.replace('333095', '332156')
+        client.get = Mock(return_value=response(body='<script type="application/ld+json">'
+                                                + json.dumps({'@type': 'JobPosting', 'url': active_url}) + '</script>',
+                                                url=active_url))
+        self.assertEqual(client.check(job('', active_old_url)).status, 'active')
+        client.get.assert_called_once_with(active_url)
+
+    def test_spglobal_requires_specific_official_not_found_confirmation(self):
+        client = AvailabilityClient()
+        for result in (response(404, body='<h1>Not found</h1>', url=SPGLOBAL_CURRENT),
+                       response(403, body=SPGLOBAL_NOT_FOUND, url=SPGLOBAL_CURRENT),
+                       response(404, body=SPGLOBAL_NOT_FOUND, url=SPGLOBAL_CURRENT.replace('333095', '2'))):
+            client.get = Mock(return_value=result)
+            self.assertEqual(client.check(job('', SPGLOBAL_WORKDAY)).status, 'unknown')
+        other_board = SPGLOBAL_WORKDAY.replace('SPGI_Careers', 'other_board')
+        client.get = Mock(return_value=response(body='<h1>Search jobs</h1>', url=other_board))
+        self.assertEqual(client.check(job('', other_board)).status, 'unknown')
+        client.get.assert_called_once_with(other_board)
+
     def test_greenhouse_redirect_case_uses_full_board_and_specific_api(self):
         client = AvailabilityClient()
         client.get = Mock(side_effect=[response(data={'jobs': [{'id': 7}], 'meta': {'total': 1}}),
@@ -96,6 +156,35 @@ class LifecycleTests(unittest.TestCase):
     def seed(self, root, rows):
         atomic_json(root/'workday_scraper/big_company_jobs.json', rows)
         atomic_json(root/'data/big_company_jobs.json', rows)
+
+    def test_targeted_recheck_retires_both_spglobal_link_variants_and_deloitte(self):
+        deloitte = {**job('', DELOITTE_JOB), 'company': 'Deloitte'}
+        spglobal = {**job('', SPGLOBAL_WORKDAY), 'company': 'S&P Global'}
+        spglobal_search = {**spglobal, 'apply_url': SPGLOBAL_WORKDAY + '?q=India'}
+        sibling = {**spglobal, 'apply_url': SPGLOBAL_WORKDAY.replace('333095-2', '333095-1'),
+                   'job_id': '333095'}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.seed(root, [deloitte, spglobal, spglobal_search, sibling])
+            atomic_json(root/'seen_job_ids.json', {'Deloitte': ['376700', 'keep'],
+                                                  'S&P Global': [SPGLOBAL_WORKDAY, '333095-2', '333095', 'keep']})
+            client = AvailabilityClient()
+            replies = {DELOITTE_JOB: response(403, body=DELOITTE_NOT_FOUND, url=DELOITTE_ERROR),
+                       SPGLOBAL_CURRENT: response(404, body=SPGLOBAL_NOT_FOUND, url=SPGLOBAL_CURRENT)}
+            client.get = Mock(side_effect=replies.__getitem__)
+            report = run(root, max_seconds=20, client=client, force=True,
+                         job_urls=[DELOITTE_JOB, SPGLOBAL_WORKDAY + '?q=India'])
+            self.assertEqual(report['results'], {'closed': 3})
+            self.assertEqual(report['closed_jobs_removed'], 3)
+            self.assertEqual(report['retired_history_ids'], 3)
+            for name in ('data/big_company_jobs.json', 'workday_scraper/big_company_jobs.json'):
+                self.assertEqual([row['apply_url'] for row in load_json(root/name, [])], [sibling['apply_url']])
+            self.assertEqual(load_json(root/'seen_job_ids.json', {}),
+                             {'Deloitte': ['keep'], 'S&P Global': ['333095', 'keep']})
+            store = CompanyJobStore(root)
+            self.assertEqual(store.upsert({**spglobal, 'apply_url': SPGLOBAL_WORKDAY + '?q=Gurgaon'}), 'closed')
+            self.assertEqual([row['url'] for row in store.history('S&P Global')['entries'].values()],
+                             [sibling['apply_url']])
 
     def test_verified_closure_removes_both_catalogs_history_and_legacy_id(self):
         with tempfile.TemporaryDirectory() as temp:

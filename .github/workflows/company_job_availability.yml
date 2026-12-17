@@ -8,6 +8,10 @@ on:
         description: Optional comma-separated employers; empty checks all retained IDs
         type: string
         default: ''
+      job_urls:
+        description: Optional saved job URLs, one per line, for an immediate recheck
+        type: string
+        default: ''
       continuation:
         description: Continuation counter; leave at zero for a fresh dispatch
         type: string
@@ -45,7 +49,15 @@ jobs:
         id: check
         env:
           COMPANIES: ${{ inputs.companies }}
-        run: python -m scripts.company_availability --companies "$COMPANIES" --max-seconds 19500
+          JOB_URLS: ${{ inputs.job_urls }}
+          CONTINUATION: ${{ inputs.continuation || '0' }}
+        shell: bash
+        run: |
+          args=()
+          if [[ -n "$JOB_URLS" && "$CONTINUATION" == '0' ]]; then
+            args+=(--force)
+          fi
+          python -m scripts.company_availability --companies "$COMPANIES" --job-urls "$JOB_URLS" --max-seconds 19500 "${args[@]}"
         timeout-minutes: 330
       - name: Publish verified cleanup and checkpoint
         if: always()
@@ -88,6 +100,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COMPANIES: ${{ inputs.companies }}
+          JOB_URLS: ${{ inputs.job_urls }}
           CONTINUATION: ${{ inputs.continuation || '0' }}
         run: |
           python - <<'PY'
@@ -96,6 +109,7 @@ jobs:
           if count < 2:
               subprocess.run(['gh', 'workflow', 'run', 'company_job_availability.yml', '--ref', 'main',
                               '--field', 'companies='+os.environ.get('COMPANIES',''),
+                              '--field', 'job_urls='+os.environ.get('JOB_URLS',''),
                               '--field', 'continuation='+str(count+1)], check=True)
           else:
               print('Saved pending checks; the next daily run resumes oldest unchecked IDs first.')
