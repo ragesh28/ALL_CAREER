@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1420796,
+  "total_jobs": 1420827,
   "sources": {
     "naukri": 409735,
     "linkedin": 368375,
@@ -40,8 +40,8 @@
     "talentcom": 11,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2440,
-    "telegram_post": 1032,
+    "telegram_message": 2461,
+    "telegram_post": 1042,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -294,17 +294,17 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 296758,
+    "bangalore": 296762,
     "mumbai": 182700,
-    "delhi": 151525,
-    "chennai": 151073,
-    "hyderabad": 138996,
+    "delhi": 151526,
+    "chennai": 151076,
+    "hyderabad": 139001,
     "pune": 117071,
     "noida": 68303,
     "ahmedabad": 53832,
     "kolkata": 49579,
-    "all_india": 23566,
-    "coimbatore": 29436,
+    "all_india": 23579,
+    "coimbatore": 29438,
     "kochi": 22084,
     "remote": 13036,
     "jaipur": 11563,
@@ -339,7 +339,7 @@
     "gandhinagar": 308,
     "post_all_india": 173,
     "tn": 236,
-    "bhubaneswar": 280,
+    "bhubaneswar": 281,
     "ts": 222,
     "lucknow": 404,
     "surat": 564,
@@ -354,7 +354,7 @@
     "visakhapatnam": 213,
     "tiruppur": 112,
     "west_bengal": 1698,
-    "guwahati": 195,
+    "guwahati": 196,
     "thrissur": 143,
     "goregaon": 105,
     "guindy": 84,
@@ -389,7 +389,7 @@
     "pollachi": 67,
     "kurla": 52,
     "tcs_ion_centres": 1,
-    "pan_india": 63,
+    "pan_india": 64,
     "chennanahalli_magadi_road": 1,
     "chennanahalli": 1,
     "shivamogga": 7,
@@ -1675,5 +1675,5 @@
     "padampura": 1,
     "shukhapur_gaon": 1
   },
-  "generated_at": "2026-12-17T14:33:43.392889"
+  "generated_at": "2026-12-17T16:16:11.920599"
 }

@@ -1,0 +1,52 @@
+{
+  "workflow_run_number": "1167",
+  "workflow_run_id": "50093806944",
+  "timestamp": "2026-12-17T16:15:19.047246",
+  "runtime_minutes": 12.77,
+  "messages_processed": 61,
+  "new_jobs_stored": 41,
+  "skipped_jobs_count": 9,
+  "failed_extractions_count": 2,
+  "image_messages_processed": 16,
+  "text_messages_processed": 45,
+  "stored_locations": {
+    "Unknown": 17,
+    "Hyderabad, Pune, Noida, Coimbatore, Kolkata, Chennai, Bengaluru, Kochi": 1,
+    "Bangalore, Ahmedabad, Mumbai, Jaipur, Chennai, Pune, Delhi & Noida": 1,
+    "Remote": 1,
+    "Hyderabad, Mumbai, Gurugram, Chennai, Jaipur, Agra, Amritsar, Dehradun, Pune, Ahmedabad, Bengaluru, Coimbatore, Kochi, Noida": 1,
+    "Pune, New Delhi, Jaipur, Hyderabad, Nanded, Chennai, Muddebihal, Tiruvannamalai, Bengaluru, Mumbai": 1,
+    "Pan India": 1,
+    "Bengaluru / Kochi": 1,
+    "Bangalore, India": 1,
+    "Hyderabad, India": 3,
+    "Hyderabad, INDIA": 1,
+    "PAN India": 1,
+    "Chennai": 2,
+    "Bhubaneswar, Odisha": 1,
+    "Hyderabad, Telangana": 1,
+    "Mumbai": 1,
+    "Gurugram, Haryana": 1,
+    "Bangalore": 2,
+    "Bengaluru": 1,
+    "Guwahati": 1,
+    "Hyderabad": 1
+  },
+  "stored_walkins": 3,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "freshershunt",
+      "msg_id": 31707,
+      "text": "🔖FREE PLACEMENT PREPARATION MASTERCLASS!\n\nPreparing for TCS NQT, Wipro NLTH & Walk-in Interviews? Learn expert tricks to crack Aptitude, Advanced Coding & Interviews from IT Experts💻\n\n🎯 Decode exam patterns | ⚡ Aptitude shortcuts | 👨‍💻 Crack coding rounds | 🏆 90-Day AI-Ready Career Roadmap\n\n📅 Date: 19 Dec 2026\n⏰ Time: 5PM-7PM\n\n🔥 REGISTER NOW –\nhttps://rebrand.ly/9702c8\n\nRESERVE YOUR FREE SEAT!\n⚠️ Limited Seats Available!\ntcs\nTATA\nCONSULTANCY\nwipro\nWalk-In\nLIMITED\nSERVICES\nInterviews\nSEATS!\nFREE PLACEMENT\nPLACEMENT\nPREPARATION\nAptitude\nMASTERCLASS!\nCoding\nInterview\nDREAM\nJOB\nPreparing for TCS NQT, Wipro NLTH &\nWalk-in Interviews? Learn expert tricks to crack\nAptitude, Advanced Coding & Interviews.\nDecode\nAptitude\nCrack Coding\n90-Day Al-Ready\nExam Patterns\nShortcuts\nRounds\nCareer Roadmap",
+      "timestamp": "2026-12-17T13:35:28+00:00"
+    },
+    {
+      "type": "failed_extraction",
+      "channel": "fresher_offcampus_drives",
+      "msg_id": 6356,
+      "text": "🔖FREE PLACEMENT PREPARATION MASTERCLASS!\n\nPreparing for TCS NQT, Wipro NLTH & Walk-in Interviews? Learn expert tricks to crack Aptitude, Advanced Coding & Interviews from IT Experts💻\n\n🎯 Decode exam patterns | ⚡️ Aptitude shortcuts | 👨‍💻 Crack coding rounds | 🏆 90-Day AI-Ready Career Roadmap\n\n📅 Date: 19 Dec 2026\n⏰ Time: 5PM-7PM\n\n🔥 REGISTER NOW –\nhttps://rebrand.ly/5ce2c12\n\nRESERVE YOUR FREE SEAT!\n⚠️ Limited Seats Available!",
+      "timestamp": "2026-12-17T13:48:24+00:00"
+    }
+  ]
+}
