@@ -1,41 +1,41 @@
 {
-  "run_id": "50012043571",
-  "updated_at": "2026-12-17T14:32:59.717947",
+  "run_id": "50077099655",
+  "updated_at": "2026-12-17T16:53:37.601197",
   "portals": {
     "apna": {
-      "scraped_total": 8697,
-      "new_stored_total": 328,
-      "requests_total": 786,
+      "scraped_total": 3393,
+      "new_stored_total": 64,
+      "requests_total": 321,
       "last_probe": {
-        "requests": 2,
-        "scraped": 3,
+        "requests": 3,
+        "scraped": 34,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/seo-specialist-jobs-in-mumbai"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 386,
+      "requests_total": 146,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/seo-specialist-jobs-in-mumbai/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 386,
+      "requests_total": 146,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/seo-specialist-jobs-in-mumbai"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
