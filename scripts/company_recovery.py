@@ -54,6 +54,11 @@ def posting_url(url):
         return False
     if not path or path in ("careers", "jobs", "careers/search", "job-search", "search-results", "jobs/india"):
         return False
+    # Workday's *site name* can be Search (3M). A real /Search/job/... detail
+    # route must not be rejected by the generic search-navigation rule below.
+    if (parsed.hostname or '').endswith('.myworkdayjobs.com') and re.fullmatch(
+            r'(?:[a-z]{2}[-_][a-z]{2}/)?[^/]+/job/[^/]+/[^/]+', path):
+        return True
     if re.search(r"(?:^|/)(?:search|searchjobs|jobsearch|job-search|search-jobs|search-results|life-at[^/]*|culture|benefits|teams|saved-jobs)(?:/|$)", path):
         return False
     if parsed.hostname in ('www.deshawindia.com','deshawindia.com') and re.fullmatch(r'careers/[a-z0-9-]+-\d+',path):
@@ -193,12 +198,19 @@ def records_from_json(payload, source_url):
                 location = next((location_text(details_record.get(key)) for key in ("location", "job_location", "JobLocation", "primaryLocation", "locationsText", "locations", "jobLocation", "PrimaryLocation", "displayLocation", "City", "city", "post_location_name", "jobLocationShort", "sfstd_jobLocation_obj", "address") if location_text(details_record.get(key))), "")
                 if not location and '/wday/cxs/' in parsed.path:
                     location = next((text(value) for value in row.get('bulletFields',[]) if confirmed_india_location(text(value))), '')
+                if parsed.hostname == '3m.wd1.myworkdayjobs.com' and str(row.get('externalPath', '')).startswith('/job/IN-'):
+                    location = ', '.join(filter(None, ['India', re.sub(r'^IN\s*,\s*', '', location)]))
                 country = row.get("Country") or row.get("Country1") or row.get("country") or row.get("countryName")
                 if country and not isinstance(country, (list, dict)) and text(country) not in location:
                     location = ", ".join(filter(None, [location, text(row.get("State")), text(country)]))
                 if not location and isinstance(row.get("categories"), dict):
                     location = scalar(row["categories"].get("location"))
                 job = {"title": title, "apply_url": absolute, "location": location, **details_from_record(details_record)}
+                if '/wday/cxs/' in parsed.path and row.get('externalPath'):
+                    candidate = next((str(value) for value in row.get('bulletFields', [])
+                                      if re.fullmatch(r'[A-Za-z0-9_-]*\d[A-Za-z0-9_-]*', str(value))), '')
+                    if candidate:
+                        job['job_id'] = candidate
                 if identifier and 'recruitingCEJobRequisition' in parsed.path:
                     job['job_id'] = identifier
                 if row.get("Job_Description"):
