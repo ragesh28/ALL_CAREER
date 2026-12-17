@@ -16,6 +16,18 @@ def job(n):return {'title':'Engineer','company':'Example','location':'Chennai','
 
 
 class MergeTests(unittest.TestCase):
+    def test_availability_report_keeps_counts_from_one_scan(self):
+        path = 'data/company_scraper2/availability/latest.json'
+        base = {'workflow_run_id': 'previous', 'checked': 300, 'results': {'closed': 3, 'unknown': 290, 'active': 7},
+                'updated_at': '2026-12-16T09:00:00+00:00'}
+        scheduled = {'workflow_run_id': 'scheduled', 'checked': 300,
+                     'results': {'closed': 5, 'unknown': 285, 'active': 10},
+                     'updated_at': '2026-12-17T02:57:08+00:00'}
+        recheck = {'workflow_run_id': 'recheck', 'checked': 3, 'results': {'closed': 3},
+                   'updated_at': '2026-12-17T02:57:30+00:00'}
+        self.assertEqual(merge_json(base, recheck, scheduled, path), recheck)
+        self.assertEqual(merge_json(base, scheduled, recheck, path), recheck)
+
     def test_ai_counts_do_not_subtract_yesterdays_base_from_todays_probes(self):
         old={'date':'2026-11-30','accounts':{'p':{'calls':100,'probe_calls':90}}}
         ours={'date':'2026-12-01','accounts':{'p':{'calls':2,'probe_calls':2}}}

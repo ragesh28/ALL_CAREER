@@ -77,6 +77,9 @@ def merge_json(base, ours, theirs, path=''):
         return MISSING if theirs==base else theirs
     if theirs is MISSING or theirs==base:return without_descriptions(ours)
     if ours==base:return without_descriptions(theirs)
+    if path == 'data/company_scraper2/availability/latest.json' and isinstance(ours, dict) and isinstance(theirs, dict):
+        # Counts and the run ID describe one scan, including a recheck of only a few links.
+        return without_descriptions(max((ours, theirs), key=lambda report: report.get('updated_at') or ''))
     if path.startswith('data/company_scraper2/experience/') and path.endswith('.json') and isinstance(ours,dict) and isinstance(theirs,dict):
         # A slower runner's pending/failure state cannot erase a verified result.
         success = [row for row in (ours,theirs) if row.get('status') in ('mentioned','not_mentioned')]
