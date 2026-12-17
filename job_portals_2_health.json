@@ -1,41 +1,41 @@
 {
-  "run_id": "49912681677",
-  "updated_at": "2026-12-17T00:18:18.399805",
+  "run_id": "49961650730",
+  "updated_at": "2026-12-17T08:36:52.360006",
   "portals": {
     "apna": {
-      "scraped_total": 3505,
-      "new_stored_total": 112,
-      "requests_total": 348,
+      "scraped_total": 6387,
+      "new_stored_total": 131,
+      "requests_total": 788,
       "last_probe": {
-        "requests": 3,
-        "scraped": 32,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-kolkata"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 158,
+      "requests_total": 413,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/nlp-engineer-jobs-in-kolkata/"
       }
     },
     "freshersworld": {
-      "scraped_total": 3143,
-      "new_stored_total": 24,
-      "requests_total": 329,
+      "scraped_total": 0,
+      "new_stored_total": 0,
+      "requests_total": 413,
       "last_probe": {
-        "requests": 2,
-        "scraped": 19,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "blocked",
+        "http_status": 403,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-kolkata"
       }
     }
   }
