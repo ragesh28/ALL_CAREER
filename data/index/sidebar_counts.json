@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1419646,
+  "total_jobs": 1419685,
   "sources": {
     "naukri": 409735,
     "linkedin": 368375,
@@ -40,8 +40,8 @@
     "talentcom": 11,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2410,
-    "telegram_post": 1023,
+    "telegram_message": 2440,
+    "telegram_post": 1032,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -294,19 +294,19 @@
     "safran": 1
   },
   "locations": {
-    "bangalore": 296474,
-    "mumbai": 182560,
-    "delhi": 151410,
-    "chennai": 150994,
+    "bangalore": 296480,
+    "mumbai": 182561,
+    "delhi": 151412,
+    "chennai": 150999,
     "hyderabad": 138875,
-    "pune": 116979,
+    "pune": 116981,
     "noida": 68244,
     "ahmedabad": 53787,
     "kolkata": 49538,
-    "all_india": 23550,
-    "coimbatore": 29410,
+    "all_india": 23566,
+    "coimbatore": 29412,
     "kochi": 22078,
-    "remote": 13034,
+    "remote": 13036,
     "jaipur": 11536,
     "maharashtra": 16160,
     "indore": 7277,
@@ -473,7 +473,7 @@
     "kothur_formulation_division": 1,
     "vapi": 12,
     "eu": 4,
-    "across_india": 31,
+    "across_india": 32,
     "trichy": 104,
     "perundurai": 2,
     "jhajjar": 4,
@@ -552,7 +552,7 @@
     "hisar": 2,
     "panaji": 10,
     "mira_bhayandar": 35,
-    "work_from_home": 239,
+    "work_from_home": 240,
     "punjab": 4,
     "ahemdabad": 2,
     "ambernath": 1,
@@ -1670,7 +1670,8 @@
     "kalal_kheria": 1,
     "sarvodaya_nagar": 1,
     "vietnam": 1,
-    "software_developer": 1
+    "software_developer": 1,
+    "airoli": 1
   },
-  "generated_at": "2026-12-17T08:38:00.098395"
+  "generated_at": "2026-12-17T08:52:22.070615"
 }

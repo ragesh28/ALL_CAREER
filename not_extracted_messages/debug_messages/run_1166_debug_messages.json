@@ -1,0 +1,65 @@
+{
+  "workflow_run_number": "1166",
+  "workflow_run_id": "50011274765",
+  "timestamp": "2026-12-17T08:51:39.540559",
+  "runtime_minutes": 8.27,
+  "messages_processed": 64,
+  "new_jobs_stored": 48,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 3,
+  "image_messages_processed": 18,
+  "text_messages_processed": 46,
+  "stored_locations": {
+    "Unknown": 16,
+    "Remote": 3,
+    "Bengaluru, Mysuru, Chennai, Coimbatore, Kochi, Hyderabad, Visakhapatnam, Pune, Mumbai, Jaipur, Kolkata": 1,
+    "Bangalore, Hyderabad, Chennai, Mumbai, Gurugram": 1,
+    "Gurugram, Ahmedabad, Chennai, Coimbatore, Hyderabad, Kochi, Kolkata, Mumbai, New Delhi, Pune, Bengaluru & Telangana": 1,
+    "Pune": 1,
+    "Remote, India": 1,
+    "Bengaluru, India": 1,
+    "Bangalore/Chennai/Mumbai, India": 1,
+    "Across India": 1,
+    "Gurugram, Haryana": 1,
+    "Pune, Maharashtra": 1,
+    "Chennai, Tamil Nadu": 1,
+    "New Delhi": 1,
+    "Bangalore, Karnataka": 1,
+    "Bengaluru": 2,
+    "Mumbai": 2,
+    "Bengaluru, Karnataka": 2,
+    "Work From Home": 1,
+    "Chennai": 1,
+    "Bangalore": 1,
+    "Bangalore / Hyderabad / Chennai / Pune / Delhi": 1,
+    "Hyderabad": 1,
+    "India": 2,
+    "Airoli, India": 1,
+    "Remote (Across India)": 1,
+    "Bangalore, India": 1
+  },
+  "stored_walkins": 5,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "kickcharm",
+      "msg_id": 45092,
+      "text": "𝗙𝗿𝗲𝗲 𝗗𝗲𝘃𝗼𝗽𝘀 𝗪𝗼𝗿𝗸𝘀𝗵𝗼𝗽 𝗯𝘆 𝗜𝗻𝗱𝘂𝘀𝘁𝗿𝘆 𝗘𝘅𝗽𝗲𝗿𝘁𝘀 ⚙️📊\n\nLearn DevOps, AIOps & MLOps with AI🤳🏼💻\n\nLearn from IT Experts \n\n🔖 Eligibility :-  Freshers • Graduates • Working Professionals\n\n📅 Date: 17th Dec 2026 • 7:00 PM • Online \n\n🔗 𝗥𝗲𝗴𝗶𝘀𝘁𝗲𝗿 𝗙𝗼𝗿 𝗙𝗥𝗘𝗘👇 : \nhttps://rebrand.ly/51bc43\n\n🤳🏼Share this opportunity with your friends.",
+      "timestamp": "2026-12-17T05:25:04+00:00"
+    },
+    {
+      "type": "failed_extraction",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8568,
+      "text": "system design thread 🧵 viral on X\n\nhttps://x.com/imarun_chauhan/status/2133395631872041164?s=19",
+      "timestamp": "2026-12-17T05:56:34+00:00"
+    },
+    {
+      "type": "failed_extraction",
+      "channel": "goyalarsh",
+      "msg_id": 6473,
+      "text": "This is what you should not miss! \n\nhttps://www.linkedin.com/feed/update/urn:li:activity:7539192326401716224/",
+      "timestamp": "2026-12-17T05:04:20+00:00"
+    }
+  ]
+}
