@@ -1,41 +1,41 @@
 {
-  "run_id": "50077099655",
-  "updated_at": "2026-12-17T16:53:37.601197",
+  "run_id": "50203109015",
+  "updated_at": "2026-12-18T07:35:26.877587",
   "portals": {
     "apna": {
-      "scraped_total": 3393,
-      "new_stored_total": 64,
-      "requests_total": 321,
+      "scraped_total": 6462,
+      "new_stored_total": 122,
+      "requests_total": 783,
       "last_probe": {
-        "requests": 3,
-        "scraped": 34,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-indore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 146,
+      "requests_total": 403,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-indore/"
       }
     },
     "freshersworld": {
-      "scraped_total": 0,
-      "new_stored_total": 0,
-      "requests_total": 146,
+      "scraped_total": 8423,
+      "new_stored_total": 43,
+      "requests_total": 857,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "blocked",
-        "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "requests": 2,
+        "scraped": 19,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-indore"
       }
     }
   }
