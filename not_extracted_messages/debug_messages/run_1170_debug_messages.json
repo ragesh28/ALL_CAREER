@@ -1,0 +1,41 @@
+{
+  "workflow_run_number": "1170",
+  "workflow_run_id": "50242233059",
+  "timestamp": "2026-12-18T06:57:03.902550",
+  "runtime_minutes": 4.52,
+  "messages_processed": 42,
+  "new_jobs_stored": 28,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 15,
+  "text_messages_processed": 27,
+  "stored_locations": {
+    "Unknown": 8,
+    "Pan India": 1,
+    "Gurgaon, Chennai, Bengaluru, Mumbai": 1,
+    "Bengaluru": 1,
+    "Chennai / Hyderabad": 1,
+    "PAN India": 1,
+    "Across India": 1,
+    "Remote": 2,
+    "Remote (Hybrid)": 1,
+    "Mumbai": 2,
+    "Bangalore": 3,
+    "Chennai, Tamil Nadu": 1,
+    "Visakhapatnam (Paravada) and Atchutapuram": 1,
+    "Chennai": 1,
+    "Kolkata": 1,
+    "Madurai, Tamil Nadu": 1,
+    "Hyderabad, India": 1
+  },
+  "stored_walkins": 5,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "kickcharm",
+      "msg_id": 45116,
+      "text": "🔖FREE PLACEMENT PREPARATION MASTERCLASS!\n\nPreparing for TCS NQT, Wipro NLTH & Walk-in Interviews? Learn expert tricks to crack Aptitude, Advanced Coding & Interviews from IT Experts💻\n\n🎯 Decode exam patterns | ⚡️ Aptitude shortcuts | 👨‍💻 Crack coding rounds | 🏆 90-Day AI-Ready Career Roadmap\n\n📅 Date: 19 Dec 2026\n⏰ Time: 5PM-7PM \n\n🔥 REGISTER NOW – \nhttps://rebrand.ly/5ce2c12\n\nRESERVE YOUR FREE SEAT!\n⚠️ Limited Seats Available!\ntcs\nTATA\nCONSULTANCY\nwipro\nWalk-In\nLIMITED\nSERVICES\nInterviews\nSEATS!\nFREE PLACEMENT\nPLACEMENT\nPREPARATION\nAptitude\nMASTERCLASS!\nCoding\nInterview\nDREAM\nJOB\nPreparing for TCS NQT, Wipro NLTH &\nWalk-in Interviews? Learn expert tricks to crack\nAptitude, Advanced Coding & Interviews.\nDecode\nAptitude\nCrack Coding\n90-Day Al-Ready\nExam Patterns\nShortcuts\nRounds\nCareer Roadmap",
+      "timestamp": "2026-12-18T05:32:19+00:00"
+    }
+  ]
+}
