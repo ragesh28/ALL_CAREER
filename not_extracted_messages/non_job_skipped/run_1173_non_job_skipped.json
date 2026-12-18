@@ -1,0 +1,17 @@
+{
+  "workflow_run_number": "1173",
+  "workflow_run_id": "50405267441",
+  "timestamp": "2026-12-18T23:12:26.270819",
+  "runtime_minutes": 1.78,
+  "messages_processed": 1,
+  "new_jobs_stored": 5,
+  "skipped_jobs_count": 0,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 0,
+  "text_messages_processed": 1,
+  "stored_locations": {
+    "Unknown": 5
+  },
+  "stored_walkins": 0,
+  "non_job_skipped_messages": []
+}
