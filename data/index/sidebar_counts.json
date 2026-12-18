@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1424798,
+  "total_jobs": 1424859,
   "sources": {
     "naukri": 410253,
     "linkedin": 368389,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2479,
-    "telegram_post": 1048,
+    "telegram_message": 2525,
+    "telegram_post": 1063,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 297604,
+    "bangalore": 297621,
     "mumbai": 183272,
     "delhi": 151873,
-    "chennai": 151522,
-    "hyderabad": 139414,
-    "pune": 117405,
+    "chennai": 151527,
+    "hyderabad": 139418,
+    "pune": 117406,
     "noida": 68453,
-    "ahmedabad": 53989,
+    "ahmedabad": 53990,
     "kolkata": 49740,
-    "all_india": 23591,
+    "all_india": 23615,
     "coimbatore": 29534,
     "kochi": 22104,
-    "remote": 13053,
+    "remote": 13057,
     "jaipur": 11659,
     "maharashtra": 16194,
     "indore": 7362,
@@ -448,7 +448,7 @@
     "adambakkam": 35,
     "kadapa": 85,
     "anantapur": 77,
-    "cuttack": 3,
+    "cuttack": 4,
     "panvel": 5,
     "dombivili": 39,
     "pimpri": 12,
@@ -557,7 +557,7 @@
     "london": 7,
     "brussels": 2,
     "herndon": 1,
-    "paris": 2,
+    "paris": 3,
     "amsterdam": 2,
     "manila": 1,
     "santiago": 1,
@@ -585,7 +585,7 @@
     "chenani": 1,
     "ernakulamkakkanad": 3,
     "hybrid_hybrid": 22,
-    "dubai": 16,
+    "dubai": 17,
     "ambattur": 10,
     "united_states": 3,
     "pulwama": 1,
@@ -1706,7 +1706,9 @@
     "jind": 1,
     "gobindgarh": 1,
     "karthikappally": 1,
-    "bekal": 1
+    "bekal": 1,
+    "verna": 1,
+    "north_macedonia": 1
   },
-  "generated_at": "2026-12-18T13:31:47.868640"
+  "generated_at": "2026-12-18T14:19:53.825561"
 }
