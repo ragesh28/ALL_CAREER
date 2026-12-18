@@ -1,41 +1,41 @@
 {
-  "run_id": "50203109015",
-  "updated_at": "2026-12-18T07:35:26.877587",
+  "run_id": "50249472750",
+  "updated_at": "2026-12-18T13:31:09.676105",
   "portals": {
     "apna": {
-      "scraped_total": 6462,
-      "new_stored_total": 122,
-      "requests_total": 783,
+      "scraped_total": 8674,
+      "new_stored_total": 402,
+      "requests_total": 792,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-indore"
+        "requests": 2,
+        "scraped": 4,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/seo-specialist-jobs-in-hyderabad"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 403,
+      "requests_total": 395,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-indore/"
+        "url": "https://www.workindia.in/seo-specialist-jobs-in-hyderabad/"
       }
     },
     "freshersworld": {
-      "scraped_total": 8423,
-      "new_stored_total": 43,
-      "requests_total": 857,
+      "scraped_total": 0,
+      "new_stored_total": 0,
+      "requests_total": 395,
       "last_probe": {
-        "requests": 2,
-        "scraped": 19,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-indore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "blocked",
+        "http_status": 403,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/seo-specialist-jobs-in-hyderabad"
       }
     }
   }
