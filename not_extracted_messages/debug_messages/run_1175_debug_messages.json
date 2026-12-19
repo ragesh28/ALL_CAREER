@@ -1,0 +1,46 @@
+{
+  "workflow_run_number": "1175",
+  "workflow_run_id": "50463654826",
+  "timestamp": "2026-12-19T08:23:17.697830",
+  "runtime_minutes": 5.26,
+  "messages_processed": 47,
+  "new_jobs_stored": 35,
+  "skipped_jobs_count": 1,
+  "failed_extractions_count": 2,
+  "image_messages_processed": 18,
+  "text_messages_processed": 29,
+  "stored_locations": {
+    "Unknown": 17,
+    "Bangalore, Chennai, Mangalore, Mumbai, Noida, Pune": 1,
+    "India": 2,
+    "PAN India": 2,
+    "London": 1,
+    "Online (Across India)": 1,
+    "Virtual": 2,
+    "Remote (Hybrid)": 1,
+    "Bhubaneswar, Odisha": 1,
+    "Trichy, Tamil Nadu": 1,
+    "Bengaluru": 1,
+    "Pune": 2,
+    "Hyderabad": 1,
+    "Bangalore": 1,
+    "Noida": 1
+  },
+  "stored_walkins": 5,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "freshershunt",
+      "msg_id": 31734,
+      "text": "🚀 𝗙𝗥𝗘𝗘 𝗣𝗹𝗮𝗰𝗲𝗺𝗲𝗻𝘁 𝗣𝗿𝗲𝗽𝗮𝗿𝗮𝘁𝗶𝗼𝗻 𝗠𝗮𝘀𝘁𝗲𝗿𝗰𝗹𝗮𝘀𝘀! 🎯\n\n💻 Prepare for TCS NQT, Wipro NLTH & Walk-in Interviews with expert tips on Aptitude, Coding & Interviews.\n\n🔥 Learn exam patterns, shortcuts & get a 90-Day AI-Ready Career Roadmap!\n\n📅 Date: 19th December 2026 • 5 PM – 7 PM\n\n🔗 𝗥𝗲𝗴𝗶𝘀𝘁𝗲𝗿 𝗙𝗢𝗥 𝗙𝗥𝗘𝗘 👇\nhttps://rebrand.ly/9702c8\n\n⚡ Limited Seats! Reserve Your Free Seat Now!\ntcs\nTATA\nCONSULTANCY\nwipro\nWalk-In\nLIMITED\nSERVICES\nInterviews\nSEATS!\nFREE PLACEMENT\nPLACEMENT\nPREPARATION\nAptitude\nMASTERCLASS!\nCoding\nInterview\nDREAM\nJOB\nPreparing for TCS NQT, Wipro NLTH &\nWalk-in Interviews? Learn expert tricks to crack\nAptitude, Advanced Coding & Interviews.\nDecode\nAptitude\nCrack Coding\n90-Day Al-Ready\nExam Patterns\nShortcuts\nRounds\nCareer Roadmap",
+      "timestamp": "2026-12-19T04:33:13+00:00"
+    },
+    {
+      "type": "failed_extraction",
+      "channel": "gocareers",
+      "msg_id": 11848,
+      "text": "💼 1 new startup opening on Go Careers\n\n🇮🇳 1 job in India https://go-careers.github.io/",
+      "timestamp": "2026-12-19T03:49:24+00:00"
+    }
+  ]
+}
