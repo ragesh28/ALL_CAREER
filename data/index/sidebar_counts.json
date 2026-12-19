@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1426781,
+  "total_jobs": 1427209,
   "sources": {
-    "naukri": 411402,
+    "naukri": 411830,
     "linkedin": 368389,
     "timesjobs": 183362,
     "indeed": 148310,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 298060,
-    "mumbai": 183681,
-    "delhi": 152043,
-    "chennai": 151782,
-    "hyderabad": 139569,
-    "pune": 117545,
-    "noida": 68558,
-    "ahmedabad": 54062,
-    "kolkata": 49772,
+    "bangalore": 298144,
+    "mumbai": 183799,
+    "delhi": 152075,
+    "chennai": 151846,
+    "hyderabad": 139595,
+    "pune": 117588,
+    "noida": 68574,
+    "ahmedabad": 54077,
+    "kolkata": 49778,
     "all_india": 23619,
-    "coimbatore": 29584,
-    "kochi": 22113,
-    "remote": 13071,
+    "coimbatore": 29596,
+    "kochi": 22116,
+    "remote": 13080,
     "jaipur": 11675,
     "maharashtra": 16200,
     "indore": 7372,
@@ -1715,5 +1715,5 @@
     "dipti_parisar": 1,
     "1701_east_mossy_oaks_road": 1
   },
-  "generated_at": "2026-12-19T02:28:51.917097"
+  "generated_at": "2026-12-19T06:53:50.479501"
 }
