@@ -2,12 +2,6 @@
   "total_pool": 4000,
   "daily_log": [
     {
-      "date": "2026-10-19",
-      "credits_used": 100,
-      "jobs_extracted": 371,
-      "cities_processed": 20
-    },
-    {
       "date": "2026-10-20",
       "credits_used": 100,
       "jobs_extracted": 326,
@@ -360,6 +354,12 @@
       "credits_used": 100,
       "jobs_extracted": 453,
       "cities_processed": 20
+    },
+    {
+      "date": "2026-12-19",
+      "credits_used": 100,
+      "jobs_extracted": 495,
+      "cities_processed": 20
     }
   ],
   "cycle_history": [
@@ -387,5 +387,5 @@
   ],
   "cycle_month": "2026-12",
   "cycle_start_date": "2026-12-01",
-  "cycle_used_credits": 785
+  "cycle_used_credits": 885
 }
