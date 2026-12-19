@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1426777,
+  "total_jobs": 1426781,
   "sources": {
     "naukri": 411402,
     "linkedin": 368389,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2529,
-    "telegram_post": 1063,
+    "telegram_message": 2530,
+    "telegram_post": 1066,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,7 +320,7 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 298058,
+    "bangalore": 298060,
     "mumbai": 183681,
     "delhi": 152043,
     "chennai": 151782,
@@ -1707,12 +1707,13 @@
     "gobindgarh": 1,
     "karthikappally": 1,
     "bekal": 1,
-    "verna": 1,
+    "verna": 2,
     "north_macedonia": 1,
     "gulmohar_city": 1,
     "jawahar_nagar": 1,
     "mahakal_vaniji": 1,
-    "dipti_parisar": 1
+    "dipti_parisar": 1,
+    "1701_east_mossy_oaks_road": 1
   },
-  "generated_at": "2026-12-19T01:02:34.022300"
+  "generated_at": "2026-12-19T02:28:51.917097"
 }
