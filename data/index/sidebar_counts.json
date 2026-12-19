@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1434505,
+  "total_jobs": 1434539,
   "sources": {
     "naukri": 411830,
     "linkedin": 371511,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2546,
-    "telegram_post": 1076,
+    "telegram_message": 2568,
+    "telegram_post": 1088,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,17 +320,17 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 299502,
+    "bangalore": 299504,
     "mumbai": 184609,
-    "delhi": 152825,
-    "chennai": 152468,
-    "hyderabad": 140357,
-    "pune": 118237,
-    "noida": 68853,
+    "delhi": 152827,
+    "chennai": 152469,
+    "hyderabad": 140358,
+    "pune": 118238,
+    "noida": 68856,
     "ahmedabad": 54371,
     "kolkata": 50029,
-    "all_india": 23633,
-    "coimbatore": 29774,
+    "all_india": 23654,
+    "coimbatore": 29775,
     "kochi": 22202,
     "remote": 13132,
     "jaipur": 11761,
@@ -415,7 +415,7 @@
     "pollachi": 68,
     "kurla": 52,
     "tcs_ion_centres": 1,
-    "pan_india": 66,
+    "pan_india": 67,
     "chennanahalli_magadi_road": 1,
     "chennanahalli": 1,
     "shivamogga": 7,
@@ -485,7 +485,7 @@
     "guruvayur": 1,
     "south": 7,
     "kudlu": 10,
-    "assam": 8,
+    "assam": 9,
     "kottayam": 9,
     "phagwara": 7,
     "jalandhar": 27,
@@ -1718,5 +1718,5 @@
     "online_across_india": 1,
     "gotegaon": 1
   },
-  "generated_at": "2026-12-19T13:23:50.185552"
+  "generated_at": "2026-12-19T14:32:07.272316"
 }

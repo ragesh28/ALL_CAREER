@@ -1,0 +1,45 @@
+{
+  "workflow_run_number": "1176",
+  "workflow_run_id": "50497879706",
+  "timestamp": "2026-12-19T14:31:14.587372",
+  "runtime_minutes": 6.58,
+  "messages_processed": 47,
+  "new_jobs_stored": 41,
+  "skipped_jobs_count": 2,
+  "failed_extractions_count": 2,
+  "image_messages_processed": 16,
+  "text_messages_processed": 31,
+  "stored_locations": {
+    "Unknown": 23,
+    "Bengaluru, Hyderabad, Pune, Chennai, Kolkata, Kochi, Coimbatore": 1,
+    "India": 2,
+    "Thane, Gurugram, Bangalore, Chennai, Goa, Pune, Vadodara, Ahmedabad, Kolkata, Mumbai": 1,
+    "Bangalore": 1,
+    "PAN India": 2,
+    "Remote": 1,
+    "Bengaluru, Karnataka": 1,
+    "Noida": 3,
+    "Pune": 1,
+    "Across India": 1,
+    "Gurgaon": 2,
+    "Hyderabad": 1,
+    "Digboi, Assam": 1
+  },
+  "stored_walkins": 4,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 45145,
+      "text": "🚨Two hours left to register \n\n🚀 𝗙𝗥𝗘𝗘 𝗣𝗹𝗮𝗰𝗲𝗺𝗲𝗻𝘁 𝗣𝗿𝗲𝗽𝗮𝗿𝗮𝘁𝗶𝗼𝗻 𝗠𝗮𝘀𝘁𝗲𝗿𝗰𝗹𝗮𝘀𝘀! 🎯\n\n💻 Prepare for TCS NQT, Wipro NLTH & Walk-in Interviews with expert tips on Aptitude, Coding & Interviews.\n\n🔥 Learn exam patterns, shortcuts & get a 90-Day AI-Ready Career Roadmap!\n\n📅 Date: 19th December 2026 • 5 PM – 7 PM\n\n🔥 REGISTER NOW – \nhttps://rebrand.ly/5ce2c12\n\nRESERVE YOUR FREE SEAT!\n⚠️ Limited Seats Available!",
+      "timestamp": "2026-12-19T09:48:24+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 45150,
+      "text": "🚨Exclusive interview opportunities with GeeksforGeeks and partners!\n\nBuild with Codex is live for Tech Professionals. No fees. No cost. ₹0 💸\n\n✅ Build with OpenAI Codex\n✅ Get certified by OpenAI & GeeksforGeeks\n✅ Compete for a ₹6 LAKH prize pool\n✅ Get a chance to interact with OpenAI leaders\n\nInvite-only for 50,000 tech professionals, and registration is FREE.\n\n👉 Register now: https://tinyurl.com/y3fzzyy8",
+      "timestamp": "2026-12-19T13:20:04+00:00"
+    }
+  ]
+}
