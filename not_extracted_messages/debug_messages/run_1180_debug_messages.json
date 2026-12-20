@@ -1,0 +1,44 @@
+{
+  "workflow_run_number": "1180",
+  "workflow_run_id": "50591632738",
+  "timestamp": "2026-12-20T06:44:17.578698",
+  "runtime_minutes": 5.53,
+  "messages_processed": 38,
+  "new_jobs_stored": 25,
+  "skipped_jobs_count": 2,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 16,
+  "text_messages_processed": 22,
+  "stored_locations": {
+    "Unknown": 6,
+    "Waterfront Campus, 2300 Oracle Way": 1,
+    "Gurgaon, Bengaluru & Kolkata": 1,
+    "Bengaluru, Hyderabad, Pune, Chennai, Gurugram": 1,
+    "PAN India": 1,
+    "Remote, India": 1,
+    "Remote (Across India)": 1,
+    "Remote": 1,
+    "Pune, Maharashtra": 1,
+    "Noida, Uttar Pradesh": 1,
+    "Trichy, Tamil Nadu": 1,
+    "Bengaluru": 1,
+    "Coimbatore": 1,
+    "Hybrid": 1,
+    "Hyderabad": 1,
+    "Gurugram": 1,
+    "Bangalore": 1,
+    "Hyderabad, Telangana": 1,
+    "Uttar Pradesh": 1,
+    "Hyderabad, India": 1
+  },
+  "stored_walkins": 5,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "gocareers",
+      "msg_id": 11850,
+      "text": "💼 1 new startup opening on Go Careers\n\n🇮🇳 1 job in India https://go-careers.github.io/",
+      "timestamp": "2026-12-20T03:47:06+00:00"
+    }
+  ]
+}
