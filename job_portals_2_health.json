@@ -1,41 +1,41 @@
 {
-  "run_id": "50750841266",
-  "updated_at": "2026-12-21T13:18:35.443448",
+  "run_id": "50809568849",
+  "updated_at": "2026-12-21T16:50:20.319868",
   "portals": {
     "apna": {
-      "scraped_total": 7662,
-      "new_stored_total": 315,
-      "requests_total": 661,
+      "scraped_total": 4110,
+      "new_stored_total": 165,
+      "requests_total": 438,
       "last_probe": {
-        "requests": 4,
-        "scraped": 80,
+        "requests": 3,
+        "scraped": 27,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/business-development-manager-jobs-in-pune"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 332,
+      "requests_total": 205,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/business-development-manager-jobs-in-pune/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
-      "scraped_total": 6753,
-      "new_stored_total": 23,
-      "requests_total": 705,
+      "scraped_total": 0,
+      "new_stored_total": 0,
+      "requests_total": 205,
       "last_probe": {
-        "requests": 2,
-        "scraped": 19,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/business-development-manager-jobs-in-pune"
+        "requests": 1,
+        "scraped": 0,
+        "status": "blocked",
+        "http_status": 403,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
