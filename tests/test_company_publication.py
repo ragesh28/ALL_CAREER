@@ -130,7 +130,7 @@ class GitHubPublicationTests(unittest.TestCase):
         self.assertFalse(any('/git/blobs/' in call.args[1] for call in session.request.call_args_list))
 
     def test_identical_large_catalog_mirrors_upload_one_blob_and_use_nonforced_update(self):
-        value={'data':'x'*210000};data=json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()
+        value={'data':'x'*2100000};data=json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()
         sha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
         session=Mock();session.request.side_effect=[api_response({'sha':sha}),api_response({'sha':'new-tree'}),api_response({'sha':'new-commit'}),api_response({'object':{'sha':'new-commit'}})]
         client=GitHubPublication('owner/repo','test-token',session)

@@ -47,11 +47,15 @@ jobs:
             /scripts/job_archive_paths.py
             /scripts/job_retention.py
             /scripts/job_collection_metrics.py
+            /scripts/experience_policy.py
+            /scripts/flyer_corrections.py
             /scripts/walkin_policy.py
             /scripts/walkin_verification.py
             /all-career-app/package.json
             /all-career-app/src/data/preparedJobFilters.ts
+            /all-career-app/src/data/imageJobCorrections.json
             /all-career-app/src/utils/filterUtils.ts
+            /all-career-app/src/utils/experiencePolicy.ts
             /data/jobs/
             /data/job_collection/
             /data/job_archives/

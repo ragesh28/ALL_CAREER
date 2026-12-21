@@ -19,7 +19,7 @@ DATABASE_ID         = "20b71b5c-c070-45b5-9542-27ed1cad89e5"
 
 PROGRESS_FILE   = "naukri_progress.json"
 START_TIME      = time.time()
-MAX_RUN_SECONDS = 5 * 3600 + 50 * 60   # 5 h 50 m
+MAX_RUN_SECONDS = 5 * 3600 + 15 * 60   # Leave time for the current page and saving the checkpoint.
 
 # Pages to scrape per (role, city) combination
 PAGES = [1, 2, 3, 4]
@@ -454,6 +454,10 @@ def main():
             combo_stored  = 0
 
             for page in PAGES:
+                if time.time() - START_TIME >= MAX_RUN_SECONDS:
+                    save_progress(r_idx, l_idx)
+                    hit_time_limit = True
+                    break
                 print(f"  Page {page}: {naukri_url(role, city, page)}")
                 jobs = scrape_naukri_page(role, city, page)
                 ins  = store_jobs_batch(jobs)
@@ -472,6 +476,8 @@ def main():
             grand_missing_desc += (combo_scraped - combo_desc)
             grand_stored       += combo_stored
             print(f"  COMBO TOTAL: scraped={combo_scraped}  descriptions={combo_desc}  new_stored={combo_stored}")
+            if hit_time_limit:
+                break
             time.sleep(3)               # polite delay between role/city combos
 
         if hit_time_limit:

@@ -112,7 +112,9 @@ class GitHubPublication:
                 data = content.encode('utf-8')
                 if len(data) > 95_000_000:
                     raise RuntimeError('Generated JSON exceeds the safe single-file publication size')
-                if len(data) < 200_000 and inline_bytes+len(data) <= 4_000_000:
+                # Batch medium JSON files into one tree request to avoid a
+                # separate content-creation request per history or archive.
+                if len(data) < 2_000_000 and inline_bytes+len(data) <= 30_000_000:
                     entry['content'] = content
                     inline_bytes += len(data)
                 else:
