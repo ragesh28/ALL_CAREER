@@ -1,41 +1,41 @@
 {
-  "run_id": "50707880577",
-  "updated_at": "2026-12-21T07:22:36.495459",
+  "run_id": "50750841266",
+  "updated_at": "2026-12-21T13:18:35.443448",
   "portals": {
     "apna": {
-      "scraped_total": 6166,
-      "new_stored_total": 102,
-      "requests_total": 785,
+      "scraped_total": 7662,
+      "new_stored_total": 315,
+      "requests_total": 661,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-hyderabad"
+        "requests": 4,
+        "scraped": 80,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/business-development-manager-jobs-in-pune"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 408,
+      "requests_total": 332,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/nlp-engineer-jobs-in-hyderabad/"
+        "url": "https://www.workindia.in/business-development-manager-jobs-in-pune/"
       }
     },
     "freshersworld": {
-      "scraped_total": 0,
-      "new_stored_total": 0,
-      "requests_total": 408,
+      "scraped_total": 6753,
+      "new_stored_total": 23,
+      "requests_total": 705,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "blocked",
-        "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-hyderabad"
+        "requests": 2,
+        "scraped": 19,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/business-development-manager-jobs-in-pune"
       }
     }
   }
