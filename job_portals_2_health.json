@@ -1,41 +1,41 @@
 {
-  "run_id": "50492707885",
-  "updated_at": "2026-12-19T15:56:02.346238",
+  "run_id": "50707880577",
+  "updated_at": "2026-12-21T07:22:36.495459",
   "portals": {
     "apna": {
-      "scraped_total": 3533,
-      "new_stored_total": 116,
-      "requests_total": 352,
+      "scraped_total": 6166,
+      "new_stored_total": 102,
+      "requests_total": 785,
       "last_probe": {
-        "requests": 3,
-        "scraped": 29,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-hyderabad"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 161,
+      "requests_total": 408,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/nlp-engineer-jobs-in-hyderabad/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 161,
+      "requests_total": 408,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-hyderabad"
       }
     }
   }
