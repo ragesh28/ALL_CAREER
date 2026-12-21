@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1437460,
+  "total_jobs": 1437531,
   "sources": {
-    "naukri": 411830,
+    "naukri": 411901,
     "linkedin": 372884,
     "timesjobs": 184712,
     "indeed": 150331,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 300096,
-    "mumbai": 184981,
-    "delhi": 153151,
-    "chennai": 152765,
-    "hyderabad": 140665,
-    "pune": 118477,
-    "noida": 68969,
+    "bangalore": 300119,
+    "mumbai": 184984,
+    "delhi": 153153,
+    "chennai": 152781,
+    "hyderabad": 140676,
+    "pune": 118481,
+    "noida": 68973,
     "ahmedabad": 54497,
-    "kolkata": 50122,
+    "kolkata": 50123,
     "all_india": 23690,
-    "coimbatore": 29834,
-    "kochi": 22220,
-    "remote": 13151,
+    "coimbatore": 29835,
+    "kochi": 22221,
+    "remote": 13153,
     "jaipur": 11780,
     "maharashtra": 16449,
     "indore": 7426,
@@ -687,7 +687,7 @@
     "dehradunjolly_grant": 1,
     "new_york": 4,
     "sanglivishrambag": 1,
-    "tirupati": 21,
+    "tirupati": 22,
     "bawal": 5,
     "benin": 1,
     "tirupatirenigunta": 1,
@@ -1720,7 +1720,9 @@
     "kurali": 1,
     "karjan": 1,
     "teams_interview": 1,
-    "waterfront_campus": 1
+    "waterfront_campus": 1,
+    "sivagangakaraikudi": 1,
+    "kasaragodkanhangad": 1
   },
-  "generated_at": "2026-12-21T02:26:14.820491"
+  "generated_at": "2026-12-21T06:45:07.858310"
 }
