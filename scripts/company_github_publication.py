@@ -118,7 +118,7 @@ class GitHubPublication:
                     raise RuntimeError('Generated JSON exceeds the safe single-file publication size')
                 # Batch medium JSON files into one tree request to avoid a
                 # separate content-creation request per history or archive.
-                if len(data) < 2_000_000 and inline_bytes+len(data) <= 30_000_000:
+                if len(data) < 2_000_000 and inline_bytes+len(data) <= 4_000_000:
                     entry['content'] = content
                     inline_bytes += len(data)
                 else:

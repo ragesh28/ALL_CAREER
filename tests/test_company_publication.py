@@ -61,6 +61,7 @@ class MergeTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):publish()
 
     def test_real_git_publication_keeps_concurrent_source_and_jobs(self):
+        import scripts.publish_company_catalog as publisher
         def git(cwd,*args):
             # Local file remotes need no host credential-helper environment.
             # Windows mock-environment restoration cannot retain empty values.
@@ -74,15 +75,36 @@ class MergeTests(unittest.TestCase):
             (a/'workday_scraper').mkdir();path='workday_scraper/big_company_jobs.json';(a/path).write_text(json.dumps([job(1)]));(a/'source.py').write_text('version = 1\n');git(a,'add','.');git(a,'commit','-m','base');git(a,'push','-u','origin','main')
             b=root/'b';git(root,'clone','--branch','main',str(remote),str(b));git(b,'config','user.name','test');git(b,'config','user.email','test@example.test')
             (a/path).write_text(json.dumps([job(1),job(2)]));git(a,'add',path)
+            folder=a/'data/company_scraper2/experience'
+            folder.mkdir(parents=True)
+            for number in range(510):
+                (folder/f'{number}.json').write_text(json.dumps({'status':'not_mentioned'}))
+            git(a,'add','data/company_scraper2/experience')
             (b/path).write_text(json.dumps([job(1),job(3)]));(b/'source.py').write_text('version = 2\n');git(b,'add','.');git(b,'commit','-m','concurrent');git(b,'push','origin','main')
             from scripts.company_github_publication import PublicationBudgetExceeded
             api = Mock()
             api.snapshot.side_effect = PublicationBudgetExceeded('Simulated GitHub rate limit')
-            with patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GIT_CONFIG_COUNT':'0'}):
+            publish_git = publisher.git
+            raced = False
+
+            def race_once(repo, *args, **kwargs):
+                nonlocal raced
+                if args[0] == 'push' and not raced:
+                    raced = True
+                    (b/path).write_text(json.dumps([job(1),job(3),job(4)]))
+                    git(b,'add',path)
+                    git(b,'commit','-m','Another publisher saves jobs')
+                    git(b,'push','origin','main')
+                return publish_git(repo, *args, **kwargs)
+
+            with patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GIT_CONFIG_COUNT':'0'}), \
+                 patch.object(publisher,'git',side_effect=race_once):
                 publish(a,runner_temp=temp,api_client=api)
             api.snapshot.assert_called_once()
             git(b,'pull','--ff-only','origin','main')
-            self.assertEqual({j['job_id'] for j in json.loads((b/path).read_text())},{'1','2','3'})
+            self.assertTrue(raced)
+            self.assertEqual({j['job_id'] for j in json.loads((b/path).read_text())},{'1','2','3','4'})
+            self.assertEqual(len(list((b/folder.relative_to(a)).glob('*.json'))),510)
             self.assertEqual((b/'source.py').read_text(),'version = 2\n')
             self.assertEqual((a/'source.py').read_text(),'version = 1\n')
 

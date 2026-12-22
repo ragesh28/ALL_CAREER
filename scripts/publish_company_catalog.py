@@ -1,11 +1,12 @@
 """Publish generated JSON onto the latest main tree without overwriting concurrent data.
 
-The source checkout is never reset. An isolated, index-only worktree starts from
-the latest remote tree; only approved generated JSON paths are staged there.
+The source checkout is never reset. A temporary Git index starts from the
+latest remote tree and receives only approved generated JSON changes.
 """
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 from collections import Counter
@@ -23,13 +24,76 @@ FILES = {'workday_scraper/big_company_jobs.json','data/big_company_jobs.json','s
 MISSING = object()
 
 
-def git(repo, *args, check=True):
-    return subprocess.run(['git','-C',str(repo),*args],check=check,capture_output=True,timeout=120).stdout
+def git(repo, *args, check=True, env=None, input=None):
+    return subprocess.run(['git','-C',str(repo),*args],check=check,capture_output=True,
+                          timeout=120,env=env,input=input).stdout
 
 
 def at(repo, revision, path):
     data = git(repo,'show',revision+':'+path,check=False)
     return json.loads(data) if data else MISSING
+
+
+def read_snapshot(repo, revision, paths):
+    if len(paths) < 16:
+        return {path: at(repo,revision,path) for path in paths}
+    # One Git process reads the selected blobs, including thousands of small
+    # experience records. Consume one blob at a time to limit memory use.
+    values = {}
+    with tempfile.TemporaryFile() as queries, tempfile.TemporaryFile() as objects:
+        queries.write(''.join(f'{revision}:{path}\n' for path in paths).encode())
+        queries.seek(0)
+        subprocess.run(['git','-C',str(repo),'cat-file','--batch'],stdin=queries,
+                       stdout=objects,check=True,timeout=120)
+        objects.seek(0)
+        for path in paths:
+            header = objects.readline().split()
+            if header and header[-1] == b'missing':
+                values[path] = MISSING
+                continue
+            if len(header) != 3 or header[1] != b'blob':
+                raise RuntimeError(f'Unable to read generated JSON at {path}')
+            values[path] = json.loads(objects.read(int(header[2])))
+            if objects.read(1) != b'\n':
+                raise RuntimeError(f'Incomplete Git object at {path}')
+    return values
+
+
+def publish_git(repo, parent, merged, remote, runner_temp):
+    changes = {path: value for path,value in merged.items() if value != remote[path]}
+    if not changes:
+        print('Concurrent publication already contains these changes',flush=True)
+        return True
+    with tempfile.TemporaryDirectory(prefix='company-publish-',dir=runner_temp) as tmp:
+        directory = Path(tmp).resolve()
+        worktree = directory / 'files'
+        worktree.mkdir()
+        env = {**os.environ,'GIT_INDEX_FILE':str(directory/'index'),'GIT_WORK_TREE':str(worktree)}
+        git(repo,'read-tree',parent,env=env)
+        for path,value in changes.items():
+            if value is not MISSING:
+                atomic_json(worktree/path,value)
+        paths = b'\0'.join(path.encode('utf-8') for path in changes) + b'\0'
+        git(repo,'--literal-pathspecs','add','--sparse','-A','--pathspec-from-file=-',
+            '--pathspec-file-nul',env=env,input=paths)
+        tree = git(repo,'write-tree',env=env).decode().strip()
+        commit = git(repo,'-c','user.name=github-actions[bot]','-c',
+                     'user.email=github-actions[bot]@users.noreply.github.com','commit-tree',tree,
+                     '-p',parent,'-m','chore(jobs): merge company catalog and checkpoints [skip ci]',
+                     env=env).decode().strip()
+    try:
+        git(repo,'push','origin',f'{commit}:refs/heads/main')
+    except subprocess.CalledProcessError as error:
+        ref = git(repo,'ls-remote','origin','refs/heads/main').split()
+        if ref and ref[0].decode() in (commit, parent):
+            if ref[0].decode() == commit:
+                return True
+            details = (error.stderr or b'').decode(errors='replace')
+            details = re.sub(r'(https?://)[^/\s@]+@',r'\1[redacted]@',details)
+            raise RuntimeError(f'Git rejected company publication: {details.strip()[-1000:]}') from None
+        print('Main advanced during push. Retrying publication with the newer data.',flush=True)
+        return False
+    return True
 
 
 def merge_rows(base, ours, theirs):
@@ -139,10 +203,10 @@ def publish(repo='.', runner_temp=None, api_client=None):
     if CLOSURES_PATH not in paths:
         paths.append(CLOSURES_PATH)
     from scripts.company_github_publication import GitHubPublication, PublicationBudgetExceeded
-    if api_client is None and os.environ.get('COMPANY_PUBLISH_GITHUB_API')=='1':
+    if api_client is None and len(staged) <= 500 and os.environ.get('COMPANY_PUBLISH_GITHUB_API')=='1':
         api_client=GitHubPublication.from_environment(max_seconds=240)
     print(f'Reading baseline for {len(paths)} generated JSON paths',flush=True)
-    base={p:at(repo,'HEAD',p) for p in paths}
+    base=read_snapshot(repo,'HEAD',paths)
     ours={p:(json.loads((repo/p).read_text(encoding='utf-8')) if (repo/p).exists() else MISSING) if p in staged else base[p] for p in paths}
     baseline_hashes={}
     if api_client:
@@ -150,7 +214,9 @@ def publish(repo='.', runner_temp=None, api_client=None):
             metadata,path=row.split('\t',1)
             baseline_hashes[path]=metadata.split()[2]
     attempt = 0
-    while attempt < 3:
+    latest_git = git(repo,'rev-parse','HEAD').decode().strip() if api_client is None else None
+    remote_git = dict(base)
+    while attempt < (3 if api_client else 8):
         attempt += 1
         print(f'Reading current main for generated-data publication (attempt {attempt})',flush=True)
         if api_client:
@@ -162,9 +228,15 @@ def publish(repo='.', runner_temp=None, api_client=None):
                 attempt = 0
                 continue
         else:
-            git(repo,'fetch','origin','main')
-            latest=git(repo,'rev-parse','origin/main').decode().strip()
-            remote={p:at(repo,latest,p) for p in paths}
+            git(repo,'fetch','--depth=1','origin','refs/heads/main')
+            latest=git(repo,'rev-parse','FETCH_HEAD').decode().strip()
+            if latest_git is None:
+                remote_git=read_snapshot(repo,latest,paths)
+            elif latest_git != latest:
+                changed=set(git(repo,'diff','--no-renames','--name-only','-z',latest_git,latest).decode().split('\0'))
+                remote_git.update(read_snapshot(repo,latest,[path for path in paths if path in changed]))
+            latest_git=latest
+            remote=remote_git
         merged={p:merge_json(base[p],ours[p],remote[p],p) for p in paths}
         manifest = merged.get(CLOSURES_PATH)
         closed = ClosedJobs(manifest if isinstance(manifest, dict) else {})
@@ -227,25 +299,12 @@ def publish(repo='.', runner_temp=None, api_client=None):
                 print('Published company JSON through GitHub API without repacking repository history',flush=True)
                 return
             continue
-        destination=Path(tempfile.mkdtemp(prefix='company-publish-',dir=runner_temp or os.environ.get('RUNNER_TEMP'))).resolve()
-        git(repo,'worktree','add','--no-checkout','--detach',str(destination),latest)
-        git(destination,'read-tree',latest)
-        for p,value in merged.items():
-            if value is MISSING:
-                git(destination,'update-index','--force-remove','--',p)
-            else:
-                atomic_json(destination/p,value)
-                git(destination,'add','--sparse','--',p)
-        if subprocess.run(['git','-C',str(destination),'diff','--cached','--quiet']).returncode==0:
-            print('Concurrent publication already contains these changes');return
-        git(destination,'-c','user.name=github-actions[bot]','-c','user.email=github-actions[bot]@users.noreply.github.com','commit','-m','chore(jobs): merge company catalog and checkpoints [skip ci]')
-        pushed=subprocess.run(['git','-C',str(destination),'push','origin','HEAD:main'],capture_output=True)
-        if pushed.returncode==0:
+        if publish_git(repo,latest,merged,remote,runner_temp or os.environ.get('RUNNER_TEMP')):
             for p,value in merged.items():
                 if p.startswith('data/company_scraper2/') and value is not MISSING:atomic_json(repo/p,value)
             print('Published company data onto latest main without resetting the source checkout')
             return
-    raise RuntimeError('Publication conflicted three times; sanitized artifacts preserve the checkpoint')
+    raise RuntimeError('Company publication retries exhausted while main was changing')
 
 
 if __name__=='__main__':publish()
