@@ -194,15 +194,18 @@ class JobSavePilotTest(unittest.TestCase):
         git("commit", "-m", "fixture")
         git("push", "-u", "origin", "main")
         initial = git("-C", str(upstream), "rev-parse", "refs/heads/main")
-        storage.store_jobs_batch([job()])
+        # The first normalization returns an empty location for the ambiguous
+        # input. Replay must preserve the identity already in the journal.
+        candidate = job(location="India, Industrial Estate", description="Office located in Chennai.")
+        storage.store_jobs_batch([candidate])
         storage.safe_write_json(progress, {"finished": False, "index": 2})
 
         for fail in ("commit", "push"):
             with self.subTest(fail=fail):
-                def fail_once(operation, *args):
+                def fail_once(operation, *args, **kwargs):
                     if operation == fail:
                         raise subprocess.CalledProcessError(1, ["git", operation])
-                    return git(operation, *args)
+                    return git(operation, *args, **kwargs)
 
                 with patch.object(merge_scraped_jobs, "git", side_effect=fail_once):
                     with self.assertRaises(subprocess.CalledProcessError):
@@ -210,11 +213,27 @@ class JobSavePilotTest(unittest.TestCase):
                 self.assertTrue(self.journal.is_file())
                 self.assertEqual(git("-C", str(upstream), "rev-parse", "refs/heads/main"), initial)
 
-        merge_scraped_jobs.merge_checkpoint("Save scraped batch", [progress.name],expire_walkins=True)
+        concurrent = self.workspace / "concurrent"
+        git("clone", "--branch", "main", str(upstream), str(concurrent))
+        git("config", "user.name", "Checkpoint test", cwd=concurrent)
+        git("config", "user.email", "test@example.test", cwd=concurrent)
+        new_job = job("foundit", "concurrent")
+        storage.safe_write_json(concurrent / self.archive.relative_to(self.root), [ended, new_job])
+        git("add", "data", cwd=concurrent)
+        git("commit", "-m", "Other scraper saves a job", cwd=concurrent)
+
+        def race_push(operation, *args, **kwargs):
+            if operation == "push" and git("rev-parse", "main", cwd=concurrent).strip() != git(
+                    "--git-dir", str(upstream), "rev-parse", "main").strip():
+                git("push", "origin", "main", cwd=concurrent)
+            return git(operation, *args, **kwargs)
+
+        with patch.object(merge_scraped_jobs, "git", side_effect=race_push):
+            merge_scraped_jobs.merge_checkpoint("Save scraped batch", [progress.name], expire_walkins=True)
         self.assertFalse(self.journal.exists())
         self.assertEqual(json.loads(git("-C", str(upstream), "show", "main:" + progress.name))["index"], 2)
         remote_rows = json.loads(git("-C", str(upstream), "show", "main:data/job_archives/all_jobs_1.json"))
-        self.assertEqual({row["url"] for row in remote_rows}, {ended['url'],job()["url"]})
+        self.assertEqual({row["url"] for row in remote_rows}, {ended["url"], candidate["url"], new_job["url"]})
         self.assertEqual(json.loads(git('-C',str(upstream),'show','main:data/jobs/old/naukri_chennai.json')),[])
 
 

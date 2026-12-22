@@ -10,6 +10,10 @@ from email.utils import parsedate_to_datetime
 import requests
 
 
+class PublicationBudgetExceeded(RuntimeError):
+    """The REST API cannot finish within the allotted time."""
+
+
 class GitHubPublication:
     def __init__(self, repository, token, session=None, max_seconds=480):
         if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository or '') or not token:
@@ -23,14 +27,14 @@ class GitHubPublication:
         self.blobs = {}
 
     @classmethod
-    def from_environment(cls):
-        return cls(os.environ.get('GITHUB_REPOSITORY',''), os.environ.get('GH_TOKEN',''))
+    def from_environment(cls, max_seconds=480):
+        return cls(os.environ.get('GITHUB_REPOSITORY',''), os.environ.get('GH_TOKEN',''), max_seconds=max_seconds)
 
     def request(self, method, path, body=None, conflict=False):
         for attempt in range(4):
             remaining = self.deadline-time.monotonic()
             if remaining < 2:
-                raise RuntimeError('Publication deadline reached; recovery artifact retains saved data')
+                raise PublicationBudgetExceeded('GitHub REST publication deadline reached')
             try:
                 response = self.session.request(method,self.base+path,json=body,
                     timeout=(min(5,remaining),min(60,remaining)))
@@ -54,7 +58,7 @@ class GitHubPublication:
                     except (ValueError,TypeError,OverflowError):
                         delay = 60
                 if time.monotonic()+delay+2 >= self.deadline:
-                    raise RuntimeError('GitHub rate limit exceeds publication budget; data remains recoverable')
+                    raise PublicationBudgetExceeded('GitHub rate limit exceeds publication budget')
                 time.sleep(delay)
                 continue
             if response.status_code >= 500 and attempt < 3:
@@ -62,7 +66,7 @@ class GitHubPublication:
             if not response.ok:
                 raise RuntimeError(f'GitHub publication {method} returned HTTP {response.status_code}')
             return response.json()
-        raise RuntimeError('GitHub publication retry budget exhausted')
+        raise PublicationBudgetExceeded('GitHub publication retry budget exhausted')
 
     def entry(self, tree, path):
         current = tree
@@ -112,7 +116,9 @@ class GitHubPublication:
                 data = content.encode('utf-8')
                 if len(data) > 95_000_000:
                     raise RuntimeError('Generated JSON exceeds the safe single-file publication size')
-                if len(data) < 200_000 and inline_bytes+len(data) <= 4_000_000:
+                # Batch medium JSON files into one tree request to avoid a
+                # separate content-creation request per history or archive.
+                if len(data) < 2_000_000 and inline_bytes+len(data) <= 30_000_000:
                     entry['content'] = content
                     inline_bytes += len(data)
                 else:

@@ -19,7 +19,7 @@ DATABASE_ID         = "20b71b5c-c070-45b5-9542-27ed1cad89e5"
 
 PROGRESS_FILE   = "naukri_progress.json"
 START_TIME      = time.time()
-MAX_RUN_SECONDS = 5 * 3600 + 50 * 60   # 5 h 50 m
+MAX_RUN_SECONDS = 5 * 3600 + 15 * 60   # Leave time for the current page and saving the checkpoint.
 
 # Pages to scrape per (role, city) combination
 PAGES = [1, 2, 3, 4]
@@ -61,6 +61,7 @@ LOCATIONS = [
 ]
 
 TEST_MODE = "--test" in sys.argv
+CHECKPOINT_ONLY = "--checkpoint-only" in sys.argv
 if TEST_MODE:
     print("TEST MODE: 1 role, 1 city, 1 page only")
     SEARCH_ROLES = ["Software Engineer"]
@@ -75,18 +76,18 @@ def load_progress():
     try:
         with open(PROGRESS_FILE) as f:
             data = json.load(f)
-        if data.get("date") != today:
-            print(f"New day — resetting progress (was {data.get('date')}, now {today})")
+        if data.get("finished") or TEST_MODE:
             return {"role_idx": 0, "loc_idx": 0, "date": today, "finished": False}
         return data
     except (FileNotFoundError, json.JSONDecodeError):
         return {"role_idx": 0, "loc_idx": 0, "date": today, "finished": False}
 
-def save_progress(role_idx, loc_idx, finished=False):
+def save_progress(role_idx, loc_idx, finished=False, page_idx=0):
+    if TEST_MODE:
+        return
     today = datetime.now().strftime("%Y-%m-%d")
-    with open(PROGRESS_FILE, "w") as f:
-        json.dump({"role_idx": role_idx, "loc_idx": loc_idx,
-                   "date": today, "finished": finished}, f)
+    storage.safe_write_json(PROGRESS_FILE, {"role_idx": role_idx, "loc_idx": loc_idx,
+                                          "page_idx": page_idx, "date": today, "finished": finished})
 
 # ---------------------------------------------------------------------------
 # CLOUDFLARE D1 DATABASE
@@ -419,6 +420,7 @@ def main():
     progress   = load_progress()
     start_r    = progress.get("role_idx", 0)
     start_l    = progress.get("loc_idx",  0)
+    start_page = progress.get("page_idx", 0)
 
     total_combos = len(SEARCH_ROLES) * len(LOCATIONS)
     combo_num    = start_r * len(LOCATIONS) + start_l
@@ -436,16 +438,17 @@ def main():
         for l_idx in range(start_l_this, len(LOCATIONS)):
             city      = LOCATIONS[l_idx]
             combo_num += 1
+            first_page = start_page if (r_idx, l_idx) == (start_r, start_l) else 0
 
             # ── Time-limit check ──────────────────────────────────────────
             elapsed = time.time() - START_TIME
             if elapsed >= MAX_RUN_SECONDS:
                 print(f"\n[CHECKPOINT] Time limit reached ({elapsed/3600:.2f}h). Saving progress...")
-                save_progress(r_idx, l_idx)
+                save_progress(r_idx, l_idx, page_idx=first_page)
                 hit_time_limit = True
                 break
 
-            save_progress(r_idx, l_idx)
+            save_progress(r_idx, l_idx, page_idx=first_page)
 
             print(f"\n[{combo_num}/{total_combos}] Role='{role}'  City='{city}'")
 
@@ -453,10 +456,19 @@ def main():
             combo_desc    = 0
             combo_stored  = 0
 
-            for page in PAGES:
+            for page_idx in range(first_page, len(PAGES)):
+                if time.time() - START_TIME >= MAX_RUN_SECONDS:
+                    hit_time_limit = True
+                    break
+                page = PAGES[page_idx]
                 print(f"  Page {page}: {naukri_url(role, city, page)}")
                 jobs = scrape_naukri_page(role, city, page)
                 ins  = store_jobs_batch(jobs)
+                if page_idx + 1 < len(PAGES):
+                    save_progress(r_idx, l_idx, page_idx=page_idx + 1)
+                elif combo_num < total_combos:
+                    next_role, next_city = divmod(combo_num, len(LOCATIONS))
+                    save_progress(next_role, next_city)
                 
                 with_desc = sum(1 for j in jobs if j.get("description") and j["description"] != "cannot scrape description" and len(j["description"].strip()) >= 40)
                 without_desc = len(jobs) - with_desc
@@ -472,6 +484,10 @@ def main():
             grand_missing_desc += (combo_scraped - combo_desc)
             grand_stored       += combo_stored
             print(f"  COMBO TOTAL: scraped={combo_scraped}  descriptions={combo_desc}  new_stored={combo_stored}")
+            if CHECKPOINT_ONLY and combo_num < total_combos:
+                hit_time_limit = True
+            if hit_time_limit:
+                break
             time.sleep(3)               # polite delay between role/city combos
 
         if hit_time_limit:

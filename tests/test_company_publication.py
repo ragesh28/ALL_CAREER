@@ -75,7 +75,12 @@ class MergeTests(unittest.TestCase):
             b=root/'b';git(root,'clone','--branch','main',str(remote),str(b));git(b,'config','user.name','test');git(b,'config','user.email','test@example.test')
             (a/path).write_text(json.dumps([job(1),job(2)]));git(a,'add',path)
             (b/path).write_text(json.dumps([job(1),job(3)]));(b/'source.py').write_text('version = 2\n');git(b,'add','.');git(b,'commit','-m','concurrent');git(b,'push','origin','main')
-            with patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GIT_CONFIG_COUNT':'0'}):publish(a,runner_temp=temp)
+            from scripts.company_github_publication import PublicationBudgetExceeded
+            api = Mock()
+            api.snapshot.side_effect = PublicationBudgetExceeded('Simulated GitHub rate limit')
+            with patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GIT_CONFIG_COUNT':'0'}):
+                publish(a,runner_temp=temp,api_client=api)
+            api.snapshot.assert_called_once()
             git(b,'pull','--ff-only','origin','main')
             self.assertEqual({j['job_id'] for j in json.loads((b/path).read_text())},{'1','2','3'})
             self.assertEqual((b/'source.py').read_text(),'version = 2\n')
@@ -130,7 +135,7 @@ class GitHubPublicationTests(unittest.TestCase):
         self.assertFalse(any('/git/blobs/' in call.args[1] for call in session.request.call_args_list))
 
     def test_identical_large_catalog_mirrors_upload_one_blob_and_use_nonforced_update(self):
-        value={'data':'x'*210000};data=json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()
+        value={'data':'x'*2100000};data=json.dumps(value,ensure_ascii=False,separators=(',',':')).encode()
         sha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
         session=Mock();session.request.side_effect=[api_response({'sha':sha}),api_response({'sha':'new-tree'}),api_response({'sha':'new-commit'}),api_response({'object':{'sha':'new-commit'}})]
         client=GitHubPublication('owner/repo','test-token',session)
