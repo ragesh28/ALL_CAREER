@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1440989,
+  "total_jobs": 1440995,
   "sources": {
     "naukri": 411901,
     "linkedin": 372884,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2633,
-    "telegram_post": 1107,
+    "telegram_message": 2638,
+    "telegram_post": 1108,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -329,11 +329,11 @@
     "noida": 69095,
     "ahmedabad": 54651,
     "kolkata": 50253,
-    "all_india": 23696,
+    "all_india": 23699,
     "coimbatore": 29947,
     "kochi": 22230,
     "remote": 13153,
-    "jaipur": 11895,
+    "jaipur": 11896,
     "maharashtra": 16449,
     "indore": 7494,
     "chandigarh": 7146,
@@ -499,7 +499,7 @@
     "kothur_formulation_division": 1,
     "vapi": 12,
     "eu": 4,
-    "across_india": 33,
+    "across_india": 34,
     "trichy": 110,
     "perundurai": 2,
     "jhajjar": 4,
@@ -528,7 +528,7 @@
     "shahdara": 7,
     "bangaluru": 2,
     "villupuram": 1,
-    "virtual": 6,
+    "virtual": 7,
     "multiple_locations": 7,
     "nelamangala": 5,
     "bidadi": 1,
@@ -1731,5 +1731,5 @@
     "degana": 1,
     "priyadharshini_nagar": 1
   },
-  "generated_at": "2026-12-21T20:28:47.459887"
+  "generated_at": "2026-12-22T02:56:07.830111"
 }
