@@ -1,41 +1,41 @@
 {
-  "run_id": "51021312018",
-  "updated_at": "2026-12-22T15:17:04.973424",
+  "run_id": "51094696506",
+  "updated_at": "2026-12-22T18:58:41.830441",
   "portals": {
     "apna": {
-      "scraped_total": 6832,
-      "new_stored_total": 255,
-      "requests_total": 671,
+      "scraped_total": 5132,
+      "new_stored_total": 185,
+      "requests_total": 492,
       "last_probe": {
-        "requests": 4,
-        "scraped": 100,
+        "requests": 3,
+        "scraped": 27,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/sales-executive-jobs-in-pune"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 363,
+      "requests_total": 220,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/sales-executive-jobs-in-pune/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 363,
+      "requests_total": 220,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/sales-executive-jobs-in-pune"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
