@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1442296,
+  "total_jobs": 1442330,
   "sources": {
     "naukri": 412227,
     "linkedin": 372884,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2639,
-    "telegram_post": 1108,
+    "telegram_message": 2663,
+    "telegram_post": 1118,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,17 +320,17 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 301129,
+    "bangalore": 301136,
     "mumbai": 185708,
     "delhi": 153612,
-    "chennai": 153223,
-    "hyderabad": 141263,
+    "chennai": 153226,
+    "hyderabad": 141267,
     "pune": 118895,
     "noida": 69150,
     "ahmedabad": 54683,
     "kolkata": 50288,
-    "all_india": 23699,
-    "coimbatore": 29981,
+    "all_india": 23712,
+    "coimbatore": 29984,
     "kochi": 22235,
     "remote": 13158,
     "jaipur": 11918,
@@ -345,7 +345,7 @@
     "haryana": 3055,
     "faridabad": 1079,
     "gj": 1021,
-    "karnataka": 13409,
+    "karnataka": 13410,
     "wb": 825,
     "ghaziabad": 824,
     "mohali": 808,
@@ -1609,7 +1609,7 @@
     "deokar_panand": 1,
     "tiruttani": 1,
     "thirumayam": 1,
-    "hybrid": 2,
+    "hybrid": 3,
     "hathi_bhata": 2,
     "baldev_nagar": 1,
     "sinnar": 1,
@@ -1720,7 +1720,7 @@
     "kurali": 1,
     "karjan": 1,
     "teams_interview": 1,
-    "waterfront_campus": 1,
+    "waterfront_campus": 2,
     "sivagangakaraikudi": 1,
     "kasaragodkanhangad": 1,
     "kottarakkara": 1,
@@ -1732,7 +1732,8 @@
     "priyadharshini_nagar": 1,
     "gandhinagardehgam": 1,
     "dumka": 1,
-    "valsaddabhel_7": 1
+    "valsaddabhel_7": 1,
+    "bonthapally": 1
   },
-  "generated_at": "2026-12-22T09:22:53.877577"
+  "generated_at": "2026-12-22T10:46:53.175827"
 }
