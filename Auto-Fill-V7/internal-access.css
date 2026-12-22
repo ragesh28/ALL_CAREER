@@ -1,0 +1,32 @@
+.internal-access {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 18px;border:1px solid #444;border-radius:14px;background:#242424;
+  color:#f4f4f4;cursor:pointer;margin:12px 0;
+}
+.internal-access-copy {display:grid;gap:5px;min-width:0}
+.internal-access-copy strong {font-size:14px;font-weight:600}
+.internal-access-copy small {font-size:12px;line-height:1.45;color:#b5b5b5}
+.internal-access-control {display:flex;align-items:center;gap:10px;font-size:12px;color:#c6c6c6}
+.internal-access input[type=checkbox] {
+  appearance:none;flex-shrink:0;width:42px;height:24px;position:relative;
+  border:1px solid #666;border-radius:16px;background:#454545;margin:0;cursor:pointer;
+}
+.internal-access input[type=checkbox]::after {
+  content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;
+  border-radius:50%;background:#f5f5f5;transition:transform .15s ease;
+}
+.internal-access input:checked {background:#39876f;border-color:#60b99b}
+.internal-access input:checked::after {transform:translateX(18px)}
+.internal-access:is(.wf-visit-toggle,.workflow-visit-item) input[type=checkbox] {
+  background-color:#88393d !important;
+  border-color:#cf696f !important;
+  border-radius:16px !important;
+}
+.internal-access:is(.wf-visit-toggle,.workflow-visit-item) input[type=checkbox]:checked {
+  background-color:#28774e !important;
+  border-color:#58b482 !important;
+}
+.internal-access input:focus-visible {outline:2px solid #dedede;outline-offset:4px}
+.internal-access.workflow-visit-item input[type=checkbox]:not(:checked) {background:#121212 !important;border-color:#606060 !important}
+.internal-access input:disabled {opacity:.5;cursor:wait}
+@media(prefers-reduced-motion:reduce){.internal-access input::after{transition:none}}
