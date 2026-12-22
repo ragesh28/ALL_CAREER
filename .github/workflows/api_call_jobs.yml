@@ -67,10 +67,8 @@ jobs:
           cp workday_scraper/big_company_jobs.json data/big_company_jobs.json || true
 
       - name: Commit and Push Database
-        timeout-minutes: 10
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          COMPANY_PUBLISH_GITHUB_API: '1'
+        id: publish
+        timeout-minutes: 15
         run: |
           set -euo pipefail
           for path in workday_scraper/big_company_jobs.json data/big_company_jobs.json data/company_job_history data/company_scraper2 data/job_archives role_index.json jobs_by_role; do
@@ -79,3 +77,14 @@ jobs:
             fi
           done
           python -m scripts.publish_company_catalog
+
+      - name: Preserve unpublished jobs and progress
+        if: failure() && steps.publish.outcome == 'failure'
+        run: git diff --cached --binary > "$RUNNER_TEMP/api-jobs-publication.patch"
+
+      - name: Upload recovery patch
+        if: failure() && steps.publish.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-jobs-publication-${{ github.run_id }}
+          path: ${{ runner.temp }}/api-jobs-publication.patch
