@@ -1,41 +1,41 @@
 {
-  "run_id": "50809568849",
-  "updated_at": "2026-12-21T16:50:20.319868",
+  "run_id": "50963258392",
+  "updated_at": "2026-12-22T09:20:53.616553",
   "portals": {
     "apna": {
-      "scraped_total": 4110,
-      "new_stored_total": 165,
-      "requests_total": 438,
+      "scraped_total": 5988,
+      "new_stored_total": 90,
+      "requests_total": 727,
       "last_probe": {
-        "requests": 3,
-        "scraped": 27,
+        "requests": 2,
+        "scraped": 10,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://apna.co/jobs/ai-engineer-jobs-in-chennai"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 205,
+      "requests_total": 362,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/ai-engineer-jobs-in-chennai/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 205,
+      "requests_total": 362,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/ai-engineer-jobs-in-chennai"
       }
     }
   }
