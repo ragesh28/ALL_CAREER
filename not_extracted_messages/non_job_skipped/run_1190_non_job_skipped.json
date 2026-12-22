@@ -1,0 +1,87 @@
+{
+  "workflow_run_number": "1190",
+  "workflow_run_id": "51130083452",
+  "timestamp": "2026-12-22T18:17:26.234234",
+  "runtime_minutes": 9.16,
+  "messages_processed": 56,
+  "new_jobs_stored": 49,
+  "skipped_jobs_count": 7,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 6,
+  "text_messages_processed": 50,
+  "stored_locations": {
+    "Bangalore, Pune, Chennai, Gurgaon": 1,
+    "Bangalore, Mumbai, Thane, Kolkata, Ahmedabad, Kochi, Chennai, Hyderabad": 1,
+    "Work From Home": 1,
+    "Noida, Pune, Kolkata, Hyderabad, Bangalore, Chennai, Mumbai": 1,
+    "Unknown": 18,
+    "Bangalore": 6,
+    "India": 1,
+    "Airoli, Navi Mumbai": 1,
+    "Hyderabad, Bengaluru": 1,
+    "Chennai": 1,
+    "Multiple Locations in India": 1,
+    "Hyderabad, India": 1,
+    "Remote": 5,
+    "Pune": 3,
+    "Hyderabad, Telangana": 1,
+    "Kondapur, Hyderabad": 1,
+    "Mumbai": 1,
+    "Gurgaon": 1,
+    "PAN India": 1,
+    "Assam": 1,
+    "Uttar Pradesh": 1
+  },
+  "stored_walkins": 2,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "Internshipsworld",
+      "msg_id": 7010,
+      "text": "🚀 𝗙𝗥𝗘𝗘 𝗔𝗜 𝗪𝗼𝗿𝗸𝘀𝗵𝗼𝗽 | 𝗕𝘂𝗶𝗹𝗱 𝗔𝗜 𝗔𝗴𝗲𝗻𝘁𝘀 𝗶𝗻 𝟮𝟬𝟮𝟳 🔥\n\nDon't just use AI. Learn to build it!\n\nJoin this exclusive FREE Live Workshop and learn:\n\n✅ Build AI Agents using Claude Code, Codex, LangGraph & MCP\n✅ Explore real-world Agentic AI workflows\n\n💡 Get ahead with in-demand AI skills for 2027!\n\nDate & Time :- 23rd December 2026\n\n𝗥𝗲𝗴𝗶𝘀𝘁𝗲𝗿 𝗳𝗼𝗿 𝗙𝗥𝗘𝗘 𝗡𝗼𝘄 👇\n\nhttps://pdlink.in/4fSC5iW\n\n 𝗟𝗶𝗺𝗶𝘁𝗲𝗱 𝗦𝗹𝗼𝘁𝘀 𝗔𝘃𝗮𝗶𝗹𝗮𝗯𝗹𝗲!\nFREE LIVE WORKSHOP\nBuild & Ship\nAI Agents in 2027\nBuild Al Agents with\nClaude Code, Codex, LangGraph & MCP\nExplore real-world Agentic Al workflows\nDeploy Al Agents into production\nAl Agents\n23rd & 26th Dec\n8 PM\nRegister for FREE Now",
+      "timestamp": "2026-12-22T13:19:37+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "placementdriveofficial",
+      "msg_id": 14032,
+      "text": "🚀 𝗙𝗥𝗘𝗘 𝗔𝗜 𝗪𝗼𝗿𝗸𝘀𝗵𝗼𝗽 | 𝗕𝘂𝗶𝗹𝗱 𝗔𝗜 𝗔𝗴𝗲𝗻𝘁𝘀 𝗶𝗻 𝟮𝟬𝟮𝟳 🔥\n\nDon't just use AI. Learn to build it!\n\nJoin this exclusive FREE Live Workshop and learn:\n\n✅ Build AI Agents using Claude Code, Codex, LangGraph & MCP\n✅ Explore real-world Agentic AI workflows\n\n💡 Get ahead with in-demand AI skills for 2027!\n\nDate & Time :- 23rd December 2026\n\n𝗥𝗲𝗴𝗶𝘀𝘁𝗲𝗿 𝗳𝗼𝗿 𝗙𝗥𝗘𝗘 𝗡𝗼𝘄 👇\n\nhttps://pdlink.in/4fSC5iW\n\n 𝗟𝗶𝗺𝗶𝘁𝗲𝗱 𝗦𝗹𝗼𝘁𝘀 𝗔𝘃𝗮𝗶𝗹𝗮𝗯𝗹𝗲!\nFREE LIVE WORKSHOP\nBuild & Ship\nAI Agents in 2027\nBuild Al Agents with\nClaude Code, Codex, LangGraph & MCP\nExplore real-world Agentic Al workflows\nDeploy Al Agents into production\nAl Agents\n23rd & 26th Dec\n8 PM\nRegister for FREE Now",
+      "timestamp": "2026-12-22T13:19:37+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31788,
+      "text": "This Quiz will take you to London!\n\nThe Tata Group has launched Tata Crucible Business Quiz\n\nEligibility: Freshers & Working Professionals\n\nRegister Now: https://tinyurl.com/55jfj2zn",
+      "timestamp": "2026-12-22T11:58:45+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 45224,
+      "text": "🚨 FREE AI Certification by OpenAI FREE for today🚀\n\n💸 Cost: ₹10,000 ₹0 (FREE!)\n\nToday Last Date | Don't Miss\n\nDeadline: 11:59 PM, 22nd Dec 2026\n\nWhat you'll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Automate repetitive tasks\n✅ Master AI prompts\n✅ Create faster, smarter workflows\n\n👉 Enroll Now (Free): https://tinyurl.com/y3fzzyy8\n\n⏰ Limited-Time FREE Offer",
+      "timestamp": "2026-12-22T15:55:04+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "getjobss",
+      "msg_id": 8461,
+      "text": "🚀 𝗙𝗥𝗘𝗘 𝗔𝗜 𝗪𝗼𝗿𝗸𝘀𝗵𝗼𝗽 | 𝗕𝘂𝗶𝗹𝗱 𝗔𝗜 𝗔𝗴𝗲𝗻𝘁𝘀 𝗶𝗻 𝟮𝟬𝟮𝟳 🔥\n\nDon't just use AI. Learn to build it!\n\nJoin this exclusive FREE Live Workshop and learn:\n\n✅ Build AI Agents using Claude Code, Codex, LangGraph & MCP\n✅ Explore real-world Agentic AI workflows\n\n💡 Get ahead with in-demand AI skills for 2027!\n\nDate & Time :- 23rd December 2026\n\n𝗥𝗲𝗴𝗶𝘀𝘁𝗲𝗿 𝗳𝗼𝗿 𝗙𝗥𝗘𝗘 𝗡𝗼𝘄 👇\n\nhttps://pdlink.in/4k1Be0x\n\n 𝗟𝗶𝗺𝗶𝘁𝗲𝗱 𝗦𝗹𝗼𝘁𝘀 𝗔𝘃𝗮𝗶𝗹𝗮𝗯𝗹𝗲!\nFREE LIVE WORKSHOP\nBuild & Ship\nAI Agents in 2027\n</>\nBuild Al Agents with\nClaude Code, Codex, LangGraph & MCP\nExplore real-world Agentic Al workflows\nDeploy Al Agents into production\nAl Agents\n23rd & 26th Dec\n8PM\nRegister for FREE Now\n7",
+      "timestamp": "2026-12-22T13:38:22+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "web3hiring",
+      "msg_id": 16768,
+      "text": "Marketing roles are turning into highly-paid GTM Engineer roles as AI agents take over.\n\nIf you are in any marketing role, read this: https://x.com/vedangvatsa/status/2135367951456891103",
+      "timestamp": "2026-12-22T13:39:07+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "web3hiring",
+      "msg_id": 16769,
+      "text": "Free courses to learn blockchain and smart contracts: https://x.com/vedangvatsa/status/2135369093851062386",
+      "timestamp": "2026-12-22T14:21:37+00:00"
+    }
+  ]
+}
