@@ -28,7 +28,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: fast-web-catalog
+  group: ${{ inputs.audit_only == true && format('fast-web-catalog-audit-{0}', github.ref) || 'fast-web-catalog' }}
   cancel-in-progress: false
 
 jobs:

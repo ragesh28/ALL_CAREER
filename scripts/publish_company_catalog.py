@@ -138,9 +138,9 @@ def publish(repo='.', runner_temp=None, api_client=None):
     # the checker. A sparse checkout must not delete this read-only merge input.
     if CLOSURES_PATH not in paths:
         paths.append(CLOSURES_PATH)
+    from scripts.company_github_publication import GitHubPublication, PublicationBudgetExceeded
     if api_client is None and os.environ.get('COMPANY_PUBLISH_GITHUB_API')=='1':
-        from scripts.company_github_publication import GitHubPublication
-        api_client=GitHubPublication.from_environment()
+        api_client=GitHubPublication.from_environment(max_seconds=240)
     print(f'Reading baseline for {len(paths)} generated JSON paths',flush=True)
     base={p:at(repo,'HEAD',p) for p in paths}
     ours={p:(json.loads((repo/p).read_text(encoding='utf-8')) if (repo/p).exists() else MISSING) if p in staged else base[p] for p in paths}
@@ -149,10 +149,18 @@ def publish(repo='.', runner_temp=None, api_client=None):
         for row in git(repo,'ls-tree','-r','HEAD','--',*paths).decode().splitlines():
             metadata,path=row.split('\t',1)
             baseline_hashes[path]=metadata.split()[2]
-    for attempt in range(3):
-        print(f'Reading current main for generated-data publication (attempt {attempt+1})',flush=True)
+    attempt = 0
+    while attempt < 3:
+        attempt += 1
+        print(f'Reading current main for generated-data publication (attempt {attempt})',flush=True)
         if api_client:
-            latest,tree,remote=api_client.snapshot(paths,base,baseline_hashes,MISSING)
+            try:
+                latest,tree,remote=api_client.snapshot(paths,base,baseline_hashes,MISSING)
+            except PublicationBudgetExceeded as error:
+                print(f'{error}. Saving through a regular Git push.', flush=True)
+                api_client = None
+                attempt = 0
+                continue
         else:
             git(repo,'fetch','origin','main')
             latest=git(repo,'rev-parse','origin/main').decode().strip()
@@ -206,7 +214,14 @@ def publish(repo='.', runner_temp=None, api_client=None):
                         own=[j for j in actual_new if j.get('company')==entry.get('company')]
                         entry.update(new_jobs=by_company[entry.get('company')],locations=dict(Counter(j.get('location','Unknown') for j in own)))
         if api_client:
-            if api_client.commit(latest,tree,merged,remote,MISSING):
+            try:
+                committed = api_client.commit(latest,tree,merged,remote,MISSING)
+            except PublicationBudgetExceeded as error:
+                print(f'{error}. Saving through a regular Git push.', flush=True)
+                api_client = None
+                attempt = 0
+                continue
+            if committed:
                 for p,value in merged.items():
                     if p.startswith('data/company_scraper2/') and value is not MISSING:atomic_json(repo/p,value)
                 print('Published company JSON through GitHub API without repacking repository history',flush=True)

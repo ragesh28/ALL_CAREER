@@ -75,7 +75,12 @@ class MergeTests(unittest.TestCase):
             b=root/'b';git(root,'clone','--branch','main',str(remote),str(b));git(b,'config','user.name','test');git(b,'config','user.email','test@example.test')
             (a/path).write_text(json.dumps([job(1),job(2)]));git(a,'add',path)
             (b/path).write_text(json.dumps([job(1),job(3)]));(b/'source.py').write_text('version = 2\n');git(b,'add','.');git(b,'commit','-m','concurrent');git(b,'push','origin','main')
-            with patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GIT_CONFIG_COUNT':'0'}):publish(a,runner_temp=temp)
+            from scripts.company_github_publication import PublicationBudgetExceeded
+            api = Mock()
+            api.snapshot.side_effect = PublicationBudgetExceeded('Simulated GitHub rate limit')
+            with patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GIT_CONFIG_COUNT':'0'}):
+                publish(a,runner_temp=temp,api_client=api)
+            api.snapshot.assert_called_once()
             git(b,'pull','--ff-only','origin','main')
             self.assertEqual({j['job_id'] for j in json.loads((b/path).read_text())},{'1','2','3'})
             self.assertEqual((b/'source.py').read_text(),'version = 2\n')

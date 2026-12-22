@@ -1,13 +1,22 @@
 name: Naukri Scraper (Playwright - FREE)
 
 on:
-  workflow_dispatch:     # Manual trigger anytime
+  workflow_dispatch:
+    inputs:
+      checkpoint_only:
+        description: Scrape one role and city, then save jobs and progress
+        type: boolean
+        default: false
   schedule:
     - cron: '0 22 * * *'  # 3:30 AM IST (10:00 PM UTC)
 
 permissions:
   contents: write
   actions: write
+
+concurrency:
+  group: naukri-scrape-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   scrape-naukri:
@@ -50,8 +59,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PYTHONUNBUFFERED: "1"
           DISPLAY: ":99"
+          CHECKPOINT_ONLY: ${{ inputs.checkpoint_only }}
         timeout-minutes: 345
-        run: python -u scrape_naukri.py
+        run: |
+          if [ "$CHECKPOINT_ONLY" = "true" ]; then
+            python -u scrape_naukri.py --checkpoint-only
+          else
+            python -u scrape_naukri.py
+          fi
 
       # ── 6. Save progress checkpoint ────────────────────────────────────
       - name: Commit progress checkpoint
@@ -62,9 +77,18 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           python merge_scraped_jobs.py --expire-walkins --commit-message "chore: naukri progress checkpoint [skip ci]" naukri_progress.json
 
+      - name: Preserve unsaved jobs and progress
+        if: failure() && steps.save_checkpoint.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: naukri-checkpoint-${{ github.run_id }}
+          path: |
+            temp_new_jobs.json
+            naukri_progress.json
+
       # ── 7. Auto-restart if not finished ────────────────────────────────
       - name: Auto-restart if time limit hit
-        if: always() && !cancelled() && steps.save_checkpoint.outcome == 'success'
+        if: success() && steps.save_checkpoint.outcome == 'success' && inputs.checkpoint_only != true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

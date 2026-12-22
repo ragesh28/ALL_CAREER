@@ -9,6 +9,10 @@ permissions:
   contents: write
   actions: write
 
+concurrency:
+  group: telegram-scrape-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   scrape-telegram:
     runs-on: ubuntu-latest
@@ -62,6 +66,16 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           python merge_scraped_jobs.py --commit-message "chore: update telegram jobs and progress [skip ci]" last_seen_telegram.json telegram_progress.json telegram_debug_messages.json not_extracted_messages
+
+      - name: Preserve unsaved jobs and progress
+        if: failure() && steps.save_checkpoint.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: telegram-checkpoint-${{ github.run_id }}
+          path: |
+            temp_new_jobs.json
+            last_seen_telegram.json
+            telegram_progress.json
 
       # Auto-restart if stopped mid-run (runtime guard or GitHub timeout)
       - name: Auto-Restart if Not Finished

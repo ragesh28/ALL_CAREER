@@ -530,11 +530,14 @@ def store_jobs_granular(jobs):
         if canon_url and not j.get("url"):
             j["url"] = canon_url
             
-        j["location"] = normalize_location(
-            j.get("location"),
-            title=str(j.get("title") or j.get("role") or ""),
-            description=str(j.get("description") or j.get("other_details") or "")
-        )
+        # Journal rows already carry the location used to record their archive
+        # identity. Inference on replay can turn an empty location into a city.
+        if not merging:
+            j["location"] = normalize_location(
+                j.get("location"),
+                title=str(j.get("title") or j.get("role") or ""),
+                description=str(j.get("description") or j.get("other_details") or "")
+            )
         
         # Walkin info extraction
         try:

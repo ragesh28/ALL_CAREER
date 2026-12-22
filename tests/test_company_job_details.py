@@ -149,7 +149,9 @@ class CompanyDetailsTests(unittest.TestCase):
         import scrape_from_md as scraper
         import os
         previous = Path.cwd()
-        job = {"title": "HR Administrator", "location": "Chennai", "apply_url": "https://example.com/jobs/2", "description": "Requires 3-5 years of experience", "date_posted": "2026-11-20"}
+        from scripts.company_job_store import india_today
+        posted = india_today().isoformat()
+        job = {"title": "HR Administrator", "location": "Chennai", "apply_url": "https://example.com/jobs/2", "description": "Requires 3-5 years of experience", "date_posted": posted}
         results = {"1. Example": {"status": "OK", "all_jobs": [job]}}
         with tempfile.TemporaryDirectory() as temp, patch.object(scraper, "enrich_jobs", side_effect=lambda rows: rows):
             try:
@@ -159,7 +161,7 @@ class CompanyDetailsTests(unittest.TestCase):
                 scraper.update_big_company_jobs(results, {})
                 rows = json.loads(Path("workday_scraper/big_company_jobs.json").read_text())
                 self.assertEqual(len(rows), 1)
-                self.assertEqual(rows[0]["posted"], "2026-11-20")
+                self.assertEqual(rows[0]["posted"], posted)
                 self.assertEqual(rows[0]["salary"], "INR 800000")
                 self.assertNotIn('description', rows[0])
                 self.assertEqual(rows[0]['experience'], '3-5 years of experience')
