@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1452595,
+  "total_jobs": 1452607,
   "sources": {
     "naukri": 414132,
     "linkedin": 376624,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2705,
-    "telegram_post": 1121,
+    "telegram_message": 2713,
+    "telegram_post": 1125,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,16 +320,16 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 302963,
+    "bangalore": 302964,
     "mumbai": 186982,
     "delhi": 154652,
     "chennai": 154185,
-    "hyderabad": 142228,
-    "pune": 119868,
+    "hyderabad": 142229,
+    "pune": 119869,
     "noida": 69615,
     "ahmedabad": 55069,
     "kolkata": 50588,
-    "all_india": 23732,
+    "all_india": 23737,
     "coimbatore": 30204,
     "kochi": 22410,
     "remote": 13293,
@@ -499,7 +499,7 @@
     "kothur_formulation_division": 1,
     "vapi": 12,
     "eu": 4,
-    "across_india": 34,
+    "across_india": 35,
     "trichy": 111,
     "perundurai": 2,
     "jhajjar": 4,
@@ -1276,7 +1276,7 @@
     "uttorayon": 2,
     "gumanpura": 2,
     "hybrid_kondapur": 1,
-    "kondapur": 4,
+    "kondapur": 5,
     "daerah_khusus_ibukota_jakarta": 2,
     "nalgonda": 3,
     "ramamurthy_nagar": 1,
@@ -1609,7 +1609,7 @@
     "deokar_panand": 1,
     "tiruttani": 1,
     "thirumayam": 1,
-    "hybrid": 3,
+    "hybrid": 4,
     "hathi_bhata": 2,
     "baldev_nagar": 1,
     "sinnar": 1,
@@ -1740,7 +1740,8 @@
     "pratap_nagar": 1,
     "nevgi_nagar": 1,
     "tupran": 1,
-    "janta_nagar": 1
+    "janta_nagar": 1,
+    "gaddiannaram": 1
   },
-  "generated_at": "2026-12-23T01:47:52.529824"
+  "generated_at": "2026-12-23T03:39:00.288845"
 }

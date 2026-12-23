@@ -1,0 +1,25 @@
+{
+  "workflow_run_number": "1192",
+  "workflow_run_id": "51237349951",
+  "timestamp": "2026-12-23T03:37:24.831469",
+  "runtime_minutes": 4.11,
+  "messages_processed": 17,
+  "new_jobs_stored": 14,
+  "skipped_jobs_count": 1,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 8,
+  "text_messages_processed": 9,
+  "stored_locations": {
+    "Unknown": 6,
+    "PAN India": 1,
+    "Kondapur, Serilingampally, Hyderabad": 1,
+    "Across India": 1,
+    "Gaddiannaram": 1,
+    "Bengaluru, Karnataka": 1,
+    "Hybrid": 1,
+    "Pune": 1,
+    "Kondapur, Serilingampally": 1
+  },
+  "stored_walkins": 6,
+  "debug_failed_messages": []
+}
