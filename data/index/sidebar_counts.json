@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1453570,
+  "total_jobs": 1453598,
   "sources": {
     "naukri": 414427,
     "linkedin": 376624,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2713,
-    "telegram_post": 1125,
+    "telegram_message": 2736,
+    "telegram_post": 1130,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,16 +320,16 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 303197,
-    "mumbai": 187123,
+    "bangalore": 303203,
+    "mumbai": 187125,
     "delhi": 154752,
-    "chennai": 154266,
-    "hyderabad": 142355,
-    "pune": 119947,
+    "chennai": 154268,
+    "hyderabad": 142356,
+    "pune": 119948,
     "noida": 69651,
     "ahmedabad": 55097,
     "kolkata": 50613,
-    "all_india": 23738,
+    "all_india": 23751,
     "coimbatore": 30224,
     "kochi": 22415,
     "remote": 13302,
@@ -345,7 +345,7 @@
     "haryana": 3127,
     "faridabad": 1079,
     "gj": 1021,
-    "karnataka": 13704,
+    "karnataka": 13705,
     "wb": 825,
     "ghaziabad": 824,
     "mohali": 808,
@@ -361,7 +361,7 @@
     "bhopal": 636,
     "mh": 406,
     "vadodara": 767,
-    "gujarat": 2847,
+    "gujarat": 2848,
     "gandhinagar": 323,
     "post_all_india": 173,
     "tn": 236,
@@ -1496,7 +1496,7 @@
     "chitradurga": 1,
     "sunder_nagar": 2,
     "vagra": 2,
-    "goa": 1,
+    "goa": 2,
     "banda": 1,
     "bachitter_nagar": 1,
     "new_sunder_nagar": 1,
@@ -1747,5 +1747,5 @@
     "khushkhera": 1,
     "nagina": 1
   },
-  "generated_at": "2026-12-23T08:43:56.307316"
+  "generated_at": "2026-12-23T11:51:51.431717"
 }
