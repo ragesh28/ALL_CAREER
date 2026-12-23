@@ -1,41 +1,41 @@
 {
-  "run_id": "51289662118",
-  "updated_at": "2026-12-23T14:37:43.815857",
+  "run_id": "51358561850",
+  "updated_at": "2026-12-23T16:49:57.495447",
   "portals": {
     "apna": {
-      "scraped_total": 8606,
-      "new_stored_total": 334,
-      "requests_total": 788,
+      "scraped_total": 3106,
+      "new_stored_total": 102,
+      "requests_total": 309,
       "last_probe": {
         "requests": 2,
-        "scraped": 25,
+        "scraped": 24,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/seo-specialist-jobs-in-kolkata"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 389,
+      "requests_total": 142,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/seo-specialist-jobs-in-kolkata/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 389,
+      "requests_total": 142,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/seo-specialist-jobs-in-kolkata"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
