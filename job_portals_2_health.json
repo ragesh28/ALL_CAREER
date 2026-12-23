@@ -1,41 +1,41 @@
 {
-  "run_id": "51231650960",
-  "updated_at": "2026-12-23T08:42:44.096560",
+  "run_id": "51289662118",
+  "updated_at": "2026-12-23T14:37:43.815857",
   "portals": {
     "apna": {
-      "scraped_total": 6070,
-      "new_stored_total": 108,
-      "requests_total": 787,
+      "scraped_total": 8606,
+      "new_stored_total": 334,
+      "requests_total": 788,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-delhi"
+        "requests": 2,
+        "scraped": 25,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/seo-specialist-jobs-in-kolkata"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 414,
+      "requests_total": 389,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/nlp-engineer-jobs-in-delhi/"
+        "url": "https://www.workindia.in/seo-specialist-jobs-in-kolkata/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 414,
+      "requests_total": 389,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-delhi"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/seo-specialist-jobs-in-kolkata"
       }
     }
   }
