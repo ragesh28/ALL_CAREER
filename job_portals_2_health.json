@@ -1,41 +1,41 @@
 {
-  "run_id": "51495385947",
-  "updated_at": "2026-12-24T08:47:09.157028",
+  "run_id": "51549071976",
+  "updated_at": "2026-12-24T14:42:40.002918",
   "portals": {
     "apna": {
-      "scraped_total": 6015,
-      "new_stored_total": 122,
-      "requests_total": 757,
+      "scraped_total": 7952,
+      "new_stored_total": 321,
+      "requests_total": 729,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/machine-learning-engineer-jobs-in-indore"
+        "requests": 2,
+        "scraped": 24,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/pre-sales-consultant-jobs-in-chandigarh"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 388,
+      "requests_total": 374,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/machine-learning-engineer-jobs-in-indore/"
+        "url": "https://www.workindia.in/pre-sales-consultant-jobs-in-chandigarh/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 388,
+      "requests_total": 374,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/machine-learning-engineer-jobs-in-indore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/pre-sales-consultant-jobs-in-chandigarh"
       }
     }
   }
