@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1466419,
+  "total_jobs": 1466421,
   "sources": {
-    "naukri": 418763,
+    "naukri": 418765,
     "linkedin": 380433,
     "timesjobs": 188877,
     "indeed": 154962,
@@ -330,8 +330,8 @@
     "ahmedabad": 55775,
     "kolkata": 51070,
     "all_india": 23755,
-    "coimbatore": 30529,
-    "kochi": 22601,
+    "coimbatore": 30530,
+    "kochi": 22602,
     "remote": 13466,
     "jaipur": 12090,
     "maharashtra": 16936,
@@ -1754,5 +1754,5 @@
     "dod_ballapur": 1,
     "angultalcher": 1
   },
-  "generated_at": "2026-12-24T10:30:29.473808"
+  "generated_at": "2026-12-24T10:54:00.106819"
 }
