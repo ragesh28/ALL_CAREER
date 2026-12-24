@@ -1,0 +1,19 @@
+{
+  "workflow_run_number": "1198",
+  "workflow_run_id": "51663542522",
+  "timestamp": "2026-12-24T20:50:07.526810",
+  "runtime_minutes": 2.63,
+  "messages_processed": 4,
+  "new_jobs_stored": 13,
+  "skipped_jobs_count": 2,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 1,
+  "text_messages_processed": 3,
+  "stored_locations": {
+    "Mumbai": 1,
+    "Pune": 3,
+    "Bangalore": 9
+  },
+  "stored_walkins": 0,
+  "debug_failed_messages": []
+}
