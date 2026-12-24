@@ -1,41 +1,41 @@
 {
-  "run_id": "51358561850",
-  "updated_at": "2026-12-23T16:49:57.495447",
+  "run_id": "51495385947",
+  "updated_at": "2026-12-24T08:47:09.157028",
   "portals": {
     "apna": {
-      "scraped_total": 3106,
-      "new_stored_total": 102,
-      "requests_total": 309,
+      "scraped_total": 6015,
+      "new_stored_total": 122,
+      "requests_total": 757,
       "last_probe": {
-        "requests": 2,
-        "scraped": 24,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/machine-learning-engineer-jobs-in-indore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 142,
+      "requests_total": 388,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/machine-learning-engineer-jobs-in-indore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 142,
+      "requests_total": 388,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/machine-learning-engineer-jobs-in-indore"
       }
     }
   }
