@@ -1,0 +1,49 @@
+{
+  "workflow_run_number": "1197",
+  "workflow_run_id": "51609078096",
+  "timestamp": "2026-12-24T15:09:54.886765",
+  "runtime_minutes": 9.27,
+  "messages_processed": 69,
+  "new_jobs_stored": 41,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 24,
+  "text_messages_processed": 45,
+  "stored_locations": {
+    "Unknown": 13,
+    "Noida, Pune, Kolkata, Hyderabad, Bangalore, Chennai, Mumbai": 1,
+    "Bengaluru, Noida, Hyderabad, Kochi, Visakhapatnam": 1,
+    "Pan India": 1,
+    "Gurugram, Bengaluru, Chennai": 1,
+    "Hyderabad": 1,
+    "Bengaluru, Chennai, Gurugram, Hyderabad, Noida, Pune": 1,
+    "Bangalore (Hybrid)": 1,
+    "Bengaluru": 3,
+    "Pune / Bangalore": 1,
+    "Pune": 1,
+    "Bangalore/Chennai, India": 1,
+    "Bangalore, India": 1,
+    "India": 1,
+    "Jaipur, Rajasthan": 2,
+    "Bengaluru, Karnataka": 1,
+    "Kothur, Telangana": 1,
+    "Karnataka, India": 1,
+    "Sarjapur Road, Bengaluru": 1,
+    "On-Site": 1,
+    "Bangalore": 2,
+    "Coimbatore": 1,
+    "Telangana": 1,
+    "Hyderabad, India": 1,
+    "Remote": 1
+  },
+  "stored_walkins": 2,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "freshershunt",
+      "msg_id": 31821,
+      "text": "🔥 WANT TO WORK AT COMPANIES LIKE AMAZON, ZEPTO OR MEESHO? 🔥\n\nYour data career move starts here 💼\n\n🚀 Newton School's Data Science & AI Program\n\n✅ Job-ready in 5 months!\n✅ Lifetime placement assistance\n✅ 800+ hiring partners\n\n🎯 4,500+ learners already placed\n🏢 Amazon, Zepto, Meesho, IBM and more\n💰 Offers up to 36 LPA\n\n🎁 Up to 30% festive scholarship\n⏳ Only 27 seats left!\n\n👉 Apply Now: https://tinyurl.com/3wc2estr\n\nMake 2027 the year you go after that data job! 🚀\nHe secured a\n36LPA\namazon\npackage at\n\"You can do it too!\"\nDATA SCIENCE & AI PROGRAM\nAnuron Sarma\nBusiness Intelligence\nEngineer 1\nUSPA",
+      "timestamp": "2026-12-24T08:55:05+00:00"
+    }
+  ]
+}

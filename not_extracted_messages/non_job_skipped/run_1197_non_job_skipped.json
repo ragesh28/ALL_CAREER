@@ -1,0 +1,70 @@
+{
+  "workflow_run_number": "1197",
+  "workflow_run_id": "51609078096",
+  "timestamp": "2026-12-24T15:09:54.886765",
+  "runtime_minutes": 9.27,
+  "messages_processed": 69,
+  "new_jobs_stored": 41,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 24,
+  "text_messages_processed": 45,
+  "stored_locations": {
+    "Unknown": 13,
+    "Noida, Pune, Kolkata, Hyderabad, Bangalore, Chennai, Mumbai": 1,
+    "Bengaluru, Noida, Hyderabad, Kochi, Visakhapatnam": 1,
+    "Pan India": 1,
+    "Gurugram, Bengaluru, Chennai": 1,
+    "Hyderabad": 1,
+    "Bengaluru, Chennai, Gurugram, Hyderabad, Noida, Pune": 1,
+    "Bangalore (Hybrid)": 1,
+    "Bengaluru": 3,
+    "Pune / Bangalore": 1,
+    "Pune": 1,
+    "Bangalore/Chennai, India": 1,
+    "Bangalore, India": 1,
+    "India": 1,
+    "Jaipur, Rajasthan": 2,
+    "Bengaluru, Karnataka": 1,
+    "Kothur, Telangana": 1,
+    "Karnataka, India": 1,
+    "Sarjapur Road, Bengaluru": 1,
+    "On-Site": 1,
+    "Bangalore": 2,
+    "Coimbatore": 1,
+    "Telangana": 1,
+    "Hyderabad, India": 1,
+    "Remote": 1
+  },
+  "stored_walkins": 2,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "freshershunt",
+      "msg_id": 31824,
+      "text": "🏆 Get Certified by the Tata Group!\n\nAnswer 15 MCQs and earn your certificate via Tata Crucible Business Quiz.\n\n🎯 Open to anyone aged 18+ pan india\n(expect in-college students)\n\nAPPLY NOW: https://tinyurl.com/mvsj37ca\n\n🎁 Win exciting prizes, including a chance to attend a programme at London Business School\n& 2.5 lakh cash Price 🥳",
+      "timestamp": "2026-12-24T13:31:50+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 45266,
+      "text": "🚨Certification Alert - Data Science & Artificial Intelligence (No Coding Needed)\n\nE&ICT Academy, IIT Roorkee Certification Program\n\n✅ No coding background needed, just basic maths.\n✅ IIT faculty-led program\n✅ Certificate from E&ICT Academy IIT Roorkee\n✅ Placement support with Masai, that has a hiring network of 5000+ companies\n\nApply for entrance test: https://tinyurl.com/4s6mjkta\n\nTest Date: 27th December 2026\nE&ICT Academy, IIT \neict\n0\nE&ICT Academy, IIT Roorkee\nA benchmark for technological education in India\nADMISSION NOTICE\nTo Whom It May Concern\nAdmissions for the Certification Program in Data\nAnalytics and Gen AI by E&ICT Academy, IIT Roorkee\nare closing on 27th December 2026.\nWith limited availability of seats left, applications for\nthis batch are closing shortly.\nThis programme is designed for working professionals\nand graduates seeking to build strong foundations and\napplied expertise in Data Analytics & Artificial\nIntelligence in real world problem solving.\nThe programme combines IIT faculty-led instruction\nwith structured learning and applied assignments,\nenabling participants to develop skills required for data-\ndriven roles across industries.\nApply for entrance test today!\nmasai.\nProgram Partner : Masai School",
+      "timestamp": "2026-12-24T13:15:05+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "fresher_offcampus_drives",
+      "msg_id": 6387,
+      "text": "🚨 YEAR END SALE ONLY 16 SEATS LEFT – GET JOB-READY WITH OUR DATA ANALYTICS!\n\n📊 Complete Data Analytics Job Package\n🎓 LearnTube | Backed by Google\n\n🛠 YOU'LL MASTER:\nExcel • SQL • Python • Pandas • Power BI • Data Cleaning • Data Visualization • Dashboards • Business Analytics • Real-World Projects\n\n🎓 Hands-on Projects • Practical Training • Certificate • Lifetime Access\n\n💼 EXPLORE CAREER OPPORTUNITIES:\nData Analyst • Business Analyst • BI Analyst • Reporting Analyst • Data Analytics Consultant\n\n🔥 BUILD INDUSTRY-READY SKILLS. GAIN PRACTICAL EXPERIENCE. PREPARE FOR YOUR DREAM JOB!\n\n👇 ENROLL NOW & GET JOB-READY!\n\nhttps://tinyurl.com/CompleteDataAnalyticsXCoUPS\nMaster\nDataAnalytics\nwith our course\n@₹399/-\nFroma Google backed company\nCurated by Industry Experts\nLifetime access\nPOC\nPOLITICAL\nTHEORY\nSTART NOW!",
+      "timestamp": "2026-12-24T13:35:23+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "web3hiring",
+      "msg_id": 16775,
+      "text": "How websites earn AI answer citations and serve content to AI agents: https://x.com/vedangvatsa/status/2136099359377027429",
+      "timestamp": "2026-12-24T14:14:49+00:00"
+    }
+  ]
+}
