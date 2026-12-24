@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1464577,
+  "total_jobs": 1464597,
   "sources": {
     "naukri": 417686,
     "linkedin": 380433,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2736,
-    "telegram_post": 1130,
+    "telegram_message": 2750,
+    "telegram_post": 1136,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,16 +320,16 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 305009,
-    "mumbai": 188473,
+    "bangalore": 305012,
+    "mumbai": 188475,
     "delhi": 156033,
-    "chennai": 155201,
-    "hyderabad": 143300,
-    "pune": 120894,
+    "chennai": 155204,
+    "hyderabad": 143301,
+    "pune": 120895,
     "noida": 70242,
     "ahmedabad": 55684,
-    "kolkata": 50990,
-    "all_india": 23751,
+    "kolkata": 50991,
+    "all_india": 23755,
     "coimbatore": 30481,
     "kochi": 22580,
     "remote": 13453,
@@ -578,7 +578,7 @@
     "hisar": 2,
     "panaji": 11,
     "mira_bhayandar": 39,
-    "work_from_home": 266,
+    "work_from_home": 267,
     "punjab": 4,
     "ahemdabad": 2,
     "ambernath": 1,
@@ -687,7 +687,7 @@
     "dehradunjolly_grant": 1,
     "new_york": 4,
     "sanglivishrambag": 1,
-    "tirupati": 22,
+    "tirupati": 23,
     "bawal": 5,
     "benin": 1,
     "tirupatirenigunta": 1,
@@ -1697,7 +1697,7 @@
     "sarvodaya_nagar": 1,
     "vietnam": 1,
     "software_developer": 1,
-    "airoli": 1,
+    "airoli": 2,
     "padampura": 1,
     "shukhapur_gaon": 1,
     "ganga_nagar": 1,
@@ -1748,7 +1748,9 @@
     "nagina": 1,
     "paramakudi": 1,
     "karumathampatti": 1,
-    "huda": 1
+    "huda": 1,
+    "ashar_it_park": 1,
+    "on_site": 1
   },
-  "generated_at": "2026-12-24T05:00:37.905110"
+  "generated_at": "2026-12-24T06:35:59.875751"
 }
