@@ -1,41 +1,41 @@
 {
-  "run_id": "51711474470",
-  "updated_at": "2026-12-25T08:35:07.160225",
+  "run_id": "51756413952",
+  "updated_at": "2026-12-25T14:30:59.222591",
   "portals": {
     "apna": {
-      "scraped_total": 6058,
-      "new_stored_total": 108,
-      "requests_total": 774,
+      "scraped_total": 8336,
+      "new_stored_total": 216,
+      "requests_total": 754,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-indore"
+        "requests": 3,
+        "scraped": 31,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/digital-marketer-jobs-in-bengaluru"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 403,
+      "requests_total": 378,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-indore/"
+        "url": "https://www.workindia.in/digital-marketer-jobs-in-bengaluru/"
       }
     },
     "freshersworld": {
-      "scraped_total": 8483,
-      "new_stored_total": 61,
-      "requests_total": 858,
+      "scraped_total": 0,
+      "new_stored_total": 0,
+      "requests_total": 378,
       "last_probe": {
-        "requests": 2,
-        "scraped": 19,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-indore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "blocked",
+        "http_status": 403,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/digital-marketer-jobs-in-bangalore"
       }
     }
   }
