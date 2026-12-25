@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1475147,
+  "total_jobs": 1475174,
   "sources": {
     "naukri": 419158,
     "linkedin": 383299,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2810,
-    "telegram_post": 1152,
+    "telegram_message": 2829,
+    "telegram_post": 1160,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,21 +320,21 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 306906,
-    "mumbai": 189824,
+    "bangalore": 306908,
+    "mumbai": 189825,
     "delhi": 157181,
-    "chennai": 156143,
+    "chennai": 156145,
     "hyderabad": 144318,
     "pune": 121900,
     "noida": 70768,
     "ahmedabad": 56155,
-    "kolkata": 51343,
-    "all_india": 23780,
-    "coimbatore": 30730,
+    "kolkata": 51344,
+    "all_india": 23795,
+    "coimbatore": 30733,
     "kochi": 22698,
     "remote": 13534,
     "jaipur": 12239,
-    "maharashtra": 17099,
+    "maharashtra": 17100,
     "indore": 7642,
     "chandigarh": 7273,
     "kerala": 6587,
@@ -579,7 +579,7 @@
     "panaji": 11,
     "mira_bhayandar": 39,
     "work_from_home": 276,
-    "punjab": 4,
+    "punjab": 5,
     "ahemdabad": 2,
     "ambernath": 1,
     "chenani": 1,
@@ -1750,7 +1750,7 @@
     "karumathampatti": 1,
     "huda": 1,
     "ashar_it_park": 1,
-    "on_site": 3,
+    "on_site": 4,
     "dod_ballapur": 1,
     "angultalcher": 1,
     "chakdaha": 1,
@@ -1769,5 +1769,5 @@
     "khargone": 2,
     "rampur": 1
   },
-  "generated_at": "2026-12-25T14:32:30.505454"
+  "generated_at": "2026-12-25T16:57:34.142248"
 }
