@@ -1,41 +1,41 @@
 {
-  "run_id": "51884585895",
-  "updated_at": "2026-12-26T08:26:57.795966",
+  "run_id": "51921872143",
+  "updated_at": "2026-12-26T14:23:11.741467",
   "portals": {
     "apna": {
-      "scraped_total": 5974,
-      "new_stored_total": 39,
-      "requests_total": 775,
+      "scraped_total": 8483,
+      "new_stored_total": 183,
+      "requests_total": 777,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/deep-learning-engineer-jobs-in-coimbatore"
+        "requests": 2,
+        "scraped": 7,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/digital-marketer-jobs-in-indore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 405,
+      "requests_total": 388,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/deep-learning-engineer-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/digital-marketer-jobs-in-indore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 405,
+      "requests_total": 388,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/deep-learning-engineer-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/digital-marketer-jobs-in-indore"
       }
     }
   }
