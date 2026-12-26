@@ -1,16 +1,19 @@
 import hashlib
 import json
+from datetime import date, timedelta
 from pathlib import Path
 import shutil
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from scripts.build_search_pilot import build, read_catalog
 from scripts.build_web_catalog import build as publish
+from scripts.job_retention import india_today
 from scripts.search_pilot import PilotServer, RequestError, Search
 
 
@@ -26,11 +29,18 @@ def listing(number, **fields):
 class SearchPilotTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        clock = patch('scripts.build_web_catalog.india_today', return_value=date(2026, 11, 17))
+        clock.start()
+        cls.addClassCleanup(clock.stop)
         cls.temporary = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.temporary.cleanup)
         cls.root = Path(cls.temporary.name)
         cls.archive = cls.root / "data/job_archives/all_jobs_1.json"
         cls.archive.parent.mkdir(parents=True)
+        interview = india_today() + timedelta(days=2)
+        other = interview + timedelta(days=2)
+        cls.interview_label = f"{interview:%b} {interview.day}"
+        cls.other_interview_label = f"{other:%b} {other.day}"
         cls.rows = [listing(i) for i in range(101)] + [
             listing("exact", experience="0 years", date_posted="2026-11-16",
                     description='Uses "C++" and café tools', skills=["Python"]),
@@ -38,9 +48,9 @@ class SearchPilotTest(unittest.TestCase):
             listing("old", experience="4 years", date_posted="2026-11-09"),
             listing("alias", source="indeed", location="Bengaluru", company="AB Tech"),
             listing("walk", source="telegram_post", title="Python Developer Walk-in",
-                    walkin_dates=["2026-11-17", "2026-11-18"], is_walkin=True),
+                    walkin_dates=[interview.isoformat(), (interview + timedelta(days=1)).isoformat()], is_walkin=True),
             listing("flyer", source="google_image", title="Walk-in Help Desk", is_walkin=True),
-            listing("electrical", title="Electrical Purchase Executive", experience="0–2 years"),
+            listing("electrical", title="Electrical Purchase Executive", experience="0–2 years", role_search="Python Developer"),
             listing("employer", source="example_careers", company="Other Employer", location="Mumbai"),
         ]
         # The same imported ad can also exist in its granular shard.
@@ -85,10 +95,11 @@ class SearchPilotTest(unittest.TestCase):
         self.assertEqual(self.query_jobs(source=["naukri", "indeed"], city=["Bengaluru", "Chennai"],
                                          sort="company")["jobs"][0]["company"], "AB Tech")
         self.assertEqual(self.query_jobs(source="other", city="Mumbai")["total"], 1)
-        self.assertEqual(self.query_jobs(source="telegram", interview=["Nov 17", "Nov 19"])["total"], 1)
+        self.assertEqual(self.query_jobs(source="telegram", interview=[self.interview_label, self.other_interview_label])["total"], 1)
         self.assertEqual(self.query_jobs(source="images", walkin=1)["total"], 1)
-        self.assertEqual(self.query_jobs(source="telegram", interview="Nov 19")["total"], 0)
+        self.assertEqual(self.query_jobs(source="telegram", interview=self.other_interview_label)["total"], 0)
         self.assertEqual(self.query_jobs(city="chennai", role="Python Developer", walkin=1)["total"], 1)
+        self.assertEqual(self.query_jobs(city="chennai", role="Python Developer")["total"], 1)
         self.assertEqual(self.query_jobs(city="chennai", role="walk-in", walkin=1)["total"], 2)
         for keyword in ('"C++"', "café tools", "C++", "é", "uses  \""):
             with self.subTest(keyword=keyword):

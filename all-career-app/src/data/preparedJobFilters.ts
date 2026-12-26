@@ -1,4 +1,5 @@
 export const JOBS_PER_PAGE = 50;
+export const PREPARED_ROLE_MATCH_VERSION = 2;
 
 export const PREPARED_CITIES = [
   'bangalore', 'chennai', 'hyderabad', 'mumbai', 'delhi',

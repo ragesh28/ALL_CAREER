@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { gzipSync } from 'node:zlib';
-import { JOBS_PER_PAGE, PREPARED_CITIES, PREPARED_SOURCES, preparedJobFilterKey, preparedRoleFilterKey } from '../all-career-app/src/data/preparedJobFilters.ts';
+import { JOBS_PER_PAGE, PREPARED_CITIES, PREPARED_SOURCES, PREPARED_ROLE_MATCH_VERSION, preparedJobFilterKey, preparedRoleFilterKey } from '../all-career-app/src/data/preparedJobFilters.ts';
 import { catalogCity, catalogJobKey, classifyJobCategory, jobRoleText, matchesJobRole, parseExperience, ROLE_KEYWORDS, SOFTWARE_TECHNICAL } from '../all-career-app/src/utils/filterUtils.ts';
 
 const [databasePath, output] = process.argv.slice(2);
@@ -89,5 +89,8 @@ for (const [key, group] of groups) {
   if (group.pending.length) flush(group);
   queries[key] = { count: group.count, pages: group.pages };
 }
-const index = publish('', 'filtered-', { schema: 1, page_size: JOBS_PER_PAGE, zero_year_roles: true, queries });
+const index = publish('', 'filtered-', {
+  schema: 1, page_size: JOBS_PER_PAGE, zero_year_roles: true,
+  role_match_version: PREPARED_ROLE_MATCH_VERSION, queries,
+});
 process.stdout.write(JSON.stringify({ index, paths: [...paths] }));

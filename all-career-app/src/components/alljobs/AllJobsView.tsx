@@ -232,6 +232,13 @@ export const AllJobsView: React.FC<AllJobsViewProps> = ({ onGoHub }) => {
         try {
           api = await loadPilotJobs(pilotSearchEndpoint, pilotQuery, target, controller.signal, pilot);
           if (controller.signal.aborted || snapshot !== summaryRef.current) return null;
+          if (deferredRoles.size && api.jobs.some(job => {
+            const title = jobRoleText(job);
+            return ![...deferredRoles].some(role => matchesJobRole(title, role));
+          })) {
+            api = null;
+            throw new Error('The pilot search has an outdated role index');
+          }
           setPilotFailure('');
         } catch {
           if (controller.signal.aborted || snapshot !== summaryRef.current) return null;

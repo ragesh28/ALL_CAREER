@@ -54,6 +54,7 @@ export interface PreparedJobCatalog {
   schema: 1;
   page_size: number;
   zero_year_roles?: boolean;
+  role_match_version?: number;
   queries: Record<string, { count: number; pages: string[] }>;
 }
 
