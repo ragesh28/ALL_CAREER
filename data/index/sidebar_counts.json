@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1481229,
+  "total_jobs": 1481260,
   "sources": {
     "naukri": 420526,
     "linkedin": 384991,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2855,
-    "telegram_post": 1165,
+    "telegram_message": 2882,
+    "telegram_post": 1169,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,21 +320,21 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 308059,
-    "mumbai": 190587,
+    "bangalore": 308061,
+    "mumbai": 190588,
     "delhi": 157867,
-    "chennai": 156720,
+    "chennai": 156721,
     "hyderabad": 144886,
     "pune": 122484,
-    "noida": 71061,
+    "noida": 71062,
     "ahmedabad": 56477,
     "kolkata": 51531,
-    "all_india": 23806,
-    "coimbatore": 30880,
+    "all_india": 23827,
+    "coimbatore": 30881,
     "kochi": 22772,
     "remote": 13579,
     "jaipur": 12318,
-    "maharashtra": 17165,
+    "maharashtra": 17166,
     "indore": 7682,
     "chandigarh": 7303,
     "kerala": 6627,
@@ -1496,7 +1496,7 @@
     "chitradurga": 1,
     "sunder_nagar": 2,
     "vagra": 2,
-    "goa": 2,
+    "goa": 3,
     "banda": 1,
     "bachitter_nagar": 1,
     "new_sunder_nagar": 1,
@@ -1750,7 +1750,7 @@
     "karumathampatti": 1,
     "huda": 1,
     "ashar_it_park": 1,
-    "on_site": 4,
+    "on_site": 5,
     "dod_ballapur": 1,
     "angultalcher": 1,
     "chakdaha": 1,
@@ -1790,7 +1790,8 @@
     "bahraich": 1,
     "surajpur": 1,
     "tiruppurgandhi_nagar": 1,
-    "avadi": 1
+    "avadi": 1,
+    "south_india": 1
   },
-  "generated_at": "2026-12-26T16:22:53.733856"
+  "generated_at": "2026-12-26T16:42:52.321202"
 }
