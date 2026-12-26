@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1477385,
+  "total_jobs": 1477400,
   "sources": {
     "naukri": 420005,
     "linkedin": 383299,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2843,
-    "telegram_post": 1162,
+    "telegram_message": 2855,
+    "telegram_post": 1165,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,17 +320,17 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 307412,
+    "bangalore": 307417,
     "mumbai": 190148,
     "delhi": 157373,
-    "chennai": 156413,
+    "chennai": 156418,
     "hyderabad": 144540,
     "pune": 122145,
     "noida": 70865,
     "ahmedabad": 56239,
-    "kolkata": 51398,
-    "all_india": 23803,
-    "coimbatore": 30778,
+    "kolkata": 51399,
+    "all_india": 23806,
+    "coimbatore": 30779,
     "kochi": 22714,
     "remote": 13554,
     "jaipur": 12277,
@@ -1775,5 +1775,5 @@
     "thiruverumbur": 1,
     "apple_ekc": 1
   },
-  "generated_at": "2026-12-26T08:28:30.237608"
+  "generated_at": "2026-12-26T10:30:41.823987"
 }

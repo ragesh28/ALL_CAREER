@@ -1,0 +1,58 @@
+{
+  "workflow_run_number": "1204",
+  "workflow_run_id": "51933272391",
+  "timestamp": "2026-12-26T10:29:25.195450",
+  "runtime_minutes": 5.98,
+  "messages_processed": 50,
+  "new_jobs_stored": 27,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 15,
+  "text_messages_processed": 35,
+  "stored_locations": {
+    "Unknown": 9,
+    "Pune, Bangalore, Noida, Hyderabad, Chennai & Gurugram": 1,
+    "Bengaluru, Pune, Gurugram, Mumbai, Noida, Chennai, Coimbatore": 1,
+    "Remote": 1,
+    "PAN India": 1,
+    "Bengaluru, Karnataka": 2,
+    "Shenoy Nagar, Chennai": 1,
+    "Bangalore": 2,
+    "Bangalore / Chennai": 3,
+    "Kolkata, Burdwan, Berhampore": 1,
+    "Bengaluru": 3,
+    "India": 1,
+    "Hyderabad, India": 1
+  },
+  "stored_walkins": 2,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 45306,
+      "text": "🚨 FREE AI Certification by OpenAI FREE for today🚀\n\n💸 Cost: ₹10,000 ₹0 (FREE!)\n\nToday Last Date | Don't Miss\n\nDeadline: 11:59 PM, 26th Dec 2026\n\nWhat you'll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Automate repetitive tasks\n✅ Master AI prompts\n✅ Create faster, smarter workflows\n\n👉 Enroll Now (Free): https://tinyurl.com/y3fzzyy8\n\n⏰ Limited-Time FREE Offer",
+      "timestamp": "2026-12-26T09:21:58+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8605,
+      "text": "useful thread 🧵 if you're preparing for system design interviews 🚀 \n\nhttps://lnkd.in/p/du4NZ-Hv",
+      "timestamp": "2026-12-26T04:16:00+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8606,
+      "text": "how can I help you ?\ntell me below in comments 👇👇",
+      "timestamp": "2026-12-26T07:23:08+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "web3hiring",
+      "msg_id": 16783,
+      "text": "Guide on Workflows vs AI Agents and when to use each: https://x.com/vedangvatsa/status/2136734706121261448",
+      "timestamp": "2026-12-26T08:04:30+00:00"
+    }
+  ]
+}
