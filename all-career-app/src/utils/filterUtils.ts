@@ -512,7 +512,7 @@ export function matchesJobRole(title: ReturnType<typeof jobRoleText>, role: stri
     const isDevOps = specialization === 'DevOps Engineer';
     const subject = isDevOps ? / (?:devops|dev ops) / : / python /;
     const position = isDevOps
-      ? / (?:engineer|engineering|developer|architect|consultant|specialist|lead|manager|intern|administrator) /
+      ? / (?:engineer|engineering|developer|architect|consultant|specialist|lead|manager|intern|administrator|sre|site reliability) /
       : / (?:developer|development|engineer|engineering|programmer|architect|intern) /;
     return subject.test(title) && (position.test(title) || /^(?: devops | dev ops | python )$/.test(title));
   }
