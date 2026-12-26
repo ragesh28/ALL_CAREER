@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1476765,
+  "total_jobs": 1476773,
   "sources": {
     "naukri": 419977,
     "linkedin": 383299,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2837,
-    "telegram_post": 1160,
+    "telegram_message": 2843,
+    "telegram_post": 1162,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -321,15 +321,15 @@
   },
   "locations": {
     "bangalore": 307304,
-    "mumbai": 190057,
+    "mumbai": 190058,
     "delhi": 157312,
-    "chennai": 156366,
+    "chennai": 156367,
     "hyderabad": 144470,
     "pune": 122070,
-    "noida": 70833,
+    "noida": 70834,
     "ahmedabad": 56206,
     "kolkata": 51377,
-    "all_india": 23800,
+    "all_india": 23803,
     "coimbatore": 30764,
     "kochi": 22712,
     "remote": 13552,
@@ -529,7 +529,7 @@
     "bangaluru": 2,
     "villupuram": 1,
     "virtual": 7,
-    "multiple_locations": 7,
+    "multiple_locations": 8,
     "nelamangala": 5,
     "bidadi": 1,
     "malappuram": 4,
@@ -1772,7 +1772,8 @@
     "air_force_area": 1,
     "balotra": 1,
     "barshi": 1,
-    "thiruverumbur": 1
+    "thiruverumbur": 1,
+    "apple_ekc": 1
   },
-  "generated_at": "2026-12-26T01:43:59.477245"
+  "generated_at": "2026-12-26T02:37:12.229154"
 }
