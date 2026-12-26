@@ -81,6 +81,8 @@ class WebCatalogTests(unittest.TestCase):
                 {**base, 'url': 'https://example.com/exact', 'title': 'SDE I', 'experience': 'Fresher', 'date_posted': '2026-11-16'},
                 {**base, 'url': 'https://example.com/role-search', 'title': 'Sales Executive', 'role_search': 'Software Engineer', 'date_posted': '2026-11-15'},
                 {**base, 'url': 'https://example.com/different-role', 'title': 'Python Developer', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/python-suffix', 'title': 'Senior Backend Engineer - Python', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/python-skill', 'title': 'GCP Big Query Developer | Python | SQL', 'date_posted': '2026-11-17'},
                 {**base, 'url': 'https://example.com/python-backend', 'title': 'Python Backend Engineer', 'date_posted': '2026-11-17'},
                 {**base, 'url': 'https://example.com/devops', 'title': 'Senior Dev-Ops Engineer', 'date_posted': '2026-11-17'},
                 {**base, 'url': 'https://example.com/devops-sre', 'title': 'AWS DevOps + SRE', 'date_posted': '2026-11-17'},
@@ -116,8 +118,8 @@ class WebCatalogTests(unittest.TestCase):
             for role, expected in (
                 ('DevOps%20Engineer', {'devops', 'devops-sre'}), ('devops', {'devops', 'devops-sre'}),
                 ('Site%20Reliability%20Engineer', {'devops-sre', 'sre'}),
-                ('Python%20Developer', {'different-role', 'python-backend'}),
-                ('python', {'different-role', 'python-backend'}),
+                ('Python%20Developer', {'different-role', 'python-backend', 'python-suffix'}),
+                ('python', {'different-role', 'python-backend', 'python-suffix'}),
             ):
                 query = index['queries'][f'naukri/chennai/role/{role}/zero']
                 self.assertEqual(query['count'], len(expected))

@@ -508,13 +508,15 @@ const titlePhrases = new Map(Object.keys(ROLE_KEYWORDS).map(role => {
 
 export function matchesJobRole(title: ReturnType<typeof jobRoleText>, role: string): boolean {
   const specialization = LEGACY_ROLE_TITLES[role]?.[0] ?? role;
-  if (specialization === 'DevOps Engineer' || specialization === 'Python Developer') {
-    const isDevOps = specialization === 'DevOps Engineer';
-    const subject = isDevOps ? / (?:devops|dev ops) / : / python /;
-    const position = isDevOps
-      ? / (?:engineer|engineering|developer|architect|consultant|specialist|lead|manager|intern|administrator|sre|site reliability) /
-      : / (?:developer|development|engineer|engineering|programmer|architect|intern) /;
-    return subject.test(title) && (position.test(title) || /^(?: devops | dev ops | python )$/.test(title));
+  if (specialization === 'DevOps Engineer') {
+    const subject = / (?:devops|dev ops) /;
+    const position = / (?:engineer|engineering|developer|architect|consultant|specialist|lead|manager|intern|administrator|sre|site reliability) /;
+    return subject.test(title) && (position.test(title) || title === ' devops ' || title === ' dev ops ');
+  }
+  if (specialization === 'Python Developer') {
+    const pythonPosition = / python (?:(?:senior|junior|lead|back ?end|full ?stack|software|application|automation|web|api) ){0,2}(?:developer|development|engineer|engineering|programmer|architect|intern) /;
+    const generalPosition = /^ (?:(?:senior|junior|lead|staff|principal|associate|back ?end|software|application|web|full ?stack) )*(?:developer|engineer|programmer|architect|intern) (?:(?:i|ii|iii) )?(?:with )?python /;
+    return title === ' python ' || pythonPosition.test(title) || generalPosition.test(title);
   }
   const phrases = titlePhrases.get(role);
   if (phrases) return phrases.some(phrase => title.includes(phrase));
