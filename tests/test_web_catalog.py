@@ -81,6 +81,15 @@ class WebCatalogTests(unittest.TestCase):
                 {**base, 'url': 'https://example.com/exact', 'title': 'SDE I', 'experience': 'Fresher', 'date_posted': '2026-11-16'},
                 {**base, 'url': 'https://example.com/role-search', 'title': 'Sales Executive', 'role_search': 'Software Engineer', 'date_posted': '2026-11-15'},
                 {**base, 'url': 'https://example.com/different-role', 'title': 'Python Developer', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/python-suffix', 'title': 'Senior Backend Engineer - Python', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/python-skill', 'title': 'GCP Big Query Developer | Python | SQL', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/python-backend', 'title': 'Python Backend Engineer', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/devops', 'title': 'Senior Dev-Ops Engineer', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/devops-sre', 'title': 'AWS DevOps + SRE', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/sre', 'title': 'Site Reliability Engineer', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/cloud', 'title': 'AWS Cloud Engineer', 'role_search': 'DevOps Engineer', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/java', 'title': 'Java Developer', 'role_search': 'Python Developer', 'date_posted': '2026-11-17'},
+                {**base, 'url': 'https://example.com/sre-substring', 'title': 'SalesResearch Engineer', 'date_posted': '2026-11-17'},
                 {**base, 'url': 'https://example.com/different-city', 'location': 'Pune', 'date_posted': '2026-11-17'},
                 {**base, 'url': 'https://example.com/different-source', 'source': 'indeed', 'date_posted': '2026-11-17'},
                 {**base, 'url': 'https://example.com/different-experience', 'experience': '1 - 3 years', 'date_posted': '2026-11-17'},
@@ -93,18 +102,28 @@ class WebCatalogTests(unittest.TestCase):
 
             index = read(summary['filtered_catalog'])
             self.assertTrue(index['zero_year_roles'])
+            self.assertEqual(index['role_match_version'], 2)
             normal = index['queries']['naukri/chennai/role/Software%20Engineer/zero']
             exact = index['queries']['naukri/chennai/role/Software%20Engineer/exact-zero']
-            self.assertEqual(normal['count'], 56)
+            self.assertEqual(normal['count'], 55)
             pages = [read(path) for path in normal['pages']]
-            self.assertEqual([len(page) for page in pages], [50, 6])
+            self.assertEqual([len(page) for page in pages], [50, 5])
             jobs = pages[0] + pages[1]
-            self.assertEqual([job['url'] for job in jobs[:2]], ['https://example.com/exact', 'https://example.com/role-search'])
-            self.assertEqual(jobs[1]['_normCategory'], 'Sales & Marketing')
+            self.assertEqual(jobs[0]['url'], 'https://example.com/exact')
+            self.assertNotIn('https://example.com/role-search', {job['url'] for job in jobs})
             self.assertEqual([job['date_posted'] for job in jobs], sorted((job['date_posted'] for job in jobs), reverse=True))
             self.assertEqual(exact['count'], 1)
             self.assertEqual([job['url'] for job in read(exact['pages'][0])], ['https://example.com/exact'])
             self.assertNotIn('naukri/chennai/role/Accountant/zero', index['queries'])
+            for role, expected in (
+                ('DevOps%20Engineer', {'devops', 'devops-sre'}), ('devops', {'devops', 'devops-sre'}),
+                ('Site%20Reliability%20Engineer', {'devops-sre', 'sre'}),
+                ('Python%20Developer', {'different-role', 'python-backend', 'python-suffix'}),
+                ('python', {'different-role', 'python-backend', 'python-suffix'}),
+            ):
+                query = index['queries'][f'naukri/chennai/role/{role}/zero']
+                self.assertEqual(query['count'], len(expected))
+                self.assertEqual({job['url'].rsplit('/', 1)[-1] for job in read(query['pages'][0])}, expected)
             retention = json.loads((root / 'data/web/retention.json').read_bytes())
             self.assertTrue({*normal['pages'], *exact['pages']} <= set(retention))
 

@@ -1,5 +1,5 @@
 import { BrowserCatalog, CatalogBatch, CatalogSummary, CatalogFilters, CatalogPage, PreparedJobCatalog, isBrowserCatalog, isCatalogSummary, isJobPage, isPreparedJobCatalog, matchesCatalogLocation, matchesCatalogSource } from './catalogTypes';
-import { JOBS_PER_PAGE } from '../data/preparedJobFilters';
+import { JOBS_PER_PAGE, PREPARED_ROLE_MATCH_VERSION } from '../data/preparedJobFilters';
 import { Job, ManifestData, SidebarCounts } from '../types/jobs';
 import { catalogJobKey, isWalkinJob, parseExperience, classifyJobCategory, getJobWalkinDates, isOtherSource } from '../utils/filterUtils';
 import { fetchCatalogJson, fetchJsonWithFallback, resolveAssetUrl } from '../utils/urlHelper';
@@ -81,6 +81,7 @@ export class JobService {
     if (!current()) return null;
     if (!index) return { jobs: [], hasMore: true, error: true };
     this.preparedCatalog = index;
+    if (key.includes('/role/') && index.role_match_version !== PREPARED_ROLE_MATCH_VERSION) return null;
     const query = index.queries[key];
     if (!query) {
       // Older snapshots omit the role catalog. In a complete role catalog, a missing role key means zero matches.

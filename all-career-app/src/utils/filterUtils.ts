@@ -431,15 +431,97 @@ export const ROLE_KEYWORDS: Record<string, string[]> = {
   'qa-tester': ['qa engineer', 'tester', 'qa', 'testing', 'qa analyst', 'automation engineer', 'selenium', 'sdet']
 };
 
-export function jobRoleText(job: { title?: unknown; role_search?: unknown }) {
-  return [String(job.title || '').toLowerCase(), String(job.role_search || '').toLowerCase()] as const;
+const ROLE_TITLE_ALIASES: Record<string, string[]> = {
+  'Software Engineer': ['software development engineer', 'swe', 'sde'],
+  'Software Developer': ['software development engineer', 'software programmer'],
+  'Full Stack Developer': ['full stack engineer', 'fullstack developer', 'fullstack engineer'],
+  'Frontend Developer': ['front end developer', 'front end engineer', 'frontend engineer', 'ui developer'],
+  'Backend Developer': ['back end developer', 'back end engineer', 'backend engineer'],
+  'React Developer': ['react js developer', 'reactjs developer', 'react engineer'],
+  'Java Developer': ['java engineer', 'java programmer'],
+  'Node.js Developer': ['nodejs developer', 'node js engineer', 'nodejs engineer'],
+  'Mobile App Developer': ['mobile developer', 'mobile engineer', 'mobile application developer'],
+  'Data Analyst': ['data analytics analyst'],
+  'UI UX Designer': ['ui designer', 'ux designer', 'user experience designer', 'user interface designer', 'ux ui designer'],
+  'QA Engineer': ['quality assurance engineer', 'software tester', 'qa tester'],
+  'QA Analyst': ['quality assurance analyst'],
+  'QA Automation Engineer': ['qa automation tester', 'test automation engineer', 'automation qa engineer'],
+  'Test Automation Engineer': ['automation test engineer', 'software test automation engineer', 'test automation specialist'],
+  'SDET': ['software development engineer in test', 'software developer in test'],
+  'AI Engineer': ['artificial intelligence engineer', 'generative ai engineer', 'genai engineer'],
+  'Machine Learning Engineer': ['ml engineer'],
+  'HR Executive': ['human resources executive', 'human resource executive'],
+  'HR Manager': ['human resources manager', 'human resource manager'],
+  'Technical Recruiter': ['it recruiter', 'technology recruiter'],
+  'HR Business Partner': ['hrbp', 'human resources business partner'],
+  'Customer Support Executive': ['customer support representative', 'customer care executive'],
+  'Digital Marketer': ['digital marketing specialist', 'digital marketing executive'],
+  'SEO Specialist': ['search engine optimization specialist', 'seo executive', 'seo analyst'],
+  'Content Writer': ['copywriter', 'blog writer'],
+  'Systems Administrator': ['system administrator', 'sysadmin'],
+  'System Administrator': ['systems administrator', 'sysadmin'],
+  'Cybersecurity Analyst': ['cyber security analyst'],
+  'Cybersecurity Engineer': ['cyber security engineer'],
+  'Penetration Tester': ['pentester', 'ethical hacker'],
+  'Database Administrator': ['dba'],
+  'Embedded Systems Engineer': ['embedded software engineer', 'embedded engineer'],
+  'Business Intelligence Analyst': ['bi analyst'],
+  'NLP Engineer': ['natural language processing engineer'],
+  'Site Reliability Engineer': ['site reliability engineering', 'sre'],
+  'Accountant': ['bookkeeper'],
+  'Supply Chain Analyst': ['logistics analyst'],
+  'Legal Counsel': ['corporate counsel', 'corporate lawyer'],
+  'UX Researcher': ['user experience researcher', 'user researcher'],
+  'Pre-Sales Consultant': ['presales consultant', 'pre sales engineer', 'presales engineer'],
+  'IT Support Specialist': ['it support engineer', 'it support technician', 'helpdesk technician', 'help desk technician'],
+};
+
+const LEGACY_ROLE_TITLES: Record<string, string[]> = {
+  'software-engineer': ['Software Engineer', 'Software Developer'],
+  'full-stack': ['Full Stack Developer'],
+  frontend: ['Frontend Developer'],
+  backend: ['Backend Developer'],
+  python: ['Python Developer'],
+  java: ['Java Developer'],
+  devops: ['DevOps Engineer'],
+  'data-science': ['Data Analyst', 'Data Scientist', 'Data Engineer'],
+  'sales-marketing': ['Sales Executive', 'Sales Manager', 'Business Development Executive', 'Digital Marketer', 'Digital Marketing Manager', 'Product Marketing Manager'],
+  'customer-support': ['Customer Support Executive'],
+  hr: ['HR Executive', 'HR Manager', 'Technical Recruiter', 'Talent Acquisition Specialist', 'HR Business Partner'],
+  'qa-tester': ['QA Engineer', 'QA Analyst', 'QA Automation Engineer', 'Test Automation Engineer', 'SDET'],
+};
+
+function roleTitleTokens(value: string): string {
+  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
-export function matchesJobRole([title, roleSearch]: ReturnType<typeof jobRoleText>, role: string): boolean {
-  const keywords = Object.prototype.hasOwnProperty.call(ROLE_KEYWORDS, role)
-    ? ROLE_KEYWORDS[role]
-    : [role.toLowerCase()];
-  return keywords.some(keyword => title.includes(keyword) || roleSearch.includes(keyword));
+export function jobRoleText(job: { title?: unknown; role?: unknown }): string {
+  // The scraper's search label can disagree with the employer's job title.
+  return ' ' + roleTitleTokens(String(job.title || job.role || '')) + ' ';
+}
+
+const titlePhrases = new Map(Object.keys(ROLE_KEYWORDS).map(role => {
+  const titles = LEGACY_ROLE_TITLES[role] ?? [role];
+  return [role, titles.flatMap(title => [title, ...(ROLE_TITLE_ALIASES[title] ?? [])])
+    .map(title => ' ' + roleTitleTokens(title) + ' ')] as const;
+}));
+
+export function matchesJobRole(title: ReturnType<typeof jobRoleText>, role: string): boolean {
+  const specialization = LEGACY_ROLE_TITLES[role]?.[0] ?? role;
+  if (specialization === 'DevOps Engineer') {
+    const subject = / (?:devops|dev ops) /;
+    const position = / (?:engineer|engineering|developer|architect|consultant|specialist|lead|manager|intern|administrator|sre|site reliability) /;
+    return subject.test(title) && (position.test(title) || title === ' devops ' || title === ' dev ops ');
+  }
+  if (specialization === 'Python Developer') {
+    const pythonPosition = / python (?:(?:senior|junior|lead|back ?end|full ?stack|software|application|automation|web|api) ){0,2}(?:developer|development|engineer|engineering|programmer|architect|intern) /;
+    const generalPosition = /^ (?:(?:senior|junior|lead|staff|principal|associate|back ?end|software|application|web|full ?stack) )*(?:developer|engineer|programmer|architect|intern) (?:(?:i|ii|iii) )?(?:with )?python /;
+    return title === ' python ' || pythonPosition.test(title) || generalPosition.test(title);
+  }
+  const phrases = titlePhrases.get(role);
+  if (phrases) return phrases.some(phrase => title.includes(phrase));
+  const normalizedRole = roleTitleTokens(role);
+  return !!normalizedRole && title.includes(' ' + normalizedRole + ' ');
 }
 
 export const ROLE_CATEGORIES_DICT: Record<string, string[]> = {

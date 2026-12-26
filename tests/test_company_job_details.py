@@ -132,16 +132,18 @@ class CompanyDetailsTests(unittest.TestCase):
     def test_indeed_save_extracts_metadata_without_persisting_description(self):
         import step3_big_company_scrape as scraper
         import os
+        from scripts.company_job_store import india_today
+        posted = india_today().isoformat()
         previous = Path.cwd()
         with tempfile.TemporaryDirectory() as temp, patch.object(scraper, "enrich_jobs", side_effect=lambda rows: rows):
             try:
                 os.chdir(temp)
-                scraper.save_jobs([{"title": "Engineer", "company": "Example", "location": "Chennai", "url": "https://example.com/jobs/1", "date": "2026-11-23", "description": "Minimum 5 years of experience", "salary": "INR 1000000"}])
+                scraper.save_jobs([{"title": "Engineer", "company": "Example", "location": "Chennai", "url": "https://example.com/jobs/1", "date": posted, "description": "Minimum 5 years of experience", "salary": "INR 1000000"}])
                 rows = json.loads(Path("workday_scraper/big_company_jobs.json").read_text())
                 self.assertNotIn('description', rows[0])
                 self.assertEqual(rows[0]['experience'], 'Minimum 5 years of experience')
                 self.assertEqual(rows[0]["salary"], "INR 1000000")
-                self.assertEqual(rows[0]["posted"], "2026-11-23")
+                self.assertEqual(rows[0]["posted"], posted)
             finally:
                 os.chdir(previous)
 

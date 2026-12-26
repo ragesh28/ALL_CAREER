@@ -10,7 +10,7 @@ process.stdout.write(JSON.stringify(roles) + '\n');
 const aliases = { apna_jobs: 'apna', work_india: 'workindia', freshers_world: 'freshersworld' };
 for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
   const indexed = JSON.parse(line).map(job => {
-    const title = String(job.title || 'Position');
+    const title = String(job.title || job.role || 'Position');
     const company = typeof job.company === 'string' ? job.company
       : String(job.company?.name || job.company || 'DIRECT RECRUITER');
     const location = typeof job.location === 'string' ? job.location
@@ -27,15 +27,15 @@ for await (const line of createInterface({ input: process.stdin, crlfDelay: Infi
     const parsed = Date.parse(date);
     const posted = date && Number.isFinite(parsed) ? new Date(parsed).toISOString().slice(0, 10) : '';
     const normalized = { ...job, company, title, location, source, date };
-    const [titleText, roleText] = jobRoleText(normalized);
+    const titleText = jobRoleText(normalized);
     const walkin = isWalkinJob(normalized);
     const [min, max] = parseExperience(job.experience);
     return {
       source, other: isOtherSource(source), city: catalogCity(location),
       company: company.toLowerCase(), date, posted,
       category: classifyJobCategory(normalized), min, max,
-      title: titleText, role: roleText,
-      roles: roles.filter(role => matchesJobRole([titleText, roleText], role)),
+      title: title.toLowerCase(), role: '',
+      roles: roles.filter(role => matchesJobRole(titleText, role)),
       search: [title, company, location, job.role_search, job.walkin_date, job.description, job.venue]
         .filter(Boolean).join(' ').toLowerCase(),
       skills: [Array.isArray(job.skills) ? job.skills.join(' ') : '', title, job.description || '']
