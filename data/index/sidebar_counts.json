@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1477400,
+  "total_jobs": 1477445,
   "sources": {
-    "naukri": 420005,
+    "naukri": 420050,
     "linkedin": 383299,
     "timesjobs": 190866,
     "indeed": 156490,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 307417,
-    "mumbai": 190148,
-    "delhi": 157373,
-    "chennai": 156418,
-    "hyderabad": 144540,
-    "pune": 122145,
-    "noida": 70865,
+    "bangalore": 307427,
+    "mumbai": 190152,
+    "delhi": 157379,
+    "chennai": 156422,
+    "hyderabad": 144545,
+    "pune": 122147,
+    "noida": 70867,
     "ahmedabad": 56239,
     "kolkata": 51399,
     "all_india": 23806,
     "coimbatore": 30779,
     "kochi": 22714,
-    "remote": 13554,
+    "remote": 13563,
     "jaipur": 12277,
     "maharashtra": 17100,
     "indore": 7663,
@@ -360,7 +360,7 @@
     "panchkula": 500,
     "bhopal": 643,
     "mh": 406,
-    "vadodara": 783,
+    "vadodara": 784,
     "gujarat": 2966,
     "gandhinagar": 328,
     "post_all_india": 173,
@@ -608,7 +608,7 @@
     "khopoli": 5,
     "hybrid_dahej": 1,
     "amethi": 1,
-    "anjar": 2,
+    "anjar": 3,
     "dewas": 8,
     "bharuch": 19,
     "papua_new_guinea": 2,
@@ -1773,7 +1773,8 @@
     "balotra": 1,
     "barshi": 1,
     "thiruverumbur": 1,
-    "apple_ekc": 1
+    "apple_ekc": 1,
+    "barnala": 1
   },
-  "generated_at": "2026-12-26T10:30:41.823987"
+  "generated_at": "2026-12-26T10:52:55.586527"
 }
