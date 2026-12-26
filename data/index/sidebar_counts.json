@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1476096,
+  "total_jobs": 1476587,
   "sources": {
-    "naukri": 419486,
+    "naukri": 419977,
     "linkedin": 383299,
     "timesjobs": 190515,
     "indeed": 156490,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 307157,
-    "mumbai": 189925,
-    "delhi": 157264,
-    "chennai": 156252,
-    "hyderabad": 144396,
-    "pune": 122005,
-    "noida": 70809,
-    "ahmedabad": 56185,
-    "kolkata": 51362,
+    "bangalore": 307259,
+    "mumbai": 190014,
+    "delhi": 157312,
+    "chennai": 156321,
+    "hyderabad": 144425,
+    "pune": 122070,
+    "noida": 70833,
+    "ahmedabad": 56206,
+    "kolkata": 51377,
     "all_india": 23800,
-    "coimbatore": 30756,
-    "kochi": 22701,
-    "remote": 13543,
+    "coimbatore": 30764,
+    "kochi": 22712,
+    "remote": 13552,
     "jaipur": 12257,
     "maharashtra": 17100,
     "indore": 7649,
@@ -370,7 +370,7 @@
     "lucknow": 419,
     "surat": 596,
     "serilingampalli": 155,
-    "nagpur": 361,
+    "nagpur": 362,
     "hosur": 251,
     "up": 126,
     "hr": 122,
@@ -1774,5 +1774,5 @@
     "barshi": 1,
     "thiruverumbur": 1
   },
-  "generated_at": "2026-12-25T22:09:40.371170"
+  "generated_at": "2026-12-25T23:57:40.768601"
 }
