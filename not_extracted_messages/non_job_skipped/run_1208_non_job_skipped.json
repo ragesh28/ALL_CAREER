@@ -1,0 +1,52 @@
+{
+  "workflow_run_number": "1208",
+  "workflow_run_id": "52074433447",
+  "timestamp": "2026-12-27T07:37:58.420192",
+  "runtime_minutes": 6.58,
+  "messages_processed": 41,
+  "new_jobs_stored": 31,
+  "skipped_jobs_count": 2,
+  "failed_extractions_count": 2,
+  "image_messages_processed": 14,
+  "text_messages_processed": 27,
+  "stored_locations": {
+    "Unknown": 7,
+    "Noida, Bangalore, Gurugram, Kolkata, Chennai, Hyderabad, Ahmedabad, Mumbai, Delhi, Pune": 1,
+    "Bengaluru, Hyderabad, Chennai + more": 1,
+    "Bengaluru, Hyderabad, Chennai": 1,
+    "Pune": 2,
+    "Bengaluru (Hybrid)": 1,
+    "Gurugram": 1,
+    "Hyderabad": 1,
+    "Remote, India": 1,
+    "Mumbai": 1,
+    "Multiple locations": 1,
+    "Noida": 1,
+    "Mohali": 1,
+    "Kolkata": 1,
+    "Chennai": 2,
+    "Vijayawada": 1,
+    "Bengaluru, Karnataka": 2,
+    "Kadubeesanahalli, Bengaluru": 1,
+    "On-Site / Hybrid": 1,
+    "Bengaluru East, Karnataka": 1,
+    "India": 2
+  },
+  "stored_walkins": 6,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19139,
+      "text": "EVERYONE IS\nCARRYING\nSOMETHING\nSome carry worries.\nSome carry expectations.\nSome carry bills, bad Mondays,\nand way too much coffee.\nNobody has it completely figured out.\nWe're all just carrying our stuff\nand trying to make it home.\nSo be kind.\nEspecially to yourself.\nworries\nTO-DO\nwhat ifs\nLIST\noverthinking\nfuture\nEXPECTATIONS\nuncertainty\nloneliness\nhealth\nanxiety\nBILLS\nregrets\nself-doubt",
+      "timestamp": "2026-12-27T01:35:56+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8611,
+      "text": "30+ free YouTube channels for AI, System Design, DSA, Cloud, Linux, Machine Learning, Java etc...\n\nhttps://www.instagram.com/p/DhcKu1hI2L1/\n\nThis poster is viral on Instagram, do save it for more 🚀",
+      "timestamp": "2026-12-27T07:28:56+00:00"
+    }
+  ]
+}
