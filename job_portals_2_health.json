@@ -1,41 +1,41 @@
 {
-  "run_id": "52076979054",
-  "updated_at": "2026-12-27T13:40:56.865789",
+  "run_id": "52117306640",
+  "updated_at": "2026-12-27T15:55:44.923256",
   "portals": {
     "apna": {
-      "scraped_total": 8387,
-      "new_stored_total": 155,
-      "requests_total": 773,
+      "scraped_total": 3086,
+      "new_stored_total": 33,
+      "requests_total": 312,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/seo-specialist-jobs-in-gurgaon"
+        "requests": 2,
+        "scraped": 25,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 384,
+      "requests_total": 143,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/seo-specialist-jobs-in-gurgaon/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 384,
+      "requests_total": 143,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/seo-specialist-jobs-in-gurgaon"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
