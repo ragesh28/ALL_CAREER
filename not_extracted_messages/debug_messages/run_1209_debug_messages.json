@@ -1,0 +1,30 @@
+{
+  "workflow_run_number": "1209",
+  "workflow_run_id": "52129889671",
+  "timestamp": "2026-12-27T15:39:38.754292",
+  "runtime_minutes": 5.61,
+  "messages_processed": 49,
+  "new_jobs_stored": 29,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 4,
+  "text_messages_processed": 45,
+  "stored_locations": {
+    "CRISIL HOUSE": 1,
+    "Unknown": 14,
+    "Pan India": 1,
+    "PAN India": 1,
+    "India": 2,
+    "Hyderabad, Telangana": 1,
+    "Hyderabad": 2,
+    "Bangalore, Karnataka": 1,
+    "Gurugram, Bengaluru or Mumbai": 1,
+    "Gurugram": 1,
+    "Bangalore": 1,
+    "Uttar Pradesh": 1,
+    "Bangalore, India": 1,
+    "Bangalore, Hyderabad, India": 1
+  },
+  "stored_walkins": 2,
+  "debug_failed_messages": []
+}

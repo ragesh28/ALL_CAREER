@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1486394,
+  "total_jobs": 1486415,
   "sources": {
     "naukri": 421972,
     "linkedin": 386198,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2906,
-    "telegram_post": 1174,
+    "telegram_message": 2925,
+    "telegram_post": 1176,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,16 +320,16 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 309013,
+    "bangalore": 309016,
     "mumbai": 191323,
-    "delhi": 158519,
+    "delhi": 158520,
     "chennai": 157212,
-    "hyderabad": 145379,
+    "hyderabad": 145381,
     "pune": 122859,
     "noida": 71312,
     "ahmedabad": 56708,
     "kolkata": 51709,
-    "all_india": 23838,
+    "all_india": 23851,
     "coimbatore": 31013,
     "kochi": 22810,
     "remote": 13622,
@@ -349,7 +349,7 @@
     "wb": 825,
     "ghaziabad": 824,
     "mohali": 808,
-    "uttar_pradesh": 3103,
+    "uttar_pradesh": 3104,
     "message_all_india": 530,
     "message_bangalore": 659,
     "nanakramguda": 557,
@@ -1813,7 +1813,8 @@
     "hybrid_guwahatifancy_bazar": 1,
     "thrissuraranattukara": 1,
     "wayanad": 1,
-    "panoli": 2
+    "panoli": 2,
+    "crisil_house": 1
   },
-  "generated_at": "2026-12-27T15:25:22.591999"
+  "generated_at": "2026-12-27T15:40:45.391158"
 }
