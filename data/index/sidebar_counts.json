@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1487637,
+  "total_jobs": 1487758,
   "sources": {
-    "naukri": 422064,
+    "naukri": 422185,
     "linkedin": 386198,
     "timesjobs": 192712,
     "indeed": 157470,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 309253,
-    "mumbai": 191518,
-    "delhi": 158631,
-    "chennai": 157389,
-    "hyderabad": 145559,
-    "pune": 122919,
-    "noida": 71343,
-    "ahmedabad": 56751,
+    "bangalore": 309280,
+    "mumbai": 191529,
+    "delhi": 158643,
+    "chennai": 157410,
+    "hyderabad": 145565,
+    "pune": 122935,
+    "noida": 71352,
+    "ahmedabad": 56754,
     "kolkata": 51734,
     "all_india": 23879,
-    "coimbatore": 31037,
+    "coimbatore": 31039,
     "kochi": 22810,
-    "remote": 13627,
+    "remote": 13638,
     "jaipur": 12441,
     "maharashtra": 17212,
     "indore": 7753,
@@ -585,7 +585,7 @@
     "chenani": 1,
     "ernakulamkakkanad": 3,
     "hybrid_hybrid": 25,
-    "dubai": 17,
+    "dubai": 18,
     "ambattur": 10,
     "united_states": 3,
     "pulwama": 1,
@@ -652,7 +652,7 @@
     "korba": 2,
     "shimlanew_shimla": 1,
     "jambusar": 2,
-    "australia": 45,
+    "australia": 46,
     "tumakuru": 4,
     "vadakara": 1,
     "united_arab_emirates": 9,
@@ -1817,7 +1817,8 @@
     "crisil_house": 1,
     "pebbair": 1,
     "hybrid_south_goa": 1,
-    "mankoli": 1
+    "mankoli": 1,
+    "warangaldeshaipet": 1
   },
-  "generated_at": "2026-12-28T10:14:20.178444"
+  "generated_at": "2026-12-28T12:49:02.946983"
 }
