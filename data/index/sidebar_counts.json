@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1492231,
+  "total_jobs": 1492601,
   "sources": {
-    "naukri": 422185,
+    "naukri": 422555,
     "linkedin": 388296,
     "timesjobs": 193272,
     "indeed": 158506,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 310003,
-    "mumbai": 192019,
-    "delhi": 159201,
-    "chennai": 157742,
-    "hyderabad": 145994,
-    "pune": 123296,
-    "noida": 71563,
-    "ahmedabad": 56995,
+    "bangalore": 310120,
+    "mumbai": 192066,
+    "delhi": 159223,
+    "chennai": 157794,
+    "hyderabad": 146024,
+    "pune": 123339,
+    "noida": 71580,
+    "ahmedabad": 56999,
     "kolkata": 51925,
     "all_india": 23879,
-    "coimbatore": 31122,
-    "kochi": 22869,
-    "remote": 13666,
+    "coimbatore": 31143,
+    "kochi": 22874,
+    "remote": 13676,
     "jaipur": 12502,
     "maharashtra": 17318,
     "indore": 7789,
@@ -360,7 +360,7 @@
     "panchkula": 504,
     "bhopal": 656,
     "mh": 406,
-    "vadodara": 800,
+    "vadodara": 801,
     "gujarat": 3057,
     "gandhinagar": 332,
     "post_all_india": 173,
@@ -430,7 +430,7 @@
     "andhra_pradesh": 67,
     "tirupur": 81,
     "nashik": 66,
-    "mysore": 183,
+    "mysore": 184,
     "karunagappally": 1,
     "palakkad": 26,
     "satara": 12,
@@ -1824,5 +1824,5 @@
     "vijayapura_bijapur_district": 1,
     "khammam_rural": 1
   },
-  "generated_at": "2026-12-28T17:00:35.517299"
+  "generated_at": "2026-12-28T18:20:08.203895"
 }
