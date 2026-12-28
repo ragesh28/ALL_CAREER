@@ -1,41 +1,41 @@
 {
-  "run_id": "52208584261",
-  "updated_at": "2026-12-28T08:12:54.394590",
+  "run_id": "52254691859",
+  "updated_at": "2026-12-28T14:08:57.123821",
   "portals": {
     "apna": {
-      "scraped_total": 5908,
-      "new_stored_total": 15,
-      "requests_total": 780,
+      "scraped_total": 7963,
+      "new_stored_total": 142,
+      "requests_total": 709,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "http_error",
-        "http_status": 404,
-        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-pune"
+        "requests": 2,
+        "scraped": 19,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://apna.co/jobs/marketing-manager-jobs-in-chennai"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 410,
+      "requests_total": 357,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/nlp-engineer-jobs-in-pune/"
+        "url": "https://www.workindia.in/marketing-manager-jobs-in-chennai/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 410,
+      "requests_total": 357,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-pune"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/marketing-manager-jobs-in-chennai"
       }
     }
   }
