@@ -1,41 +1,41 @@
 {
-  "run_id": "52254691859",
-  "updated_at": "2026-12-28T14:08:57.123821",
+  "run_id": "52312051918",
+  "updated_at": "2026-12-28T16:59:05.585908",
   "portals": {
     "apna": {
-      "scraped_total": 7963,
-      "new_stored_total": 142,
-      "requests_total": 709,
+      "scraped_total": 3592,
+      "new_stored_total": 89,
+      "requests_total": 381,
       "last_probe": {
         "requests": 2,
-        "scraped": 19,
+        "scraped": 23,
         "status": "ok",
         "http_status": 200,
-        "url": "https://apna.co/jobs/marketing-manager-jobs-in-chennai"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 357,
+      "requests_total": 178,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/marketing-manager-jobs-in-chennai/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 357,
+      "requests_total": 178,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/marketing-manager-jobs-in-chennai"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
