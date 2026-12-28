@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1492601,
+  "total_jobs": 1493096,
   "sources": {
-    "naukri": 422555,
+    "naukri": 423050,
     "linkedin": 388296,
     "timesjobs": 193272,
     "indeed": 158506,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 310120,
-    "mumbai": 192066,
-    "delhi": 159223,
-    "chennai": 157794,
-    "hyderabad": 146024,
-    "pune": 123339,
-    "noida": 71580,
-    "ahmedabad": 56999,
-    "kolkata": 51925,
+    "bangalore": 310217,
+    "mumbai": 192122,
+    "delhi": 159283,
+    "chennai": 157881,
+    "hyderabad": 146048,
+    "pune": 123389,
+    "noida": 71635,
+    "ahmedabad": 57027,
+    "kolkata": 51938,
     "all_india": 23879,
-    "coimbatore": 31143,
-    "kochi": 22874,
-    "remote": 13676,
+    "coimbatore": 31151,
+    "kochi": 22881,
+    "remote": 13686,
     "jaipur": 12502,
     "maharashtra": 17318,
     "indore": 7789,
@@ -1824,5 +1824,5 @@
     "vijayapura_bijapur_district": 1,
     "khammam_rural": 1
   },
-  "generated_at": "2026-12-28T18:20:08.203895"
+  "generated_at": "2026-12-28T23:52:03.714953"
 }
