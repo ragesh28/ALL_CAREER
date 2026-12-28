@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1487091,
+  "total_jobs": 1487183,
   "sources": {
-    "naukri": 421972,
+    "naukri": 422064,
     "linkedin": 386198,
     "timesjobs": 192431,
     "indeed": 157470,
@@ -320,23 +320,23 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 309154,
-    "mumbai": 191446,
-    "delhi": 158575,
-    "chennai": 157323,
-    "hyderabad": 145492,
-    "pune": 122883,
-    "noida": 71329,
-    "ahmedabad": 56727,
-    "kolkata": 51721,
+    "bangalore": 309176,
+    "mumbai": 191455,
+    "delhi": 158584,
+    "chennai": 157335,
+    "hyderabad": 145501,
+    "pune": 122888,
+    "noida": 71337,
+    "ahmedabad": 56729,
+    "kolkata": 51723,
     "all_india": 23854,
-    "coimbatore": 31024,
+    "coimbatore": 31026,
     "kochi": 22810,
-    "remote": 13623,
-    "jaipur": 12422,
+    "remote": 13626,
+    "jaipur": 12427,
     "maharashtra": 17212,
     "indore": 7743,
-    "chandigarh": 7342,
+    "chandigarh": 7343,
     "kerala": 6647,
     "rajasthan": 2083,
     "dl": 6313,
@@ -370,7 +370,7 @@
     "lucknow": 424,
     "surat": 609,
     "serilingampalli": 155,
-    "nagpur": 369,
+    "nagpur": 370,
     "hosur": 252,
     "up": 126,
     "hr": 122,
@@ -1814,7 +1814,9 @@
     "thrissuraranattukara": 1,
     "wayanad": 1,
     "panoli": 2,
-    "crisil_house": 1
+    "crisil_house": 1,
+    "pebbair": 1,
+    "hybrid_south_goa": 1
   },
-  "generated_at": "2026-12-28T01:41:35.118964"
+  "generated_at": "2026-12-28T07:18:32.635785"
 }
