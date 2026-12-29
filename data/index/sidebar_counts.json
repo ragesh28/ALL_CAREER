@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1493096,
+  "total_jobs": 1493106,
   "sources": {
     "naukri": 423050,
     "linkedin": 388296,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2966,
-    "telegram_post": 1188,
+    "telegram_message": 2972,
+    "telegram_post": 1192,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,17 +320,17 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 310217,
+    "bangalore": 310218,
     "mumbai": 192122,
     "delhi": 159283,
     "chennai": 157881,
-    "hyderabad": 146048,
-    "pune": 123389,
-    "noida": 71635,
+    "hyderabad": 146050,
+    "pune": 123390,
+    "noida": 71636,
     "ahmedabad": 57027,
     "kolkata": 51938,
-    "all_india": 23879,
-    "coimbatore": 31151,
+    "all_india": 23882,
+    "coimbatore": 31152,
     "kochi": 22881,
     "remote": 13686,
     "jaipur": 12502,
@@ -1750,7 +1750,7 @@
     "karumathampatti": 1,
     "huda": 1,
     "ashar_it_park": 1,
-    "on_site": 6,
+    "on_site": 7,
     "dod_ballapur": 1,
     "angultalcher": 1,
     "chakdaha": 1,
@@ -1824,5 +1824,5 @@
     "vijayapura_bijapur_district": 1,
     "khammam_rural": 1
   },
-  "generated_at": "2026-12-28T23:52:03.714953"
+  "generated_at": "2026-12-29T03:58:32.225173"
 }
