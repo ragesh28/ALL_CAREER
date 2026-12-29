@@ -1,41 +1,41 @@
 {
-  "run_id": "52312051918",
-  "updated_at": "2026-12-28T16:59:05.585908",
+  "run_id": "52448077389",
+  "updated_at": "2026-12-29T10:15:27.460397",
   "portals": {
     "apna": {
-      "scraped_total": 3592,
-      "new_stored_total": 89,
-      "requests_total": 381,
+      "scraped_total": 3895,
+      "new_stored_total": 42,
+      "requests_total": 688,
       "last_probe": {
-        "requests": 2,
-        "scraped": 23,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "http_error",
+        "http_status": 404,
+        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-chandigarh"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 178,
+      "requests_total": 417,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/nlp-engineer-jobs-in-chandigarh/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 178,
+      "requests_total": 417,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-chandigarh"
       }
     }
   }
