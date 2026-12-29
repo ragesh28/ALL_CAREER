@@ -1,41 +1,41 @@
 {
-  "run_id": "52448077389",
-  "updated_at": "2026-12-29T10:15:27.460397",
+  "run_id": "52499288148",
+  "updated_at": "2026-12-29T16:11:53.336792",
   "portals": {
     "apna": {
-      "scraped_total": 3895,
-      "new_stored_total": 42,
-      "requests_total": 688,
+      "scraped_total": 3709,
+      "new_stored_total": 132,
+      "requests_total": 544,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/nlp-engineer-jobs-in-chandigarh"
+        "url": "https://apna.co/jobs/content-writer-jobs-in-kolkata"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 417,
+      "requests_total": 401,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/nlp-engineer-jobs-in-chandigarh/"
+        "url": "https://www.workindia.in/content-writer-jobs-in-kolkata/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 417,
+      "requests_total": 401,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/nlp-engineer-jobs-in-chandigarh"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/content-writer-jobs-in-kolkata"
       }
     }
   }
