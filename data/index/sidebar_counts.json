@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1493106,
+  "total_jobs": 1493260,
   "sources": {
     "naukri": 423050,
     "linkedin": 388296,
@@ -7,7 +7,7 @@
     "indeed": 158506,
     "internshala": 125805,
     "shine": 47533,
-    "foundit": 51525,
+    "foundit": 51679,
     "apna": 51193,
     "hirist": 20777,
     "glassdoor": 4846,
@@ -320,11 +320,11 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 310218,
-    "mumbai": 192122,
+    "bangalore": 310256,
+    "mumbai": 192162,
     "delhi": 159283,
-    "chennai": 157881,
-    "hyderabad": 146050,
+    "chennai": 157919,
+    "hyderabad": 146088,
     "pune": 123390,
     "noida": 71636,
     "ahmedabad": 57027,
@@ -1824,5 +1824,5 @@
     "vijayapura_bijapur_district": 1,
     "khammam_rural": 1
   },
-  "generated_at": "2026-12-29T03:58:32.225173"
+  "generated_at": "2026-12-29T04:06:32.951625"
 }
