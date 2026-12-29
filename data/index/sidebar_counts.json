@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1494305,
+  "total_jobs": 1494334,
   "sources": {
     "naukri": 423266,
     "linkedin": 388296,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2972,
-    "telegram_post": 1192,
+    "telegram_message": 2991,
+    "telegram_post": 1202,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 310435,
-    "mumbai": 192265,
-    "delhi": 159412,
-    "chennai": 158044,
-    "hyderabad": 146220,
+    "bangalore": 310439,
+    "mumbai": 192266,
+    "delhi": 159414,
+    "chennai": 158048,
+    "hyderabad": 146223,
     "pune": 123468,
     "noida": 71667,
     "ahmedabad": 57078,
     "kolkata": 52015,
-    "all_india": 23882,
+    "all_india": 23893,
     "coimbatore": 31170,
     "kochi": 22891,
-    "remote": 13692,
+    "remote": 13694,
     "jaipur": 12541,
     "maharashtra": 17319,
     "indore": 7810,
@@ -1824,7 +1824,9 @@
     "vijayapura_bijapur_district": 1,
     "khammam_rural": 1,
     "supa": 1,
-    "antyodaya_nagar": 1
+    "antyodaya_nagar": 1,
+    "work_from_home_office": 1,
+    "forest_circles_of_himachal_pradesh": 1
   },
-  "generated_at": "2026-12-29T10:17:05.709116"
+  "generated_at": "2026-12-29T13:05:51.411720"
 }
