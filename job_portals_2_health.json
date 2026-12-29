@@ -1,41 +1,41 @@
 {
-  "run_id": "52499288148",
-  "updated_at": "2026-12-29T16:11:53.336792",
+  "run_id": "52561116686",
+  "updated_at": "2026-12-29T18:02:54.200248",
   "portals": {
     "apna": {
-      "scraped_total": 3709,
-      "new_stored_total": 132,
-      "requests_total": 544,
+      "scraped_total": 466,
+      "new_stored_total": 7,
+      "requests_total": 148,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/content-writer-jobs-in-kolkata"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 401,
+      "requests_total": 127,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/content-writer-jobs-in-kolkata/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 401,
+      "requests_total": 127,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/content-writer-jobs-in-kolkata"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
