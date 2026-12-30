@@ -1,0 +1,19 @@
+{
+  "workflow_run_number": "1217",
+  "workflow_run_id": "52658379829",
+  "timestamp": "2026-12-30T02:06:37.659613",
+  "runtime_minutes": 2.1,
+  "messages_processed": 7,
+  "new_jobs_stored": 5,
+  "skipped_jobs_count": 1,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 3,
+  "text_messages_processed": 4,
+  "stored_locations": {
+    "Unknown": 3,
+    "Chennai": 1,
+    "Bengaluru": 1
+  },
+  "stored_walkins": 3,
+  "debug_failed_messages": []
+}
