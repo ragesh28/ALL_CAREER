@@ -1,0 +1,66 @@
+{
+  "workflow_run_number": "1218",
+  "workflow_run_id": "52721452493",
+  "timestamp": "2026-12-30T09:46:43.643251",
+  "runtime_minutes": 7.54,
+  "messages_processed": 65,
+  "new_jobs_stored": 42,
+  "skipped_jobs_count": 4,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 19,
+  "text_messages_processed": 46,
+  "stored_locations": {
+    "Unknown": 15,
+    "Bengaluru, Hyderabad, Pune, Chennai, Mumbai, Noida, Gurugram, Kolkata, Coimbatore": 1,
+    "Gurugram, Hyderabad, Chennai, Bengaluru, Mumbai, Pune, Noida, Kolkata, Ahmedabad, Indore": 1,
+    "Work From Home": 2,
+    "India": 1,
+    "Remote, India": 2,
+    "Bengaluru, India": 1,
+    "Online": 1,
+    "Bangalore, India": 1,
+    "Remote": 2,
+    "PAN India": 1,
+    "Sanand, Gujarat": 1,
+    "Bengaluru": 3,
+    "Coimbatore": 1,
+    "Whitefield, Bengaluru": 1,
+    "Chennai": 1,
+    "Bangalore, Karnataka": 2,
+    "On-Site": 1,
+    "Gurugram": 2,
+    "Hyderabad, India": 1,
+    "Hyderabad": 1
+  },
+  "stored_walkins": 6,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "kickcharm",
+      "msg_id": 45393,
+      "text": "🚨 FREE AI Certification by OpenAI FREE for today 🚀\n\n💸 Cost: ₹10,000 ₹0 (FREE!)\n\nToday Last Date | Don't Miss\n\nDeadline: 11:59 PM, 30th Dec 2026\n\nWhat you'll learn:\n✅ Set up OpenAI codex\n✅ Ship a complete project\n✅ Automate repetitive tasks\n✅ Master AI prompts\n✅ Create faster, smarter workflows\n\n👉 Enroll Now (Free): https://tinyurl.com/y3fzzyy8\n\n⏰ Limited-Time FREE Offer",
+      "timestamp": "2026-12-30T09:20:04+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8627,
+      "text": "Arun Chauhan\nX\n@imarun_chauhan\nDistributed Systems in Plain English\n• Consistency → Everyone sees the\nsame data\n• Availability → You always get a reply\n• Partition → Servers can't talk\n• CAP → In a partition, pick C or A\n• Replication → Same data, many\ncopies\n• Sharding → Data split across servers\n• Quorum → Enough servers must agree\n• Leader Election → Choose who's in\ncharge\nIdempotency → Retry without\nrepeating\nLearn the problem. Then the term.",
+      "timestamp": "2026-12-30T04:59:06+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "arunchauhanofficial",
+      "msg_id": 8628,
+      "text": "This is f**king INSANEEE 🤯\n\n84 FREE APIs + ready AI prompts to build real apps with them 👀\n\nSongs, weather, crypto, news, even Pokémon.\n\n70 need no key. No signup. No card.\n\nAll in one place.\n\nhttps://x.com/imarun_chauhan/status/2138163692143530457\n\nYou can thank me later. 🚀",
+      "timestamp": "2026-12-30T06:48:40+00:00"
+    },
+    {
+      "type": "non_job_skipped",
+      "channel": "web3hiring",
+      "msg_id": 16797,
+      "text": "Guide on Single Agent vs Multi-Agent AI systems: https://x.com/vedangvatsa/status/2138130458521305105",
+      "timestamp": "2026-12-30T09:09:22+00:00"
+    }
+  ]
+}

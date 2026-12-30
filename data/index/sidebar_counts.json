@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1499302,
+  "total_jobs": 1499336,
   "sources": {
     "naukri": 425944,
     "linkedin": 388296,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 2995,
-    "telegram_post": 1203,
+    "telegram_message": 3018,
+    "telegram_post": 1214,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 311304,
+    "bangalore": 311311,
     "mumbai": 193017,
-    "delhi": 160065,
-    "chennai": 158612,
-    "hyderabad": 146679,
+    "delhi": 160066,
+    "chennai": 158614,
+    "hyderabad": 146680,
     "pune": 123805,
     "noida": 71911,
     "ahmedabad": 57334,
     "kolkata": 52287,
-    "all_india": 23897,
-    "coimbatore": 31287,
+    "all_india": 23910,
+    "coimbatore": 31289,
     "kochi": 22949,
-    "remote": 13771,
+    "remote": 13775,
     "jaipur": 12631,
     "maharashtra": 17321,
     "indore": 7862,
@@ -361,7 +361,7 @@
     "bhopal": 658,
     "mh": 406,
     "vadodara": 805,
-    "gujarat": 3057,
+    "gujarat": 3058,
     "gandhinagar": 334,
     "post_all_india": 173,
     "tn": 236,
@@ -578,7 +578,7 @@
     "hisar": 2,
     "panaji": 11,
     "mira_bhayandar": 42,
-    "work_from_home": 290,
+    "work_from_home": 292,
     "punjab": 5,
     "ahemdabad": 2,
     "ambernath": 1,
@@ -1750,7 +1750,7 @@
     "karumathampatti": 1,
     "huda": 1,
     "ashar_it_park": 1,
-    "on_site": 7,
+    "on_site": 8,
     "dod_ballapur": 1,
     "angultalcher": 1,
     "chakdaha": 1,
@@ -1837,5 +1837,5 @@
     "jalnajalna_industrial_area_midc": 1,
     "hubballigokul": 1
   },
-  "generated_at": "2026-12-30T08:52:04.966524"
+  "generated_at": "2026-12-30T09:47:58.293876"
 }
