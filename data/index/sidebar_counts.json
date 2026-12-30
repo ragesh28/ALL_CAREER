@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1497147,
+  "total_jobs": 1497422,
   "sources": {
     "naukri": 424683,
     "linkedin": 388296,
@@ -7,7 +7,7 @@
     "indeed": 158506,
     "internshala": 126947,
     "shine": 47533,
-    "foundit": 51679,
+    "foundit": 51954,
     "apna": 51382,
     "hirist": 20825,
     "glassdoor": 4846,
@@ -320,11 +320,11 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 310950,
-    "mumbai": 192658,
+    "bangalore": 311019,
+    "mumbai": 192727,
     "delhi": 159786,
-    "chennai": 158358,
-    "hyderabad": 146467,
+    "chennai": 158427,
+    "hyderabad": 146535,
     "pune": 123695,
     "noida": 71798,
     "ahmedabad": 57236,
@@ -1828,5 +1828,5 @@
     "work_from_home_office": 1,
     "forest_circles_of_himachal_pradesh": 1
   },
-  "generated_at": "2026-12-30T02:07:53.649883"
+  "generated_at": "2026-12-30T02:20:10.740482"
 }
