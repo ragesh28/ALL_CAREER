@@ -1,41 +1,41 @@
 {
-  "run_id": "52666820673",
-  "updated_at": "2026-12-30T08:50:15.674096",
+  "run_id": "52715589695",
+  "updated_at": "2026-12-30T14:46:55.684167",
   "portals": {
     "apna": {
-      "scraped_total": 721,
-      "new_stored_total": 26,
-      "requests_total": 490,
+      "scraped_total": 3680,
+      "new_stored_total": 112,
+      "requests_total": 567,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/cloud-architect-jobs-in-bengaluru"
+        "url": "https://apna.co/jobs/financial-analyst-jobs-in-mumbai"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 451,
+      "requests_total": 423,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/cloud-architect-jobs-in-bengaluru/"
+        "url": "https://www.workindia.in/financial-analyst-jobs-in-mumbai/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 451,
+      "requests_total": 423,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/cloud-architect-jobs-in-bangalore"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/financial-analyst-jobs-in-mumbai"
       }
     }
   }
