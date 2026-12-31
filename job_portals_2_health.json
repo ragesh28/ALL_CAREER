@@ -1,41 +1,41 @@
 {
-  "run_id": "52773722939",
-  "updated_at": "2026-12-30T15:55:53.163452",
+  "run_id": "52890193266",
+  "updated_at": "2026-12-31T08:52:01.522980",
   "portals": {
     "apna": {
-      "scraped_total": 459,
-      "new_stored_total": 10,
-      "requests_total": 92,
+      "scraped_total": 711,
+      "new_stored_total": 22,
+      "requests_total": 481,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://apna.co/jobs/devops-engineer-jobs-in-gurgaon"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 71,
+      "requests_total": 442,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/devops-engineer-jobs-in-gurgaon/"
       }
     },
     "freshersworld": {
-      "scraped_total": 1520,
-      "new_stored_total": 22,
-      "requests_total": 157,
+      "scraped_total": 0,
+      "new_stored_total": 0,
+      "requests_total": 442,
       "last_probe": {
-        "requests": 3,
-        "scraped": 24,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "blocked",
+        "http_status": 403,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/devops-engineer-jobs-in-gurgaon"
       }
     }
   }
