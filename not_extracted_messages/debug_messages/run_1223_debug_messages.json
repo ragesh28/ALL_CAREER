@@ -1,0 +1,25 @@
+{
+  "workflow_run_number": "1223",
+  "workflow_run_id": "53044496933",
+  "timestamp": "2026-12-31T22:05:26.929676",
+  "runtime_minutes": 1.81,
+  "messages_processed": 10,
+  "new_jobs_stored": 4,
+  "skipped_jobs_count": 7,
+  "failed_extractions_count": 1,
+  "image_messages_processed": 1,
+  "text_messages_processed": 9,
+  "stored_locations": {
+    "Unknown": 4
+  },
+  "stored_walkins": 0,
+  "debug_failed_messages": [
+    {
+      "type": "failed_extraction",
+      "channel": "careerwithasr",
+      "msg_id": 3837,
+      "text": "Ajay | Job Updates | Job Referral | Interview |Podcast | Career | AI https://t.me/careerwithasr pinned «Happy New Year, Family! 🎉  Thank you for being with us in 2026.  If you got your first job this year, many congratulations! If you are still searching, don't lose hope. Keep applying, keep learning and keep your resume ready.  I will keep sharing fresher jobs…»",
+      "timestamp": "2026-12-31T18:39:53+00:00"
+    }
+  ]
+}
