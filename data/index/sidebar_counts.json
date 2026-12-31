@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1502660,
+  "total_jobs": 1502682,
   "sources": {
     "naukri": 428110,
     "linkedin": 388296,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 3047,
-    "telegram_post": 1223,
+    "telegram_message": 3063,
+    "telegram_post": 1229,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,16 +320,16 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 311846,
+    "bangalore": 311848,
     "mumbai": 193533,
     "delhi": 160488,
     "chennai": 158959,
-    "hyderabad": 146938,
+    "hyderabad": 146939,
     "pune": 124114,
     "noida": 72144,
     "ahmedabad": 57541,
     "kolkata": 52448,
-    "all_india": 23931,
+    "all_india": 23946,
     "coimbatore": 31401,
     "kochi": 22996,
     "remote": 13806,
@@ -345,7 +345,7 @@
     "haryana": 3298,
     "faridabad": 1079,
     "gj": 1021,
-    "karnataka": 14338,
+    "karnataka": 14339,
     "wb": 825,
     "ghaziabad": 824,
     "mohali": 808,
@@ -377,10 +377,10 @@
     "thiruvananthapuram": 121,
     "dehradun": 224,
     "pimpri_chinchwad": 209,
-    "visakhapatnam": 229,
+    "visakhapatnam": 230,
     "tiruppur": 113,
     "west_bengal": 1848,
-    "guwahati": 208,
+    "guwahati": 209,
     "thrissur": 148,
     "goregaon": 105,
     "guindy": 84,
@@ -1750,7 +1750,7 @@
     "karumathampatti": 1,
     "huda": 1,
     "ashar_it_park": 1,
-    "on_site": 9,
+    "on_site": 10,
     "dod_ballapur": 1,
     "angultalcher": 1,
     "chakdaha": 1,
@@ -1837,5 +1837,5 @@
     "jalnajalna_industrial_area_midc": 1,
     "hubballigokul": 1
   },
-  "generated_at": "2026-12-31T02:05:36.750079"
+  "generated_at": "2026-12-31T07:01:07.895493"
 }
