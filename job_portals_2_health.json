@@ -1,41 +1,41 @@
 {
-  "run_id": "53116396342",
-  "updated_at": "2027-01-01T14:54:19.807972",
+  "run_id": "53155022601",
+  "updated_at": "2027-01-01T16:18:40.421024",
   "portals": {
     "apna": {
-      "scraped_total": 3632,
-      "new_stored_total": 234,
-      "requests_total": 558,
+      "scraped_total": 423,
+      "new_stored_total": 12,
+      "requests_total": 109,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/supply-chain-analyst-jobs-in-chennai"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 415,
+      "requests_total": 88,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/supply-chain-analyst-jobs-in-chennai/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
-      "scraped_total": 0,
-      "new_stored_total": 0,
-      "requests_total": 415,
+      "scraped_total": 1767,
+      "new_stored_total": 9,
+      "requests_total": 186,
       "last_probe": {
-        "requests": 1,
-        "scraped": 0,
-        "status": "blocked",
-        "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/supply-chain-analyst-jobs-in-chennai"
+        "requests": 2,
+        "scraped": 19,
+        "status": "ok",
+        "http_status": 200,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
