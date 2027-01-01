@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1505049,
+  "total_jobs": 1505051,
   "sources": {
     "naukri": 429550,
     "linkedin": 388296,
@@ -41,7 +41,7 @@
     "citi": 3,
     "jobs": 3,
     "telegram_message": 3110,
-    "telegram_post": 1237,
+    "telegram_post": 1239,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -329,7 +329,7 @@
     "noida": 72267,
     "ahmedabad": 57647,
     "kolkata": 52521,
-    "all_india": 23970,
+    "all_india": 23972,
     "coimbatore": 31478,
     "kochi": 23029,
     "remote": 13826,
@@ -1841,5 +1841,5 @@
     "digboi": 1,
     "online_via_discord": 1
   },
-  "generated_at": "2027-01-01T02:15:47.458680"
+  "generated_at": "2027-01-01T03:02:18.625111"
 }

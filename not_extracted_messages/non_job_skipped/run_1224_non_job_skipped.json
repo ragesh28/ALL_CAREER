@@ -1,0 +1,27 @@
+{
+  "workflow_run_number": "1224",
+  "workflow_run_id": "53078238104",
+  "timestamp": "2027-01-01T03:00:49.310902",
+  "runtime_minutes": 2.44,
+  "messages_processed": 10,
+  "new_jobs_stored": 4,
+  "skipped_jobs_count": 1,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 4,
+  "text_messages_processed": 6,
+  "stored_locations": {
+    "Unknown": 2,
+    "Pan India": 1,
+    "PAN India": 1
+  },
+  "stored_walkins": 0,
+  "non_job_skipped_messages": [
+    {
+      "type": "non_job_skipped",
+      "channel": "way2freshers",
+      "msg_id": 19155,
+      "text": "WAY2FRESHER\nHAPPY NEW YEAR\n2027\nThis year, let's have more\nWisdom\nKnowledge\nConfidence\nSelf-love\nCompassion",
+      "timestamp": "2027-01-01T02:01:10+00:00"
+    }
+  ]
+}
