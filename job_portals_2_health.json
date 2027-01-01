@@ -1,11 +1,11 @@
 {
-  "run_id": "52890193266",
-  "updated_at": "2026-12-31T08:52:01.522980",
+  "run_id": "53079853112",
+  "updated_at": "2027-01-01T08:59:02.947967",
   "portals": {
     "apna": {
-      "scraped_total": 711,
-      "new_stored_total": 22,
-      "requests_total": 481,
+      "scraped_total": 687,
+      "new_stored_total": 16,
+      "requests_total": 482,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
