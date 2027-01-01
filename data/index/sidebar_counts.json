@@ -1,7 +1,7 @@
 {
-  "total_jobs": 1508930,
+  "total_jobs": 1509519,
   "sources": {
-    "naukri": 430892,
+    "naukri": 431481,
     "linkedin": 388570,
     "timesjobs": 195119,
     "indeed": 158703,
@@ -320,19 +320,19 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 312880,
-    "mumbai": 194174,
-    "delhi": 161146,
-    "chennai": 159685,
-    "hyderabad": 147395,
-    "pune": 124669,
-    "noida": 72502,
-    "ahmedabad": 57826,
-    "kolkata": 52720,
+    "bangalore": 313017,
+    "mumbai": 194251,
+    "delhi": 161208,
+    "chennai": 159745,
+    "hyderabad": 147434,
+    "pune": 124735,
+    "noida": 72594,
+    "ahmedabad": 57847,
+    "kolkata": 52724,
     "all_india": 23982,
-    "coimbatore": 31658,
-    "kochi": 23067,
-    "remote": 13855,
+    "coimbatore": 31679,
+    "kochi": 23070,
+    "remote": 13860,
     "jaipur": 12749,
     "maharashtra": 17484,
     "indore": 7972,
@@ -367,7 +367,7 @@
     "tn": 236,
     "bhubaneswar": 296,
     "ts": 222,
-    "lucknow": 430,
+    "lucknow": 431,
     "surat": 628,
     "serilingampalli": 155,
     "nagpur": 386,
@@ -584,7 +584,7 @@
     "ambernath": 1,
     "chenani": 2,
     "ernakulamkakkanad": 3,
-    "hybrid_hybrid": 25,
+    "hybrid_hybrid": 26,
     "dubai": 18,
     "ambattur": 10,
     "united_states": 3,
@@ -1848,5 +1848,5 @@
     "kunnamkulam": 1,
     "nedumangad": 1
   },
-  "generated_at": "2027-01-01T16:19:47.774445"
+  "generated_at": "2027-01-01T16:41:27.020163"
 }
