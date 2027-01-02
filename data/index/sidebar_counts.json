@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1515619,
+  "total_jobs": 1515639,
   "sources": {
     "naukri": 433364,
     "linkedin": 388570,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 3154,
-    "telegram_post": 1252,
+    "telegram_message": 3170,
+    "telegram_post": 1256,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,17 +320,17 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 314113,
-    "mumbai": 194810,
+    "bangalore": 314114,
+    "mumbai": 194813,
     "delhi": 161788,
-    "chennai": 160452,
+    "chennai": 160454,
     "hyderabad": 147789,
     "pune": 125002,
     "noida": 72992,
     "ahmedabad": 58032,
     "kolkata": 52998,
-    "all_india": 24000,
-    "coimbatore": 31832,
+    "all_india": 24010,
+    "coimbatore": 31833,
     "kochi": 23104,
     "remote": 13899,
     "jaipur": 12791,
@@ -499,7 +499,7 @@
     "kothur_formulation_division": 1,
     "vapi": 13,
     "eu": 4,
-    "across_india": 35,
+    "across_india": 36,
     "trichy": 122,
     "perundurai": 2,
     "jhajjar": 4,
@@ -1750,7 +1750,7 @@
     "karumathampatti": 1,
     "huda": 1,
     "ashar_it_park": 1,
-    "on_site": 12,
+    "on_site": 13,
     "dod_ballapur": 1,
     "angultalcher": 1,
     "chakdaha": 1,
@@ -1873,7 +1873,8 @@
     "anantapurrayadurgam": 1,
     "kadaparayachoty": 1,
     "kadaparajampet": 1,
-    "devbhumi_dwarka": 1
+    "devbhumi_dwarka": 1,
+    "western_railway_divisions_and_workshops": 1
   },
-  "generated_at": "2027-01-02T14:52:51.108189"
+  "generated_at": "2027-01-02T15:46:49.668674"
 }

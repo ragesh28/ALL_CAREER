@@ -1,0 +1,31 @@
+{
+  "workflow_run_number": "1229",
+  "workflow_run_id": "53317487069",
+  "timestamp": "2027-01-02T15:45:18.613639",
+  "runtime_minutes": 7.68,
+  "messages_processed": 49,
+  "new_jobs_stored": 28,
+  "skipped_jobs_count": 7,
+  "failed_extractions_count": 0,
+  "image_messages_processed": 10,
+  "text_messages_processed": 39,
+  "stored_locations": {
+    "Unknown": 10,
+    "Gurugram, Noida, Bengaluru, Hyderabad, Chennai & Pune": 1,
+    "Noida, Bengaluru, Chennai, Hyderabad, Pune, Mumbai, Gurugram, Kolkata, Kochi, Thiruvananthapuram, Coimbatore, Gandhinagar, Chandigarh, Vijayawada": 1,
+    "Across India": 3,
+    "Bangalore, Noida, Chennai, Hosur, Pallavaram, Hyderabad, Vadodara, Padappai, Mumbai": 1,
+    "Pan India": 1,
+    "PAN India": 1,
+    "Remote": 2,
+    "Mumbai, Maharashtra": 2,
+    "Airoli, Navi Mumbai": 1,
+    "Electronic City Phase 2, Bengaluru": 1,
+    "On-Site": 1,
+    "Western Railway divisions and workshops": 1,
+    "Bangalore, India": 1,
+    "Bangalore": 1
+  },
+  "stored_walkins": 3,
+  "debug_failed_messages": []
+}
