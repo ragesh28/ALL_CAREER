@@ -1,41 +1,41 @@
 {
-  "run_id": "53238276833",
-  "updated_at": "2027-01-02T08:46:07.862996",
+  "run_id": "53274294945",
+  "updated_at": "2027-01-02T14:42:49.809823",
   "portals": {
     "apna": {
-      "scraped_total": 696,
-      "new_stored_total": 8,
-      "requests_total": 481,
+      "scraped_total": 3561,
+      "new_stored_total": 97,
+      "requests_total": 579,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/devops-engineer-jobs-in-noida"
+        "url": "https://apna.co/jobs/financial-analyst-jobs-in-gurgaon"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 441,
+      "requests_total": 436,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/devops-engineer-jobs-in-noida/"
+        "url": "https://www.workindia.in/financial-analyst-jobs-in-gurgaon/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 441,
+      "requests_total": 436,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/devops-engineer-jobs-in-noida"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/financial-analyst-jobs-in-gurgaon"
       }
     }
   }
