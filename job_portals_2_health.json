@@ -1,41 +1,41 @@
 {
-  "run_id": "53274294945",
-  "updated_at": "2027-01-02T14:42:49.809823",
+  "run_id": "53312435995",
+  "updated_at": "2027-01-02T15:46:38.208119",
   "portals": {
     "apna": {
-      "scraped_total": 3561,
-      "new_stored_total": 97,
-      "requests_total": 579,
+      "scraped_total": 428,
+      "new_stored_total": 9,
+      "requests_total": 89,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/financial-analyst-jobs-in-gurgaon"
+        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 436,
+      "requests_total": 68,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/financial-analyst-jobs-in-gurgaon/"
+        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
       }
     },
     "freshersworld": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 436,
+      "requests_total": 68,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/financial-analyst-jobs-in-gurgaon"
+        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
       }
     }
   }
