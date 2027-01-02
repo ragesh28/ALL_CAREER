@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1510898,
+  "total_jobs": 1510925,
   "sources": {
     "naukri": 432581,
     "linkedin": 388570,
@@ -40,8 +40,8 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 3133,
-    "telegram_post": 1246,
+    "telegram_message": 3154,
+    "telegram_post": 1252,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
     "ice_mortgage_technology": 1,
@@ -320,16 +320,16 @@
     "randstad": 1
   },
   "locations": {
-    "bangalore": 313281,
+    "bangalore": 313286,
     "mumbai": 194461,
     "delhi": 161353,
-    "chennai": 159912,
-    "hyderabad": 147570,
-    "pune": 124850,
+    "chennai": 159913,
+    "hyderabad": 147573,
+    "pune": 124851,
     "noida": 72681,
     "ahmedabad": 57921,
     "kolkata": 52765,
-    "all_india": 23987,
+    "all_india": 24000,
     "coimbatore": 31722,
     "kochi": 23082,
     "remote": 13880,
@@ -427,9 +427,9 @@
     "kallapur_sk": 1,
     "field": 2,
     "sweden": 2,
-    "andhra_pradesh": 67,
+    "andhra_pradesh": 68,
     "tirupur": 81,
-    "nashik": 71,
+    "nashik": 72,
     "mysore": 190,
     "karunagappally": 1,
     "palakkad": 26,
@@ -1750,7 +1750,7 @@
     "karumathampatti": 1,
     "huda": 1,
     "ashar_it_park": 1,
-    "on_site": 11,
+    "on_site": 12,
     "dod_ballapur": 1,
     "angultalcher": 1,
     "chakdaha": 1,
@@ -1853,7 +1853,8 @@
     "hybrid_samrala": 1,
     "pernem": 1,
     "howrahsankrail": 1,
-    "dehradunrace_course": 1
+    "dehradunrace_course": 1,
+    "gift_city": 1
   },
-  "generated_at": "2027-01-02T03:43:05.313355"
+  "generated_at": "2027-01-02T08:12:53.816110"
 }
