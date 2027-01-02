@@ -1,41 +1,41 @@
 {
-  "run_id": "53155022601",
-  "updated_at": "2027-01-01T16:18:40.421024",
+  "run_id": "53238276833",
+  "updated_at": "2027-01-02T08:46:07.862996",
   "portals": {
     "apna": {
-      "scraped_total": 423,
-      "new_stored_total": 12,
-      "requests_total": 109,
+      "scraped_total": 696,
+      "new_stored_total": 8,
+      "requests_total": 481,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "http_error",
         "http_status": 404,
-        "url": "https://apna.co/jobs/customer-support-executive-jobs-in-coimbatore"
+        "url": "https://apna.co/jobs/devops-engineer-jobs-in-noida"
       }
     },
     "workindia": {
       "scraped_total": 0,
       "new_stored_total": 0,
-      "requests_total": 88,
+      "requests_total": 441,
       "last_probe": {
         "requests": 1,
         "scraped": 0,
         "status": "blocked",
         "http_status": 403,
-        "url": "https://www.workindia.in/customer-support-executive-jobs-in-coimbatore/"
+        "url": "https://www.workindia.in/devops-engineer-jobs-in-noida/"
       }
     },
     "freshersworld": {
-      "scraped_total": 1767,
-      "new_stored_total": 9,
-      "requests_total": 186,
+      "scraped_total": 0,
+      "new_stored_total": 0,
+      "requests_total": 441,
       "last_probe": {
-        "requests": 2,
-        "scraped": 19,
-        "status": "ok",
-        "http_status": 200,
-        "url": "https://www.freshersworld.com/jobs/jobsearch/customer-support-executive-jobs-in-coimbatore"
+        "requests": 1,
+        "scraped": 0,
+        "status": "blocked",
+        "http_status": 403,
+        "url": "https://www.freshersworld.com/jobs/jobsearch/devops-engineer-jobs-in-noida"
       }
     }
   }
