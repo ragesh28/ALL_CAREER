@@ -1,5 +1,5 @@
 {
-  "total_jobs": 1510288,
+  "total_jobs": 1510293,
   "sources": {
     "naukri": 432250,
     "linkedin": 388570,
@@ -40,7 +40,7 @@
     "talentcom": 12,
     "citi": 3,
     "jobs": 3,
-    "telegram_message": 3128,
+    "telegram_message": 3133,
     "telegram_post": 1246,
     "careers_at_millennium": 1,
     "built_in_bengaluru": 2,
@@ -329,7 +329,7 @@
     "noida": 72664,
     "ahmedabad": 57873,
     "kolkata": 52739,
-    "all_india": 23982,
+    "all_india": 23987,
     "coimbatore": 31687,
     "kochi": 23071,
     "remote": 13872,
@@ -1850,5 +1850,5 @@
     "maneja": 1,
     "bhutan": 1
   },
-  "generated_at": "2027-01-01T22:12:20.895351"
+  "generated_at": "2027-01-02T01:27:12.421965"
 }
